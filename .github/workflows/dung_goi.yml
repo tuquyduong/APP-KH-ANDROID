@@ -1,0 +1,32 @@
+# Dựng gói Android (AAB) CHƯA KÝ của App Tứ Quý Đường — bọc trang tuquyduong.com (Trusted Web Activity).
+# KHÔNG có khoá ký trong kho này: chat App KH tải gói về, ký bằng khoá tải lên (chủ quán giữ), rồi chủ quán tải lên Google Play.
+# Chạy khi đẩy thẻ "v*" (vd v1.0.0) hoặc bấm tay ở tab Actions.
+name: Dung goi Android
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  dung:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Dung AAB (chua ky)
+        run: chmod +x gradlew && ./gradlew --no-daemon bundleRelease
+      - name: Dat ten goi
+        run: cp app/build/outputs/bundle/release/app-release.aab tuquyduong-chua-ky.aab
+      - name: Dua len Release (tai ve khong can dang nhap)
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "${GITHUB_REF_NAME}" tuquyduong-chua-ky.aab --title "Goi Android ${GITHUB_REF_NAME} (chua ky)" --notes "Goi CHUA KY. Chat App KH ky bang khoa tai len roi chu quan tai len Google Play."
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tuquyduong-chua-ky
+          path: tuquyduong-chua-ky.aab
