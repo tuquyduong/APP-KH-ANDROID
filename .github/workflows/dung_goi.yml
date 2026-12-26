@@ -1,5 +1,5 @@
 # Dựng gói Android (AAB) CHƯA KÝ của App Tứ Quý Đường — bọc trang tuquyduong.com (Trusted Web Activity).
-# KHÔNG có khoá ký trong kho này: chat App KH tải gói về, ký bằng khoá tải lên (chủ quán giữ), rồi chủ quán tải lên Google Play.
+# KHÔNG có khoá ký trong kho này: chat Android tải gói về, ký bằng khoá tải lên (chủ quán giữ), rồi chủ quán tải lên Google Play.
 # Chạy khi đẩy lên main (trừ chỉ sửa README) hoặc bấm tay ở tab Actions. Release đặt tên theo versionName trong app/build.gradle (vd v1.0.0);
 # bản đã có Release thì bỏ qua bước Release (muốn bản mới: tăng versionCode + versionName).
 name: Dung goi Android
@@ -21,15 +21,28 @@ jobs:
           java-version: '17'
       - name: Dung AAB (chua ky)
         run: chmod +x gradlew && ./gradlew --no-daemon bundleRelease
+      - name: Kiem khung (khong con dia chi may thu; bieu tuong thong bao phai trong suot)
+        run: |
+          if grep -rn "localhost" twa-manifest.json app/build.gradle app/src; then echo "Con dia chi may thu"; exit 1; fi
+          pip install --quiet pillow
+          python3 - <<'PY'
+          import glob
+          from PIL import Image
+          ds = glob.glob('app/src/main/res/drawable-*dpi/ic_notification_icon.png') + glob.glob('app/src/main/res/drawable-*dpi/splash.png')
+          assert len(ds) == 10, ds
+          for p in ds:
+              assert Image.open(p).convert('RGBA').getpixel((0, 0))[3] == 0, p + ' khong trong suot'
+          PY
       - name: Dat ten goi
         run: cp app/build/outputs/bundle/release/app-release.aab tuquyduong-chua-ky.aab
-      - name: Dua len Release (tai ve khong can dang nhap)
+      - name: Dua len Release (tai ve khong can dang nhap; chi tren main)
+        if: github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           BAN="v$(sed -n 's/^ *versionName "\(.*\)"/\1/p' app/build.gradle | head -1)"
           if gh release view "$BAN" >/dev/null 2>&1; then echo "Da co Release $BAN — bo qua"; exit 0; fi
-          gh release create "$BAN" tuquyduong-chua-ky.aab --target "$GITHUB_SHA" --title "Goi Android $BAN (chua ky)" --notes "Goi CHUA KY. Chat App KH ky bang khoa tai len roi chu quan tai len Google Play."
+          gh release create "$BAN" tuquyduong-chua-ky.aab --target "$GITHUB_SHA" --title "Goi Android $BAN (chua ky)" --notes "Goi CHUA KY. Chat Android ky bang khoa tai len roi chu quan tai len Google Play."
       - uses: actions/upload-artifact@v4
         with:
           name: tuquyduong-chua-ky
