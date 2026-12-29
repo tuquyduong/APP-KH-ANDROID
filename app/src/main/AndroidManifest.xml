@@ -25,6 +25,8 @@
 
     
         <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+        <!-- Nhắc việc: máy khởi động lại thì hẹn lại các nhắc đang chờ. -->
+        <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
     
 
     
@@ -199,5 +201,13 @@
 
         <!-- Chrome giao tin của trang mình qua dịch vụ này. Phải mở cho Chrome gọi và giữ ĐÚNG tên này; lớp thật là CuaTin (xem XuongDung). -->
         <service android:name="androidx.browser.customtabs.PostMessageService" android:exported="true" />
+
+        <!-- Nhắc việc: Android gọi dậy qua đây. Không mở cho App khác. -->
+        <receiver android:name=".ChuongHen" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
     </application>
 </manifest>

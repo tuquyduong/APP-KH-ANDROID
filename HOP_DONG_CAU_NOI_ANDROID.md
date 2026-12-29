@@ -24,7 +24,6 @@ NGUON: `thiet_ke/HOP_DONG_CAU_NOI_IOS.md` (kho App khách). Tên hàm, tham số
 |---|---|
 | web gọi | `{ "tqd": 1, "so": 12, "ham": "dongBoNhacMay", "du_lieu": { … } }` · `so` là số nguyên từ 1, mỗi lời gọi một số |
 | máy trả | `{ "tqd": 1, "so": 12, "ket": { … } }` hoặc `{ "tqd": 1, "so": 12, "loi": "<MÃ>" }` |
-| máy báo | `{ "tqd": 1, "su": "khiChamNhac", "du_lieu": { … } }` |
 - Mỗi lời gọi đúng dạng được trả lời ĐÚNG MỘT lần. Web chưa thấy trả lời trong 5 giây thì coi là `HET_GIO`.
 - Tin không phải JSON, thiếu `tqd: 1`, `so` sai, thiếu `ham`, hoặc dài quá 100.000 chữ: bỏ, KHÔNG trả lời.
 - `ham` lạ: trả `KHONG_CO_PLUGIN`. `du_lieu` sai: trả `LOI`, không làm nửa vời.
@@ -33,8 +32,7 @@ NGUON: `thiet_ke/HOP_DONG_CAU_NOI_IOS.md` (kho App khách). Tên hàm, tham số
 | Hàm | `du_lieu` → `ket` | Có từ |
 |---|---|---|
 | `thongTinKhung` | `{}` → `{ cau_noi: 1, he: "android", phien_ban_app: "1.1.0", ham: ["thongTinKhung", …] }` · `ham` là các hàm bản này làm được | Bước 2 |
-| `dongBoNhacMay` | `{ ds: [{ id, tieu_de, noi_dung, luc, duong_dan, am_thanh? }] }`, tối đa 60 → `{ da_dat: n }`. Thay TOÀN BỘ nhắc cũ; `ds` rỗng là xoá hết (đăng xuất, đổi khách) | Bước 3 |
-| `khiChamNhac` (máy báo) | `{ duong_dan }` | Bước 3 |
+| `dongBoNhacMay` | `{ ds: [{ id, tieu_de, noi_dung, luc, duong_dan, am_thanh? }] }`, tối đa 60 → `{ da_dat: n }`. Thay TOÀN BỘ nhắc cũ; `ds` rỗng là xoá hết (đăng xuất, đổi khách). Xem 3.1 | Bước 3 |
 | `quyenNhacMay`, `xinQuyenNhacMay` | `{}` → `{ quyen: "cho_phep" \| "tu_choi" \| "chua_hoi" }` | Bước 4 |
 | `moCaiDatApp` | `{}` → `{ da_mo }` | Bước 4 |
 | `luuTiengNhac` | `{ id, phan, tong_phan, du_lieu }` → `{ am_thanh, giay }` ở phần cuối, `{ nhan: phan }` ở các phần trước. Phải chia phần vì một tin tối đa 100.000 chữ | Bước 5 |
@@ -42,3 +40,11 @@ NGUON: `thiet_ke/HOP_DONG_CAU_NOI_IOS.md` (kho App khách). Tên hàm, tham số
 Mã lỗi: `KHONG_CO_PLUGIN` · `TU_CHOI` · `HET_GIO` · `KHONG_HO_TRO` · `LOI`, nghĩa như hợp đồng iPhone mục 3.
 - `luc`: `YYYY-MM-DDTHH:mm` hoặc `YYYY-MM-DDTHH:mm:ss`, **giờ Việt Nam** (App web tính theo giờ POS). Phần riêng đổi sang mốc thời gian ở một chỗ, máy đặt múi giờ nào cũng kêu đúng giờ Việt Nam.
 - `duong_dan`: bắt đầu bằng `/`, không bắt đầu bằng `//`.
+
+### 3.1 `dongBoNhacMay`
+- Một mục sai là trả `LOI` cho cả danh sách, nhắc đang có giữ nguyên. `id` là số nguyên dương, cùng nhắc thì cùng `id` mọi lần gửi.
+- Khách chưa cho phép hiện thông báo: trả `TU_CHOI`, nhưng danh sách VẪN được giữ; khách cho phép sau đó là nhắc chạy, không phải gửi lại.
+- `ds` rỗng: bỏ mọi nhắc, xoá luôn thông báo nhắc việc đang hiện, xoá sổ. Web phải gọi khi Đăng xuất và khi khách khác đăng nhập.
+- Nhắc cùng `id` và `luc` mà máy vừa báo thì không báo lại. Nhắc đã quá giờ mà danh sách mới không còn thì bỏ (lúc đó App đang mở, web tự hiện dải nhắc).
+- Khách chạm thông báo: App mở thẳng `duong_dan` như mở một liên kết, KHÔNG có hàm `khiChamNhac` như iPhone.
+- Trễ nhiều nhất khoảng 2 phút khi chưa có quyền giờ chính xác; máy tắt lúc tới giờ thì báo ngay sau khi mở máy (và mở khoá lần đầu), lỡ quá 24 giờ thì thôi.

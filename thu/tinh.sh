@@ -9,6 +9,8 @@ kiem "nhắm Android 36" grep -q 'targetSdkVersion 36' $G
 kiem "còn quyền thông báo" grep -q 'android.permission.POST_NOTIFICATIONS' $M
 kiem "còn DelegationService (thông báo đơn từ web)" grep -q '".DelegationService"' $M
 kiem "không xin USE_EXACT_ALARM (chỉ dành cho App lịch, báo thức)" bash -c "! grep -q 'permission.USE_EXACT_ALARM' $M"
+kiem "nơi máy gọi dậy để nhắc việc không mở cho App khác" grep -q '<receiver android:name=".ChuongHen" android:exported="false">' $M
+kiem "sổ nhắc nằm ở phần không sao lưu lên Google" bash -c "grep -q 'getNoBackupFilesDir' app/src/main/java/com/tuquyduong/app/SoNhac.java"
 kiem "không có địa chỉ máy thử trong mã phát hành" bash -c "! grep -rn 'localhost\|10\.0\.2\.2' twa-manifest.json $G app/src/main"
 kiem "không có tệp khoá ký trong kho" bash -c "! git ls-files | grep -Ei '\.(jks|keystore|p12|pem)$'"
 kiem "gói phát hành vẫn chỉ dựng từ main" bash -c "grep -A2 '^  push:' .github/workflows/dung_goi.yml | grep -q 'branches: \[main\]'"

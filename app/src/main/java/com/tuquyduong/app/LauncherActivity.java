@@ -53,6 +53,7 @@ public class LauncherActivity
         } else {
             setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED);
         }
+        NhacViec.chay(getApplicationContext()); // khách buộc dừng App trong Cài đặt là Android bỏ mọi lần hẹn: mở App thì hẹn lại
     }
 
     @Override
