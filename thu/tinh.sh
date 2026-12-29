@@ -17,6 +17,7 @@ kiem "gói phát hành vẫn chỉ dựng từ main" bash -c "grep -A2 '^  push:
 hong_da_vao() { ! da_vao_app "$1"; }
 kiem "phép 'đã vào App' KHÔNG nhận màn mở (lỗi xanh oan lượt đầu)" hong_da_vao thu/mau/man_mo_dau.xml
 sed 's/text="Bỏ qua ›"/text=""/' thu/mau/man_mo_dau.xml > /tmp/man_da_vao.xml
+kiem "phép 'đã vào App' KHÔNG nhận trang mất kiểu trình bày (xanh oan lượt d21b444)" hong_da_vao thu/mau/man_mat_kieu.xml
 kiem "phép 'đã vào App' nhận Trang chủ" da_vao_app /tmp/man_da_vao.xml
 man_toi() { ! man_sang "$1"; }
 kiem "phép 'màn đã sáng' KHÔNG nhận màn tối (xanh oan lượt 34f0c5c)" man_toi thu/mau/man_toi.raw.gz

@@ -27,7 +27,7 @@ jobs:
           - { api: 29, may: google_apis, trinh_duyet: org.chromium.chrome, buoc: '7' }
           - { api: 33, may: google_apis_playstore, trinh_duyet: org.chromium.chrome, buoc: '7' }
           - { api: 34, may: google_apis_playstore, trinh_duyet: org.chromium.chrome, buoc: '7' }
-          - { api: 36, may: google_apis_playstore, trinh_duyet: com.android.chrome, buoc: '7' }
+          - { api: 36, may: google_apis, trinh_duyet: org.chromium.chrome, buoc: '7' }  # bản có Google Play tự tắt giữa chừng hai lượt liền (41a53bf, 7d5867d)
     steps:
       - uses: actions/checkout@v4
         with:

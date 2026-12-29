@@ -10,7 +10,8 @@ kiem() { local t="$1"; shift; if "$@" >/dev/null 2>&1; then dat "$t"; else hong 
 cho_toi() { local h=$((SECONDS+$1)); shift; while [ $SECONDS -lt $h ]; do if "$@" >/dev/null 2>&1; then return 0; fi; sleep 2; done; return 1; }
 chup() { adb exec-out screencap -p > "$KQ/$1.png" || true; }
 # da_vao_app <tệp chữ trên màn>: đã qua màn mở (không còn nút "Bỏ qua") VÀ có thanh điều hướng của App web.
-da_vao_app() { [ -s "$1" ] && ! grep -q 'text="Bỏ qua' "$1" && grep -q 'text="Trang chủ"' "$1" && grep -q 'text="Tài khoản"' "$1"; }
+da_vao_app() { [ -s "$1" ] && ! grep -q 'text="Bỏ qua' "$1" && grep -q 'text="Trang chủ"' "$1" && grep -q 'text="Tài khoản"' "$1" && ! grep -qE 'text="Tài khoản"[^>]*bounds="\[0,0\]\[0,0\]"' "$1"; }
+# Trang mất hết kiểu trình bày (tệp kiểu không tải được) thì chữ vẫn đủ mà thanh điều hướng không có chỗ trên màn: chưa phải vào App (ảnh b0_mo_lan_3 lượt d21b444).
 # man_sang <ảnh thô>: màn đã vẽ xong. Máy ảo chậm có lúc chữ đã là Trang chủ mà màn vẫn tối (lượt 34f0c5c). Trang chủ ~230, màn mở ~20.
 # Sáng mà trống trơn cũng chưa phải vẽ xong (ảnh b0_mo_lan_3 lượt 58e9071): Trang chủ có mấy chục màu, màn trống một hai màu.
 # Ảnh màn chờ cũng sáng và nhiều màu ở giữa, nên chỉ đếm màu phần trên hình tròn (lượt 44efa23: nhận nhầm màn chờ, chụp ra màn trống).
