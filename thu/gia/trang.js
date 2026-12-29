@@ -86,8 +86,10 @@ const TIN_RAC = [
 ];
 async function chayHopDong(ca) {
   const coCua = await choToi(() => cua, HAN_MS);
-  thuTra.length = 0;
   const gui = (t) => cua && cua.postMessage(t);
+  thuTra.length = 0;
+  for (let so = 1; so <= 20 && !thuTra.length; so += 1) { gui(tinHam(so, 'thongTinKhung')); await choToi(() => thuTra.length, 500); } // chào, như hợp đồng mục 1
+  await cho(600); thuTra.length = 0;
   gui(tinHam(101, 'thongTinKhung', { du_lieu: {} })); gui(tinHam(102, 'hamKhongCo')); gui(tinHam(103, 'thongTinKhung', { du_lieu: 'sai' })); gui(tinHam(104, 'thongTinKhung'));
   TIN_RAC.forEach(gui);
   gui('{"tqd":1,"so":208,"ham":"thongTinKhung","du_lieu":{"a":' + '['.repeat(45000) + ']'.repeat(45000) + '}}');

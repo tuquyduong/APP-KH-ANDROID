@@ -37,7 +37,8 @@ final class CauNoiWeb extends QualityEnforcer {
     private static final long NGHI_GIUA_HAI_LAN_XIN_MS = 500;
 
     private static CauNoiWeb chung;
-    static NguoiNhan nguoiNhan = (tin, cua) -> { };
+    /** Bản thử (debug) đặt người nhận khác để đếm tin. */
+    static NguoiNhan nguoiNhan;
 
     private final Context app;
     private final Uri trang;
@@ -86,6 +87,7 @@ final class CauNoiWeb extends QualityEnforcer {
     private CauNoiWeb(Context app) {
         this.app = app;
         this.trang = Uri.parse("https://" + app.getString(R.string.hostName));
+        if (nguoiNhan == null) nguoiNhan = new HopThu(app);
     }
 
     static synchronized CauNoiWeb lay(Context c) {

@@ -9,12 +9,14 @@ import android.util.Log;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/** CHỈ có trong gói thử: dội lại tin của trang giả để đếm. Là ContentProvider để tự chạy ngay khi App khởi động. */
+/** CHỈ có trong gói thử: dội lại tin của trang giả để đếm, tin khác đưa cho HopThu như bản thật. Là ContentProvider để tự chạy ngay khi App khởi động. */
 public final class DoiTinThu extends ContentProvider {
     private static String caCuoi = "";
+    private static HopThu hopThu;
 
     @Override
     public boolean onCreate() {
+        hopThu = new HopThu(getContext());
         CauNoiWeb.nguoiNhan = DoiTinThu::nhan;
         return true;
     }
@@ -29,8 +31,8 @@ public final class DoiTinThu extends ContentProvider {
             if ("chao".equals(o.getString("loai"))) cua.gui(tra("chao", ca, so));
             if ("thu".equals(o.getString("loai"))) cua.gui(tra("vong", ca, so));
             if ("thu_gui".equals(o.getString("loai"))) for (int i = 1; i <= so; i++) cua.gui(tra("may", ca, i));
-        } catch (JSONException e) {
-            Log.w("TQD_THU", "tin la");
+        } catch (JSONException | StackOverflowError e) {
+            hopThu.nhan(tin, cua); // không phải tin của bài đếm: đi đường thật
         }
     }
 

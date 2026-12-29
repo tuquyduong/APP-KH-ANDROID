@@ -12,7 +12,9 @@ NGUON: `thiet_ke/HOP_DONG_CAU_NOI_IOS.md` (kho App khách). Tên hàm, tham số
 ## 1. Đường đi
 - Trang tải xong thì Chrome gửi cho trang một `message` có `event.ports[0]`. App web chỉ nhận cửa khi `event.origin` bằng NGUYÊN CHUỖI một trong hai tên: `android-app://tuquyduong.com/com.tuquyduong.app` (Chrome cũ) hoặc `android-app://tuquyduong.com` (Chrome mới). Vì tên mới không có mã gói, `assetlinks.json` chỉ được cấp `use_as_origin` cho `com.tuquyduong.app`.
 - Trang tải lại, hay từ trang khác quay về: có cửa MỚI, cửa cũ bỏ. Luôn dùng cửa tới sau cùng.
-- Đợi quá 5 giây không có cửa, mà đang chạy trong App Android: hiện nút "Nối lại". Khách CHẠM thì mở
+- **Chào trước, việc sau:** có cửa rồi, web gọi `thongTinKhung`; nửa giây chưa có trả lời thì gọi lại với `so` mới, tối đa 20 lần. Có trả lời rồi mới gọi hàm khác.
+  Lý do (đo được): Chrome đưa cửa cho web trước khi nối xong sang phần riêng, tin gửi ngay lúc đó mất mà không báo gì.
+- Đợi quá 5 giây không có cửa, hoặc chào đủ 20 lần không ai trả lời, mà đang chạy trong App Android: hiện nút "Nối lại". Khách CHẠM thì mở
   `intent://tuquyduong.com/<đường dẫn đang đứng>#Intent;scheme=https;package=com.tuquyduong.app;end`. Trang sẽ tải lại từ đầu, nên phải lưu việc của khách TRƯỚC khi gọi.
 - Phần riêng chỉ nhận tin do đúng trình duyệt đang giữ trang giao, và Chrome chỉ giao tin của `https://tuquyduong.com`.
 - Trên web thật, `assetlinks.json` phải có thêm quyền `delegate_permission/common.use_as_origin` thì Chrome mới mở cửa.

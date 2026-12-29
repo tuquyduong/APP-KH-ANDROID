@@ -1,5 +1,5 @@
 # AND-2-2 — trạng thái
-Đang làm. Bài thử viết trước, chạy trên mã Bước 1 để lấy bằng chứng đỏ.
+Bài thử viết trước (58e9071, đỏ trên mã Bước 1), mã viết sau. Chờ kết quả máy ảo của bản có mã.
 ## Ảnh hưởng
 ĐỔI: phần riêng hiểu tin theo `HOP_DONG_CAU_NOI_ANDROID.md` và trả lời; trước đây nhận rồi bỏ.
 PHẢI GIỮ NGUYÊN: cửa của Bước 1 (mọi ca chạy lại), trang mở, thông báo đơn, màn chờ, số bản. App web chưa gọi gì nên khách không thấy khác. Kho App khách, kho iPhone, main không đụng.
