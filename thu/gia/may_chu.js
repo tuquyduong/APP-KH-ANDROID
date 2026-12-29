@@ -15,6 +15,7 @@ function webThat(q, u, tra) {
   const tep = path.join(WEB, path.normalize(decodeURIComponent(u.pathname))), co = tep.startsWith(WEB) && fs.existsSync(tep) && fs.statSync(tep).isFile();
   if (!co && /\.[a-z0-9]+$/.test(u.pathname)) return tra(404, 'text/plain', '');
   const f = co ? tep : path.join(WEB, 'index.html');
+  if (!co) fs.appendFileSync(tepKet, JSON.stringify({ su: 'tai', duong: u.pathname }) + '\n'); // có người mở trang
   return tra(200, LOAI[f.split('.').pop()] || 'application/octet-stream', fs.readFileSync(f));
 }
 const lenh = []; // lệnh bài thử đặt; trang giả tới lấy, mỗi lệnh phát đúng một lần

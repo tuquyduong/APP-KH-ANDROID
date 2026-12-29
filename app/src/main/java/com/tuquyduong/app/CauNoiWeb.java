@@ -4,6 +4,7 @@ import android.app.ActivityManager;
 import android.content.ComponentName;
 import android.content.Context;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -113,10 +114,18 @@ final class CauNoiWeb extends QualityEnforcer {
         noi(new TwaSharedPreferencesManager(app).readLastLaunchedProviderPackageName(), true, true);
     }
 
-    /** App còn màn trong máy (đang mở hay nằm nền). Màn trang của Chrome nằm chung với màn của App nên còn màn là còn trang. */
+    /**
+     * App còn màn trong máy (đang mở hay nằm nền). Màn trang của Chrome nằm chung với màn của App nên còn màn là còn trang. Khách bấm Lùi thoát thì App vẫn nằm trong
+     * danh sách gần đây nhưng không còn màn nào: `baseActivity` rỗng.
+     */
     private boolean coManTrongMay() {
         ActivityManager may = (ActivityManager) app.getSystemService(Context.ACTIVITY_SERVICE);
-        return !may.getAppTasks().isEmpty();
+        return thu("xem man", () -> {
+            for (ActivityManager.AppTask t : may.getAppTasks()) {
+                if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M || t.getTaskInfo().baseActivity != null) return true;
+            }
+            return false;
+        });
     }
 
     /** Xin cửa hai lần cho một trang là Chrome hỏng cửa ở lần tải sau (đã đo), nên chỉ xin ngay khi chắc trang đã tải xong từ trước. */

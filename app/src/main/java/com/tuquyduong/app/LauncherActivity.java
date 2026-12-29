@@ -35,6 +35,9 @@ public class LauncherActivity
     private static int soManDangSong;
     /** Màn dưới cùng của App. Khách chạm liên kết tuquyduong.com ở App khác thì có thêm một màn tạm nằm trên, đóng ngay, KHÔNG phải khách đóng App. */
     private boolean laManGoc;
+    /** Đánh dấu lần mở lại do chính lớp này gọi, để không gọi mãi. */
+    private static final String MO_LAI = "tqd_mo_lai";
+    private boolean moLaiTuDau;
 
     static boolean coManDangSong() {
         return soManDangSong > 0;
@@ -45,9 +48,16 @@ public class LauncherActivity
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        laManGoc = isTaskRoot();
+        boolean laLanMoLai = getIntent().hasExtra(MO_LAI);
+        laManGoc = laLanMoLai || isTaskRoot();
+        moLaiTuDau = !laManGoc && savedInstanceState == null && getIntent().getData() != null;
         soManDangSong++; // trước super: super mở trang ngay trong onCreate
         super.onCreate(savedInstanceState);
+        if (moLaiTuDau && !isFinishing()) {
+            startActivity(new Intent(getIntent()).setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK).putExtra(MO_LAI, true));
+            finish();
+            return;
+        }
         // Setting an orientation crashes the app due to the transparent background on Android 8.0
         // Oreo and below. We only set the orientation on Oreo and above. This only affects the
         // splash screen and Chrome will still respect the orientation.
@@ -58,6 +68,15 @@ public class LauncherActivity
             setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED);
         }
         NhacViec.chayAnToan(getApplicationContext()); // khách buộc dừng App trong Cài đặt là Android bỏ mọi lần hẹn: mở App thì hẹn lại
+    }
+
+    /**
+     * App đang mở mà được gọi thêm (chạm lời nhắc, "Bật lại", liên kết ở App khác) thì bỏ ô trang cũ, mở lại trong ô MỚI. Chrome chỉ chắc chắn đưa cửa cho trang
+     * đầu tiên của một ô; ô cũ có thể đã mất cửa hẳn (khách bấm Lùi rồi mở lại, máy thiếu bộ nhớ dọn trang), tải lại bao nhiêu lần trong ô đó cũng không có.
+     */
+    @Override
+    protected boolean shouldLaunchImmediately() {
+        return !moLaiTuDau;
     }
 
     @Override

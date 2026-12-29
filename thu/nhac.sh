@@ -23,5 +23,7 @@ so_khong_co() { local m; m=$(doc_so); [[ "$m" == *DOC_DUOC* && "$m" != *"$1"* ]]
 ghi_so() { printf '%s' "$1" > "$TAM/so"; adb push "$TAM/so" /data/local/tmp/b3_so; adb shell "cat /data/local/tmp/b3_so | run-as $GOI sh -c 'mkdir -p no_backup; cat > no_backup/nhac_viec.json'"; }
 # bao_kip <id> <giây hẹn trước> <lời>
 bao_kip() { kiem "$3: có báo" cho_toi $(($2 * 7 / 4 + 40)) da_bao "$1"; kiem "$3: không sớm, trễ trong mức cho phép" dung_gio "$1" "$2"; echo "  ĐỘ TRỄ $3 (hẹn trước $2 giây): $(tre "$1") ms"; }
-dong_app() { ve_nha; for t in $(adb shell dumpsys activity activities | grep -oE 'Task\{[^}]*A=[0-9]+:'$GOI | grep -oE '#[0-9]+' | tr -d '#' | sort -u); do adb shell am stack remove "$t"; done; adb shell am kill $GOI; adb shell am kill $TD; sleep 3; }
+# Android 10 trở xuống xếp màn theo "stack", tên trong sổ cũng khác
+bo_man_cu() { local t; for t in $(adb shell am stack list | tr -d '\r' | awk -v g="$GOI" '/^Stack id=/{split($2,a,"="); s=a[2]} index($0,g){print s}' | sort -u); do adb shell am stack remove "$t"; done; }
+dong_app() { ve_nha; [ "$(adb shell getprop ro.build.version.sdk | tr -d '\r')" -ge 30 ] || bo_man_cu; for t in $(adb shell dumpsys activity activities | grep -oE 'Task\{[^}]*A=[0-9]+:'$GOI | grep -oE '#[0-9]+' | tr -d '#' | sort -u); do adb shell am stack remove "$t"; done; adb shell am kill $GOI; adb shell am kill $TD; sleep 3; }
 cua_moi() { local t; t=$(dem '.su=="co_cua"'); "$@"; cho_toi 90 hon '.su=="co_cua"' "$t"; }

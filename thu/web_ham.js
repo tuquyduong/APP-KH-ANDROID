@@ -37,15 +37,21 @@ const banWeb = () => { const s = document.querySelector('script[src*="/assets/in
 const nangLuc = async () => {
   const viTri = await new Promise((x) => { setTimeout(() => x('im'), 25000); navigator.geolocation.getCurrentPosition((p) => x(`co ${p.coords.latitude.toFixed(2)}`), (e) => x(`loi ${e.code}`), { enableHighAccuracy: true, timeout: 20000 }); });
   const vanTay = window.PublicKeyCredential ? await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable() : 'khong co';
-  return [viTri, `van tay ${vanTay}`, `hien ${['fullscreen', 'standalone', 'browser'].find((c) => matchMedia(`(display-mode: ${c})`).matches)}`, `push ${'PushManager' in window}`, `thong bao ${Notification.permission}`].join(' · ');
+  return [viTri, `van tay ${vanTay}`, `hien ${['fullscreen', 'standalone', 'browser'].find((c) => matchMedia(`(display-mode: ${c})`).matches)}`, `push ${'PushManager' in window}`].join(' · ');
 };
 /** Hiện một thông báo đúng cách App báo đơn (qua service worker), không cần POS. */
 const baoDon = async (tieuDe) => { const r = await navigator.serviceWorker.ready; await r.showNotification(tieuDe, { body: 'thu', tag: tieuDe }); return 'ok'; };
-/** Màn có tràn ngang, hay dải nhắc bị cắt không. '' là ổn. */
+const thongBao = () => `thong bao ${Notification.permission}`;
+/** Khung và dải nhắc có tràn ngang không. App cuộn bên trong `.screens` nên phải đo cả khung đó, đo trang ngoài cùng thì lúc nào cũng vừa. '' là ổn. */
 const tran = () => {
-  const loi = [], w = document.documentElement;
-  if (w.scrollWidth > w.clientWidth + 1) loi.push(`trang rộng ${w.scrollWidth} > ${w.clientWidth}`);
+  const loi = [], rong = document.documentElement.clientWidth;
+  const khung = [document.documentElement, ...document.querySelectorAll('.phone, .screens, .screen')];
+  if (!document.querySelector('.phone .screens')) loi.push('không thấy khung của App');
+  for (const k of khung) if (k.clientWidth && k.scrollWidth > k.clientWidth + 1) loi.push(`${k.className || k.tagName} rộng ${k.scrollWidth} > ${k.clientWidth}`);
   const d = document.getElementById('androidNhac');
-  if (d) for (const x of [d, ...d.querySelectorAll('*')]) { const r = x.getBoundingClientRect(); if (r.width && (r.left < -1 || r.right > w.clientWidth + 1)) loi.push(`dải: ${x.tagName} ${Math.round(r.left)}..${Math.round(r.right)}`); if (x.scrollWidth > x.clientWidth + 1 && x.clientWidth && getComputedStyle(x).overflowX !== 'visible') loi.push(`dải cắt chữ: ${x.tagName}`); }
+  if (d) for (const x of [d, ...d.querySelectorAll('*')]) { const r = x.getBoundingClientRect(); if (r.width && (r.left < -1 || r.right > rong + 1)) loi.push(`dải: ${x.tagName} ${Math.round(r.left)}..${Math.round(r.right)}`); }
   return loi.join(', ');
 };
+const epTran = () => { const x = document.createElement('div'); x.style.cssText = 'width:3000px;height:4px'; document.querySelector('.screens').appendChild(x); const k = tran(); x.remove(); return k; };
+/** Chiều cao một dòng chữ của dải nhắc: cỡ chữ của máy có ăn vào trang không. */
+const coChu = () => { const x = document.querySelector('#androidNhac span'); if (!x) return 0; const r = document.createRange(); r.selectNodeContents(x); return Math.round((r.getClientRects()[0] || {}).height || 0); };

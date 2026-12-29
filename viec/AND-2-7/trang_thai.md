@@ -1,8 +1,20 @@
 # AND-2-7 — trạng thái
 Viết trước trong lúc máy chạy lượt cuối của Bước 5 (`b766c99`) và Bước 6 (`d21b444`), chưa tính là đã sang bước.
 ## Ảnh hưởng
-ĐỔI: bài thử và máy thử.
-PHẢI GIỮ NGUYÊN: mã App (trừ lỗi máy chỉ ra), bài thử Bước 0 đến 6, main, gói 1.0.1 (chỉ dựng lại để thử, không sửa).
+ĐỔI trong mã App, ba chỗ do soát độc lập chỉ ra:
+- `LauncherActivity`: App đang mở mà được gọi thêm (chạm lời nhắc, "Bật lại", liên kết tuquyduong.com ở App khác) thì mở lại trong ô trang mới. Khách thấy trang tải lại như trước, nút Lùi không quay về trang cũ nữa.
+- `ChuongHen`: App vừa cập nhật thì đóng màn còn nằm nền của bản trước, lần chạm kế tiếp mở mới.
+- `CauNoiWeb.coManTrongMay`: khách đã bấm Lùi thoát thì không coi là còn trang.
+PHẢI GIỮ NGUYÊN: hợp đồng tin (dạng tin, tên hàm), phần nhắc, chuông, quyền, thông báo đơn, màn chờ, mở App từ biểu tượng, số bản, main, gói 1.0.1 (chỉ dựng lại để thử). Bài thử Bước 0 đến 6 không bớt ca nào; hàm lái web của Bước 6 chuyển nguyên sang `thu/web.sh` để dùng chung.
+## Máy thử
+Dò ở lượt d23401c: Android 8 cài được tới Chromium 138; Android 10, 13, 14, 15, 16 cài được Chromium 162. Chrome có sẵn: Android 8 bản 69, 10 bản 74, 13 bản 109, 14 bản 113 (đều dưới 115, chưa nói chuyện được với phần riêng), 15 bản 124, 16 bản 133.
+## Soát độc lập
+Vòng 1 (41a53bf, đọc mã + chạy lớp giữ cửa của Chrome với vật giả): CHƯA ĐẠT, 1 nặng, 5 vừa, 7 nhẹ.
+Nặng: khách bấm Lùi thoát rồi mở lại (Chrome 149 trở xuống), hoặc máy dọn trang nằm nền (Chrome 150 trở lên), thì ô trang mất cửa hẳn, chạm "Bật lại" cũng không cứu. Có từ Bước 1; bài cũ không thấy vì luôn tắt trình duyệt trước khi mở lại → mở lại trong ô mới, thêm hai cảnh không tắt trình duyệt, thêm đột biến.
+Vừa: nâng từ 1.0.1 lúc trang cũ còn nằm nền thì phần nhắc không chạy mà không ai biết (bài thử che mất vì tự tắt trình duyệt) → đóng màn cũ khi cập nhật, bài chỉ chạm biểu tượng · phép đo "không tràn" luôn đạt → đo khung cuộn bên trong, có đối chứng · hai chỗ đỏ oan ở Android 8, 10, 13.
+Nhẹ: đã sửa trong bài thử (quyền thông báo hỏi ở lần nối riêng, đối chứng khởi động lại thật, trang web được tải thật…) và ở `coManTrongMay`.
 ## Chưa kiểm
-- Chưa chạy lượt nào.
-- Điện thoại thật; máy của hãng hay tắt App chạy nền (Xiaomi, Oppo, Vivo…).
+- Chưa có lượt nào với các chỗ sửa trên.
+- Vân tay thật, đơn đẩy thật từ máy chủ quầy: máy ảo không có tài khoản Google, chỉ so câu trả lời của trình duyệt giữa 1.0.1 và bản mới.
+- Trang web cố ý khoá cỡ chữ theo thiết kế, nên cỡ chữ to của máy có thể không ăn vào trang; bài thử in số đo ra.
+- Điện thoại thật; máy của hãng hay tắt App chạy nền (Xiaomi, Oppo, Vivo…); Android 5 đến 7, 9, 11, 12.

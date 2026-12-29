@@ -1,3 +1,5 @@
 AND-2-7 — bằng chứng đỏ
-Đối chứng nằm ngay trong bài: trước khi nâng, bản 1.0.1 + web mới thì máy không có phần nhắc việc, web không nối được. Lượt giữ bản 1.0.1 (dòng đầu commit có "[giu 1.0.1]") sẽ ghi ở đây sau khi chạy.
-SỐ CA buoc_7: ghi sau lượt đầu.
+Lượt 41a53bf (mã App chưa sửa, https://github.com/tuquyduong/APP-KH-ANDROID/actions/runs/52539583547): nhắc báo khi đóng App, ngủ sâu, khởi động lại đều chạy trên Android 8, 10, 13, 14, 15. Bốn ca đỏ giống nhau ở mọi máy là do bài thử
+tắt ngang trình duyệt trước khi nó ghi kho; Android 10 trễ 288 giây sau khi khởi động lại là do `adb reboot` tắt ngang như rút điện. Máy Android 16 treo giữa chừng, chưa có kết quả.
+Hai lỗi thật do soát độc lập chỉ ra (mất cửa hẳn trong ô trang cũ; nâng lúc trang cũ còn nằm nền) có đột biến riêng trong bài: `o_cu`, `man_cu` là mã trước khi sửa, bài phải thấy hỏng.
+SỐ CA buoc_7: ghi sau lượt đủ.
