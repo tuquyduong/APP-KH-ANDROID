@@ -24,6 +24,7 @@ G2=$(mktemp -d); python3 -c "import struct,sys; sys.stdout.buffer.write(struct.p
 dai_khac() { ! python3 thu/do_sang.py "$1" dai | grep -qx hong; }
 kiem "phép 'màn đã sáng' KHÔNG nhận màn trống (xanh oan lượt 58e9071)" man_toi "$G2/trang.raw"
 kiem "phép 'dải hồng' KHÔNG nhận dải màu khác" dai_khac "$G2/trang.raw"
+kiem "phép 'màn đã sáng' KHÔNG nhận ảnh màn chờ (xanh oan lượt 44efa23)" man_toi thu/mau/man_cho.raw.gz
 echo 'binh thuong' > "$G2/tot"; printf 'E FATAL EXCEPTION: main\nE Process: com.tuquyduong.app, PID: 1\n' > "$G2/sap"; echo 'E ActivityManager: ANR in com.tuquyduong.app' > "$G2/treo"; echo 'E ANR in com.google.android.apps.nexuslauncher' > "$G2/khac"; : > "$G2/rong"
 co_chet() { ! khong_chet "$1"; }
 kiem "phép 'không chết' nhận nhật ký bình thường, và khi App KHÁC treo" bash -c ". thu/chung.sh; khong_chet '$G2/tot' && khong_chet '$G2/khac'"
