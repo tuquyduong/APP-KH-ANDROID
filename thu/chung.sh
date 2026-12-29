@@ -10,6 +10,8 @@ cho_toi() { local h=$((SECONDS+$1)); shift; while [ $SECONDS -lt $h ]; do if "$@
 chup() { adb exec-out screencap -p > "$KQ/$1.png" || true; }
 # da_vao_app <tệp chữ trên màn>: đã qua màn mở (không còn nút "Bỏ qua") VÀ có thanh điều hướng của App web.
 da_vao_app() { [ -s "$1" ] && ! grep -q 'text="Bỏ qua' "$1" && grep -q 'text="Trang chủ"' "$1" && grep -q 'text="Tài khoản"' "$1"; }
+# man_sang <ảnh thô>: màn đã vẽ xong. Máy ảo chậm có lúc chữ đã là Trang chủ mà màn vẫn tối (lượt 34f0c5c). Trang chủ ~230, màn mở ~20.
+man_sang() { [ "$(python3 thu/do_sang.py "$1")" -ge 150 ]; }
 man_dang_mo() { adb shell dumpsys activity activities | grep -m1 -E 'topResumedActivity|mResumedActivity' | tr -d '\r'; }
 # dat_chrome <cờ thêm…>: đưa Chrome về trạng thái mới tinh, CHỈ trên máy ảo. Gói thử ký bằng khoá debug nên Chrome không nhận là chủ trang:
 # bỏ màn chào và coi trang này là của App.
