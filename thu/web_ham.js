@@ -28,3 +28,24 @@ const gieo = async (phut) => {
   return ngay;
 };
 const bamChu = (chu) => { const x = [...document.querySelectorAll('button, [role=button]')].filter((e) => e.textContent.trim() === chu).pop(); if (!x) return 'khong thay'; x.click(); return 'ok'; };
+// ----- Bước 7 -----
+/** Thứ khách mất là thấy ngay: phiên đăng nhập và các việc đã lưu. */
+const viecLuu = () => { const k = JSON.parse(localStorage.getItem('kh_kehoach') || '{}'); return [localStorage.getItem('kh_token'), ...(k.viec || []).map((v) => `${v.id} ${v.tieu} ${v.ngay} ${v.gio}`), ...(k.thuoc || []).map((t) => t.ten)].join('|'); };
+/** Tệp mã của bản web đang chạy. */
+const banWeb = () => { const s = document.querySelector('script[src*="/assets/index-"]'); return s ? s.src : ''; };
+/** Những thứ của trình duyệt mà App đang dựa vào: chạy ở bản 1.0.1 rồi ở bản mới, phải ra y như nhau. */
+const nangLuc = async () => {
+  const viTri = await new Promise((x) => { setTimeout(() => x('im'), 25000); navigator.geolocation.getCurrentPosition((p) => x(`co ${p.coords.latitude.toFixed(2)}`), (e) => x(`loi ${e.code}`), { enableHighAccuracy: true, timeout: 20000 }); });
+  const vanTay = window.PublicKeyCredential ? await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable() : 'khong co';
+  return [viTri, `van tay ${vanTay}`, `hien ${['fullscreen', 'standalone', 'browser'].find((c) => matchMedia(`(display-mode: ${c})`).matches)}`, `push ${'PushManager' in window}`, `thong bao ${Notification.permission}`].join(' · ');
+};
+/** Hiện một thông báo đúng cách App báo đơn (qua service worker), không cần POS. */
+const baoDon = async (tieuDe) => { const r = await navigator.serviceWorker.ready; await r.showNotification(tieuDe, { body: 'thu', tag: tieuDe }); return 'ok'; };
+/** Màn có tràn ngang, hay dải nhắc bị cắt không. '' là ổn. */
+const tran = () => {
+  const loi = [], w = document.documentElement;
+  if (w.scrollWidth > w.clientWidth + 1) loi.push(`trang rộng ${w.scrollWidth} > ${w.clientWidth}`);
+  const d = document.getElementById('androidNhac');
+  if (d) for (const x of [d, ...d.querySelectorAll('*')]) { const r = x.getBoundingClientRect(); if (r.width && (r.left < -1 || r.right > w.clientWidth + 1)) loi.push(`dải: ${x.tagName} ${Math.round(r.left)}..${Math.round(r.right)}`); if (x.scrollWidth > x.clientWidth + 1 && x.clientWidth && getComputedStyle(x).overflowX !== 'visible') loi.push(`dải cắt chữ: ${x.tagName}`); }
+  return loi.join(', ');
+};

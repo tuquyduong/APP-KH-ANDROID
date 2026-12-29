@@ -4,6 +4,7 @@ set -uo pipefail
 cd "$(dirname "$0")/.."; KQ="${1:?}"; . thu/chung.sh; T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
 B=https://commondatastorage.googleapis.com/chromium-browser-snapshots/AndroidDesktop_x64
 so=1783396   # Chromium 162; ghim để hai lượt cùng mã cho cùng kết quả
+[ "$(adb shell getprop ro.build.version.sdk | tr -d '\r')" -ge 29 ] || so=1460026   # Android 8, 9: Chromium 138 là đời cuối còn cài được (dò ở lượt d23401c)
 curl -sf -o "$T/c.zip" "$B/$so/chrome-android-desktop.zip" || exit 1
 echo "Chromium bản dựng $so"; unzip -l "$T/c.zip" | grep -E '\.(apk|apks|aab)$' > "$KQ/chromium_tep.txt"; unzip -q -o "$T/c.zip" '*.apk' -d "$T/c"
 AAPT=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | tail -1)

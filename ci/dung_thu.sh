@@ -16,6 +16,9 @@ K=$(find "$HOME" -name debug.keystore -not -path "*/node_modules/*" | head -1)
 ./gradlew --no-daemon --console=plain assembleRelease "-Pandroid.injected.signing.store.file=$K" -Pandroid.injected.signing.store.password=android \
   -Pandroid.injected.signing.key.alias=androiddebugkey -Pandroid.injected.signing.key.password=android
 cp app/build/outputs/apk/release/app-release.apk app-rut-gon.apk
+# Bản 1.0.1 khách sẽ có trước (main), dựng nguyên mã, ký cùng khoá thử để nâng cấp được (Bước 7). Chỉ đọc main, không sửa.
+CU=$(mktemp -d); git fetch -q --depth 1 origin 10f6b434e098c17e5afecb3ee86a75e73e235d70; git worktree add -q --detach "$CU" FETCH_HEAD; dung "$CU"
+cp "$CU/app/build/outputs/apk/debug/app-debug.apk" app-cu.apk; git worktree remove --force "$CU"
 dung thu/app_la
 cp thu/app_la/build/outputs/apk/debug/app_la-debug.apk app-la.apk
 # dot_bien <tên> <tệp> <lệnh sed>: dựng một bản App bị phá đúng một chỗ, để chứng minh bài thử bắt được chỗ đó
@@ -26,6 +29,7 @@ dot_bien() {
   dung .; cp app/build/outputs/apk/debug/app-debug.apk "app-db-$1.apk"
   printf '%s\n' "$goc" > "$2"
 }
-. thu/dot_bien.sh
+# Máy chỉ chạy bài Bước 7 thì không cần các bản đột biến của Bước 1 đến 5
+if [ "${BUOC:-*}" = '*' ] && ! git log -1 --format=%s | grep -qF '[chi 7]'; then . thu/dot_bien.sh; fi
 git diff --exit-code --stat -- '*.java' '*/AndroidManifest.xml'  # mã App phải về nguyên như cũ (shortcuts.xml thì lần dựng nào cũng tự sinh)
 ls -l ./*.apk

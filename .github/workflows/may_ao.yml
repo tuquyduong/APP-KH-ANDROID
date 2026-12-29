@@ -39,6 +39,8 @@ jobs:
           cache: gradle  # hai máy cùng tải thư viện thì kho Maven chặn (429, lượt a3a5e34)
       - name: Dựng gói thử + bài thử tĩnh
         if: "!contains(github.event.head_commit.message, '[do]')"
+        env:
+          BUOC: ${{ matrix.buoc }}
         run: |
           mkdir -p ket_qua
           set -o pipefail
