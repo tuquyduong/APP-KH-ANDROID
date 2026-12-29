@@ -12,7 +12,8 @@ chup() { adb exec-out screencap -p > "$KQ/$1.png" || true; }
 # da_vao_app <tệp chữ trên màn>: đã qua màn mở (không còn nút "Bỏ qua") VÀ có thanh điều hướng của App web.
 da_vao_app() { [ -s "$1" ] && ! grep -q 'text="Bỏ qua' "$1" && grep -q 'text="Trang chủ"' "$1" && grep -q 'text="Tài khoản"' "$1"; }
 # man_sang <ảnh thô>: màn đã vẽ xong. Máy ảo chậm có lúc chữ đã là Trang chủ mà màn vẫn tối (lượt 34f0c5c). Trang chủ ~230, màn mở ~20.
-man_sang() { [ "$(python3 thu/do_sang.py "$1")" -ge 150 ]; }
+# Sáng mà trống trơn cũng chưa phải vẽ xong (ảnh b0_mo_lan_3 lượt 58e9071): Trang chủ có mấy chục màu, màn trống một hai màu.
+man_sang() { [ "$(python3 thu/do_sang.py "$1")" -ge 150 ] && [ "$(python3 thu/do_sang.py "$1" mau)" -ge 15 ]; }
 man_dang_mo() { adb shell dumpsys activity activities | grep -m1 -E 'topResumedActivity|mResumedActivity' | tr -d '\r'; }
 # co_mang: máy ảo ra được Internet (có lượt máy ảo dựng lên mà không có mạng: 8539fc9)
 co_mang() { [ "$(adb shell dumpsys connectivity | grep -c "&VALIDATED")" -gt 0 ]; }
