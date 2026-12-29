@@ -37,9 +37,9 @@ final class CauNoiWeb extends QualityEnforcer {
     private static final String NHAT_KY = "TQD_CUA";
     /**
      * Khung mở trang và cửa này phải dùng CHUNG mã phiên thì Chrome mới coi là một. Android 8 trở xuống không thay được dịch vụ nhận tin (xem {@link XuongDung}):
-     * App bị tắt rồi mở lại mà mã phiên như cũ thì Chrome còn sống vẫn giao tin vào tiến trình đã chết, nên mỗi lần App chạy lại phải là một mã mới.
+     * mã phiên như cũ thì Chrome còn sống vẫn giao tin vào chỗ nhận của lần mở trước (App bị tắt rồi mở lại, khách bấm Lùi thoát rồi mở lại), nên mỗi lần mở trang là một mã mới.
      */
-    static final int MA_PHIEN = Build.VERSION.SDK_INT >= Build.VERSION_CODES.P ? 96375 : new Random().nextInt(Integer.MAX_VALUE);
+    private static int maPhien = 96375;
     private static final int SO_LAN_XIN = 10;
     private static final long NGHI_GIUA_HAI_LAN_XIN_MS = 500;
 
@@ -100,6 +100,12 @@ final class CauNoiWeb extends QualityEnforcer {
     static synchronized CauNoiWeb lay(Context c) {
         if (chung == null) chung = new CauNoiWeb(c.getApplicationContext());
         return chung;
+    }
+
+    /** Mã phiên cho lần mở trang sắp tới. Gọi TRƯỚC {@link #noiDeMoTrang}. */
+    static int maPhienDeMoTrang() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) maPhien = new Random().nextInt(Integer.MAX_VALUE);
+        return maPhien;
     }
 
     /** Khung sắp mở trang bằng trình duyệt này. Khách vừa đổi trình duyệt mặc định thì bỏ cửa cũ. */
@@ -198,7 +204,7 @@ final class CauNoiWeb extends QualityEnforcer {
     }
 
     private boolean dangKy() {
-        return chrome != null && thu("dang ky", () -> (phien = chrome.newSession(this, MA_PHIEN)) != null);
+        return chrome != null && thu("dang ky", () -> (phien = chrome.newSession(this, maPhien)) != null);
     }
 
     private void lamNong() {

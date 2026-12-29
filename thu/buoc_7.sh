@@ -39,7 +39,7 @@ vuot_bo() { p_td=$(pid $TD); p_goi=$(pid $GOI); GIU_TD=1 dong_app; echo "  vuố
 con_td() { [ -n "$p_td" ] && [ "$(pid $TD)" = "$p_td" ]; }
 app_da_tat() { [ "$(pid $GOI)" != "$p_goi" ]; }
 # Nghe máy phát của Android trong lúc đợi báo: mỗi nửa giây ghi các máy phát tiếng thông báo đang chạy. Tiếng của khách dài 6 giây, chuông thường ngắn hơn nhiều.
-nghe_phat() { adb shell 'while :; do dumpsys audio | grep -E "state:started.*USAGE_NOTIFICATION " | sed "s/^/$(date +%s) /"; sleep 0.5; done' > "$KQ/b7_phat.txt" 2>/dev/null & PHAT=$!; }
+nghe_phat() { adb shell 'while :; do dumpsys audio | grep -E "state:started.*usage=(USAGE_NOTIFICATION|5) " | sed "s/^/$(date +%s) /"; sleep 0.5; done' > "$KQ/b7_phat.txt" 2>/dev/null & PHAT=$!; }
 phat_dai() { kill "$PHAT" 2>/dev/null; [ "$(awk 'NR==1{a=$1} {b=$1} END{print b-a+0}' "$KQ/b7_phat.txt")" -ge 4 ]; }
 thoat_lui() { local i; for i in 1 2 3 4 5 6; do adb shell input keyevent KEYCODE_BACK; sleep 2; tren_cung "$TD" || return 0; done; return 1; }
 # Hai cảnh khách gặp hằng ngày mà bài trước không thấy vì luôn tắt trình duyệt trước khi mở lại. KHÔNG tắt trình duyệt ở đây.
@@ -95,7 +95,7 @@ kiem "vị trí lấy được (đối chứng)" bash -c "[[ '$LUC_CU' == *'co 2
 kiem "vị trí, vân tay, thông báo, cách hiện: y như 1.0.1" [ -n "$LUC_CU" -a "$LUC_MOI" = "$LUC_CU" ]
 kiem "thông báo đơn vẫn hiện, đứng tên y như 1.0.1" [ "$DON_CU" != khong -a "$DON_MOI" = "$DON_CU" ]
 
-kiem "mở lại App, có nối" eval "mo_moi && sang_may 95"; n=$(so_lan_bao); kiem "đặt việc 3 phút nữa: sang máy (đối chứng)" sang_may 3; vuot_bo; nghe_phat; bao_viec "$n" 400 "đóng App"; sleep 9; kiem "đóng App: máy phát đúng tiếng dài của khách" phat_dai; echo "  máy phát: $(awk '{print $1}' "$KQ/b7_phat.txt" | sort -u | tr '\n' ' ')"
+kiem "mở lại App, có nối" eval "mo_moi && sang_may 95"; n=$(so_lan_bao); kiem "đặt việc 3 phút nữa: sang máy (đối chứng)" sang_may 3; vuot_bo; nghe_phat; bao_viec "$n" 400 "đóng App"; adb shell dumpsys audio > "$KQ/b7_audio.txt"; sleep 9; kiem "đóng App: máy phát đúng tiếng dài của khách" phat_dai; echo "  máy phát: $(awk '{print $1}' "$KQ/b7_phat.txt" | sort -u | tr '\n' ' ')"
 [ "$SDK" -ge 26 ] && kiem "báo bằng nhóm chuông của khách" tb_viec 'channel=tqd_tieng_tthu'
 adb shell cmd statusbar expand-notifications; sleep 3; chup b7_thong_bao; cham_chu 'Viec that 1'
 kiem "chạm lời nhắc: mở đúng ngày, hiện bảng việc" cho_toi 90 la 'location.pathname + document.querySelectorAll(".nv-luu").length' '"/kehoach1"'; kiem "chạm lời nhắc: khách nhìn thấy đúng bảng đó" cho_toi 40 co_chu 'Đặt việc nhắc'; kiem "chạm lời nhắc: màn vẽ xong" cho_toi 40 da_ve; chup b7_cham_mo
