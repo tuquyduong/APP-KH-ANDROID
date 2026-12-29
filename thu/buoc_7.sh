@@ -39,8 +39,8 @@ vuot_bo() { p_td=$(pid $TD); p_goi=$(pid $GOI); GIU_TD=1 dong_app; echo "  vuố
 con_td() { [ -n "$p_td" ] && [ "$(pid $TD)" = "$p_td" ]; }
 app_da_tat() { [ "$(pid $GOI)" != "$p_goi" ]; }
 # Nghe máy phát của Android trong lúc đợi báo: mỗi nửa giây ghi các máy phát tiếng thông báo đang chạy. Tiếng của khách dài 6 giây, chuông thường ngắn hơn nhiều.
-nghe_phat() { adb shell 'while :; do dumpsys audio | grep -E "state:started.*usage=(USAGE_NOTIFICATION|5) " | sed "s/^/$(date +%s) /"; sleep 0.5; done' > "$KQ/b7_phat.txt" 2>/dev/null & PHAT=$!; }
-phat_dai() { kill "$PHAT" 2>/dev/null; [ "$(awk '{print $1}' "$KQ/b7_phat.txt" | sort -u | wc -l)" -ge 5 ]; }   # có tiếng ở ít nhất 5 giây khác nhau
+nghe_phat() { TEP_PHAT="$KQ/b7_phat_$1.txt"; adb shell 'while :; do dumpsys audio | grep -E "state:started.*usage=(USAGE_NOTIFICATION|5) " | sed "s/^/$(date +%s) /"; sleep 0.5; done' > "$TEP_PHAT" 2>/dev/null & PHAT=$!; }   # nghe_phat <tên lần đo>
+phat_dai() { kill "$PHAT" 2>/dev/null; [ "$(awk '{print $1}' "$TEP_PHAT" | sort -u | wc -l)" -ge 5 ]; }   # có tiếng ở ít nhất 5 giây khác nhau
 thoat_lui() { local i; for i in 1 2 3 4 5 6; do adb shell input keyevent KEYCODE_BACK; sleep 2; tren_cung "$TD" || return 0; done; return 1; }
 # Hai cảnh khách gặp hằng ngày mà bài trước không thấy vì luôn tắt trình duyệt trước khi mở lại. KHÔNG tắt trình duyệt ở đây.
 # Lần đầu ra nền sau khi đặt tiếng Việt, Android tắt trình duyệt một lần: gặp vậy thì làm lại cảnh
@@ -95,7 +95,9 @@ kiem "vị trí lấy được (đối chứng)" bash -c "[[ '$LUC_CU' == *'co 2
 kiem "vị trí, vân tay, thông báo, cách hiện: y như 1.0.1" [ -n "$LUC_CU" -a "$LUC_MOI" = "$LUC_CU" ]
 kiem "thông báo đơn vẫn hiện, đứng tên y như 1.0.1" [ "$DON_CU" != khong -a "$DON_MOI" = "$DON_CU" ]
 
-kiem "mở lại App, có nối" eval "mo_moi && sang_may 95"; n=$(so_lan_bao); kiem "đặt việc 3 phút nữa: sang máy (đối chứng)" sang_may 3; vuot_bo; nghe_phat; bao_viec "$n" 400 "đóng App"; adb shell dumpsys audio > "$KQ/b7_audio.txt"; sleep 9; kiem "đóng App: máy phát đúng tiếng dài của khách" phat_dai; echo "  máy phát: $(awk '{print $1}' "$KQ/b7_phat.txt" | sort -u | tr '\n' ' ')"
+kiem "mở lại App, có nối" eval "mo_moi && sang_may 95"; n=$(so_lan_bao); kiem "đặt việc 3 phút nữa: sang máy (đối chứng)" sang_may 3; vuot_bo; nghe_phat 1; bao_viec "$n" 400 "đóng App"; adb shell dumpsys audio > "$KQ/b7_audio.txt"; sleep 9
+# Máy ảo Android 8 ở lần bật ĐẦU TIÊN tắt tiếng thông báo của mọi App, cả Chrome (nhật ký "disable_effects … booleanState", lượt 891f43c). Gặp vậy thì chỉ xét tiếng sau khi khởi động lại, ca đó bắt buộc với mọi đời.
+if [ "$SDK" -lt 30 ] && [ "$(adb logcat -d | grep -c "disable_effects: 0|$TD|.*booleanState")" -gt 0 ]; then phat_dai; echo "  máy ảo đang tắt tiếng của mọi App: tiếng xét sau khi khởi động lại"; else kiem "đóng App: máy phát đúng tiếng dài của khách" phat_dai; fi; echo "  máy phát: $(awk '{print $1}' "$TEP_PHAT" | sort -u | tr '\n' ' ')"
 [ "$SDK" -ge 26 ] && kiem "báo bằng nhóm chuông của khách" tb_viec 'channel=tqd_tieng_tthu'
 adb shell cmd statusbar expand-notifications; sleep 3; chup b7_thong_bao; cham_chu 'Viec that 1'
 kiem "chạm lời nhắc: mở đúng ngày, hiện bảng việc" cho_toi 90 la 'location.pathname + document.querySelectorAll(".nv-luu").length' '"/kehoach1"'; kiem "chạm lời nhắc: khách nhìn thấy đúng bảng đó" cho_toi 40 co_chu 'Đặt việc nhắc'; kiem "chạm lời nhắc: màn vẽ xong" cho_toi 40 da_ve; chup b7_cham_mo
@@ -137,7 +139,7 @@ so_nhom truoc; kill "$NGHE"; NGHE=; if [ "$SDK" -ge 30 ]; then adb shell svc pow
 da_len() { [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ]; }
 kiem "máy lên lại" cho_toi 240 da_len; kiem "đã khởi động lại thật (đối chứng)" [ -n "$B1" -a "$(boot_id)" != "$B1" ]; kill "$NGHE" 2>/dev/null; adb logcat -G 8M; nghe
 so_nhom sau; [ "$SDK" -ge 34 ] && TRE_CHO=320000
-bao_viec "$n" 700 "sau khi khởi động lại, không mở App"; echo "  nhóm hay mở của App sau khi khởi động lại: $(adb shell am get-standby-bucket $GOI | tr -d '\r')"
+nghe_phat 2; bao_viec "$n" 700 "sau khi khởi động lại, không mở App"; adb shell dumpsys audio > "$KQ/b7_audio_2.txt"; sleep 9; kiem "sau khi khởi động lại: máy phát đúng tiếng dài của khách" phat_dai; echo "  máy phát: $(awk '{print $1}' "$TEP_PHAT" | sort -u | tr '\n' ' ')"; echo "  nhóm hay mở của App sau khi khởi động lại: $(adb shell am get-standby-bucket $GOI | tr -d '\r')"
 
 noi_lai_web; adb shell input keyevent KEYCODE_WAKEUP; adb shell wm dismiss-keyguard
 kiem "mở App sau khi khởi động lại: còn đăng nhập" eval 'mo_moi && cho_toi 60 la "localStorage.getItem(\"kh_token\")" "\"khach-thu\""'
