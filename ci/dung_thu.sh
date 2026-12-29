@@ -5,6 +5,8 @@ KQ="${1:?thieu thu muc ket qua}"; mkdir -p "$KQ"
 bash ci/luat.sh "${GITHUB_REF_NAME:-$(git branch --show-current)}" | tee "$KQ/luat.txt"
 bash thu/tinh.sh | tee "$KQ/tinh.txt"
 chmod +x gradlew
+# Tải thư viện trước, kho Maven bận thì đợi rồi thử lại. Lỗi mã thì vẫn hỏng ở lệnh dựng phía dưới.
+for l in 1 2 3 4; do ./gradlew --no-daemon --console=plain -q :app:dependencies --configuration debugRuntimeClasspath >/dev/null && break; echo "tải thư viện hỏng lần $l"; sleep $((l * 40)); done
 dung() { ./gradlew --no-daemon --console=plain -p "$1" assembleDebug; }
 dung .
 cp app/build/outputs/apk/debug/app-debug.apk app-thu.apk

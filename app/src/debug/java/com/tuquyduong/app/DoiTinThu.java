@@ -26,6 +26,7 @@ public final class DoiTinThu extends ContentProvider {
             int so = o.getInt("so");
             if (!ca.equals(caCuoi)) Log.i("TQD_THU", "ca=" + ca);
             caCuoi = ca;
+            if ("chao".equals(o.getString("loai"))) cua.gui(tra("chao", ca, so));
             if ("thu".equals(o.getString("loai"))) cua.gui(tra("vong", ca, so));
             if ("thu_gui".equals(o.getString("loai"))) for (int i = 1; i <= so; i++) cua.gui(tra("may", ca, i));
         } catch (JSONException e) {

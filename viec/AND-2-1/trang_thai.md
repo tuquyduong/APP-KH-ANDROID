@@ -3,6 +3,7 @@
 - Web và phần riêng nói chuyện được hai chiều, 100 tin mỗi chiều đủ và đúng thứ tự: mở App, ra vào, xoay, mất mạng, tải lại, Chrome bị tắt.
 - Web thấy người gửi do Chrome xác nhận, dùng để web chỉ tin đúng App mình: Chrome 124 ghi `android-app://tuquyduong.com/com.tuquyduong.app`, Chromium 162 ghi `android-app://tuquyduong.com`. Web phải nhận đúng hai tên này, không hơn.
 - Chrome chỉ gọi dịch vụ nhận tin theo đúng tên gốc `androidx.browser.customtabs.PostMessageService`; đổi tên là cửa không mở (lượt 5bf7865).
+- Cửa vừa mở thì tin web → máy có thể mất im lặng (lượt a3a5e34). Web phải chào trước, chưa có trả lời thì chào lại mỗi nửa giây; mọi việc sau đó cũng phải có trả lời mới tính là xong.
 - Xin cửa hai lần cho một trang làm hỏng cửa ở lần tải sau (lượt 767b3a0). Mỗi trang chỉ xin một lần.
 - Phần riêng bị tắt: Chrome gọi nó sống lại sau 1 giây, nhưng giao tin vào tiến trình đã chết → `CuaTin` giao thẳng cho cửa đang sống.
 - Cả Chrome lẫn phần riêng cùng bị tắt ở nền: Android chỉ dựng lại màn của Chrome, không ai gọi phần riêng dậy. Đo ba đường ở lượt 38af854, mỗi đường có lần đầu, tải lại, và bị tắt lần hai:
