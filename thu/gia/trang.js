@@ -24,8 +24,11 @@ const cho = (ms) => new Promise((x) => setTimeout(x, ms));
 async function choToi(dk, ms) { const h = performance.now() + ms; while (performance.now() < h) { if (dk()) return true; await cho(50); } return false; }
 const dungThuTu = (ds) => ds.length === SO_TIN && ds.every((v, i) => v === i + 1);
 
+// Tên người gửi do Chrome xác nhận. Chrome 124 ghi kèm tên gói, Chrome mới (đo ở 162) chỉ ghi tên miền. Khác hai tên này thì không nhận.
+const GOC_APP = ['android-app://tuquyduong.com/com.tuquyduong.app', 'android-app://tuquyduong.com'];
 addEventListener('message', (e) => {
   if (!e.ports[0]) return;
+  if (!GOC_APP.includes(e.origin)) { bao({ su: 'cua_la', goc: e.origin }); return; }
   if (cua) cua.close();
   cua = e.ports[0]; soCua += 1;
   cua.onmessage = (t) => {

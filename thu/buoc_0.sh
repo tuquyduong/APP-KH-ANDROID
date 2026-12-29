@@ -16,6 +16,10 @@ adb shell input keyevent KEYCODE_HOME; sleep 2
 adb shell am start -W -n $GOI/.LauncherActivity
 kiem "ra màn chính rồi mở lại vẫn vào App" cho_toi 60 vao_app
 chup b0_mo_lai
+adb shell am force-stop $TD; adb shell am force-stop $GOI; adb shell am start -W -n $GOI/.LauncherActivity
+kiem "tắt hẳn cả hai rồi mở lại vẫn vào App" cho_toi 60 vao_app
+dai_hong() { adb exec-out screencap > /tmp/b0_dai.raw && python3 thu/do_sang.py /tmp/b0_dai.raw dai | grep -qx hong; }
+kiem "dải đầu màn vẫn màu hồng của App" cho_toi 20 dai_hong; chup b0_mo_lan_3
 adb logcat -d > "$KQ/b0_logcat.txt"
 kiem "App không chết, không treo lần nào" khong_chet "$KQ/b0_logcat.txt"
 ket

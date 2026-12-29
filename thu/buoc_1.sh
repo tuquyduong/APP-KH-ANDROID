@@ -11,7 +11,7 @@ mo_app
 kiem "trang giả mở được trong App" cho_toi 90 co '.su=="mo" and .chu=="tuquyduong.com"'
 kiem "web nhận được cửa" cho_toi 40 co '.su=="co_cua"'
 if ! co '.su=="co_cua"' >/dev/null; then adb logcat -d > "$KQ/b1_logcat.txt"; chup b1_mo; echo "  DỪNG SỚM: không có cửa thì các ca sau chắc chắn hỏng, chưa chạy"; ket; exit 1; fi
-kiem "web thấy đúng tên người gửi là App của mình" co ".su==\"co_cua\" and .goc==\"android-app://tuquyduong.com/$GOI\""
+kiem "web thấy đúng tên người gửi là App của mình" bash -c "[ \$(jq -s 'map(select(.su==\"co_cua\"))|length' '$KET') -gt 0 ] && [ \$(jq -s 'map(select(.su==\"cua_la\"))|length' '$KET') -eq 0 ]"; echo "  người gửi: $(jq -r 'select(.goc).goc' "$KET" | sort -u | tr '\n' ' ')"
 ca mo_trang "mở App"; chup b1_mo
 
 adb shell input keyevent KEYCODE_HOME; sleep 10; mo_app; dat_lenh ra_vao; ca ra_vao "ra màn chính rồi vào lại"
