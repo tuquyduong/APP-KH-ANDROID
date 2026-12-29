@@ -3,6 +3,7 @@ Lượt 66158c8 (chỉ có bài thử, mã App của Bước 2, https://github.c
 Lượt 65ecc41 (có mã, https://github.com/tuquyduong/APP-KH-ANDROID/actions/runs/52462765353): Chromium 162 BUOC_3 71 đạt · 3 hỏng, cả chín đột biến bị bắt. Ba ca hỏng là lỗi bài thử: trang giả tính nhầm giờ rỗng ở lệnh 60 nhắc (kéo theo hai ca); và hai lệnh dính liền một dòng nên lệnh buộc dừng App chưa hề chạy (ban đầu đoán nhầm là đọc quá sớm, người soát vòng 2 chỉ ra).
 Lượt 117b33f (https://github.com/tuquyduong/APP-KH-ANDROID/actions/runs/52470695295): 66 đạt · 10 hỏng trên CẢ hai trình duyệt, đều từ ca "mở lại App là có hẹn" kéo theo. Nhật ký máy: buộc dừng riêng App thì trang của Chrome còn đó, lệnh mở App trả "intent has been delivered to currently running top-most instance", phần riêng không chạy.
 Không phải lỗi mã App (Android không cho App tự dậy sau khi bị buộc dừng). Bài thử tách hai cảnh: trang cũ còn mở (web biết, khách chạm Nối lại, hẹn có lại) và buộc dừng cả hai (mở lại là có hẹn). Hợp đồng mục 1 bắt web chào lại mỗi lần trang hiện ra.
+Lượt aea6231 (https://github.com/tuquyduong/APP-KH-ANDROID/actions/runs/52479389149): xanh hết trên cả hai trình duyệt, BUOC_3 81 đạt · 0 hỏng.
 SỐ CA tinh: 23
 SỐ CA buoc_0: 9
 SỐ CA buoc_1: 51
