@@ -99,7 +99,40 @@ async function chayHopDong(ca) {
   bao({ su: 'hop_dong', ca, coCua, tra: thuTra.slice() });
 }
 
+// Nhắc việc (Bước 3). Lệnh có dạng `nhac.<tên ca>.<id>x<giây nữa>…`, giờ gửi đi là giờ Việt Nam như App web thật.
+let soGoi = 1000;
+async function goi(ham, du_lieu) {
+  const so = ++soGoi;
+  cua.postMessage(tinHam(so, ham, { du_lieu }));
+  await choToi(() => thuTra.some((t) => t.so === so), 5000);
+  return thuTra.find((t) => t.so === so) || { loi: 'HET_GIO' };
+}
+const gioVN = (giay) => new Date(Date.now() + (7 * 3600 + giay) * 1000).toISOString().slice(0, 19);
+const nhac = (id, giay, them) => ({ id, tieu_de: `Viec thu ${id}.`, noi_dung: 'Đến giờ uống trà rồi bạn ơi', luc: gioVN(giay), duong_dan: `/kehoach?ngay=2026-12-29&nhac=${id}`, ...them });
+const NHAC_SAI = [
+  {}, { ds: null }, { ds: 'x' }, { ds: [5] }, { ds: [nhac(0, 60)] }, { ds: [nhac('7', 60)] }, { ds: [nhac(1.5, 60)] }, { ds: [nhac(7, 60, { tieu_de: undefined })] }, { ds: [nhac(7, 60, { noi_dung: 5 })] },
+  { ds: [nhac(7, 60, { luc: '2026-02-30T08:00' })] }, { ds: [nhac(7, 60, { luc: '2027-01-01 08:00' })] }, { ds: [nhac(7, 60, { luc: '2027-01-01T25:00' })] }, { ds: [nhac(7, 60, { luc: '2027-01-01T08:00Z' })] },
+  { ds: [nhac(7, 60, { duong_dan: '//trang-la.test' })] }, { ds: [nhac(7, 60, { duong_dan: 'https://trang-la.test' })] }, { ds: [nhac(8, 60), nhac(7, 60, { luc: '' })] },
+  { ds: Array.from({ length: 61 }, (_, i) => nhac(100 + i, 3000 + i)) },
+];
+async function chayNhac(ca) {
+  const [loai, , ...ds] = ca.split('.');
+  if (!await choToi(() => cua, HAN_MS)) { bao({ su: 'nhac', ca, coCua: false }); return; }
+  for (let i = 0; i < 20 && !(await goi('thongTinKhung', {})).ket; i += 1); // chào
+  let tra;
+  if (loai === 'nhac_sai') { tra = []; for (const d of NHAC_SAI) tra.push((await goi('dongBoNhacMay', d)).loi || 'NHAN'); }
+  else {
+    let gui = ds.map((x) => nhac(...x.split('x').map(Number)));
+    if (loai === 'nhac_nhieu') gui = Array.from({ length: Number(ds[0]) }, (_, i) => nhac(100 + i, 3000 + i * 60));
+    if (loai === 'nhac_lai') gui = JSON.parse(localStorage.getItem('ds_cuoi'));
+    localStorage.setItem('ds_cuoi', JSON.stringify(gui));
+    tra = await goi('dongBoNhacMay', { ds: gui });
+  }
+  bao({ su: 'nhac', ca, tra });
+}
+
 async function lamLenh(ca) {
+  if (ca.startsWith('nhac')) { await chayNhac(ca); return; }
   if (ca.startsWith('hop_dong')) { await chayHopDong(ca); return; }
   if (ca === 'tai_lai') { bao({ su: 'sap_tai_lai' }); await cho(1200); location.reload(); return; }
   if (ca === 'mat_mang') {
@@ -110,7 +143,7 @@ async function lamLenh(ca) {
 }
 addEventListener('click', (e) => { if (e.target.closest('a')) bao({ su: 'cham', nut: e.target.closest('a').textContent }); });
 (async () => {
-  bao({ su: 'mo', timKiem: location.search });
+  bao({ su: 'mo', timKiem: location.search, duong: location.pathname + location.search });
   await chayCa('mo_trang');
   for (;;) {
     try { for (const l of await (await fetch('/lenh')).json()) await lamLenh(l); } catch { /* đang mất mạng */ }
