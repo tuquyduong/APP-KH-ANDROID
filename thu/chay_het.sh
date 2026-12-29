@@ -8,6 +8,7 @@ cd "$(dirname "$0")/.."; KQ="${1:?thieu thu muc ket qua}"; mkdir -p "$KQ"
   # Gói thử ký bằng khoá debug nên Chrome không nhận là chủ trang. CHỈ trên máy ảo: bỏ màn chào và coi trang này là của App.
   adb shell "echo '_ --disable-fre --no-default-browser-check --no-first-run --disable-digital-asset-link-verification-for-url=\"https://tuquyduong.com\"' > /data/local/tmp/chrome-command-line"
   adb shell am set-debug-app --persistent com.android.chrome
+  adb shell cmd locale set-app-locales com.android.chrome --locales vi-VN || true
   adb shell pm grant com.android.chrome android.permission.POST_NOTIFICATIONS
   adb shell am force-stop com.android.chrome
   LOI=0

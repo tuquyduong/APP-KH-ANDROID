@@ -12,4 +12,8 @@ kiem "không xin USE_EXACT_ALARM (chỉ dành cho App lịch, báo thức)" bash
 kiem "không có địa chỉ máy thử trong mã phát hành" bash -c "! grep -rn 'localhost\|10\.0\.2\.2' twa-manifest.json $G app/src/main"
 kiem "không có tệp khoá ký trong kho" bash -c "! git ls-files | grep -Ei '\.(jks|keystore|p12|pem)$'"
 kiem "gói phát hành vẫn chỉ dựng từ main" bash -c "grep -A2 '^  push:' .github/workflows/dung_goi.yml | grep -q 'branches: \[main\]'"
+hong_da_vao() { ! da_vao_app "$1"; }
+kiem "phép 'đã vào App' KHÔNG nhận màn mở (lỗi xanh oan lượt đầu)" hong_da_vao thu/mau/man_mo_dau.xml
+sed 's/text="Bỏ qua ›"/text=""/' thu/mau/man_mo_dau.xml > /tmp/man_da_vao.xml
+kiem "phép 'đã vào App' nhận Trang chủ" da_vao_app /tmp/man_da_vao.xml
 ket
