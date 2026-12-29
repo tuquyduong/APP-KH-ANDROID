@@ -50,6 +50,8 @@ final class BaoNhac {
                 .setDefaults(NotificationCompat.DEFAULT_ALL)
                 .setContentIntent(cham)
                 .setAutoCancel(true)
+                .setOnlyAlertOnce(true) // sổ không ghi được (máy hết chỗ) thì có thể báo lại: đừng reo lại
+                .setLocalOnly(true) // tên việc không rời điện thoại, kể cả sang đồng hồ
                 .build();
         may(app).notify(NHAN, id, tin);
         return true;

@@ -119,16 +119,17 @@ async function chayNhac(ca) {
   const [loai, , ...ds] = ca.split('.');
   if (!await choToi(() => cua, HAN_MS)) { bao({ su: 'nhac', ca, coCua: false }); return; }
   for (let i = 0; i < 20 && !(await goi('thongTinKhung', {})).ket; i += 1); // chào
-  let tra;
+  let tra, daGui = [];
   if (loai === 'nhac_sai') { tra = []; for (const d of NHAC_SAI) tra.push((await goi('dongBoNhacMay', d)).loi || 'NHAN'); }
   else {
     let gui = ds.map((x) => nhac(...x.split('x').map(Number)));
     if (loai === 'nhac_nhieu') gui = Array.from({ length: Number(ds[0]) }, (_, i) => nhac(100 + i, 3000 + i * 60));
     if (loai === 'nhac_lai') gui = JSON.parse(localStorage.getItem('ds_cuoi'));
     localStorage.setItem('ds_cuoi', JSON.stringify(gui));
+    daGui = gui.map(({ id, luc }) => ({ id, luc }));
     tra = await goi('dongBoNhacMay', { ds: gui });
   }
-  bao({ su: 'nhac', ca, tra });
+  bao({ su: 'nhac', ca, tra, daGui });
 }
 
 async function lamLenh(ca) {

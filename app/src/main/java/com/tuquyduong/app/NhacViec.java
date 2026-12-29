@@ -28,8 +28,10 @@ final class NhacViec {
         if (ds.length() > NHIEU_NHAT) throw new JSONException("qua nhieu nhac");
         List<JSONObject> moi = new ArrayList<>();
         for (int i = 0; i < ds.length(); i++) moi.add(docNhac(ds.getJSONObject(i)));
+        // Nhắc vừa tới giờ mà máy chưa kịp gọi dậy thì báo nốt, kẻo bị danh sách mới xoá im lặng. Danh sách rỗng (đổi khách) thì không.
+        if (!moi.isEmpty()) chay(app);
         SoNhac so = SoNhac.doc(app);
-        so.thay(moi);
+        so.thay(moi, System.currentTimeMillis());
         if (!so.ghi(app)) throw new HopThu.LoiCauNoi("LOI");
         if (moi.isEmpty()) BaoNhac.xoaHet(app); // đăng xuất, đổi khách: thông báo của người trước cũng không được nằm lại
         chay(app);
@@ -37,8 +39,17 @@ final class NhacViec {
         return new JSONObject().put("da_dat", moi.size());
     }
 
+    /** Như {@link #chay}, cho chỗ mà lỗi của phần nhắc việc không được làm hỏng việc chính (mở App, Android gọi dậy). */
+    static void chayAnToan(Context app) {
+        try {
+            chay(app);
+        } catch (RuntimeException e) {
+            Log.w(NHAT_KY, "chay hong: " + e.getClass().getSimpleName());
+        }
+    }
+
     /** Báo mọi nhắc đã tới giờ rồi hẹn lần kế. Gọi lúc nào cũng được, gọi thừa không sao. */
-    static synchronized void chay(Context app) {
+    private static synchronized void chay(Context app) {
         SoNhac so = SoNhac.doc(app);
         long nay = System.currentTimeMillis();
         List<JSONObject> toiGio = so.layToiGio(nay);

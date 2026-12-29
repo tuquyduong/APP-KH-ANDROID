@@ -7,5 +7,10 @@ dot_bien do_dai "$J/HopThu.java" 's/ || tin.length() > TIN_DAI_NHAT//'   # bỏ 
 dot_bien dau_tqd "$J/HopThu.java" 's/Integer.valueOf(1).equals(goi.opt("tqd"))/goi.has("tqd")/'   # nhận mọi số hiệu hợp đồng
 dot_bien giu_cu "$J/SoNhac.java" 's/^        cho.clear();$//'   # danh sách mới không thay danh sách cũ: nhắc của người trước còn kêu
 dot_bien con_hien "$J/NhacViec.java" 's/if (moi.isEmpty()) BaoNhac.xoaHet(app);//'   # đổi khách mà thông báo của người trước còn nằm đó
-dot_bien bao_doi "$J/SoNhac.java" 's/if (!daBao.contains(khoa(n))) //'   # web gửi lại nhắc vừa báo thì báo lần nữa
-dot_bien hen_tho "$J/HenGio.java" 's/^        return con <= DA_GAN_MS.*$/        return moc;/'   # hẹn thẳng giờ nhắc, mặc Android gọi trễ
+dot_bien bao_doi "$J/SoNhac.java" 's/if (n.optLong(MOC) > nay || !daBao.contains(khoa(n))) //'   # web gửi lại nhắc vừa báo thì báo lần nữa
+dot_bien hen_tho "$J/HenGio.java" 's/^        long con = moc - nay;$/        if (nay > 0) return moc; long con = moc - nay;/'   # hẹn thẳng giờ nhắc, mặc Android gọi trễ
+dot_bien con_so "$J/SoNhac.java" 's/^            tep.delete();$//'   # đổi khách mà sổ của người trước còn trên máy
+dot_bien con_hen "$J/HenGio.java" 's/^            may.cancel(goi);$//'   # hết nhắc mà vẫn còn hẹn gọi dậy
+dot_bien mat_nhac "$J/NhacViec.java" 's/if (!moi.isEmpty()) chay(app);//'   # nhắc tới giờ chưa kịp báo bị danh sách mới xoá
+dot_bien chinh_gio "$J/SoNhac.java" 's/n.optLong(MOC) > nay || //'   # đồng hồ chỉnh tới rồi chỉnh lại thì nhắc gửi lại không được nhận
+dot_bien moi_bac "$J/HenGio.java" 's/ || itSuatGoiDay(app)//'   # App ít suất gọi dậy vẫn dậy sớm nhiều lần

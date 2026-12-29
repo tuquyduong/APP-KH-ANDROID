@@ -67,10 +67,10 @@ final class SoNhac {
         }
     }
 
-    void thay(List<JSONObject> moi) {
+    void thay(List<JSONObject> moi, long nay) {
         cho.clear();
         if (moi.isEmpty()) daBao.clear();
-        for (JSONObject n : moi) if (!daBao.contains(khoa(n))) cho.add(n);
+        for (JSONObject n : moi) if (n.optLong(MOC) > nay || !daBao.contains(khoa(n))) cho.add(n); // giờ còn ở phía trước thì luôn nhận: đồng hồ máy có thể vừa bị chỉnh tới rồi chỉnh lại
         Collections.sort(cho, (a, b) -> Long.compare(a.optLong(MOC), b.optLong(MOC)));
     }
 

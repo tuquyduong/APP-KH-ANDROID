@@ -8,6 +8,6 @@ import android.content.Intent;
 public final class ChuongHen extends BroadcastReceiver {
     @Override
     public void onReceive(Context c, Intent y) {
-        NhacViec.chay(c.getApplicationContext());
+        NhacViec.chayAnToan(c.getApplicationContext());
     }
 }

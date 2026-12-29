@@ -3,6 +3,13 @@
 ## Ảnh hưởng
 ĐỔI: App xin thêm quyền chạy sau khi khởi động lại máy (Android không hỏi khách); thêm nhóm thông báo "Nhắc việc"; hàm `dongBoNhacMay`.
 PHẢI GIỮ NGUYÊN: cửa hai chiều (Bước 1), hợp đồng tin (Bước 2), thông báo đơn của web, màn chờ, trang mở, số bản. App web chưa gọi nên khách không thấy khác. main, kho App khách, kho iPhone không đụng.
+Android 5 (không phân biệt được thông báo của ai): đăng xuất thì xoá luôn cả thông báo đơn đang hiện.
 ## Chưa kiểm
+- Nhóm "bị hạn chế" của Android thật (App nhiều ngày không mở): mới kiểm là máy hẹn thẳng giờ nhắc, chưa ngồi đợi cả ngày. Khách tự đặt App ở mức pin "Hạn chế" thì nhắc bị giữ tới khi mở App: Bước 4 cho web biết để chỉ đường.
+- Android 6 đến 11: hẹn được đúng giờ mà không cần quyền, nhưng khi máy ngủ sâu các nhắc sát nhau có thể cách nhau ít nhất 9 phút (đọc mã Android, chưa đo).
 - Điện thoại thật; Android khác bản 15 (Bước 7); máy của hãng hay tắt App chạy nền (Xiaomi, Oppo, Vivo…).
 - Bản luật so với kho POS: lượt theo lịch không đọc được kho POS, vẫn dùng bản chép `9ca9986b` ngày 29.12.2026.
+## Soát độc lập
+Vòng 1 (a60a411): KHÔNG ĐẠT, 2 nặng, 4 vừa, 8 nhẹ. Đã sửa: App lâu không mở mà dậy sớm nhiều lần thì hết suất Android cho, nhắc có thể trễ cả ngày → nhóm hiếm mở hẹn thẳng giờ, nhắc xa thì dậy xem lại một lần trước hơn một ngày, bớt số lần dậy (trễ nhiều nhất khoảng 10 phút thay vì 2) ·
+nhắc vừa tới giờ bị danh sách mới xoá im lặng → báo nốt trước khi thay · đồng hồ chỉnh tới rồi chỉnh lại thì nhắc gửi lại bị bỏ → chỉ lọc nhắc đã qua giờ · lỗi phần nhắc không làm App chết lúc mở · không reo lại, không sang đồng hồ đeo tay · độ trễ đo theo giờ web gửi · các ca "không còn" đòi đọc được máy trước · thêm năm đột biến.
+Để lại: tên việc hiện trên màn khoá theo cài đặt của máy, giống App iPhone.
