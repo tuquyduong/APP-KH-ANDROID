@@ -71,7 +71,8 @@ tiet_kiem() { adb shell dumpsys power > "$KQ/b5_pin.txt"; grep -qiE 'battery ?sa
 kiem "máy đang Tiết kiệm pin (đối chứng)" tiet_kiem; cho_toi 120 da_bao 83; sleep 70; kiem "Tiết kiệm pin, chưa có giờ chính xác: báo và chỉ kêu một lần" [ "$(so_bao 83)" = 1 -a "$(keu_lai 83)" = 0 ]
 adb shell settings put global low_power 0; adb shell dumpsys battery reset
 # Tiết kiệm pin bật nền tối, trình duyệt dựng lại màn mà trang vẫn sống: cửa cũ im luôn (đo ở lượt 06d6500, cả hai trình duyệt). Đúng hợp đồng mục 1 là web biết chưa đặt được, khách chạm Nối lại là xong.
-mo_app; sleep 3; dat_duoc nhac.nen_toi.85x900 1; kiem "máy vừa đổi nền tối: đặt được, hoặc web biết là CHƯA đặt được" eval 'tra_loi nhac.nen_toi.85x900 ".tra.ket.da_dat==1" || tra_loi nhac.nen_toi.85x900 ".tra.loi==\"HET_GIO\""'
+mo_app; sleep 3; dat_duoc nhac.nen_toi.85x900 1; cho_toi 60 co '.ca=="nhac.nen_toi.85x900"'   # trang giả chào 20 lần, mỗi lần 5 giây, mới chịu báo là mất: lâu hơn 90 giây của dat_duoc
+kiem "máy vừa đổi nền tối: đặt được, hoặc web biết là CHƯA đặt được" eval 'tra_loi nhac.nen_toi.85x900 ".tra.ket.da_dat==1" || tra_loi nhac.nen_toi.85x900 ".tra.loi==\"HET_GIO\""'
 kiem "máy vừa đổi nền tối: khách chạm Nối lại thì có cửa mới" cua_moi cham_chu 'Nối lại máy'; sleep 3; kiem "nối lại rồi: đặt được nhắc" dat_duoc nhac.nen_toi_2.86x900 1
 
 mo_app; sleep 3; kiem "trước khi ngủ sâu: đặt được (đối chứng)" dat_duoc nhac_tieng.sau.69x40x2xmot 1; ve_nha
