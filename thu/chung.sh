@@ -1,5 +1,6 @@
 # Hàm dùng chung cho mọi bài thử. Mỗi bài: source chung.sh, gọi dat / hong, cuối bài gọi ket.
 GOI=com.tuquyduong.app
+TD=${TRINH_DUYET:-com.android.chrome}   # trình duyệt đang thử; bản mới thì thu/chromium_moi.sh cài
 DAT=0; HONG=0
 dat()  { DAT=$((DAT+1));  echo "  ✓ $1"; }
 hong() { HONG=$((HONG+1)); echo "  ✗ $1"; }
@@ -18,13 +19,13 @@ co_mang() { [ "$(adb shell dumpsys connectivity | grep -c "&VALIDATED")" -gt 0 ]
 # dat_chrome <cờ thêm…>: đưa Chrome về trạng thái mới tinh, CHỈ trên máy ảo. Gói thử ký bằng khoá debug nên Chrome không nhận là chủ trang:
 # bỏ màn chào và coi trang này là của App.
 dat_chrome() {
-  adb shell pm clear com.android.chrome
+  adb shell pm clear $TD
   echo "_ --disable-fre --no-default-browser-check --no-first-run --disable-digital-asset-link-verification-for-url=\"https://tuquyduong.com\" $*" > /tmp/chrome-command-line
   adb push /tmp/chrome-command-line /data/local/tmp/chrome-command-line
-  adb shell am set-debug-app --persistent com.android.chrome
-  adb shell cmd locale set-app-locales com.android.chrome --locales vi-VN || true
-  adb shell pm grant com.android.chrome android.permission.POST_NOTIFICATIONS
-  adb shell am force-stop com.android.chrome
+  adb shell am set-debug-app --persistent $TD
+  adb shell cmd locale set-app-locales $TD --locales vi-VN || true
+  adb shell pm grant $TD android.permission.POST_NOTIFICATIONS
+  adb shell am force-stop $TD
 }
 # khong_chet <tệp nhật ký máy>: App không sập và không treo lần nào
 khong_chet() {

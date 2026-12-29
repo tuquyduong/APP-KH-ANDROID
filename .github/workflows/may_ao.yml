@@ -18,7 +18,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        api: ['35', '37.2']  # 35: Chrome 124 · 37.2: Chrome mới, từ bản 160 đổi luật phiên
+        # Android 15 với Chrome 124 có sẵn, và với Chromium mới nhất (Chrome từ bản 160 đổi luật phiên). Máy ảo 37.2 trên GitHub tự sập, không dùng.
+        trinh_duyet: [com.android.chrome, org.chromium.chrome]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -37,9 +38,11 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - name: Chạy trên máy ảo (thu/chay_het.sh)
+        env:
+          TRINH_DUYET: ${{ matrix.trinh_duyet }}
         uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         with:
-          api-level: ${{ matrix.api }}
+          api-level: 35
           target: google_apis_playstore
           arch: x86_64
           profile: pixel_6
@@ -51,7 +54,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ket-qua-${{ matrix.api }}
+          name: ket-qua-35-${{ matrix.trinh_duyet }}
           path: ket_qua
           retention-days: 7
   ghi:

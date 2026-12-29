@@ -43,7 +43,7 @@ dat_lenh ve_trang_minh; ca ve_trang_minh "từ trang lạ về"
 
 chup b1_ve_trang_minh
 ve_nha
-p1=$(pid com.android.chrome); adb shell am kill com.android.chrome; sleep 5; p2=$(pid com.android.chrome)
+p1=$(pid $TD); adb shell am kill $TD; sleep 5; p2=$(pid $TD)
 echo "  Chrome: pid trước=$p1 sau=$p2"; kiem "Chrome bị tắt thật (đối chứng)" [ "$p1" != "$p2" ]
 mo_app; sleep 8; dat_lenh chrome_chet; ca chrome_chet "Chrome bị tắt ở nền"; chup b1_chrome_chet
 
@@ -54,7 +54,7 @@ mo_app; sleep 8; dat_lenh rieng_chet; ca rieng_chet "phần riêng bị tắt �
 dat_lenh tai_lai; sleep 5; dat_lenh rieng_chet_tai_lai; ca rieng_chet_tai_lai "phần riêng sống lại rồi tải lại trang"
 
 # Cả hai cùng bị tắt: Android chỉ dựng lại màn của Chrome, không ai gọi phần riêng dậy. Web phải BIẾT là không có cửa, và một cái chạm của khách phải nối lại được.
-tat_ca_hai() { ve_nha; adb shell am kill com.android.chrome; adb shell am kill $GOI; sleep 5; echo "  cả hai sau khi tắt: Chrome=[$(pid com.android.chrome)] phần riêng=[$(pid $GOI)]"; [ -z "$(pid com.android.chrome)$(pid $GOI)" ]; }
+tat_ca_hai() { ve_nha; adb shell am kill $TD; adb shell am kill $GOI; sleep 5; echo "  cả hai sau khi tắt: Chrome=[$(pid $TD)] phần riêng=[$(pid $GOI)]"; [ -z "$(pid $TD)$(pid $GOI)" ]; }
 cham_noi_lai() { adb shell input tap 540 1210; }
 for l in 1 2; do
   kiem "cả hai bị tắt thật, lần $l (đối chứng)" tat_ca_hai
@@ -69,7 +69,7 @@ cham_noi_lai; sleep 8; dat_lenh cham_thua; ca cham_thua "chạm Nối lại máy
 
 # Khách đóng App thì hai bên buông nhau (đỡ tốn pin, bộ nhớ); mở lại vẫn có cửa.
 con_noi() {
-  local m; m=$(adb shell dumpsys activity services $GOI; adb shell dumpsys activity services com.android.chrome)
+  local m; m=$(adb shell dumpsys activity services $GOI; adb shell dumpsys activity services $TD)
   [[ "$m" == *"ServiceRecord"*"PostMessageService"* || "$m" == *"CustomTabsConnectionService c:$GOI"* ]]
 }
 da_buong() { [ -n "$(adb shell getprop sys.boot_completed)" ] && ! con_noi; }
