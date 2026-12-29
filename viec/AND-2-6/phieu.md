@@ -4,7 +4,8 @@ Chủ quán giao 29.12.2026 07:54. Kế hoạch: `claude/KE_HOACH_ANDROID_291220
 Từ Bước 1 tới 5, đầu web là trang giả. Bước này dựng App web THẬT của nhánh `viec/KH-AND-2`, chạy trong App trên máy ảo, xem hai bên có khớp nhau không: đặt nhắc, chuông, chạm mở đúng việc, đăng xuất, mất nối.
 ## Phạm vi
 - `thu/web_that.txt` (mã commit của nhánh web), `thu/web_that.sh` (tải mã công khai, dựng), `thu/gia/may_chu.js` (thêm chế độ phục vụ App web + POS giả), `thu/lai_web.js`, `thu/web_ham.js` (lái trang qua cổng gỡ lỗi), `thu/buoc_6.sh`, `ci/dung_thu.sh` (gọi dựng web), `viec/AND-2-6/`.
-Không đổi mã App. Không thêm thư viện.
+- `CauNoiWeb.java`: chỉ một chỗ, máy thật chỉ ra ở lượt a35fc5b: đóng App rồi mở từ lời nhắc thì trang bị xin cửa hai lần, lần tải trang kế tiếp mất cửa (Chrome 124).
+Không thêm thư viện.
 ## Cấm
 main, Release, tag, `dung_goi.yml`, số bản. Không gọi web thật hay POS thật: mọi địa chỉ trỏ về máy chủ giả, khách giả. Không sửa kho App khách ở đây.
 ## Nghiệm thu
