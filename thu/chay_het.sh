@@ -8,6 +8,8 @@ cd "$(dirname "$0")/.."; KQ="${1:?thieu thu muc ket qua}"; mkdir -p "$KQ"; . thu
   adb shell pm disable-user --user 0 com.android.vending  # Google Play tự cập nhật giữa chừng sẽ giết Chrome (đã gặp ở lượt 15e9843)
   adb shell settings put global hide_error_dialogs 1  # hộp "Pixel Launcher isn't responding" của máy ảo che mất App (lượt 38af854); App mình treo thì khong_chet bắt
   dat_chrome
+  for l in 1 2 3; do cho_toi 60 co_mang && break; echo "máy ảo chưa có mạng, bật lại lần $l"; adb shell cmd connectivity airplane-mode enable; sleep 5; adb shell cmd connectivity airplane-mode disable; done
+  co_mang >/dev/null 2>&1 || { echo "MÁY ẢO KHÔNG CÓ MẠNG: chưa thử được gì, không phải lỗi App"; echo 1 > "$KQ/ma_thoat.txt"; exit 1; }
   LOI=0
   for b in thu/buoc_*.sh; do echo "== $b"; bash "$b" "$KQ" || LOI=1; done
   echo "TỔNG: $([ $LOI -eq 0 ] && echo ĐẠT || echo 'CÓ BÀI HỎNG')"

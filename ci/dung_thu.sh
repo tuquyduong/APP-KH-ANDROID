@@ -4,7 +4,6 @@ set -euo pipefail
 KQ="${1:?thieu thu muc ket qua}"; mkdir -p "$KQ"
 bash ci/luat.sh "${GITHUB_REF_NAME:-$(git branch --show-current)}" | tee "$KQ/luat.txt"
 bash thu/tinh.sh | tee "$KQ/tinh.txt"
-[ -f ci/do_tam.sh ] && bash ci/do_tam.sh > "$KQ/do_tam.txt" 2>&1 || true
 chmod +x gradlew
 dung() { ./gradlew --no-daemon --console=plain -p "$1" assembleDebug; }
 dung .

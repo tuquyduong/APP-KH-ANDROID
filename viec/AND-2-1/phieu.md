@@ -8,7 +8,7 @@ Biết chắc Cách 1 (giữ khung Trusted Web Activity, web và phần riêng n
 - `app/src/debug/`: phần dội lại tin, CHỈ có trong gói thử.
 - `thu/buoc_1.sh`, `thu/gia/` (máy chủ giả, trang giả), hàm chung `dat_chrome` ở `thu/chung.sh`, `viec/AND-2-1/`.
 - Lượt 29.12 10:10 thêm: `thu/gia.sh` (phần máy chủ giả dùng chung), `thu/app_la/` (App lạ để thử, dự án riêng, gói phát hành không biết tới), `thu/dot_bien.sh` + `ci/dung_thu.sh` (bản App bị phá một chỗ để đối chứng).
-- Sau soát vòng 1: `ci/dung_thu.sh` dựng thêm bản rút gọn mã như phát hành (ký khoá thử); `ci/do_tam.sh` dò máy ảo có Chrome từ 160 (đo xong thì gỡ).
+- Sau soát vòng 1: `ci/dung_thu.sh` dựng thêm bản rút gọn mã như phát hành (ký khoá thử); `may_ao.yml` chạy thêm máy ảo Android 37.2 vì Chrome từ 160 đổi luật phiên.
 Không thêm thư viện vào App.
 ## Cấm
 main, Release, tag, `dung_goi.yml`, `twa-manifest.json`, số bản. Không mở trang thật ở bài này: trên máy ảo tên `tuquyduong.com` trỏ về máy chủ giả. Không nới bài thử Bước 0. Không chuyển sang Cách 2.

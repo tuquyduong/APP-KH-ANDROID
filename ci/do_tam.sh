@@ -1,4 +1,0 @@
-# ĐO TẠM: tìm máy ảo / trình duyệt mới hơn để thử (Chrome từ 160 đổi luật phiên). Gỡ sau khi chọn.
-SM=$(ls -d "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager | tail -1); $SM --list 2>/dev/null | grep -oE 'system-images;android-3[5-9][^ ]*;google_apis_playstore[^ ]*;x86_64' | sort -u; $SM --list --channel=3 2>/dev/null | grep -oE 'system-images;android-(3[6-9]|C|D)[^ ]*x86_64' | sort -u
-B=https://commondatastorage.googleapis.com/chromium-browser-snapshots
-for t in Android Android_Arm64 AndroidDesktop_x64 AndroidDesktop_arm64 Android_x64; do n=$(curl -s "$B/$t/LAST_CHANGE"); echo "== $t $n"; curl -s "$B/?delimiter=/&prefix=$t/$n/" | grep -oE '<Key>[^<]*</Key><Generation>[0-9]*</Generation><MetaGeneration>[0-9]*</MetaGeneration><LastModified>[^<]*</LastModified><ETag>[^<]*</ETag><Size>[0-9]*' | sed 's/<[^>]*>/ /g'; done

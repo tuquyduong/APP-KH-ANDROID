@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        api: [35]
+        api: ['35', '37.2']  # 35: Chrome 124 · 37.2: Chrome mới, từ bản 160 đổi luật phiên
     steps:
       - uses: actions/checkout@v4
         with:
