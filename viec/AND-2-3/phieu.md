@@ -6,7 +6,7 @@ App web gửi danh sách nhắc đã tính, máy tự báo đúng giờ kể c�
 - `app/src/main/java/com/tuquyduong/app/`: `NhacViec` (nhận danh sách, báo nhắc tới giờ, hẹn lần kế) · `SoNhac` (sổ nhắc trên máy) · `HenGio` (đổi giờ Việt Nam, hẹn máy gọi dậy) · `BaoNhac` (hiện, xoá thông báo) · `ChuongHen` (nơi máy gọi dậy).
 - `HopThu.java`: thêm hàm `dongBoNhacMay`. `LauncherActivity.java`: mở App thì rà lại sổ. `AndroidManifest.xml`: quyền chạy sau khi khởi động lại máy, nơi nhận lời gọi (không mở cho App khác). `strings.xml`: tên nhóm thông báo.
 - `HOP_DONG_CAU_NOI_ANDROID.md`: chi tiết `dongBoNhacMay`; bỏ `khiChamNhac` (chạm nhắc thì App mở thẳng đường dẫn, không cần báo riêng).
-- `thu/buoc_3.sh`, `thu/hen_toi_da.py`, `thu/do_tre.py`, `thu/gia/trang.js`, `thu/dot_bien.sh`, `thu/buoc_2.sh` (danh sách hàm có thêm một tên), `may_ao.yml` (thêm giờ chạy), `viec/AND-2-3/`.
+- `thu/buoc_3.sh`, `thu/hen_toi_da.py`, `thu/do_tre.py`, `thu/gia/trang.js`, `thu/dot_bien.sh`, `thu/gia.sh` + `thu/buoc_1.sh` (dời một hàm chung), `thu/buoc_2.sh` (danh sách hàm có thêm một tên), `may_ao.yml` (thêm giờ chạy), `viec/AND-2-3/`.
 Không thêm thư viện.
 ## Cách làm
 Sổ giữ tối đa 60 nhắc; máy chỉ giữ MỘT lần hẹn là nhắc gần nhất. Tới giờ thì báo hết nhắc đã tới, gạch khỏi sổ, hẹn lần kế. Một chỗ làm, nên khởi động lại, cập nhật App, mở App đều gọi đúng hàm đó.

@@ -59,7 +59,14 @@ kiem "App bị Android hạn chế, nhắc sau 36 giờ: hẹn thẳng giờ nh�
 bac active
 kiem "đang có hẹn trước khi buộc dừng App (đối chứng)" so_hen 1
 adb shell am force-stop $GOI; kiem "khách buộc dừng App: Android bỏ hẹn (đối chứng)" cho_toi 20 so_hen 0
-cua_moi mo_app; kiem "mở lại App là có hẹn" so_hen 1
+# Trang của Chrome còn mở thì bấm biểu tượng chỉ đưa trang cũ ra trước, không ai gọi phần riêng dậy (đo ở lượt 117b33f): web phải BIẾT, và một cái chạm phải nối lại được.
+mo_app; dat_lenh buoc_dung
+kiem "trang cũ còn mở: web biết phần riêng không trả lời" cho_toi 90 co '.su=="xong" and .ca=="buoc_dung" and .coCua and (.du|not) and .soLanChao==21'
+kiem "chưa nối lại thì chưa có hẹn (đối chứng)" so_hen 0
+kiem "chạm Nối lại máy: có cửa mới" cua_moi cham_noi_lai
+kiem "nối lại là có hẹn, web chưa phải gửi lại" cho_toi 20 so_hen 1
+adb shell am force-stop $TD; adb shell am force-stop $GOI; kiem "buộc dừng cả hai: Android bỏ hẹn (đối chứng)" cho_toi 20 so_hen 0
+cua_moi mo_app; kiem "mở lại App là có hẹn" cho_toi 20 so_hen 1
 
 dat_duoc nhac.dong_app.11x75 1; dong_app; echo "  sau khi đóng: phần riêng=[$(pid $GOI)] Chrome=[$(pid $TD)]"
 bao_kip 11 75 "đóng App"; kiem "thông báo đang hiện, đúng chữ" dang_hien 11

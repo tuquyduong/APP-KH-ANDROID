@@ -16,6 +16,8 @@ NGUON: `thiet_ke/HOP_DONG_CAU_NOI_IOS.md` (kho App khách). Tên hàm, tham số
   Lý do (đo được): Chrome đưa cửa cho web trước khi nối xong sang phần riêng, tin gửi ngay lúc đó mất mà không báo gì.
 - Đợi quá 5 giây không có cửa, hoặc chào đủ 20 lần không ai trả lời, mà đang chạy trong App Android: hiện nút "Nối lại". Khách CHẠM thì mở
   `intent://tuquyduong.com/<đường dẫn đang đứng>#Intent;scheme=https;package=com.tuquyduong.app;end`. Trang sẽ tải lại từ đầu, nên phải lưu việc của khách TRƯỚC khi gọi.
+- **Có cửa rồi vẫn có thể mất phần riêng** (khách buộc dừng App, máy dọn bộ nhớ): cửa cũ không báo gì, tin gửi đi không ai trả lời, và Android đã bỏ hết nhắc đang chờ.
+  Nên mỗi lần trang hiện ra lại (`visibilitychange`) và mỗi khi gặp `HET_GIO`, web chào lại như trên; chào đủ 20 lần không ai trả lời thì hiện nút "Nối lại". Nối lại xong là nhắc cũ tự hẹn lại.
 - Phần riêng chỉ nhận tin do đúng trình duyệt đang giữ trang giao, và Chrome chỉ giao tin của `https://tuquyduong.com`.
 - Trên web thật, `assetlinks.json` phải có thêm quyền `delegate_permission/common.use_as_origin` thì Chrome mới mở cửa.
 

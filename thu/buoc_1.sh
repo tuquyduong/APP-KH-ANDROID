@@ -60,7 +60,6 @@ dat_lenh tai_lai; sleep 5; dat_lenh rieng_chet_tai_lai; ca rieng_chet_tai_lai "p
 
 # Cả hai cùng bị tắt: Android chỉ dựng lại màn của Chrome, không ai gọi phần riêng dậy. Web phải BIẾT là không có cửa, và một cái chạm của khách phải nối lại được.
 tat_ca_hai() { ve_nha; adb shell am kill $TD; adb shell am kill $GOI; sleep 5; echo "  cả hai sau khi tắt: Chrome=[$(pid $TD)] phần riêng=[$(pid $GOI)]"; [ -z "$(pid $TD)$(pid $GOI)" ]; }
-cham_noi_lai() { adb shell input tap 540 1210; }
 for l in 1 2; do
   kiem "cả hai bị tắt thật, lần $l (đối chứng)" tat_ca_hai
   mo_app; sleep 8; dat_lenh "ca_hai_chet_$l"
