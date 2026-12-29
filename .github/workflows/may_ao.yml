@@ -14,7 +14,7 @@ jobs:
   thu:
     if: contains(github.event.head_commit.message, '[may]')
     runs-on: ubuntu-24.04
-    timeout-minutes: 100  # từ Bước 3 phải ngồi đợi nhắc kêu thật
+    timeout-minutes: 130  # từ Bước 3 phải ngồi đợi nhắc kêu thật
     strategy:
       fail-fast: false
       matrix:
