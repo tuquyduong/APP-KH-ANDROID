@@ -21,6 +21,12 @@ import java.util.List;
 final class SoNhac {
     /** Giờ kêu, đã đổi sang mốc thời gian của máy. */
     static final String MOC = "moc";
+    /** Tên tiếng khách tự ghi âm ({@link KhoTieng}); không có là chuông thường. */
+    static final String AM_THANH = "am_thanh";
+    /** Còn phải kêu mấy lần, tính cả lần này. */
+    static final String LAN = "lan";
+    /** Đánh dấu mục này là lần kêu thêm của một nhắc đã báo. */
+    static final String KEU_LAI = "keu_lai";
     private static final String TEP = "nhac_viec.json";
     private static final int NHO_DA_BAO = 2 * NhacViec.NHIEU_NHAT;
 
@@ -71,6 +77,16 @@ final class SoNhac {
         cho.clear();
         if (moi.isEmpty()) daBao.clear();
         for (JSONObject n : moi) if (n.optLong(MOC) > nay || !daBao.contains(khoa(n))) cho.add(n); // giờ còn ở phía trước thì luôn nhận: đồng hồ máy có thể vừa bị chỉnh tới rồi chỉnh lại
+        xep();
+    }
+
+    /** Nhắc vừa báo xong, kêu thêm một lần nữa lúc `moc`. Danh sách mới của web tới thì lần kêu thêm này cũng bỏ. */
+    void henKeuLai(JSONObject n, long moc) throws JSONException {
+        cho.add(new JSONObject(n.toString()).put(MOC, moc).put(LAN, n.optInt(LAN) - 1).put(KEU_LAI, true));
+        xep();
+    }
+
+    private void xep() {
         Collections.sort(cho, (a, b) -> Long.compare(a.optLong(MOC), b.optLong(MOC)));
     }
 

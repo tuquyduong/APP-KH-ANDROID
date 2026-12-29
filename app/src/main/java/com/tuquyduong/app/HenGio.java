@@ -6,6 +6,7 @@ import android.app.usage.UsageStatsManager;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Build;
+import android.os.PowerManager;
 
 import androidx.core.app.AlarmManagerCompat;
 
@@ -58,6 +59,16 @@ final class HenGio {
         } catch (SecurityException e) {
             // khách vừa tắt quyền đúng lúc này: đã có lần hẹn thường
         }
+    }
+
+    /**
+     * Có nên gọi dậy thêm vài lần chỉ để kêu lại không. Máy đang ngủ sâu mà chưa có giờ chính xác (hay Android đời cũ), hoặc App lâu không mở, thì Android
+     * chỉ cho vài suất gọi dậy: để dành cho nhắc sau.
+     */
+    static boolean duocKeuLai(Context app) {
+        boolean ngu = Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && ((PowerManager) app.getSystemService(Context.POWER_SERVICE)).isDeviceIdleMode();
+        if (ngu && Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return false;
+        return duocDungGio(app) || !ngu && !itSuatGoiDay(app);
     }
 
     private static PendingIntent goiDay(Context app, int so) {

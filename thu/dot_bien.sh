@@ -15,3 +15,5 @@ dot_bien mat_nhac "$J/NhacViec.java" 's/if (!moi.isEmpty()) chay(app);//'   # nh
 dot_bien chinh_gio "$J/SoNhac.java" 's/n.optLong(MOC) > nay || //'   # đồng hồ chỉnh tới rồi chỉnh lại thì nhắc gửi lại không được nhận
 dot_bien moi_bac "$J/HenGio.java" 's/ || itSuatGoiDay(app)//'   # App ít suất gọi dậy vẫn dậy sớm nhiều lần
 dot_bien bo_luoi "$J/HenGio.java" 's/^        AlarmManagerCompat.setAndAllowWhileIdle.*$/        if (!duocDungGio(app)) &/'   # có giờ chính xác thì không hẹn thêm lần thường
+dot_bien con_tieng "$J/KhoTieng.java" 's/if (f.delete()) daXoa++;/daXoa++;/'   # đổi khách mà tiếng của người trước còn trên máy
+dot_bien keu_hoai "$J/NhacViec.java" 's/(!keuLai || BaoNhac.dangHien(app, n.optInt("id")))/true/'   # khách gạt bỏ rồi vẫn kêu

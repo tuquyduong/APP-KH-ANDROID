@@ -9,6 +9,8 @@ import org.json.JSONObject;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
+import java.util.TreeSet;
 
 /**
  * Nhắc việc trong máy. App web tính lịch rồi gửi danh sách, ở đây chỉ giữ, báo tới giờ và hẹn lần kế. Máy chỉ giữ MỘT lần hẹn: nhắc gần nhất.
@@ -18,6 +20,9 @@ final class NhacViec {
     static final int NHIEU_NHAT = 60;
     /** Nhắc lỡ (máy tắt, hết pin) quá lâu thì thôi, App web có mục việc quá hạn. */
     private static final long GIU_NHAC_LO_MS = 24 * 3_600_000L;
+    /** Hai lần kêu của một nhắc cách nhau, như App web và iPhone. */
+    private static final long GIUA_HAI_LAN_KEU_MS = 30_000L;
+    private static final int KEU_NHIEU_NHAT = 3;
     private static final String NHAT_KY = "TQD_NHAC";
 
     private NhacViec() { }
@@ -36,7 +41,11 @@ final class NhacViec {
         if (moi.isEmpty()) BaoNhac.xoaHet(app); // đăng xuất, đổi khách: thông báo của người trước cũng không được nằm lại
         chay(app);
         if (!moi.isEmpty() && !BaoNhac.duocBao(app)) throw new HopThu.LoiCauNoi("TU_CHOI"); // sổ vẫn giữ: khách cho phép là nhắc chạy
-        return new JSONObject().put("da_dat", moi.size());
+        JSONObject ket = new JSONObject().put("da_dat", moi.size());
+        // Cài lại App thì tiếng mất mà web vẫn còn bản gốc: nói ra để web gửi lại. Trong lúc đó nhắc kêu chuông thường.
+        Set<String> thieu = new TreeSet<>();
+        for (JSONObject n : moi) if (n.has(SoNhac.AM_THANH) && !KhoTieng.co(app, n.getString(SoNhac.AM_THANH))) thieu.add(n.getString(SoNhac.AM_THANH));
+        return thieu.isEmpty() ? ket : ket.put("thieu_tieng", new JSONArray(thieu));
     }
 
     /** Như {@link #chay}, cho chỗ mà lỗi của phần nhắc việc không được làm hỏng việc chính (mở App, Android gọi dậy). */
@@ -55,12 +64,23 @@ final class NhacViec {
         List<JSONObject> toiGio = so.layToiGio(nay);
         for (JSONObject n : toiGio) {
             long tre = nay - n.optLong(SoNhac.MOC);
-            boolean daHien = tre <= GIU_NHAC_LO_MS && hien(app, n);
-            Log.i(NHAT_KY, (daHien ? "bao" : "bo") + " id=" + n.optInt("id") + " tre=" + tre + " ms");
+            boolean keuLai = n.has(SoNhac.KEU_LAI);
+            boolean canBao = tre <= GIU_NHAC_LO_MS && (!keuLai || BaoNhac.dangHien(app, n.optInt("id"))); // khách đã xem hay gạt bỏ thì thôi kêu
+            boolean daHien = canBao && hien(app, n);
+            Log.i(NHAT_KY, (!daHien ? "bo" : keuLai ? "keu_lai" : "bao") + " id=" + n.optInt("id") + " tre=" + tre + " ms");
+            if (daHien && n.optInt(SoNhac.LAN) > 1 && HenGio.duocKeuLai(app)) henKeuLai(so, n, nay + GIUA_HAI_LAN_KEU_MS);
         }
         // Ghi SAU khi báo: máy tắt đúng lúc này thì thà báo lại còn hơn mất.
         if (!toiGio.isEmpty()) so.ghi(app);
         HenGio.hen(app, nay, so.mocGanNhat());
+    }
+
+    private static void henKeuLai(SoNhac so, JSONObject n, long moc) {
+        try {
+            so.henKeuLai(n, moc);
+        } catch (JSONException e) {
+            Log.w(NHAT_KY, "khong hen keu lai duoc"); // đã báo được một lần
+        }
     }
 
     /** Một thông báo hỏng không được làm App chết hay chặn các nhắc sau. */
@@ -78,8 +98,12 @@ final class NhacViec {
                 && n.opt("tieu_de") instanceof String && n.opt("noi_dung") instanceof String
                 && n.opt("luc") instanceof String && n.opt("duong_dan") instanceof String
                 && n.getString("duong_dan").startsWith("/") && !n.getString("duong_dan").startsWith("//");
+        Object lan = n.has(SoNhac.LAN) ? n.get(SoNhac.LAN) : 1;
+        dung = dung && lan instanceof Integer && (Integer) lan >= 1 && (Integer) lan <= KEU_NHIEU_NHAT
+                && (!n.has(SoNhac.AM_THANH) || KhoTieng.laTen(n.get(SoNhac.AM_THANH)));
         if (!dung) throw new JSONException("nhac sai dang"); // không kèm nội dung
         return new JSONObject().put("id", n.getInt("id")).put("tieu_de", n.getString("tieu_de")).put("noi_dung", n.getString("noi_dung"))
-                .put("duong_dan", n.getString("duong_dan")).put(SoNhac.MOC, HenGio.mocTuGioVN(n.getString("luc")));
+                .put("duong_dan", n.getString("duong_dan")).put(SoNhac.MOC, HenGio.mocTuGioVN(n.getString("luc")))
+                .put(SoNhac.LAN, lan).putOpt(SoNhac.AM_THANH, n.opt(SoNhac.AM_THANH));
     }
 }
