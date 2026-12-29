@@ -122,7 +122,8 @@ async function chayNhac(ca) {
   let tra, daGui = [];
   if (loai === 'nhac_sai') { tra = []; for (const d of NHAC_SAI) tra.push((await goi('dongBoNhacMay', d)).loi || 'NHAN'); }
   else {
-    let gui = ds.map((x) => nhac(...x.split('x').map(Number)));
+    let gui;
+    if (loai === 'nhac') gui = ds.map((x) => nhac(...x.split('x').map(Number)));
     if (loai === 'nhac_nhieu') gui = Array.from({ length: Number(ds[0]) }, (_, i) => nhac(100 + i, 3000 + i * 60));
     if (loai === 'nhac_lai') gui = JSON.parse(localStorage.getItem('ds_cuoi'));
     localStorage.setItem('ds_cuoi', JSON.stringify(gui));

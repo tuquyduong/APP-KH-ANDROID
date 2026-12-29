@@ -54,7 +54,7 @@ kiem "nhắc sau hai ngày: có một lần dậy xem lại, trước giờ nh�
 # App lâu không mở: Android cho rất ít suất gọi dậy, dậy sớm là mất suất đúng giờ. Phải hẹn THẲNG giờ nhắc.
 bac() { adb shell am set-standby-bucket $GOI "$1"; sleep 1; adb shell am get-standby-bucket $GOI | tr -d '\r'; }
 it_suat() { kiem "đặt được App vào nhóm hiếm mở (đối chứng)" [ "$(bac rare)" = 40 ]; dat_duoc "$1" 1; h=$(hen); echo "  nhóm hiếm mở: $(adb shell am get-standby-bucket $GOI | tr -d '\r'), chậm nhất sau ${h#* } giây"; }
-it_suat nhac.hiem_mo.4x1200; kiem "App hiếm mở: hẹn thẳng giờ nhắc, không dậy sớm" [ "${h#* }" -gt 1205 ]; bac activeadb shell am force-stop $GOI; kiem "khách buộc dừng App: Android bỏ hẹn (đối chứng)" so_hen 0
+it_suat nhac.hiem_mo.4x1200; kiem "App hiếm mở: hẹn thẳng giờ nhắc, không dậy sớm" [ "${h#* }" -gt 1205 ]; bac activeadb shell am force-stop $GOI; kiem "khách buộc dừng App: Android bỏ hẹn (đối chứng)" cho_toi 20 so_hen 0
 cua_moi mo_app; kiem "mở lại App là có hẹn" so_hen 1
 
 dat_duoc nhac.dong_app.11x75 1; dong_app; echo "  sau khi đóng: phần riêng=[$(pid $GOI)] Chrome=[$(pid $TD)]"
@@ -136,7 +136,7 @@ kiem "bản rút gọn mã như phát hành: nhận nhắc" dat_duoc nhac.rut_go
 # Khởi động lại máy, để cuối cùng. Một nhắc tới giờ lúc máy đang tắt, một nhắc sau khi máy đã lên.
 cua_moi cai_roi_mo app-thu.apk
 kiem "đặt hai nhắc trước khi khởi động lại" dat_duoc nhac.khoi_dong.21x12.22x300 2
-kill "$NGHE"; NGHE=; adb reboot; sleep 15; adb wait-for-device; nghe
+kill "$NGHE"; NGHE=; adb reboot; sleep 15; timeout 240 adb wait-for-device; nghe
 da_len() { [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ]; }
 kiem "máy lên lại" cho_toi 240 da_len; nghe
 kiem "nhắc tới giờ lúc máy đang tắt: lên máy là báo" cho_toi 240 da_bao 21; echo "  ĐỘ TRỄ lúc máy tắt: $(tre 21) ms"
