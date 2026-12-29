@@ -35,6 +35,10 @@ public class LauncherActivity
     private static int soManDangSong;
     /** Màn dưới cùng của App. Khách chạm liên kết tuquyduong.com ở App khác thì có thêm một màn tạm nằm trên, đóng ngay, KHÔNG phải khách đóng App. */
     private boolean laManGoc;
+
+    static boolean coManDangSong() {
+        return soManDangSong > 0;
+    }
     
 
     

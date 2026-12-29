@@ -25,7 +25,10 @@ final class Quyen {
                 .put("dung_gio", HenGio.duocDungGio(app)).put("bi_han_che", biHanChe);
     }
 
-    /** Hàm `moCaiDatApp` của hợp đồng. */
+    /**
+     * Hàm `moCaiDatApp` của hợp đồng. Từ Android 10, App chỉ mở được màn khác khi còn giữ một màn của mình trong App đang hiện; phần riêng vừa bị
+     * máy tắt rồi được gọi dậy thì không còn, và Android chặn mà không báo lỗi. Lúc đó trả `da_mo: false` để web mời khách nối lại.
+     */
     static JSONObject moCaiDat(Context app, JSONObject duLieu) throws JSONException {
         Uri goi = Uri.parse("package:" + app.getPackageName());
         Intent mo;
@@ -47,6 +50,6 @@ final class Quyen {
                 throw new JSONException("muc la");
         }
         app.startActivity(mo.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
-        return new JSONObject().put("da_mo", true);
+        return new JSONObject().put("da_mo", Build.VERSION.SDK_INT < Build.VERSION_CODES.Q || LauncherActivity.coManDangSong());
     }
 }

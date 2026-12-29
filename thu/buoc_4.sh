@@ -9,21 +9,31 @@ hoi() { goi_ham "$1" && tra_goi "$1" "$2"; }
 tren_cung() { adb shell dumpsys activity activities | grep -E 'topResumedActivity|mResumedActivity' | grep -q "$1"; }
 cai_moi() { adb uninstall $GOI; adb install app-thu.apk; chrome_gia; cua_moi mo_app; }   # KHÔNG có -g: như khách vừa cài
 
+# Chrome 124 hiện hộp hỏi riêng của trang; trình duyệt mới hiện hộp hỏi của App (đo cả trên trang thật, lượt 9579d43). Ghi cứng theo trình duyệt, không đoán theo màn: trình duyệt mới mà hiện nhầm hộp là đỏ.
+HOP_CUA=app; [ "$TD" = com.android.chrome ] && HOP_CUA=trang
 adb logcat -c; nghe
 kiem "máy mới cài: web nhận được cửa" cai_moi
 kiem "chưa hỏi quyền: máy nói chưa được phép" hoi goi.moi.quyenNhacMay '.tra.ket.quyen=="chua_cho"'
 if ! tra_goi goi.moi.quyenNhacMay '.tra.ket.quyen=="chua_cho"'; then echo "  DỪNG SỚM: chưa có hàm hỏi quyền thì các ca sau chắc chắn hỏng, chưa chạy"; kill "$NGHE"; ket; exit 1; fi
 kiem "Android 14 trở lên: chưa có giờ chính xác" tra_goi goi.moi.quyenNhacMay '.tra.ket.dung_gio==false and .tra.ket.bi_han_che==false'
 kiem "mở App KHÔNG tự hỏi quyền" tren_cung "$TD"
-goi_nhac nhac.chua_phep.51x120
-kiem "chưa được phép: gửi nhắc trả TU_CHOI" tra_loi nhac.chua_phep.51x120 '.tra.loi=="TU_CHOI"'
+goi_nhac nhac.chua_phep.51x240
+kiem "chưa được phép: gửi nhắc trả TU_CHOI" tra_loi nhac.chua_phep.51x240 '.tra.loi=="TU_CHOI"'
 kiem "chưa được phép: nhắc vẫn được giữ" so_co 'Viec thu 51\.'
 kiem "khách bấm nút trên trang" cham_chu 'Xin quyền'
-kiem "hộp hỏi quyền của Android hiện ra" cho_toi 20 tren_cung 'ermission'; chup b4_hop_hoi
-kiem "khách đồng ý" cham_chu 'Cho phép|Allow'
-kiem "web nhận kết quả đồng ý" cho_toi 20 co '.su=="xin_quyen" and .web=="granted"'
+if [ $HOP_CUA = app ]; then
+  kiem "hộp hỏi quyền là của App" cho_toi 20 tren_cung 'ermission'; sleep 2; chup b4_hop_hoi
+  kiem "khách đồng ý" cham_chu 'Cho phép|Allow'
+  kiem "web nhận kết quả đồng ý" cho_toi 20 co '.su=="xin_quyen" and .web=="granted"'
+else
+  kiem "Chrome cũ: khách đồng ý ở hộp hỏi của trang" cham_chu 'Cho phép'; chup b4_hop_hoi
+  kiem "Chrome cũ: web nhận kết quả đồng ý" cho_toi 20 co '.su=="xin_quyen" and .web=="granted"'
+  kiem "Chrome cũ: máy vẫn nói chưa được phép, web phải hỏi lại máy mới biết" hoi goi.chrome_cu.quyenNhacMay '.tra.ket.quyen=="chua_cho" and .web=="granted"'
+  kiem "Chrome cũ: đi đường Cài đặt" hoi goi.chrome_cu_mo.moCaiDatApp.thong_bao '.tra.ket.da_mo'; cho_toi 20 tren_cung settings
+  adb shell pm grant $GOI android.permission.POST_NOTIFICATIONS; mo_app; sleep 3
+fi
 kiem "máy nói đã được phép" hoi goi.da_phep.quyenNhacMay '.tra.ket.quyen=="cho_phep"'
-bao_kip 51 120 "nhắc đặt lúc chưa có quyền"; kiem "nhắc đặt lúc chưa có quyền: hiện thật" dang_hien 51
+bao_kip 51 240 "nhắc đặt lúc chưa có quyền"; kiem "nhắc đặt lúc chưa có quyền: hiện thật" dang_hien 51
 
 kiem "mở trang giờ chính xác trong Cài đặt" hoi goi.mo_gio.moCaiDatApp.dung_gio '.tra.ket.da_mo'
 kiem "đúng trang Báo thức và lời nhắc" cho_toi 20 tren_cung 'settings'; sleep 3; chup b4_cai_dat_gio; mo_app; sleep 3
@@ -48,8 +58,8 @@ adb shell appops set $GOI RUN_ANY_IN_BACKGROUND ignore
 kiem "khách hạn chế App chạy nền: máy nói rõ" hoi goi.han_che.quyenNhacMay '.tra.ket.bi_han_che==true'; adb shell appops set $GOI RUN_ANY_IN_BACKGROUND allow
 
 kiem "cài lại từ đầu: web nhận được cửa" cai_moi
-cham_chu 'Xin quyền'; cho_toi 20 tren_cung 'ermission'
-kiem "khách từ chối" cham_chu 'Không cho phép|Don.t allow|Từ chối'
+cham_chu 'Xin quyền'; sleep 3
+kiem "khách từ chối" cham_chu 'Không cho phép|Don.t allow|Chặn'
 kiem "web nhận kết quả từ chối" cho_toi 20 co '.su=="xin_quyen" and .web!="granted"'
 kiem "từ chối: máy nói chưa được phép" hoi goi.tu_choi.quyenNhacMay '.tra.ket.quyen=="chua_cho"'
 kiem "từ chối: mở trang thông báo của App trong Cài đặt" hoi goi.mo_tb.moCaiDatApp.thong_bao '.tra.ket.da_mo'
@@ -64,13 +74,15 @@ kiem "App không chết, không treo lần nào" khong_chet "$KQ/b4_logcat.txt"
 # Android tắt phần riêng trong khi trang còn mở (khách tắt giờ chính xác là vậy), rồi web nhờ mở Cài đặt: ghi kết quả THẬT, hợp đồng 3.2 dặn web phải tự xem trang còn hiện không.
 cua_moi cai_roi_mo app-thu.apk; ve_nha; adb shell am kill $GOI; sleep 5; mo_app; sleep 5
 goi_ham goi.sau_chet.moCaiDatApp.thong_bao; sleep 4; echo "  phần riêng vừa bị tắt, nhờ mở Cài đặt: trả lời $(jq -sc 'map(select(.su=="goi" and .ca=="goi.sau_chet.moCaiDatApp.thong_bao"))|last|.tra' "$KET"), màn đang hiện: $(man_dang_mo | grep -oE '[a-z.]+/[A-Za-z.$]+' | head -1)"
-kiem "phần riêng vừa bị tắt: nhờ mở Cài đặt vẫn có trả lời, App không chết" tra_goi goi.sau_chet.moCaiDatApp.thong_bao '.tra.ket.da_mo==true'
+kiem "phần riêng vừa bị tắt: máy trả lời THẬT là không mở được Cài đặt" tra_goi goi.sau_chet.moCaiDatApp.thong_bao '.tra.ket.da_mo==false'
+kiem "đúng là Cài đặt không mở (đối chứng)" tren_cung "$TD"
+kiem "khách chạm Nối lại rồi thì mở được" cua_moi cham_chu 'Nối lại máy'; kiem "nối lại rồi: mở được Cài đặt" hoi goi.noi_lai.moCaiDatApp.thong_bao '.tra.ket.da_mo==true'; kiem "nối lại rồi: đúng trang Cài đặt" cho_toi 20 tren_cung 'settings'
 adb shell input keyevent KEYCODE_HOME
 
 # Trang THẬT (có khoá bảo mật thật, không thanh địa chỉ): hộp hỏi phải là của App.
 adb shell am force-stop $GOI; adb uninstall $GOI; adb install app-thu.apk; dat_chrome --remote-allow-origins=*; mo_app; sleep 45
 adb forward tcp:9222 localabstract:chrome_devtools_remote; node --version; timeout 30 node --experimental-websocket thu/xin_quyen_that.js; sleep 4; chup b4_that_hop_hoi
-kiem "trang thật: hộp hỏi quyền là của App" tren_cung 'ermission'
+if [ $HOP_CUA = app ]; then kiem "trang thật: hộp hỏi quyền là của App" tren_cung 'ermission'; else kiem "trang thật, Chrome cũ: hộp hỏi là của trang" cham_chu 'Cho phép'; fi
 adb forward --remove tcp:9222; adb shell input keyevent KEYCODE_BACK; chrome_gia
 
 cua_moi cai_roi_mo app-db-bo_luoi.apk; adb shell appops set $GOI SCHEDULE_EXACT_ALARM allow; sleep 3; dat_duoc nhac.db_luoi.56x3000 1

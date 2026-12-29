@@ -52,9 +52,9 @@ Mã lỗi: `KHONG_CO_PLUGIN` · `TU_CHOI` · `HET_GIO` · `KHONG_HO_TRO` · `LOI
 
 ### 3.2 Quyền
 - KHÔNG có hàm `xinQuyenNhacMay` như iPhone. Khách bấm "Nhắc tôi" thì web gọi `Notification.requestPermission()`: trình duyệt mới hiện hộp hỏi của chính App, một quyền dùng chung cho thông báo đơn và nhắc việc.
-- **Web trả `granted` KHÔNG có nghĩa nhắc việc chạy được.** Chrome cũ (đo ở 124) có lúc hiện hộp hỏi riêng của trang, khách bấm Cho phép mà App vẫn chưa được phép. Nên xong hộp hỏi thì web BẮT BUỘC gọi lại `quyenNhacMay`; còn `chua_cho` thì mời mở mục `thong_bao`.
+- **Web trả `granted` KHÔNG có nghĩa nhắc việc chạy được.** Đo trên trang thật: Chromium 162 hiện hộp hỏi của App; Chrome 124 hiện hộp hỏi riêng của trang, khách bấm Cho phép mà App vẫn chưa được phép. Nên xong hộp hỏi thì web BẮT BUỘC gọi lại `quyenNhacMay`; còn `chua_cho` thì mời mở mục `thong_bao`.
 - `chua_cho` gồm cả "chưa hỏi" lẫn "đã từ chối" lẫn "khách tắt riêng nhóm Nhắc việc": phần riêng không phân biệt được. Web xem thêm `Notification.permission`: còn `default` thì hỏi, `denied` hay đã `granted` mà vẫn `chua_cho` thì chỉ khách mở `moCaiDatApp` mục `thong_bao`.
 - `dung_gio: false`: vẫn nhắc, nhưng có thể trễ như mục 3.1. Đây là tuỳ chọn, web chỉ mời, không bắt; mở bằng mục `dung_gio`.
 - `bi_han_che: true`: khách (hoặc máy) đã cấm App chạy nền, nhắc bị giữ tới khi mở App. Web phải nói rõ và chỉ khách mở mục `app`.
-- `da_mo: true` chỉ nghĩa là đã nhờ máy mở Cài đặt; Android có thể chặn im lặng. Sau 2 giây mà trang vẫn đang hiện (`document.visibilityState`) thì web hiện chữ chỉ đường: Cài đặt › Ứng dụng › Tứ Quý Đường.
+- `moCaiDatApp` trả `da_mo: false`: phần riêng vừa bị máy tắt nên Android không cho mở màn khác. Web mời khách chạm "Nối lại" (mục 1) rồi bấm lại. `da_mo: true` mà sau 2 giây trang vẫn đang hiện (`document.visibilityState`) thì hiện chữ chỉ đường: Cài đặt › Ứng dụng › Tứ Quý Đường.
 - Khách tắt giờ chính xác thì Android tắt luôn phần riêng: cửa cũ im, web gặp `HET_GIO` thì chào lại từ đầu. Nhắc đang chờ KHÔNG mất, nhưng có thể trễ tới một giờ cho tới lần mở App kế tiếp.
