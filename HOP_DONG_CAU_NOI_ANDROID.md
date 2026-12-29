@@ -45,7 +45,7 @@ Mã lỗi: `KHONG_CO_PLUGIN` · `TU_CHOI` · `HET_GIO` · `KHONG_HO_TRO` · `LOI
 
 ### 3.1 `dongBoNhacMay`
 - Một mục sai là trả `LOI` cho cả danh sách, nhắc đang có giữ nguyên. `id` là số nguyên dương, cùng nhắc thì cùng `id` mọi lần gửi.
-- Khách chưa cho phép hiện thông báo: trả `TU_CHOI`, nhưng danh sách VẪN được giữ; khách cho phép sau đó là nhắc chạy, không phải gửi lại.
+- Khách chưa cho phép hiện thông báo, hoặc tắt riêng nhóm "Nhắc việc" (khi đó nhắc có tiếng riêng vẫn kêu): trả `TU_CHOI`, nhưng danh sách VẪN được giữ; khách cho phép sau đó là nhắc chạy, không phải gửi lại.
 - `ds` rỗng: bỏ mọi nhắc, xoá luôn thông báo nhắc việc đang hiện, xoá sổ. Web phải gọi khi Đăng xuất và khi khách khác đăng nhập.
 - Nhắc cùng `id` và `luc` mà máy vừa báo thì không báo lại. Nhắc đã tới giờ mà máy chưa kịp báo thì báo trước khi thay danh sách (trừ khi `ds` rỗng).
 - Khách chạm thông báo: App mở thẳng `duong_dan` như mở một liên kết, KHÔNG có hàm `khiChamNhac` như iPhone.
@@ -70,7 +70,7 @@ Mã lỗi: `KHONG_CO_PLUGIN` · `TU_CHOI` · `HET_GIO` · `KHONG_HO_TRO` · `LOI
   `thieu_tieng`: máy không còn tiếng (khách cài lại App mà web còn bản ghi), nhắc vẫn chạy bằng chuông thường; web gửi lại các tiếng đó bằng `luuTiengNhac`, không phải gửi lại danh sách.
   `tieng_tat`: khách đã tắt nhóm của tiếng đó trong Cài đặt nên nhắc dùng nó KHÔNG hiện; web nói rõ và mời mở `moCaiDatApp` mục `thong_bao`.
 - `lan`: số lần kêu, 1 đến 3, không có là 1. Web gửi MỘT nhắc cho một mốc, KHÔNG tách thành ba nhắc như iPhone: máy tự kêu lại trên cùng một thông báo sau 30 giây (chưa có giờ chính xác thì tới khoảng 50 giây). Khách chạm hay gạt bỏ, web gửi danh sách mới, hay máy khởi động lại thì thôi kêu.
-  Chỉ kêu MỘT lần khi Android cho ít suất gọi dậy, phải dành cho nhắc sau: máy ngủ sâu hoặc bật Tiết kiệm pin mà chưa có giờ chính xác; App lâu không mở; App chỉ còn hay dùng vừa mà trong một giờ tới có nhắc khác. Android 5 luôn kêu một lần.
+  Chỉ kêu MỘT lần khi Android cho ít suất gọi dậy, phải dành cho nhắc sau: máy ngủ sâu hoặc bật Tiết kiệm pin mà chưa có giờ chính xác; App lâu không mở; App chỉ còn hay dùng vừa mà trong một giờ tới có nhắc khác. Android 11 trở xuống: ngủ sâu hay Tiết kiệm pin là một lần, kể cả khi `dung_gio: true`; Android 9 chỉ kêu lại khi khách vừa dùng App; Android 5 luôn một lần.
 - `xoaTiengNhac` có `id`: xoá một. `tat_ca: true`: xoá HẾT, web phải gọi khi Đăng xuất, khi khách khác đăng nhập, khi xoá dữ liệu Kế hoạch (`dongBoNhacMay` với `ds` rỗng KHÔNG xoá tiếng, vì khách có thể chỉ tạm hết việc). Từ Android 8, thông báo đang hiện bằng tiếng vừa xoá cũng bị gỡ.
 - Từ Android 8, mỗi tiếng là một nhóm "Nhắc việc, chuông của bạn" trong Cài đặt của máy, có sau lần kêu đầu; khách tắt nhóm nào thì nhắc dùng tiếng đó không hiện. Điện thoại để im lặng hay Không làm phiền thì theo điện thoại.
 - Tiếng nằm trong phần riêng của App. App khác không đọc được, trừ App mà khách đã tự cho quyền "Truy cập thông báo" (vòng tay, xe hơi…): Android tự đưa cho App đó.

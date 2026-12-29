@@ -21,3 +21,4 @@ dot_bien xoa_nhom "$J/KhoTieng.java" 's/^        BaoNhac.xoaNhomTieng(app, null)
 dot_bien con_do "$J/KhoTieng.java" 's/^        boDangNhan(app);$//'   # đổi khách giữa lúc đang gửi tiếng, phần sau vẫn được nhận
 dot_bien so_hong "$J/NhacViec.java" 's/ && !so.ghi(app)) so.boKeuLai();/) so.ghi(app);/'   # sổ không ghi được mà vẫn hẹn kêu lại: reo hoài
 dot_bien luon_keu "$J/HenGio.java" 's/^        if (nhom <= UsageStatsManager.STANDBY_BUCKET_ACTIVE) return true;$/        if (nhom > 0) return true;/'   # App ít mở vẫn kêu lại, ăn vào suất của nhắc sau
+dot_bien cam "$J/BaoNhac.java" 's/^        if (cu != null .*may(app).cancel(NHAN, id);$//'   # khách dời giờ mà thông báo cũ còn nằm đó: báo lần nữa nhưng câm

@@ -56,10 +56,20 @@ khoa_so 500; kiem "máy hết chỗ ghi sổ: vẫn báo" cho_toi 90 da_bao 71; 
 khoa_so 700; mo_app; sleep 3; dat_duoc nhac.don 0
 
 # App ít mở: Android cho ít suất gọi dậy. Nới hạn mức của máy ảo để nhắc vẫn tới, chỉ xem App có tự biết để dành không.
-it_mo() { adb shell device_config put alarm_manager standby_quota_frequent 90; adb shell am set-standby-bucket $GOI frequent; adb shell am get-standby-bucket $GOI | grep -q 30; }
+nhom_app() { adb shell device_config put alarm_manager "standby_quota_$1" 90; adb shell am set-standby-bucket $GOI "$2"; adb shell am get-standby-bucket $GOI | grep -q "$3"; }
+it_mo() { nhom_app frequent frequent 30; }
 bao_luc_it_mo() { dat_duoc "$1" 1; ve_nha; it_mo; }
 kiem "đặt được App vào nhóm ít mở (đối chứng)" bao_luc_it_mo nhac_tieng.it_mo.72x30x2xmot; kiem "App ít mở: vẫn báo" cho_toi 90 da_bao 72; sleep 70
 kiem "App ít mở: không kêu lại, để dành suất gọi dậy" [ "$(keu_lai 72)" = 0 ]; adb shell am set-standby-bucket $GOI active
+hay_vua() { nhom_app working working_set 20; }
+mo_app; sleep 3; dat_duoc nhac_tieng.vua.80x20x2x.81x1800x1x 2; ve_nha; kiem "đặt được App vào nhóm hay dùng vừa (đối chứng)" hay_vua; cho_toi 90 da_bao 80; sleep 70
+kiem "hay dùng vừa, sắp có nhắc khác: chỉ kêu một lần" [ "$(so_bao 80)" = 1 -a "$(keu_lai 80)" = 0 ]
+adb shell am set-standby-bucket $GOI active; mo_app; sleep 3; dat_duoc nhac_tieng.vua_2.82x20x2x 1; ve_nha; hay_vua; cho_toi 90 da_bao 82
+kiem "hay dùng vừa, không có nhắc nào gần: kêu đủ hai lần" cho_toi 90 da_keu_lai 82; adb shell am set-standby-bucket $GOI active; adb shell device_config delete alarm_manager standby_quota_working
+mo_app; sleep 3; dat_duoc nhac_tieng.tiet_kiem.83x25x2x 1; ve_nha; adb shell dumpsys battery unplug; adb shell settings put global low_power 1
+tiet_kiem() { adb shell dumpsys power > "$KQ/b5_pin.txt"; grep -qiE 'battery ?saver is currently: ON|mBatterySaverEnabled=true|mIsPowerSaveMode=true|mLowPowerModeEnabled=true|mFullEnabled=true' "$KQ/b5_pin.txt"; }
+kiem "máy đang Tiết kiệm pin (đối chứng)" tiet_kiem; cho_toi 120 da_bao 83; sleep 70; kiem "Tiết kiệm pin, chưa có giờ chính xác: báo và chỉ kêu một lần" [ "$(so_bao 83)" = 1 -a "$(keu_lai 83)" = 0 ]
+adb shell settings put global low_power 0; adb shell dumpsys battery reset
 
 mo_app; sleep 3; dat_duoc nhac_tieng.sau.69x40x2xmot 1; ve_nha
 adb shell dumpsys battery unplug; adb shell input keyevent KEYCODE_SLEEP; adb shell dumpsys deviceidle force-idle deep
@@ -102,6 +112,8 @@ db con_tieng; tieng tieng.db_a.luu.babax2; tieng tieng.db_a.xoa
 kiem "ĐỘT BIẾN không xoá tệp tiếng: tiếng của khách trước còn trên máy, bài thử bắt được" con_tieng tqd_tieng_baba
 db xoa_nhom; tieng tieng.db_b.luu.babax2; dat_duoc nhac_tieng.db_nhom.77x10x1xbaba 1; cho_toi 60 da_bao 77; tieng tieng.db_b.xoa
 kiem "ĐỘT BIẾN không xoá nhóm: nhóm của khách trước còn trong Cài đặt, bài thử bắt được" nhom_con tqd_tieng_
+db cam; dat_duoc nhac.db_cam.84x10 1; cho_toi 60 da_bao 84; sleep 5; moc_phat; dat_duoc nhac.db_cam_2.84x20 1; cam_hai() { [ "$(so_bao 84)" = 2 ]; }; cho_toi 60 cam_hai; sleep 5
+kiem "ĐỘT BIẾN không gỡ thông báo cũ khi dời giờ: báo mà câm, bài thử bắt được" eval 'cam_hai && phat_moi 0 0'
 db con_do; tieng tieng.db_c.do_dang
 kiem "ĐỘT BIẾN không bỏ tiếng gửi dở: khách trước gửi tiếp được, bài thử bắt được" tra_tieng tieng.db_c.do_dang '.tra[2].nhan==2'
 db so_hong; dat_duoc nhac_tieng.db_so.78x20x2x 1; ve_nha; khoa_so 500; cho_toi 90 da_bao 78
