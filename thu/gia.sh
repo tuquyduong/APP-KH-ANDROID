@@ -17,4 +17,4 @@ pid()  { adb shell pidof "$1" | tr -d '\r'; }
 # ca <tên trong trang giả> <lời>: trang giả báo đủ 100 tin cả hai chiều
 ca()   { kiem "$2: đủ 100 tin mỗi chiều, đúng thứ tự" cho_toi 90 co ".su==\"xong\" and .ca==\"$1\" and .du"; }
 # Chrome mới tinh, mọi địa chỉ thử trỏ về máy chủ giả
-chrome_gia() { dat_chrome --ignore-certificate-errors "--host-resolver-rules=\"MAP tuquyduong.com 10.0.2.2:$CONG, MAP trang-la.test 10.0.2.2:$CONG\""; }
+chrome_gia() { dat_chrome --ignore-certificate-errors "--host-resolver-rules=\"MAP tuquyduong.com 10.0.2.2:$CONG, MAP trang-la.test 10.0.2.2:$CONG\"" "$@"; }

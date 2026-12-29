@@ -15,7 +15,7 @@ mo_app; kiem "web nhận được cửa" cho_toi 90 co '.su=="co_cua"'
 kiem "trang giả chạy hết bài hợp đồng" hoi hop_dong; chup b2_hop_dong
 C="$(tra 101)[0]"
 kiem "thongTinKhung: số cầu nối 1, máy android, bản $BAN" hop hop_dong "$C.ket | .cau_noi==1 and .he==\"android\" and .phien_ban_app==\"$BAN\""
-kiem "thongTinKhung: kể tên đúng các hàm đang có" hop hop_dong "$C.ket.ham == [\"dongBoNhacMay\",\"moCaiDatApp\",\"quyenNhacMay\",\"thongTinKhung\"]"
+kiem "thongTinKhung: kể tên đúng các hàm đang có" hop hop_dong "$C.ket.ham == [\"dongBoNhacMay\",\"luuTiengNhac\",\"moCaiDatApp\",\"quyenNhacMay\",\"thongTinKhung\",\"xoaTiengNhac\"]"
 kiem "không gửi du_lieu cũng được" hop hop_dong "$(tra 104)[0].ket.cau_noi==1"
 kiem "hàm lạ: KHONG_CO_PLUGIN" hop hop_dong "$(tra 102)[0] | .loi==\"KHONG_CO_PLUGIN\" and (has(\"ket\")|not)"
 kiem "du_lieu sai: LOI" hop hop_dong "$(tra 103)[0].loi==\"LOI\""
