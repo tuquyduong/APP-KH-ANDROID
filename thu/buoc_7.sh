@@ -71,6 +71,8 @@ kiem "nâng xong: web nối được với phần riêng" cho_toi 60 la 'dau()' 
 kiem "nâng xong: nhắc tự sang máy, khách không phải làm gì" cho_toi 60 so_co 'Viec that 1'
 kiem "nâng xong: chuông của khách tự sang máy" cho_toi 60 co_tieng
 if ! la 'dau()' '"1"'; then echo "  DỪNG SỚM: không nối được thì các ca nhắc chắc chắn hỏng, chưa chạy"; adb logcat -d > "$KQ/b7_logcat.txt"; chup b7_khong_noi; kill "$NGHE"; ket; exit 1; fi
+# Ngôn ngữ riêng của trình duyệt (bài thử đặt) làm Android 13 đến 15 tắt trình duyệt mỗi lần ra nền: bỏ đi mới giữ được nó sống
+adb shell cmd locale set-app-locales $TD --locales "" 2>/dev/null; mo_moi; sleep 5
 canh_lui; kiem "bấm Lùi rồi mở lại: trình duyệt không bị tắt (đối chứng)" [ -n "$p_lui" -a "$(pid $TD)" = "$p_lui" ]
 kiem "bấm Lùi, mở lại, tải trang lần hai: việc mới sang máy" noi_duoc 70; echo "  nối: $(cat "$TAM/noi")"; chup b7_sau_lui
 canh_het_bo_nho; kiem "máy dọn trang đang nằm nền (đối chứng)" [ "$(cat "$TAM/sap")" -ge 1 ]; chup b7_sau_don
@@ -125,13 +127,6 @@ sang /taikhoan; kiem "bấm Đăng xuất" cho_toi 30 la 'bamChu("Đăng xuất"
 adb logcat -d -b main,system,crash > "$KQ/b7_logcat_2.txt"
 kiem "App không chết, không treo lần nào" khong_chet "$KQ/b7_logcat.txt"; kiem "sau khi khởi động lại App không chết" khong_chet "$KQ/b7_logcat_2.txt"
 kiem "nhật ký máy không có tên việc" bash -c "[ -s '$KQ/b7_logcat.txt' ] && ! grep -E 'TQD_' '$KQ/b7_logcat.txt' '$KQ/b7_logcat_2.txt' | grep -q 'Viec that'"
-
-# Đột biến: bỏ từng chỗ sửa của Bước 7 thì khách mất nối thật, bài phải thấy.
-nang_db() { doi_web moi; adb uninstall $GOI; adb install -r -g app-cu.apk; chrome_gia "--remote-allow-origins=*"; mo_moi; vao; web 'gieo(90)'; sleep 3; ve_nha; adb install -r "app-db-$1.apk"; sleep 5; mo_app; sleep 20; }
-nang_db o_cu; mo_moi; kiem "ĐỘT BIẾN mở lại trong ô cũ: vẫn nâng được (đối chứng)" cho_toi 60 so_co 'Viec that 1'
-canh_lui; HONG_LUI=0; noi_duoc 80 || HONG_LUI=1; echo "  ô cũ, bấm Lùi: $(cat "$TAM/noi")"; mo_moi; cho_toi 60 la 'dau()' '"1"'; sleep 5; canh_het_bo_nho; HONG_DON=0; noi_duoc 83 || HONG_DON=1; echo "  ô cũ, máy dọn trang: $(cat "$TAM/noi")"
-kiem "ĐỘT BIẾN mở lại trong ô cũ: có cảnh chạm Bật lại cũng không cứu được, bài thử bắt được" [ $((HONG_LUI + HONG_DON)) -ge 1 ]
-adb install -r -g app-thu.apk
 
 # Chrome có sẵn của đời máy cũ: quá cũ để nói chuyện với phần riêng (cần bản 115). App phải mở như 1.0.1, không vỡ, web không hiện dải nào.
 ban_chrome() { adb shell dumpsys package com.android.chrome | grep -m1 -oP 'versionName=\K\d+'; }

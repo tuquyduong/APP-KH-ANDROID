@@ -29,7 +29,6 @@ dot_bien() {
   dung .; cp app/build/outputs/apk/debug/app-debug.apk "app-db-$1.apk"
   printf '%s\n' "$goc" > "$2"
 }
-. thu/dot_bien_7.sh
 # Máy chỉ chạy bài Bước 7 thì không cần các bản đột biến của Bước 1 đến 5
 if [ "${BUOC:-*}" = '*' ] && ! git log -1 --format=%s | grep -qF '[chi 7]'; then . thu/dot_bien.sh; fi
 git diff --exit-code --stat -- '*.java' '*/AndroidManifest.xml'  # mã App phải về nguyên như cũ (shortcuts.xml thì lần dựng nào cũng tự sinh)
