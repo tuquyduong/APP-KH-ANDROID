@@ -1,5 +1,6 @@
 # AND-2-3 — trạng thái
-Đang làm. Bài thử viết trước, chạy trên mã Bước 2 để thấy đỏ.
+ĐẠT 29.12.2026 ở `aea6231`, trên Android 15 ảo, cả Chrome 124 và Chromium 162: LUAT 9·0, TINH 23·0, BUOC_0 9·0, BUOC_1 51·0, BUOC_2 17·0, BUOC_3 81·0, đã xem ảnh. https://github.com/tuquyduong/APP-KH-ANDROID/actions/runs/52479389149
+Bài thử viết trước, đỏ trên mã Bước 2.
 ## Ảnh hưởng
 ĐỔI: App xin thêm quyền chạy sau khi khởi động lại máy (Android không hỏi khách); thêm nhóm thông báo "Nhắc việc"; hàm `dongBoNhacMay`.
 PHẢI GIỮ NGUYÊN: cửa hai chiều (Bước 1), hợp đồng tin (Bước 2), thông báo đơn của web, màn chờ, trang mở, số bản. App web chưa gọi nên khách không thấy khác. main, kho App khách, kho iPhone không đụng.
