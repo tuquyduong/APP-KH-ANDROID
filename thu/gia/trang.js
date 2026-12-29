@@ -42,11 +42,6 @@ addEventListener('pagehide', () => { cua = null; });
 
 // Một ca: 100 tin web → máy → web, rồi 100 tin máy → web.
 async function chayCa(ca) {
-  // Lâu không có cửa: hỏi quyền thông báo để Chrome gọi phần riêng dậy (ca cả hai cùng bị tắt).
-  if (!await choToi(() => cua, 6000)) {
-    bao({ su: 'goi_day', ca });
-    try { Notification.requestPermission().then((q) => bao({ su: 'quyen', q })); } catch (e) { bao({ su: 'quyen', loi: String(e) }); }
-  }
   const coCua = await choToi(() => cua, HAN_MS);
   const c = { ca, vong: [], may: [] };
   if (coCua) {

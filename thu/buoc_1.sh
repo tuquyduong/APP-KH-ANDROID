@@ -43,8 +43,8 @@ adb shell input tap 540 2100; kiem "đã sang trang lạ" cho_toi 40 co '.su=="l
 kiem "trang lạ chạy hết các cách gửi" cho_toi 40 co '.su=="la_xong"'; chup b1_trang_la
 kiem "trang lạ KHÔNG nhận được cửa" bash -c "! jq -se 'any(.[]; .su==\"la_nhan\" and .coCua)' '$KET'"
 adb logcat -d > "$KQ/b1_log_la.txt"
-kiem "phần dội tin của gói thử có chạy (đối chứng cho ca dưới)" grep -q 'TQD_THU: ca=mo_trang' "$KQ/b1_log_la.txt"
-kiem "tin của trang lạ KHÔNG tới máy" bash -c "grep -q 'TQD_THU: ca=' '$KQ/b1_log_la.txt' && ! grep -q 'TQD_THU: ca=LA' '$KQ/b1_log_la.txt'"
+kiem "phần dội tin của gói thử có chạy (đối chứng cho ca dưới)" grep -q 'TQD_THU *: ca=mo_trang' "$KQ/b1_log_la.txt"
+kiem "tin của trang lạ KHÔNG tới máy" bash -c "grep -q 'TQD_THU *: ca=' '$KQ/b1_log_la.txt' && ! grep -q 'TQD_THU *: ca=LA' '$KQ/b1_log_la.txt'"
 adb shell input keyevent KEYCODE_BACK
 kiem "về trang mình: web nhận cửa mới" cho_toi 40 bash -c "[ \$(jq -s 'map(select(.su==\"co_cua\"))|length' '$KET') -gt $truoc ]"
 dat_lenh ve_trang_minh; ca ve_trang_minh "từ trang lạ về"
