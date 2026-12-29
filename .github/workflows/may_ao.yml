@@ -21,6 +21,7 @@ jobs:
         # Android 15 với Chrome 124 có sẵn, và với Chromium mới nhất (Chrome từ bản 160 đổi luật phiên): chạy đủ mọi bước.
         # Bước 7 tách ra máy riêng cho kịp hạn giờ (lượt f966f2c gộp chung mất gần 3 tiếng). Đời khác: chỉ bài Bước 7. Máy ảo 37.2 trên GitHub tự sập, không dùng.
         include:
+          - { api: 33, may: google_apis_playstore, trinh_duyet: org.chromium.chrome, buoc: '7' }
     steps:
       - uses: actions/checkout@v4
         with:
@@ -89,4 +90,6 @@ jobs:
           if git fetch -q --depth 1 origin ket-qua-may; then git checkout -q -b ket-qua-may FETCH_HEAD; else git checkout -q --orphan ket-qua-may; fi
           D="ket_qua/${NHANH}/${SHA}"; mkdir -p "$D"; cp -r ../kq/. "$D/"
           echo "$KET · https://github.com/${KHO}/actions/runs/${LUOT}" > "$D/ket_qua_job.txt"
-          git add -A ket_qua && git commit -q -m "ket qua may ${NHANH} ${SHA} (${KET})" && git push -q origin ket-qua-may
+          git add -A ket_qua && git commit -q -m "ket qua may ${NHANH} ${SHA} (${KET})"
+          # Hai lượt ghi cùng lúc thì lượt sau bị từ chối (gặp ở 8e4ec12): lấy bản mới rồi đặt lại phần của mình lên trên
+          for l in 1 2 3 4 5; do git push -q origin ket-qua-may && exit 0; sleep $((l * 7)); git fetch -q --depth 5 origin ket-qua-may && git rebase -q FETCH_HEAD; done; exit 1
