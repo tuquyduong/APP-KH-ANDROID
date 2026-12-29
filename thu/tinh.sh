@@ -22,6 +22,7 @@ kiem "phép 'màn đã sáng' nhận Trang chủ" man_sang thu/mau/man_trang_chu
 kiem "phép 'dải hồng' nhận Trang chủ" bash -c "python3 thu/do_sang.py thu/mau/man_trang_chu.raw.gz dai | grep -qx hong"
 G2=$(mktemp -d); python3 -c "import struct,sys; sys.stdout.buffer.write(struct.pack('<IIII',10,200,1,0)+bytes((250,250,250,255))*2000)" > "$G2/trang.raw"
 dai_khac() { ! python3 thu/do_sang.py "$1" dai | grep -qx hong; }
+kiem "phép 'màn đã sáng' KHÔNG nhận màn trống (xanh oan lượt 58e9071)" man_toi "$G2/trang.raw"
 kiem "phép 'dải hồng' KHÔNG nhận dải màu khác" dai_khac "$G2/trang.raw"
 echo 'binh thuong' > "$G2/tot"; printf 'E FATAL EXCEPTION: main\nE Process: com.tuquyduong.app, PID: 1\n' > "$G2/sap"; echo 'E ActivityManager: ANR in com.tuquyduong.app' > "$G2/treo"; echo 'E ANR in com.google.android.apps.nexuslauncher' > "$G2/khac"; : > "$G2/rong"
 co_chet() { ! khong_chet "$1"; }
