@@ -20,6 +20,7 @@
      application, the package attribute will need to reflect the correct path in order to use
      the abbreviated format. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     package="com.tuquyduong.app">
 
     
@@ -34,6 +35,8 @@
 
     <application
         android:name="Application"
+        android:appComponentFactory="com.tuquyduong.app.XuongDung"
+        tools:replace="android:appComponentFactory"
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/appName"
@@ -194,7 +197,7 @@
         
             <activity android:name="com.google.androidbrowserhelper.trusted.NotificationPermissionRequestActivity" />
 
-        <!-- Chrome giao tin của trang mình qua dịch vụ này. Phải mở cho Chrome gọi; nó chỉ chuyển tin vào phiên App đang giữ. -->
-        <service android:name=".CuaTin" android:exported="true" />
+        <!-- Chrome giao tin của trang mình qua dịch vụ này. Phải mở cho Chrome gọi và giữ ĐÚNG tên này; lớp thật là CuaTin (xem XuongDung). -->
+        <service android:name="androidx.browser.customtabs.PostMessageService" android:exported="true" />
     </application>
 </manifest>

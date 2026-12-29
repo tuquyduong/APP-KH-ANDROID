@@ -20,6 +20,7 @@ adb shell am force-stop $GOI; adb logcat -c || true
 mo_app
 kiem "trang giả mở được trong App" cho_toi 90 co '.su=="mo" and .chu=="tuquyduong.com"'
 kiem "web nhận được cửa" cho_toi 40 co '.su=="co_cua"'
+if ! co '.su=="co_cua"' >/dev/null; then adb logcat -d > "$KQ/b1_logcat.txt"; chup b1_mo; echo "  DỪNG SỚM: không có cửa thì các ca sau chắc chắn hỏng, chưa chạy"; ket; exit 1; fi
 kiem "web thấy đúng tên người gửi là App của mình" co ".su==\"co_cua\" and .goc==\"android-app://tuquyduong.com/$GOI\""
 ca mo_trang "mở App"; chup b1_mo
 
