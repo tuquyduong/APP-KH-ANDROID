@@ -14,7 +14,7 @@ kiem "máy mới cài: web nhận được cửa" cai_moi
 kiem "chưa hỏi quyền: máy nói chưa được phép" hoi goi.moi.quyenNhacMay '.tra.ket.quyen=="chua_cho"'
 if ! tra_goi goi.moi.quyenNhacMay '.tra.ket.quyen=="chua_cho"'; then echo "  DỪNG SỚM: chưa có hàm hỏi quyền thì các ca sau chắc chắn hỏng, chưa chạy"; kill "$NGHE"; ket; exit 1; fi
 kiem "Android 14 trở lên: chưa có giờ chính xác" tra_goi goi.moi.quyenNhacMay '.tra.ket.dung_gio==false and .tra.ket.bi_han_che==false'
-kiem "mở App KHÔNG tự hỏi quyền" bash -c "! adb shell dumpsys activity activities | grep -E 'topResumedActivity|mResumedActivity' | grep -qi 'permission'"
+kiem "mở App KHÔNG tự hỏi quyền" tren_cung "$TD"
 goi_nhac nhac.chua_phep.51x120
 kiem "chưa được phép: gửi nhắc trả TU_CHOI" tra_loi nhac.chua_phep.51x120 '.tra.loi=="TU_CHOI"'
 kiem "chưa được phép: nhắc vẫn được giữ" so_co 'Viec thu 51\.'
@@ -39,7 +39,8 @@ rat_dung() { local t; t=$(tre 53) && [ "$t" -ge 0 ] && [ "$t" -le 10000 ]; }
 kiem "có giờ chính xác, máy ngủ sâu: trễ dưới 10 giây" rat_dung; echo "  ĐỘ TRỄ khi có giờ chính xác: $(tre 53) ms"
 adb shell dumpsys deviceidle unforce; adb shell dumpsys battery reset; adb shell input keyevent KEYCODE_WAKEUP; adb shell wm dismiss-keyguard
 mo_app; sleep 3; dat_duoc nhac.tat_gio.54x100 1; adb shell appops set $GOI SCHEDULE_EXACT_ALARM deny; sleep 3; ve_nha; echo "  vừa tắt giờ chính xác: $(hen)"
-kiem "khách tắt giờ chính xác: Android xoá lần hẹn đúng giờ (đối chứng)" bash -c "! adb shell dumpsys alarm | grep -A8 'Alarm{.* $GOI}' | grep -q 'window=0'"
+con_mot_hen() { so_hen 1 && ! dung_gio_hen; }
+kiem "khách tắt giờ chính xác: mất lần hẹn đúng giờ, còn lưới đỡ" con_mot_hen
 bao_kip 54 100 "khách tắt giờ chính xác"
 
 cua_moi cai_roi_mo app-thu.apk
@@ -59,6 +60,18 @@ kiem "bật lại rồi thì nhận nhắc" dat_duoc nhac.bat_lai.55x20 1; bao_k
 kiem "mục lạ: LOI" hoi goi.la.moCaiDatApp.linh_tinh '.tra.loi=="LOI"'
 adb logcat -d > "$KQ/b4_logcat.txt"
 kiem "App không chết, không treo lần nào" khong_chet "$KQ/b4_logcat.txt"
+
+# Android tắt phần riêng trong khi trang còn mở (khách tắt giờ chính xác là vậy), rồi web nhờ mở Cài đặt: ghi kết quả THẬT, hợp đồng 3.2 dặn web phải tự xem trang còn hiện không.
+cua_moi cai_roi_mo app-thu.apk; ve_nha; adb shell am kill $GOI; sleep 5; mo_app; sleep 5
+goi_ham goi.sau_chet.moCaiDatApp.thong_bao; sleep 4; echo "  phần riêng vừa bị tắt, nhờ mở Cài đặt: trả lời $(jq -sc 'map(select(.su=="goi" and .ca=="goi.sau_chet.moCaiDatApp.thong_bao"))|last|.tra' "$KET"), màn đang hiện: $(man_dang_mo | grep -oE '[a-z.]+/[A-Za-z.$]+' | head -1)"
+kiem "phần riêng vừa bị tắt: nhờ mở Cài đặt vẫn có trả lời, App không chết" tra_goi goi.sau_chet.moCaiDatApp.thong_bao '.tra.ket.da_mo==true'
+adb shell input keyevent KEYCODE_HOME
+
+# Trang THẬT (có khoá bảo mật thật, không thanh địa chỉ): hộp hỏi phải là của App.
+adb shell am force-stop $GOI; adb uninstall $GOI; adb install app-thu.apk; dat_chrome --remote-allow-origins=*; mo_app; sleep 45
+adb forward tcp:9222 localabstract:chrome_devtools_remote; node --version; timeout 30 node --experimental-websocket thu/xin_quyen_that.js; sleep 4; chup b4_that_hop_hoi
+kiem "trang thật: hộp hỏi quyền là của App" tren_cung 'ermission'
+adb forward --remove tcp:9222; adb shell input keyevent KEYCODE_BACK; chrome_gia
 
 cua_moi cai_roi_mo app-db-bo_luoi.apk; adb shell appops set $GOI SCHEDULE_EXACT_ALARM allow; sleep 3; dat_duoc nhac.db_luoi.56x3000 1
 adb shell appops set $GOI SCHEDULE_EXACT_ALARM deny; sleep 3

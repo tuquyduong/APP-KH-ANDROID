@@ -5,5 +5,6 @@ Bài thử viết trước, chạy trên mã Bước 3 để thấy đỏ. Viế
 PHẢI GIỮ NGUYÊN: cửa, hợp đồng tin, nhắc việc của Bước 3, thông báo đơn của web (chung quyền thông báo), màn chờ, trang mở, số bản. App web chưa gọi nên khách không thấy khác.
 ## Chưa kiểm
 - Điện thoại thật; Android khác bản 15 (Bước 7).
+- `moCaiDatApp` bị Android chặn im lặng ở đời nào: mới đo trên Android 15.
 - Khách tắt riêng nhóm "Nhắc việc" trong Cài đặt: chỉ đọc mã, máy ảo không có lệnh làm việc này.
 - Bản luật so với kho POS: lượt theo lịch không đọc được kho POS, vẫn dùng bản chép `9ca9986b` ngày 29.12.2026.

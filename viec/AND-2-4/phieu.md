@@ -7,7 +7,7 @@ Khách bấm "Nhắc tôi" thì mới hỏi quyền thông báo. App web luôn b
 - KHÔNG viết hộp hỏi quyền riêng: web gọi `Notification.requestPermission()` có sẵn, Chrome hiện đúng hộp hỏi của App mình (quyền thông báo của web và của phần riêng là MỘT quyền).
 - `HenGio.java`: có quyền giờ chính xác thì thêm một lần hẹn đúng giờ, vẫn giữ lần hẹn thường làm lưới đỡ (khách tắt quyền thì Android xoá lần hẹn đúng giờ mà không báo cho App).
 - `AndroidManifest.xml`: `SCHEDULE_EXACT_ALARM` (Android 12, 13 cho sẵn; 14 trở lên khách tự bật), nơi nhận lời báo khách vừa bật.
-- `HopThu.java`, `HOP_DONG_CAU_NOI_ANDROID.md`, `thu/buoc_4.sh`, `thu/nhac.sh` (tách hàm chung của bài Bước 3, không đổi ca nào), `thu/chung.sh`, `thu/gia/`, `thu/chay_het.sh` (dòng đầu commit có `[chi N]` thì chỉ chạy một bước để lấy bằng chứng đỏ, không bao giờ tính là đạt), `viec/AND-2-4/`.
+- `HopThu.java`, `HOP_DONG_CAU_NOI_ANDROID.md`, `thu/buoc_4.sh`, `thu/xin_quyen_that.js`, `thu/nhac.sh` (tách hàm chung của bài Bước 3, không đổi ca nào), `thu/chung.sh`, `thu/gia/`, `thu/chay_het.sh` (dòng đầu commit có `[chi N]` thì chỉ chạy một bước để lấy bằng chứng đỏ, không bao giờ tính là đạt), `viec/AND-2-4/`.
 Không thêm thư viện.
 ## Cấm
 main, Release, tag, `dung_goi.yml`, số bản. KHÔNG xin `USE_EXACT_ALARM`. Không tự hỏi quyền lúc mở App. Không xin bỏ tối ưu pin.
