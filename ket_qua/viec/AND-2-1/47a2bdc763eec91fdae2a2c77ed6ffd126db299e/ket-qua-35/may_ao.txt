@@ -1,0 +1,169 @@
+Android 15 · API 35
+Chrome versionName=124.0.6367.219
+Package com.android.vending new state: disabled-user
+Success
+/tmp/chrome-command-line: 1 file pushed, 0 skipped. 2.9 MB/s (134 bytes in 0.000s)
+== thu/buoc_0.sh
+  ✓ cài được gói
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.tuquyduong.app/.LauncherActivity
+TotalTime: 2449
+WaitTime: 2469
+Complete
+  ✓ Chrome mở trang trong App (tối đa 90 giây)
+  màn đang mở:     topResumedActivity=ActivityRecord{c75201a u0 com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity t8}
+  ✓ qua màn mở, vào tới Trang chủ
+  ✓ không có thanh địa chỉ
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Warning: Activity not started, its current task has been brought to the front
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity
+WaitTime: 1271
+Complete
+  ✓ ra màn chính rồi mở lại vẫn vào App
+  ✓ App không chết, không treo lần nào
+BUOC_0: 6 đạt · 0 hỏng
+== thu/buoc_1.sh
+  ✓ máy chủ giả đang chạy
+Success
+/tmp/chrome-command-line: 1 file pushed, 0 skipped. 3.3 MB/s (251 bytes in 0.000s)
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.tuquyduong.app/.LauncherActivity
+TotalTime: 2123
+WaitTime: 2150
+Complete
+  ✓ trang giả mở được trong App
+  ✓ web nhận được cửa
+  ✓ web thấy đúng tên người gửi là App của mình
+  ✓ mở App: đủ 100 tin mỗi chiều, đúng thứ tự
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Warning: Activity not started, its current task has been brought to the front
+Status: timeout
+LaunchState: UNKNOWN (-1)
+Activity: com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity
+WaitTime: 19
+Complete
+  ✓ ra màn chính rồi vào lại: đủ 100 tin mỗi chiều, đúng thứ tự
+  ✓ xoay máy: đủ 100 tin mỗi chiều, đúng thứ tự
+  ✓ xoay máy: App vẫn giữ chiều dọc
+  ✓ mất mạng: đủ 100 tin mỗi chiều, đúng thứ tự
+  ✓ ca mất mạng chạy đúng lúc không có mạng
+  ✓ trang tải lại
+  ✓ tải lại trang: đủ 100 tin mỗi chiều, đúng thứ tự
+  ✓ đã sang trang lạ
+  ✓ trang lạ chạy hết các cách gửi
+  ✓ trang lạ KHÔNG nhận được cửa
+  ✓ phần dội tin của gói thử có chạy (đối chứng cho ca dưới)
+  ✓ tin của trang lạ KHÔNG tới máy
+  ✓ về trang mình: web nhận cửa mới
+  ✓ từ trang lạ về: đủ 100 tin mỗi chiều, đúng thứ tự
+  Chrome: pid trước=4660 sau=5466
+  ✓ Chrome bị tắt thật (đối chứng)
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Warning: Activity not started, its current task has been brought to the front
+Status: ok
+LaunchState: WARM
+Activity: com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity
+TotalTime: 641
+WaitTime: 646
+Complete
+  ✓ Chrome bị tắt ở nền: đủ 100 tin mỗi chiều, đúng thứ tự
+  phần riêng: pid trước=4588 sau=5655
+  ✓ phần riêng bị tắt thật (đối chứng)
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Warning: Activity not started, its current task has been brought to the front
+Status: ok
+LaunchState: HOT
+Activity: com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity
+TotalTime: 490
+WaitTime: 491
+Complete
+  ✓ phần riêng bị tắt ở nền: đủ 100 tin mỗi chiều, đúng thứ tự
+  ✓ phần riêng sống lại rồi tải lại trang: đủ 100 tin mỗi chiều, đúng thứ tự
+  ✓ cả hai bị tắt thật, lần 1 (đối chứng)
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Warning: Activity not started, its current task has been brought to the front
+Status: ok
+LaunchState: COLD
+Activity: com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity
+TotalTime: 708
+WaitTime: 716
+Complete
+  ✓ cả hai bị tắt, lần 1: web biết là chưa có cửa
+  ✓ chạm Nối lại máy, lần 1: có cửa mới
+  ✓ chạm Nối lại máy, lần 1: đủ 100 tin mỗi chiều, đúng thứ tự
+  ✓ cả hai bị tắt thật, lần 2 (đối chứng)
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Warning: Activity not started, its current task has been brought to the front
+Status: ok
+LaunchState: COLD
+Activity: com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity
+TotalTime: 680
+WaitTime: 724
+Complete
+  ✓ cả hai bị tắt, lần 2: web biết là chưa có cửa
+  ✓ chạm Nối lại máy, lần 2: có cửa mới
+  ✓ chạm Nối lại máy, lần 2: đủ 100 tin mỗi chiều, đúng thứ tự
+  ✓ nối lại rồi tải lại trang: đủ 100 tin mỗi chiều, đúng thứ tự
+  ✓ chạm Nối lại máy khi cửa vẫn đang mở: đủ 100 tin mỗi chiều, đúng thứ tự
+  ✓ đang mở App thì hai bên có nối (đối chứng)
+  ✓ đóng bằng phím Lùi: hai bên buông nhau
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Status: ok
+LaunchState: WARM
+Activity: com.tuquyduong.app/.LauncherActivity
+TotalTime: 217
+WaitTime: 222
+Complete
+  ✓ đóng bằng phím Lùi rồi mở lại: đủ 100 tin mỗi chiều, đúng thứ tự
+  ✓ vuốt bỏ App: hai bên buông nhau
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.tuquyduong.app/.LauncherActivity
+TotalTime: 663
+WaitTime: 689
+Complete
+  ✓ vuốt bỏ rồi mở lại: đủ 100 tin mỗi chiều, đúng thứ tự
+Performing Streamed Install
+Success
+  ✓ App lạ gọi được tới dịch vụ (đối chứng)
+  ✓ tin của App lạ bị bỏ qua
+  ✓ App lạ gọi mà App không chết
+Performing Streamed Install
+Success
+  ✓ ĐỘT BIẾN bỏ phép kiểm người gọi: App lạ gọi được
+  ✓ ĐỘT BIẾN bỏ phép kiểm người gọi: tin LỌT, bài thử bắt được
+Performing Streamed Install
+Success
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity
+TotalTime: 0
+WaitTime: 11
+Complete
+  ✗ ĐỘT BIẾN mở cửa cho trang khác: trang lạ NHẬN cửa, bài thử bắt được
+Performing Streamed Install
+Success
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity
+TotalTime: 0
+WaitTime: 9
+Complete
+  ✗ bản rút gọn mã như phát hành: web nhận được cửa
+  ✓ bản rút gọn mã không chết
+Performing Streamed Install
+Success
+  ✓ App không chết, không treo lần nào
+BUOC_1: 46 đạt · 2 hỏng
+TỔNG: CÓ BÀI HỎNG
