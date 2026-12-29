@@ -3,6 +3,7 @@ const SO_TIN = 100, HAN_MS = 20000;
 const lanTai = Math.random().toString(36).slice(2, 8);
 const manSo = document.getElementById('so');
 const choGui = [];
+const thuTra = []; // trả lời theo hợp đồng cầu nối
 let cua = null, soCua = 0, dangChay = null;
 
 // Mất mạng thì giữ lại, có mạng gửi tiếp: kết quả không bao giờ rơi.
@@ -33,6 +34,7 @@ addEventListener('message', (e) => {
   cua = e.ports[0]; soCua += 1;
   cua.onmessage = (t) => {
     let tin; try { tin = JSON.parse(t.data); } catch { return; }
+    if (tin.tqd === 1) { thuTra.push(tin); return; }
     if (!dangChay || tin.ca !== dangChay.ca) return;
     if (tin.loai === 'vong') dangChay.vong.push(tin.so);
     if (tin.loai === 'may') dangChay.may.push(tin.so);
@@ -62,7 +64,30 @@ async function chayCa(ca) {
   bao({ su: 'xong', ca, du, coCua, vong: c.vong.length, may: c.may.length, ms: c.ms, coMang: navigator.onLine });
 }
 
+// Hợp đồng cầu nối (Bước 2). `so` nào có trong danh sách trả lời là máy đã nhận; tin rác phải không có.
+const tinHam = (so, ham, them) => JSON.stringify({ tqd: 1, so, ham, ...them });
+const tinDai = (so, dai) => { const ngan = tinHam(so, 'thongTinKhung', { du_lieu: { dem: '' } }); return tinHam(so, 'thongTinKhung', { du_lieu: { dem: 'x'.repeat(dai - ngan.length) } }); };
+const TIN_RAC = [
+  'khong phai json', '', '{}', '[]', 'null', '1',
+  JSON.stringify({ so: 201, ham: 'thongTinKhung' }), JSON.stringify({ tqd: 2, so: 202, ham: 'thongTinKhung' }), JSON.stringify({ tqd: '1', so: 203, ham: 'thongTinKhung' }),
+  tinHam(0, 'thongTinKhung'), tinHam(-1, 'thongTinKhung'), tinHam('204', 'thongTinKhung'), tinHam(1.5, 'thongTinKhung'), tinHam(9e9, 'thongTinKhung'),
+  tinHam(205), tinHam(206, 5), tinDai(207, 100001),
+];
+async function chayHopDong(ca) {
+  const coCua = await choToi(() => cua, HAN_MS);
+  thuTra.length = 0;
+  const gui = (t) => cua && cua.postMessage(t);
+  gui(tinHam(101, 'thongTinKhung', { du_lieu: {} })); gui(tinHam(102, 'hamKhongCo')); gui(tinHam(103, 'thongTinKhung', { du_lieu: 'sai' })); gui(tinHam(104, 'thongTinKhung'));
+  TIN_RAC.forEach(gui);
+  gui('{"tqd":1,"so":208,"ham":"thongTinKhung","du_lieu":{"a":' + '['.repeat(45000) + ']'.repeat(45000) + '}}');
+  gui(tinDai(301, 100000)); gui(tinHam(302, 'thongTinKhung'));
+  await choToi(() => thuTra.some((t) => t.so === 302), HAN_MS);
+  await cho(1500);
+  bao({ su: 'hop_dong', ca, coCua, tra: thuTra.slice() });
+}
+
 async function lamLenh(ca) {
+  if (ca.startsWith('hop_dong')) { await chayHopDong(ca); return; }
   if (ca === 'tai_lai') { bao({ su: 'sap_tai_lai' }); await cho(1200); location.reload(); return; }
   if (ca === 'mat_mang') {
     bao({ su: 'cho_mat_mang' });

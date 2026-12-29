@@ -1,0 +1,42 @@
+# Hợp đồng cầu nối App web ↔ phần riêng App Android (AND-2)
+
+PHIEN_BAN: 1
+CHU: chat Android (kho `tuquyduong/APP-KH-ANDROID`, tệp này). App KH làm phần web theo đây ở nhánh `viec/KH-AND-2`; muốn đổi thì gửi thư.
+NGUON: `thiet_ke/HOP_DONG_CAU_NOI_IOS.md` (kho App khách). Tên hàm, tham số, dạng trả về, mã lỗi GIỐNG iPhone; chỉ khác đường đi của tin.
+
+## 0. Nguyên tắc
+1. Phần riêng KHÔNG giữ tiền, điểm, giá, khách, đơn, phiên đăng nhập; không gọi `/api/kh`. Lịch nhắc do App web tính (`src/nhacMay.js`), phần riêng nhận danh sách rồi đặt.
+2. Tên việc, tiếng ghi âm KHÔNG rời điện thoại, không vào nhật ký máy.
+3. Không có cửa (Chrome cũ, trình duyệt khác, mở bằng web thường) thì App web chạy y như hôm nay và nói rõ là máy này chưa tự nhắc được. Không im lặng coi như đã đặt.
+
+## 1. Đường đi
+- Trang tải xong thì Chrome gửi cho trang một `message` có `event.ports[0]`. App web chỉ nhận cửa khi `event.origin` bằng NGUYÊN CHUỖI một trong hai tên: `android-app://tuquyduong.com/com.tuquyduong.app` (Chrome cũ) hoặc `android-app://tuquyduong.com` (Chrome mới). Vì tên mới không có mã gói, `assetlinks.json` chỉ được cấp `use_as_origin` cho `com.tuquyduong.app`.
+- Trang tải lại, hay từ trang khác quay về: có cửa MỚI, cửa cũ bỏ. Luôn dùng cửa tới sau cùng.
+- Đợi quá 5 giây không có cửa, mà đang chạy trong App Android: hiện nút "Nối lại". Khách CHẠM thì mở
+  `intent://tuquyduong.com/<đường dẫn đang đứng>#Intent;scheme=https;package=com.tuquyduong.app;end`. Trang sẽ tải lại từ đầu, nên phải lưu việc của khách TRƯỚC khi gọi.
+- Phần riêng chỉ nhận tin do đúng trình duyệt đang giữ trang giao, và Chrome chỉ giao tin của `https://tuquyduong.com`.
+- Trên web thật, `assetlinks.json` phải có thêm quyền `delegate_permission/common.use_as_origin` thì Chrome mới mở cửa.
+
+## 2. Dạng tin (chữ JSON, một tin một việc)
+| Chiều | Dạng |
+|---|---|
+| web gọi | `{ "tqd": 1, "so": 12, "ham": "dongBoNhacMay", "du_lieu": { … } }` · `so` là số nguyên từ 1, mỗi lời gọi một số |
+| máy trả | `{ "tqd": 1, "so": 12, "ket": { … } }` hoặc `{ "tqd": 1, "so": 12, "loi": "<MÃ>" }` |
+| máy báo | `{ "tqd": 1, "su": "khiChamNhac", "du_lieu": { … } }` |
+- Mỗi lời gọi đúng dạng được trả lời ĐÚNG MỘT lần. Web chưa thấy trả lời trong 5 giây thì coi là `HET_GIO`.
+- Tin không phải JSON, thiếu `tqd: 1`, `so` sai, thiếu `ham`, hoặc dài quá 100.000 chữ: bỏ, KHÔNG trả lời.
+- `ham` lạ: trả `KHONG_CO_PLUGIN`. `du_lieu` sai: trả `LOI`, không làm nửa vời.
+
+## 3. Các hàm
+| Hàm | `du_lieu` → `ket` | Có từ |
+|---|---|---|
+| `thongTinKhung` | `{}` → `{ cau_noi: 1, he: "android", phien_ban_app: "1.1.0", ham: ["thongTinKhung", …] }` · `ham` là các hàm bản này làm được | Bước 2 |
+| `dongBoNhacMay` | `{ ds: [{ id, tieu_de, noi_dung, luc, duong_dan, am_thanh? }] }`, tối đa 60 → `{ da_dat: n }`. Thay TOÀN BỘ nhắc cũ; `ds` rỗng là xoá hết (đăng xuất, đổi khách) | Bước 3 |
+| `khiChamNhac` (máy báo) | `{ duong_dan }` | Bước 3 |
+| `quyenNhacMay`, `xinQuyenNhacMay` | `{}` → `{ quyen: "cho_phep" \| "tu_choi" \| "chua_hoi" }` | Bước 4 |
+| `moCaiDatApp` | `{}` → `{ da_mo }` | Bước 4 |
+| `luuTiengNhac` | `{ id, phan, tong_phan, du_lieu }` → `{ am_thanh, giay }` ở phần cuối, `{ nhan: phan }` ở các phần trước. Phải chia phần vì một tin tối đa 100.000 chữ | Bước 5 |
+| `xoaTiengNhac` | `{ id? }` → `{ da_xoa: n }` | Bước 5 |
+Mã lỗi: `KHONG_CO_PLUGIN` · `TU_CHOI` · `HET_GIO` · `KHONG_HO_TRO` · `LOI`, nghĩa như hợp đồng iPhone mục 3.
+- `luc`: `YYYY-MM-DDTHH:mm` hoặc `YYYY-MM-DDTHH:mm:ss`, **giờ Việt Nam** (App web tính theo giờ POS). Phần riêng đổi sang mốc thời gian ở một chỗ, máy đặt múi giờ nào cũng kêu đúng giờ Việt Nam.
+- `duong_dan`: bắt đầu bằng `/`, không bắt đầu bằng `//`.
