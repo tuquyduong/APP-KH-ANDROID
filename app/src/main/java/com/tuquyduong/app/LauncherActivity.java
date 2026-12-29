@@ -20,16 +20,24 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 
+import com.google.androidbrowserhelper.trusted.SharedPreferencesTokenStore;
+import com.google.androidbrowserhelper.trusted.TwaLauncher;
+
+import androidx.browser.customtabs.CustomTabsCallback;
+
 
 
 public class LauncherActivity
         extends com.google.androidbrowserhelper.trusted.LauncherActivity {
+    /** Mở App bằng liên kết khi App đang chạy sẽ có hai màn này cùng lúc; chỉ ngắt cửa khi màn cuối cùng đóng. */
+    private static int soManDangSong;
     
 
     
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        soManDangSong++; // trước super: super mở trang ngay trong onCreate
         super.onCreate(savedInstanceState);
         // Setting an orientation crashes the app due to the transparent background on Android 8.0
         // Oreo and below. We only set the orientation on Oreo and above. This only affects the
@@ -50,5 +58,26 @@ public class LauncherActivity
         
 
         return uri;
+    }
+
+    /** Như bản gốc của thư viện, chỉ khác mã phiên cố định để cửa nói chuyện dùng chung phiên với trang đang mở. */
+    @Override
+    protected TwaLauncher createTwaLauncher() {
+        TwaLauncher khung = new TwaLauncher(this, null, CauNoiWeb.MA_PHIEN, new SharedPreferencesTokenStore(this));
+        CauNoiWeb.lay(this).noi(khung.getProviderPackage());
+        return khung;
+    }
+
+    @Override
+    protected CustomTabsCallback getCustomTabsCallback() {
+        return CauNoiWeb.lay(this);
+    }
+
+    /** Khách đóng App thì ngắt. Máy tự dọn màn này (thiếu bộ nhớ) mà trang còn mở thì GIỮ cửa. */
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        soManDangSong--;
+        if (soManDangSong == 0 && isFinishing()) CauNoiWeb.lay(this).ngat();
     }
 }

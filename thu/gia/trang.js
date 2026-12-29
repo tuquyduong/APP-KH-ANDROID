@@ -55,7 +55,6 @@ async function chayCa(ca) {
 
 async function lamLenh(ca) {
   if (ca === 'tai_lai') { bao({ su: 'sap_tai_lai' }); await cho(1200); location.reload(); return; }
-  if (ca === 'sang_trang_la') { location.href = 'https://trang-la.test/'; return; }
   if (ca === 'mat_mang') {
     bao({ su: 'cho_mat_mang' });
     if (!await choToi(() => !navigator.onLine, 60000)) { bao({ su: 'xong', ca: ca, du: false, loi: 'mang khong mat' }); return; }

@@ -9,7 +9,7 @@ trap 'kill $MAY 2>/dev/null; adb shell svc wifi enable; adb shell svc data enabl
 
 co()   { jq -se "any(.[]; $1)" "$KET"; }                       # co '<điều kiện jq>': đã có dòng kết quả như vậy
 dem()  { jq -s "map(select($1)) | length" "$KET"; }
-dat_lenh() { curl -sk "https://localhost:$CONG/dat?ca=$1"; }   # nhờ trang giả làm một việc
+dat_lenh() { curl -sk "https://localhost:$CONG/dat?ca=$1" >/dev/null; }   # nhờ trang giả làm một việc
 mo_app() { adb shell am start -W -n $GOI/.LauncherActivity; }
 # ca <tên trong trang giả> <lời>: trang giả báo đủ 100 tin cả hai chiều
 ca()   { kiem "$2: đủ 100 tin mỗi chiều, đúng thứ tự" cho_toi 90 co ".su==\"xong\" and .ca==\"$1\" and .du"; }
@@ -38,7 +38,7 @@ dat_lenh tai_lai; kiem "trang tải lại" cho_toi 30 bash -c "[ \$(jq -s 'map(s
 dat_lenh sau_tai_lai; ca sau_tai_lai "tải lại trang"
 
 truoc=$(dem '.su=="co_cua"')
-dat_lenh sang_trang_la; kiem "đã sang trang lạ" cho_toi 40 co '.su=="la_mo" and .chu=="trang-la.test"'
+adb shell input tap 540 1800; kiem "đã sang trang lạ" cho_toi 40 co '.su=="la_mo" and .chu=="trang-la.test"'
 kiem "trang lạ chạy hết các cách gửi" cho_toi 40 co '.su=="la_xong"'; chup b1_trang_la
 kiem "trang lạ KHÔNG nhận được cửa" bash -c "! jq -se 'any(.[]; .su==\"la_nhan\" and .coCua)' '$KET'"
 adb logcat -d > "$KQ/b1_log_la.txt"
@@ -48,6 +48,7 @@ adb shell input keyevent KEYCODE_BACK
 kiem "về trang mình: web nhận cửa mới" cho_toi 40 bash -c "[ \$(jq -s 'map(select(.su==\"co_cua\"))|length' '$KET') -gt $truoc ]"
 dat_lenh ve_trang_minh; ca ve_trang_minh "từ trang lạ về"
 
+chup b1_ve_trang_minh
 adb shell input keyevent KEYCODE_HOME; sleep 5
 p1=$(adb shell pidof com.android.chrome | tr -d '\r'); adb shell am kill com.android.chrome; sleep 5; p2=$(adb shell pidof com.android.chrome | tr -d '\r')
 echo "  Chrome: pid trước=$p1 sau=$p2"; kiem "Chrome bị tắt thật (đối chứng)" [ "$p1" != "$p2" ]
