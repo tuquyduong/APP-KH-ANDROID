@@ -1,5 +1,6 @@
 # AND-2-2 — trạng thái
-Bài thử viết trước (58e9071, đỏ trên mã Bước 1), mã viết sau. Chờ kết quả máy ảo của bản có mã.
+Bài thử viết trước (58e9071, đỏ 5 · 8 trên mã Bước 1), mã viết sau. Bản có mã `6f3e844`: BUOC_2 17 · 0, BUOC_1 51 · 0, BUOC_0 9 · 0 trên cả Chrome 124 và Chromium 162
+(https://github.com/tuquyduong/APP-KH-ANDROID/actions/runs/52456609091), đã xem ảnh.
 ## Ảnh hưởng
 ĐỔI: phần riêng hiểu tin theo `HOP_DONG_CAU_NOI_ANDROID.md` và trả lời; trước đây nhận rồi bỏ.
 PHẢI GIỮ NGUYÊN: cửa của Bước 1 (mọi ca chạy lại), trang mở, thông báo đơn, màn chờ, số bản. App web chưa gọi gì nên khách không thấy khác. Kho App khách, kho iPhone, main không đụng.
