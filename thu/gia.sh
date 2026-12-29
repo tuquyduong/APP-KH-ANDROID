@@ -9,6 +9,8 @@ dem()  { jq -s "map(select($1)) | length" "$KET"; }
 hon()  { [ "$(dem "$1")" -gt "$2" ]; }                         # hon '<điều kiện>' <số>: đã có nhiều hơn số đó
 dat_lenh() { curl -sk "https://localhost:$CONG/dat?ca=$1" >/dev/null; }   # nhờ trang giả làm một việc
 mo_app() { adb shell am start -W -n $GOI/.LauncherActivity; }
+# cai_roi_mo <tệp gói>: cài đè rồi mở mới hoàn toàn (buộc dừng cả Chrome, không thì màn Chrome cũ còn nằm đó và phần riêng không chạy)
+cai_roi_mo() { adb install -r -g "$1"; adb shell am force-stop com.android.chrome; adb shell am force-stop $GOI; mo_app; }
 ve_nha() { adb shell input keyevent KEYCODE_HOME; sleep 5; }
 pid()  { adb shell pidof "$1" | tr -d '\r'; }
 # ca <tên trong trang giả> <lời>: trang giả báo đủ 100 tin cả hai chiều

@@ -43,7 +43,9 @@ jobs:
           target: google_apis_playstore
           arch: x86_64
           profile: pixel_6
-          disable-animations: true
+          disable-animations: false  # thu/chay_het.sh tự tắt; máy 37.2 vừa bật còn chưa nghe lệnh, để công cụ tắt thì hỏng cả lượt
+          cores: 4
+          ram-size: 4096M
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -no-snapshot
           script: bash thu/chay_het.sh ket_qua
       - uses: actions/upload-artifact@v4

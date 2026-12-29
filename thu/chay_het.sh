@@ -2,7 +2,10 @@
 # Chạy TẤT CẢ bài thử trên máy ảo từ Bước 0. Đỏ bước nào cũng chạy nốt để thấy đủ, cuối cùng trả lỗi.
 set -uo pipefail
 cd "$(dirname "$0")/.."; KQ="${1:?thieu thu muc ket qua}"; mkdir -p "$KQ"; . thu/chung.sh
+may_san_sang() { adb wait-for-device && [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && adb shell settings put global window_animation_scale 0 && adb shell pm path com.android.chrome; }
 {
+  cho_toi 240 may_san_sang; sleep 20; may_san_sang >/dev/null || echo "máy ảo chưa sẵn sàng"
+  for k in transition_animation_scale animator_duration_scale; do adb shell settings put global $k 0; done
   echo "Android $(adb shell getprop ro.build.version.release | tr -d '\r') · API $(adb shell getprop ro.build.version.sdk | tr -d '\r')"
   echo "Chrome $(adb shell dumpsys package com.android.chrome | grep -m1 versionName | tr -d '\r ')"
   adb shell pm disable-user --user 0 com.android.vending  # Google Play tự cập nhật giữa chừng sẽ giết Chrome (đã gặp ở lượt 15e9843)

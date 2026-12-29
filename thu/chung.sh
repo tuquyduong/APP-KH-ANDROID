@@ -14,7 +14,7 @@ da_vao_app() { [ -s "$1" ] && ! grep -q 'text="Bỏ qua' "$1" && grep -q 'text="
 man_sang() { [ "$(python3 thu/do_sang.py "$1")" -ge 150 ]; }
 man_dang_mo() { adb shell dumpsys activity activities | grep -m1 -E 'topResumedActivity|mResumedActivity' | tr -d '\r'; }
 # co_mang: máy ảo ra được Internet (có lượt máy ảo dựng lên mà không có mạng: 8539fc9)
-co_mang() { adb shell ping -c1 -W3 tuquyduong.com; }
+co_mang() { [ "$(adb shell dumpsys connectivity | grep -c "&VALIDATED")" -gt 0 ]; }
 # dat_chrome <cờ thêm…>: đưa Chrome về trạng thái mới tinh, CHỈ trên máy ảo. Gói thử ký bằng khoá debug nên Chrome không nhận là chủ trang:
 # bỏ màn chào và coi trang này là của App.
 dat_chrome() {

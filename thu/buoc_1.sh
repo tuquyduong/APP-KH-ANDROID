@@ -92,12 +92,12 @@ kiem "App lạ gọi mà App không chết" khong_chet "$KQ/b1_la_that.txt"
 adb install -r -g app-db-nguoi_goi.apk
 kiem "ĐỘT BIẾN bỏ phép kiểm người gọi: App lạ gọi được" app_la b1_la_db.txt
 kiem "ĐỘT BIẾN bỏ phép kiểm người gọi: tin LỌT, bài thử bắt được" tin_lot b1_la_db.txt
-adb install -r -g app-db-trang_dich.apk; adb shell am force-stop $GOI; mo_app; sleep 15
+truoc=$(dem '.su=="mo"'); cai_roi_mo app-db-trang_dich.apk; cho_toi 60 hon '.su=="mo"' "$truoc"; sleep 5
 truoc=$(dem '.su=="la_mo"'); adb shell input tap 540 2100; cho_toi 40 hon '.su=="la_mo"' "$truoc"
 kiem "ĐỘT BIẾN mở cửa cho trang khác: trang lạ NHẬN cửa, bài thử bắt được" cho_toi 30 co '.su=="la_nhan" and .coCua'
 
 # Bản dựng như bản phát hành (mã đã rút gọn, đổi tên), ký khoá thử: không có phần dội tin nên chỉ xem web có nhận được cửa.
-adb install -r -g app-rut-gon.apk; adb shell am force-stop $GOI; adb logcat -c; truoc=$(dem '.su=="co_cua"'); mo_app
+adb logcat -c; truoc=$(dem '.su=="co_cua"'); cai_roi_mo app-rut-gon.apk
 kiem "bản rút gọn mã như phát hành: web nhận được cửa" cho_toi 60 hon '.su=="co_cua"' "$truoc"; chup b1_rut_gon; sleep 3; adb logcat -d > "$KQ/b1_rut_gon.txt"
 kiem "bản rút gọn mã không chết" khong_chet "$KQ/b1_rut_gon.txt"
 adb install -r -g app-thu.apk
