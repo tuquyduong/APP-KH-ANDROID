@@ -3,6 +3,20 @@
 const https = require('https'), fs = require('fs'), path = require('path');
 const [, , cong, tepKet, khoa, chungChi] = process.argv;
 const TRANG_LA = 'trang-la.test';
+const WEB = process.env.WEB_THAT; // Bước 6: thư mục App web thật đã dựng (liên kết, bài thử đổi được giữa chừng); có thì tuquyduong.com là App web đó + POS giả, không thì là trang giả
+const LOAI = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', json: 'application/json', webmanifest: 'application/manifest+json', svg: 'image/svg+xml', webp: 'image/webp', png: 'image/png', woff2: 'font/woff2' };
+const KHACH = { khach: { sdt: '0900000000', ten: 'Khach thu', xung_ho: 'chị', ngay_tao: '2026-01-01 00:00:00', qr: 'QR' } };
+/** App web thật: tệp có thì trả, đường dẫn màn thì trả index.html. POS giả chỉ biết một khách giả; mọi cửa khác báo chưa có. */
+function webThat(q, u, tra) {
+  if (u.pathname.startsWith('/api/')) {
+    const dung = u.pathname === '/api/kh/toi' && /khach-thu$/.test(q.headers.authorization || '');
+    return tra(dung ? 200 : u.pathname === '/api/kh/toi' ? 401 : 404, LOAI.json, JSON.stringify(dung ? KHACH : { error: 'chua gia', code: 'KHONG_TIM_THAY' }));
+  }
+  const tep = path.join(WEB, path.normalize(decodeURIComponent(u.pathname))), co = tep.startsWith(WEB) && fs.existsSync(tep) && fs.statSync(tep).isFile();
+  if (!co && /\.[a-z0-9]+$/.test(u.pathname)) return tra(404, 'text/plain', '');
+  const f = co ? tep : path.join(WEB, 'index.html');
+  return tra(200, LOAI[f.split('.').pop()] || 'application/octet-stream', fs.readFileSync(f));
+}
 const lenh = []; // lệnh bài thử đặt; trang giả tới lấy, mỗi lệnh phát đúng một lần
 const doc = (t) => fs.readFileSync(path.join(__dirname, t));
 https.createServer({ key: fs.readFileSync(khoa), cert: fs.readFileSync(chungChi) }, (q, r) => {
@@ -17,6 +31,7 @@ https.createServer({ key: fs.readFileSync(khoa), cert: fs.readFileSync(chungChi)
     q.on('end', () => { fs.appendFileSync(tepKet, JSON.stringify({ chu, ...JSON.parse(than) }) + '\n'); tra(200, 'text/plain', 'ok'); });
     return undefined;
   }
+  if (WEB && chu !== TRANG_LA) return webThat(q, u, tra);
   if (u.pathname === '/favicon.ico') return tra(200, 'image/x-icon', '');
   if (u.pathname === '/manifest.webmanifest') return tra(200, 'application/manifest+json', '{"name":"Trang gia","start_url":"/","display":"standalone"}');
   if (u.pathname === '/trang.js') return tra(200, 'text/javascript; charset=utf-8', doc('trang.js'));

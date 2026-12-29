@@ -4,6 +4,7 @@ set -euo pipefail
 KQ="${1:?thieu thu muc ket qua}"; mkdir -p "$KQ"
 bash ci/luat.sh "${GITHUB_REF_NAME:-$(git branch --show-current)}" | tee "$KQ/luat.txt"
 bash thu/tinh.sh | tee "$KQ/tinh.txt"
+bash thu/web_that.sh  # App web thật cho Bước 6
 chmod +x gradlew
 # Tải thư viện trước, kho Maven bận thì đợi rồi thử lại. Lỗi mã thì vẫn hỏng ở lệnh dựng phía dưới.
 for l in 1 2 3 4; do ./gradlew --no-daemon --console=plain -q :app:dependencies --configuration debugRuntimeClasspath >/dev/null && break; echo "tải thư viện hỏng lần $l"; sleep $((l * 40)); done
