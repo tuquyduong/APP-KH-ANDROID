@@ -2,6 +2,7 @@
 # Chạy TẤT CẢ bài thử trên máy ảo từ Bước 0. Đỏ bước nào cũng chạy nốt để thấy đủ, cuối cùng trả lỗi.
 set -uo pipefail
 cd "$(dirname "$0")/.."; KQ="${1:?thieu thu muc ket qua}"; mkdir -p "$KQ"; . thu/chung.sh
+if git log -1 --format=%s | grep -qF '[do]'; then bash thu/do_may.sh 2>&1 | tee "$KQ/do_may.txt"; exit 1; fi  # dò máy, luôn đỏ, không tính đạt
 may_san_sang() { adb wait-for-device && [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && adb shell settings put global window_animation_scale 0 && adb shell pm path com.android.chrome; }
 {
   cho_toi 240 may_san_sang
@@ -17,7 +18,7 @@ may_san_sang() { adb wait-for-device && [ "$(adb shell getprop sys.boot_complete
   co_mang >/dev/null 2>&1 || { echo "MÁY ẢO KHÔNG CÓ MẠNG: chưa thử được gì, không phải lỗi App"; echo 1 > "$KQ/ma_thoat.txt"; exit 1; }
   LOI=0
   CHI=$(git log -1 --format=%s | grep -oP '\[chi \K\d+'); [ -z "$CHI" ] || { LOI=1; echo "CHỈ CHẠY BƯỚC $CHI để lấy bằng chứng đỏ, KHÔNG tính là đạt"; }
-  for b in thu/buoc_${CHI:-*}.sh; do echo "== $b"; bash "$b" "$KQ" || LOI=1; done
+  for b in thu/buoc_${CHI:-${BUOC:-*}}.sh; do echo "== $b"; bash "$b" "$KQ" || LOI=1; done
   echo "TỔNG: $([ $LOI -eq 0 ] && echo ĐẠT || echo 'CÓ BÀI HỎNG')"
   echo $LOI > "$KQ/ma_thoat.txt"
 } 2>&1 | tee "$KQ/may_ao.txt"
