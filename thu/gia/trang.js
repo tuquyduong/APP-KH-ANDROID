@@ -124,7 +124,7 @@ async function chayNhac(ca) {
   else {
     let gui;
     if (loai === 'nhac') gui = ds.map((x) => nhac(...x.split('x').map(Number)));
-    if (loai === 'nhac_tieng') gui = ds.map((x) => { const [id, giay, lan, tieng] = x.split('x'); return nhac(Number(id), Number(giay), { lan: Number(lan), am_thanh: `tqd_tieng_${tieng}` }); });
+    if (loai === 'nhac_tieng') gui = ds.map((x) => { const [id, giay, lan, tieng] = x.split('x'); return nhac(Number(id), Number(giay), { lan: Number(lan), am_thanh: tieng ? `tqd_tieng_${tieng}` : undefined }); });
     if (loai === 'nhac_nhieu') gui = Array.from({ length: Number(ds[0]) }, (_, i) => nhac(100 + i, 3000 + i * 60));
     if (loai === 'nhac_lai') gui = JSON.parse(localStorage.getItem('ds_cuoi'));
     localStorage.setItem('ds_cuoi', JSON.stringify(gui));
@@ -159,24 +159,27 @@ const DOAN = 72000; // byte mỗi phần, thành 96.000 chữ
 const b64 = (u) => { let s = ''; for (const x of u) s += String.fromCharCode(x); return btoa(s); };
 const chiaPhan = (id, u, doan = DOAN) => Array.from({ length: Math.ceil(u.length / doan) }, (_, i) => ({ id, phan: i + 1, tong_phan: Math.ceil(u.length / doan), du_lieu: b64(u.slice(i * doan, (i + 1) * doan)) }));
 async function guiTieng(ds) { let t; for (const p of ds) { t = await goi('luuTiengNhac', p); if (t.loi) break; } return t.loi || t.ket; }
-// `tieng.<tên ca>.luu.<mã>x<giây>` · `tieng.<tên ca>.nhieu.<số>` · `tieng.<tên ca>.sai` · `tieng.<tên ca>.xoa[.<mã>]`
+// `tieng.<tên ca>.luu.<mã>x<giây>` · `tieng.<tên ca>.nhieu.<số>` · `tieng.<tên ca>.sai` · `tieng.<tên ca>.do_dang` · `tieng.<tên ca>.xoa[.<mã>]`
 async function chayTieng(ca) {
   const [, , viec, so] = ca.split('.');
   if (!await choToi(() => cua, HAN_MS)) { bao({ su: 'tieng', ca, coCua: false }); return; }
   for (let i = 0; i < 20 && !(await goi('thongTinKhung', {})).ket; i += 1); // chào
   if (viec === 'luu') { const [id, giay] = so.split('x'); const u = await ghiTieng(Number(giay)), ds = chiaPhan(id, u); bao({ su: 'tieng', ca, byte: u.length, soPhan: ds.length, tra: await guiTieng(ds) }); return; }
-  if (viec === 'xoa') { const t = await goi('xoaTiengNhac', so ? { id: so } : {}); bao({ su: 'tieng', ca, tra: t.loi || t.ket }); return; }
+  if (viec === 'xoa') { const t = await goi('xoaTiengNhac', so ? { id: so } : { tat_ca: true }); bao({ su: 'tieng', ca, tra: t.loi || t.ket }); return; }
   const u = await ghiTieng(1), mot = chiaPhan('sai', u)[0], ba = chiaPhan('sai', u, Math.ceil(u.length / 3));
   if (viec === 'nhieu') { const tra = []; for (let i = 0; i < Number(so); i += 1) tra.push(await guiTieng([{ ...mot, id: `n${i}` }])); bao({ su: 'tieng', ca, tra }); return; }
+  if (viec === 'do_dang') { // đổi khách đúng lúc đang gửi dở một tiếng
+    const tra = [await guiTieng([ba[0]])]; tra.push((await goi('xoaTiengNhac', { tat_ca: true })).ket); tra.push(await guiTieng([ba[1]])); bao({ su: 'tieng', ca, tra }); return;
+  }
   const nang = chiaPhan('sai', new Uint8Array(1600000)), dai = chiaPhan('sai', await ghiTieng(32));
   const tra = {};
   for (const [ten, ds] of Object.entries({
     thieu_id: [{ ...mot, id: undefined }], id_so: [{ ...mot, id: 5 }], id_duong_dan: [{ ...mot, id: '../a' }], id_dai: [{ ...mot, id: 'a'.repeat(41) }], id_rong: [{ ...mot, id: '' }],
     phan_0: [{ ...mot, phan: 0 }], phan_qua: [{ ...mot, phan: 2 }], phan_chu: [{ ...mot, phan: '1' }], thieu_tong: [{ ...mot, tong_phan: undefined }],
     bat_dau_giua: [ba[1]], nhay_phan: [ba[0], ba[2]], doi_id: [ba[0], { ...ba[1], id: 'khac' }], doi_tong: [ba[0], { ...ba[1], tong_phan: 2 }],
-    rong: [{ ...mot, du_lieu: '' }], khong_phai_b64: [{ ...mot, du_lieu: '@@@' }], khong_phai_tieng: [{ ...mot, du_lieu: btoa('khong phai am thanh '.repeat(50)) }], nang, dai,
+    rong: [{ ...mot, du_lieu: '' }], b64_hong: [{ ...mot, du_lieu: 'A' }], khong_phai_tieng: [{ ...mot, du_lieu: btoa('khong phai am thanh '.repeat(50)) }], nang, dai,
   })) tra[ten] = await guiTieng(ds);
-  tra.xoa_id_rong = (await goi('xoaTiengNhac', { id: null })).loi; tra.xoa_id_la = (await goi('xoaTiengNhac', { id: '../a' })).loi;
+  tra.xoa_khong_ro = (await goi('xoaTiengNhac', {})).loi; tra.xoa_id_rong = (await goi('xoaTiengNhac', { id: null })).loi; tra.xoa_id_la = (await goi('xoaTiengNhac', { id: '../a' })).loi;
   for (const [ten, them] of Object.entries({ lan_0: { lan: 0 }, lan_4: { lan: 4 }, lan_chu: { lan: '2' }, tieng_la: { am_thanh: '../a' }, tieng_so: { am_thanh: 5 } })) tra[ten] = (await goi('dongBoNhacMay', { ds: [nhac(9, 60, them)] })).loi;
   bao({ su: 'tieng', ca, tra });
 }

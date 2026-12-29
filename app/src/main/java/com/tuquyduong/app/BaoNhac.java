@@ -10,6 +10,7 @@ import android.media.AudioAttributes;
 import android.net.Uri;
 import android.os.Build;
 import android.service.notification.StatusBarNotification;
+import android.util.Log;
 
 import androidx.core.app.NotificationCompat;
 import androidx.core.app.NotificationManagerCompat;
@@ -26,17 +27,22 @@ final class BaoNhac {
 
     static boolean duocBao(Context app) {
         if (!NotificationManagerCompat.from(app).areNotificationsEnabled()) return false;
-        return moNhom(app, KENH, null);
+        moNhom(app, KENH, null);
+        return !daTatNhom(app, KENH);
     }
 
-    /** @return false khi khách chưa cho phép hiện thông báo, hoặc đã tắt riêng nhóm này. */
+    /** @return false khi khách chưa cho phép hiện thông báo, hoặc đã tắt riêng nhóm mà nhắc này dùng. */
     static boolean hien(Context app, JSONObject nhac) {
-        if (!duocBao(app)) return false;
-        String ten = nhac.optString(SoNhac.AM_THANH);
-        Uri tieng = KhoTieng.co(app, ten) ? KhoTieng.choMayPhat(app, ten) : null; // khách đã xoá tiếng thì về chuông thường
-        String nhom = tieng == null ? KENH : ten;
-        if (!moNhom(app, nhom, tieng)) return false;
+        if (!NotificationManagerCompat.from(app).areNotificationsEnabled()) return false;
+        String nhom = nhac.optString(SoNhac.AM_THANH);
+        Uri tieng = moNhomTieng(app, nhom);
+        if (tieng == null) moNhom(app, nhom = KENH, null); // không có tiếng riêng, hoặc khách đã xoá tiếng
+        if (daTatNhom(app, nhom)) return false;
         int id = nhac.optInt("id");
+        long gio = SoNhac.gioNhac(nhac);
+        // Thông báo cũ của việc này còn nằm đó mà khách đã dời giờ: gỡ đi, không thì lần này hiện mà không kêu.
+        StatusBarNotification cu = dangNam(app, id);
+        if (cu != null && cu.getNotification().when != gio) may(app).cancel(NHAN, id);
         Intent mo = new Intent(Intent.ACTION_VIEW, Uri.parse("https://" + app.getString(R.string.hostName) + nhac.optString("duong_dan")),
                 app, LauncherActivity.class);
         PendingIntent cham = PendingIntent.getActivity(app, id, mo,
@@ -47,7 +53,7 @@ final class BaoNhac {
                 .setContentTitle(nhac.optString("tieu_de"))
                 .setContentText(nhac.optString("noi_dung"))
                 .setStyle(new NotificationCompat.BigTextStyle().bigText(nhac.optString("noi_dung")))
-                .setWhen(nhac.optLong(SoNhac.MOC)).setShowWhen(true)
+                .setWhen(gio).setShowWhen(true)
                 .setCategory(NotificationCompat.CATEGORY_REMINDER)
                 .setPriority(NotificationCompat.PRIORITY_HIGH)
                 .setDefaults(tieng == null ? NotificationCompat.DEFAULT_ALL : NotificationCompat.DEFAULT_ALL & ~NotificationCompat.DEFAULT_SOUND)
@@ -69,11 +75,15 @@ final class BaoNhac {
         for (StatusBarNotification t : may(app).getActiveNotifications()) if (NHAN.equals(t.getTag())) may(app).cancel(NHAN, t.getId());
     }
 
-    /** Nhắc này còn nằm trên thanh thông báo không. Android 5 không cho hỏi: coi như còn. */
+    /** Nhắc này còn nằm trên thanh thông báo không. Android 5 không cho hỏi: coi như không, thà kêu một lần còn hơn kêu khi khách đã gạt bỏ. */
     static boolean dangHien(Context app, int id) {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) return true;
-        for (StatusBarNotification t : may(app).getActiveNotifications()) if (NHAN.equals(t.getTag()) && t.getId() == id) return true;
-        return false;
+        return dangNam(app, id) != null;
+    }
+
+    private static StatusBarNotification dangNam(Context app, int id) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) return null;
+        for (StatusBarNotification t : may(app).getActiveNotifications()) if (NHAN.equals(t.getTag()) && t.getId() == id) return t;
+        return null;
     }
 
     /** `ten` null là xoá nhóm của mọi tiếng tự ghi. Android gỡ luôn thông báo đang hiện của nhóm đó. */
@@ -84,16 +94,32 @@ final class BaoNhac {
         }
     }
 
-    /**
-     * Từ Android 8, tiếng kêu gắn vào nhóm và đặt rồi là không đổi được, nên mỗi tiếng tự ghi một nhóm (mã tiếng không bao giờ dùng lại).
-     * @return false khi khách đã tắt nhóm này trong Cài đặt.
-     */
-    private static boolean moNhom(Context app, String nhom, Uri tieng) {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return true;
+    /** Khách đã tắt riêng nhóm này trong Cài đặt. Nhóm chưa từng mở thì chưa tắt. */
+    static boolean daTatNhom(Context app, String nhom) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return false;
+        NotificationChannel k = may(app).getNotificationChannel(nhom);
+        return k != null && k.getImportance() == NotificationManager.IMPORTANCE_NONE;
+    }
+
+    /** @return null khi máy không còn tiếng này hoặc không đưa được cho Android phát: nhắc phải về chuông thường, không được mất. */
+    private static Uri moNhomTieng(Context app, String ten) {
+        if (!KhoTieng.co(app, ten)) return null;
+        try {
+            Uri tieng = KhoTieng.choMayPhat(app, ten);
+            moNhom(app, ten, tieng);
+            return tieng;
+        } catch (RuntimeException e) {
+            Log.w("TQD_NHAC", "khong dung duoc tieng rieng: " + e.getClass().getSimpleName());
+            return null;
+        }
+    }
+
+    /** Từ Android 8, tiếng kêu gắn vào nhóm và đặt rồi là không đổi được, nên mỗi tiếng tự ghi một nhóm (mã tiếng không bao giờ dùng lại). */
+    private static void moNhom(Context app, String nhom, Uri tieng) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return;
         NotificationChannel k = new NotificationChannel(nhom, app.getString(tieng == null ? R.string.kenh_nhac_viec : R.string.kenh_tieng_rieng), NotificationManager.IMPORTANCE_HIGH);
         if (tieng != null) k.setSound(tieng, new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_NOTIFICATION).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build());
         may(app).createNotificationChannel(k);
-        return may(app).getNotificationChannel(nhom).getImportance() != NotificationManager.IMPORTANCE_NONE;
     }
 
     private static NotificationManager may(Context app) {

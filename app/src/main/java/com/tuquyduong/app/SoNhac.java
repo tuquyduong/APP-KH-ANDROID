@@ -27,6 +27,8 @@ final class SoNhac {
     static final String LAN = "lan";
     /** Đánh dấu mục này là lần kêu thêm của một nhắc đã báo. */
     static final String KEU_LAI = "keu_lai";
+    /** Giờ nhắc thật, để thông báo không đổi giờ khi kêu lại. */
+    static final String MOC_GOC = "moc_goc";
     private static final String TEP = "nhac_viec.json";
     private static final int NHO_DA_BAO = 2 * NhacViec.NHIEU_NHAT;
 
@@ -82,8 +84,16 @@ final class SoNhac {
 
     /** Nhắc vừa báo xong, kêu thêm một lần nữa lúc `moc`. Danh sách mới của web tới thì lần kêu thêm này cũng bỏ. */
     void henKeuLai(JSONObject n, long moc) throws JSONException {
-        cho.add(new JSONObject(n.toString()).put(MOC, moc).put(LAN, n.optInt(LAN) - 1).put(KEU_LAI, true));
+        cho.add(new JSONObject(n.toString()).put(MOC, moc).put(LAN, n.optInt(LAN) - 1).put(KEU_LAI, true).put(MOC_GOC, gioNhac(n)));
         xep();
+    }
+
+    void boKeuLai() {
+        for (int i = cho.size() - 1; i >= 0; i--) if (cho.get(i).has(KEU_LAI)) cho.remove(i);
+    }
+
+    static long gioNhac(JSONObject n) {
+        return n.optLong(MOC_GOC, n.optLong(MOC));
     }
 
     private void xep() {

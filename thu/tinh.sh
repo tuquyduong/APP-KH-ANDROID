@@ -33,4 +33,6 @@ kiem "phép 'không chết' nhận nhật ký bình thường, và khi App KHÁC
 kiem "phép 'không chết' bắt App sập" co_chet "$G2/sap"
 kiem "phép 'không chết' bắt App treo" co_chet "$G2/treo"
 kiem "phép 'không chết' không nhận nhật ký rỗng" co_chet "$G2/rong"
+mot_lan_phat() { [ "$(python3 thu/phat_tieng.py < "$1" | tr '\n' ' ')" = "111 6.5 " ] && [ -z "$(python3 thu/phat_tieng.py <(echo 111 0) < "$1")" ]; }
+kiem "phép 'máy phát tiếng thông báo' đọc đúng sổ thật của Android (xanh oan lượt 771c7ff)" mot_lan_phat thu/mau/phat_tieng.txt
 ket

@@ -34,11 +34,11 @@ NGUON: `thiet_ke/HOP_DONG_CAU_NOI_IOS.md` (kho App khách). Tên hàm, tham số
 | Hàm | `du_lieu` → `ket` | Có từ |
 |---|---|---|
 | `thongTinKhung` | `{}` → `{ cau_noi: 1, he: "android", phien_ban_app: "1.1.0", ham: ["thongTinKhung", …] }` · `ham` là các hàm bản này làm được | Bước 2 |
-| `dongBoNhacMay` | `{ ds: [{ id, tieu_de, noi_dung, luc, duong_dan, am_thanh?, lan? }] }`, tối đa 60 → `{ da_dat: n, thieu_tieng?: [am_thanh] }`. Thay TOÀN BỘ nhắc cũ; `ds` rỗng là xoá hết (đăng xuất, đổi khách). Xem 3.1 | Bước 3 |
+| `dongBoNhacMay` | `{ ds: [{ id, tieu_de, noi_dung, luc, duong_dan, am_thanh?, lan? }] }`, tối đa 60 → `{ da_dat: n, thieu_tieng?: [am_thanh], tieng_tat?: [am_thanh] }`. Thay TOÀN BỘ nhắc cũ; `ds` rỗng là xoá hết (đăng xuất, đổi khách). Xem 3.1 | Bước 3 |
 | `quyenNhacMay` | `{}` → `{ quyen: "cho_phep" \| "chua_cho", dung_gio: bool, bi_han_che: bool }`. Xem 3.2 | Bước 4 |
 | `moCaiDatApp` | `{ muc: "thong_bao" \| "dung_gio" \| "app" }` → `{ da_mo }`; `muc` khác → `LOI` | Bước 4 |
 | `luuTiengNhac` | `{ id, phan, tong_phan, du_lieu }` → `{ am_thanh, giay }` ở phần cuối, `{ nhan: phan }` ở các phần trước. Phải chia phần vì một tin tối đa 100.000 chữ. Xem 3.3 | Bước 5 |
-| `xoaTiengNhac` | `{ id? }` → `{ da_xoa: n }` | Bước 5 |
+| `xoaTiengNhac` | `{ id }` hoặc `{ tat_ca: true }` → `{ da_xoa: n }`; thiếu cả hai → `LOI` | Bước 5 |
 Mã lỗi: `KHONG_CO_PLUGIN` · `TU_CHOI` · `HET_GIO` · `KHONG_HO_TRO` · `LOI`, nghĩa như hợp đồng iPhone mục 3.
 - `luc`: `YYYY-MM-DDTHH:mm` hoặc `YYYY-MM-DDTHH:mm:ss`, **giờ Việt Nam** (App web tính theo giờ POS). Phần riêng đổi sang mốc thời gian ở một chỗ, máy đặt múi giờ nào cũng kêu đúng giờ Việt Nam.
 - `duong_dan`: bắt đầu bằng `/`, không bắt đầu bằng `//`.
@@ -63,10 +63,14 @@ Mã lỗi: `KHONG_CO_PLUGIN` · `TU_CHOI` · `HET_GIO` · `KHONG_HO_TRO` · `LOI
 
 ### 3.3 Chuông của bạn
 - `luuTiengNhac`: `id` là mã tiếng của web (`[A-Za-z0-9_-]`, 1 đến 40 chữ), mỗi lần ghi một mã MỚI. Web cắt tệp ghi âm thành từng đoạn tối đa 72.000 byte, đổi TỪNG đoạn sang base64 rồi gửi lần lượt `phan` 1, 2… tới `tong_phan`, phần trước có trả lời mới gửi phần sau.
-  Gặp lỗi hay `HET_GIO` ở phần nào cũng gửi lại từ phần 1. Phần cuối trả `{ am_thanh: "tqd_tieng_<id>", giay }`: `am_thanh` này KHÁC tên của iPhone (không có đuôi `.caf`), web dùng đúng chữ máy trả.
-- Tối đa 10 tiếng, mỗi tiếng 30 giây và 1.500.000 byte; quá thì `LOI`. Không đọc được âm thanh: `KHONG_HO_TRO`. Bị từ chối thì tiếng đang có không đổi.
-- Nhắc có `am_thanh` thì kêu tiếng đó. Máy không còn tiếng (khách cài lại App mà web còn bản ghi) thì vẫn nhắc bằng chuông thường, và `dongBoNhacMay` trả kèm `thieu_tieng`: web gửi lại các tiếng đó bằng `luuTiengNhac`, không phải gửi lại danh sách.
-- `lan`: số lần kêu, 1 đến 3, không có là 1. Web gửi MỘT nhắc cho một mốc, KHÔNG tách thành ba nhắc như iPhone: máy tự kêu lại sau khoảng 30 giây trên cùng một thông báo, khách chạm hay gạt bỏ thì thôi.
-  Máy đang ngủ sâu mà khách chưa cho giờ chính xác, hoặc App lâu không mở: chỉ kêu một lần, vì Android cho rất ít suất gọi dậy, phải dành cho nhắc sau.
-- `xoaTiengNhac` có `id`: xoá một. Không có `id`: xoá HẾT, web phải gọi khi Đăng xuất, khi khách khác đăng nhập, khi xoá dữ liệu Kế hoạch (`dongBoNhacMay` với `ds` rỗng KHÔNG xoá tiếng, vì khách có thể chỉ tạm hết việc). Thông báo đang hiện bằng tiếng vừa xoá cũng bị Android gỡ.
-- Mỗi tiếng là một nhóm "Nhắc việc, chuông của bạn" trong Cài đặt của máy; khách tắt nhóm nào thì nhắc dùng tiếng đó không hiện. Điện thoại để im lặng hay Không làm phiền thì theo điện thoại.
+  Phần cuối trả `{ am_thanh: "tqd_tieng_<id>", giay }`: `am_thanh` này KHÁC tên của iPhone (không có đuôi `.caf`), web dùng đúng chữ máy trả.
+- Gặp `HET_GIO`, hoặc `LOI` ở phần 2 trở đi (phần riêng vừa bị tắt giữa chừng): gửi lại từ phần 1, ĐÚNG MỘT lần. `LOI` ở phần 1, `KHONG_HO_TRO`, hay hỏng lần hai: thôi, báo khách. **Trước mỗi phần web phải xem lần lưu này còn hiệu lực không**: khách vừa đăng xuất hay xoá tiếng thì bỏ hẳn, không thì tiếng của khách trước quay lại máy sau khi đã xoá hết.
+- Tối đa 10 tiếng (web tự chặn trước), mỗi tiếng 30 giây và 1.500.000 byte; quá thì `LOI`. Không đọc được âm thanh: `KHONG_HO_TRO`. Bị từ chối thì tiếng đang có không đổi.
+- Nhắc có `am_thanh` thì kêu tiếng đó; không có thì ĐỪNG gửi trường này (gửi `null` là `LOI` cả danh sách, `lan` cũng vậy). `dongBoNhacMay` trả kèm, chỉ khi có:
+  `thieu_tieng`: máy không còn tiếng (khách cài lại App mà web còn bản ghi), nhắc vẫn chạy bằng chuông thường; web gửi lại các tiếng đó bằng `luuTiengNhac`, không phải gửi lại danh sách.
+  `tieng_tat`: khách đã tắt nhóm của tiếng đó trong Cài đặt nên nhắc dùng nó KHÔNG hiện; web nói rõ và mời mở `moCaiDatApp` mục `thong_bao`.
+- `lan`: số lần kêu, 1 đến 3, không có là 1. Web gửi MỘT nhắc cho một mốc, KHÔNG tách thành ba nhắc như iPhone: máy tự kêu lại trên cùng một thông báo sau 30 giây (chưa có giờ chính xác thì tới khoảng 50 giây). Khách chạm hay gạt bỏ, web gửi danh sách mới, hay máy khởi động lại thì thôi kêu.
+  Chỉ kêu MỘT lần khi Android cho ít suất gọi dậy, phải dành cho nhắc sau: máy ngủ sâu hoặc bật Tiết kiệm pin mà chưa có giờ chính xác; App lâu không mở; App chỉ còn hay dùng vừa mà trong một giờ tới có nhắc khác. Android 5 luôn kêu một lần.
+- `xoaTiengNhac` có `id`: xoá một. `tat_ca: true`: xoá HẾT, web phải gọi khi Đăng xuất, khi khách khác đăng nhập, khi xoá dữ liệu Kế hoạch (`dongBoNhacMay` với `ds` rỗng KHÔNG xoá tiếng, vì khách có thể chỉ tạm hết việc). Từ Android 8, thông báo đang hiện bằng tiếng vừa xoá cũng bị gỡ.
+- Từ Android 8, mỗi tiếng là một nhóm "Nhắc việc, chuông của bạn" trong Cài đặt của máy, có sau lần kêu đầu; khách tắt nhóm nào thì nhắc dùng tiếng đó không hiện. Điện thoại để im lặng hay Không làm phiền thì theo điện thoại.
+- Tiếng nằm trong phần riêng của App. App khác không đọc được, trừ App mà khách đã tự cho quyền "Truy cập thông báo" (vòng tay, xe hơi…): Android tự đưa cho App đó.

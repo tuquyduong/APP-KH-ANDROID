@@ -43,9 +43,16 @@ final class NhacViec {
         if (!moi.isEmpty() && !BaoNhac.duocBao(app)) throw new HopThu.LoiCauNoi("TU_CHOI"); // sổ vẫn giữ: khách cho phép là nhắc chạy
         JSONObject ket = new JSONObject().put("da_dat", moi.size());
         // Cài lại App thì tiếng mất mà web vẫn còn bản gốc: nói ra để web gửi lại. Trong lúc đó nhắc kêu chuông thường.
-        Set<String> thieu = new TreeSet<>();
-        for (JSONObject n : moi) if (n.has(SoNhac.AM_THANH) && !KhoTieng.co(app, n.getString(SoNhac.AM_THANH))) thieu.add(n.getString(SoNhac.AM_THANH));
-        return thieu.isEmpty() ? ket : ket.put("thieu_tieng", new JSONArray(thieu));
+        Set<String> thieu = new TreeSet<>(), tat = new TreeSet<>();
+        for (JSONObject n : moi) {
+            String ten = n.optString(SoNhac.AM_THANH);
+            if (ten.isEmpty()) continue;
+            if (!KhoTieng.co(app, ten)) thieu.add(ten);
+            else if (BaoNhac.daTatNhom(app, ten)) tat.add(ten);
+        }
+        if (!thieu.isEmpty()) ket.put("thieu_tieng", new JSONArray(thieu));
+        if (!tat.isEmpty()) ket.put("tieng_tat", new JSONArray(tat));
+        return ket;
     }
 
     /** Như {@link #chay}, cho chỗ mà lỗi của phần nhắc việc không được làm hỏng việc chính (mở App, Android gọi dậy). */
@@ -62,16 +69,18 @@ final class NhacViec {
         SoNhac so = SoNhac.doc(app);
         long nay = System.currentTimeMillis();
         List<JSONObject> toiGio = so.layToiGio(nay);
+        boolean duocKeuLai = HenGio.duocKeuLai(app, nay, so.mocGanNhat());
         for (JSONObject n : toiGio) {
             long tre = nay - n.optLong(SoNhac.MOC);
             boolean keuLai = n.has(SoNhac.KEU_LAI);
             boolean canBao = tre <= GIU_NHAC_LO_MS && (!keuLai || BaoNhac.dangHien(app, n.optInt("id"))); // khách đã xem hay gạt bỏ thì thôi kêu
             boolean daHien = canBao && hien(app, n);
             Log.i(NHAT_KY, (!daHien ? "bo" : keuLai ? "keu_lai" : "bao") + " id=" + n.optInt("id") + " tre=" + tre + " ms");
-            if (daHien && n.optInt(SoNhac.LAN) > 1 && HenGio.duocKeuLai(app)) henKeuLai(so, n, nay + GIUA_HAI_LAN_KEU_MS);
+            if (daHien && duocKeuLai && n.optInt(SoNhac.LAN) > 1) henKeuLai(so, n, nay + GIUA_HAI_LAN_KEU_MS);
         }
         // Ghi SAU khi báo: máy tắt đúng lúc này thì thà báo lại còn hơn mất.
-        if (!toiGio.isEmpty()) so.ghi(app);
+        // Không ghi được (máy hết chỗ) thì thôi kêu lại: sổ cũ còn nguyên, cứ hẹn là 30 giây báo lại một lần, không bao giờ dứt.
+        if (!toiGio.isEmpty() && !so.ghi(app)) so.boKeuLai();
         HenGio.hen(app, nay, so.mocGanNhat());
     }
 

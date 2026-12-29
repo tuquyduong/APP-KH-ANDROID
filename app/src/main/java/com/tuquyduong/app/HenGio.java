@@ -1,5 +1,6 @@
 package com.tuquyduong.app;
 
+import android.annotation.TargetApi;
 import android.app.AlarmManager;
 import android.app.PendingIntent;
 import android.app.usage.UsageStatsManager;
@@ -62,13 +63,20 @@ final class HenGio {
     }
 
     /**
-     * Có nên gọi dậy thêm vài lần chỉ để kêu lại không. Máy đang ngủ sâu mà chưa có giờ chính xác (hay Android đời cũ), hoặc App lâu không mở, thì Android
-     * chỉ cho vài suất gọi dậy: để dành cho nhắc sau.
+     * Có nên gọi dậy thêm vài lần chỉ để kêu lại không. Android chỉ cho App chạy nền một số suất gọi dậy mỗi giờ, kể cả khi có giờ chính xác, nên chỉ
+     * kêu lại khi chắc không ăn vào suất của nhắc sau: khách vừa dùng App, hoặc còn hay dùng mà trong một giờ tới không có nhắc nào khác.
+     *
+     * @param nhacKe giờ của nhắc kế tiếp, null là không còn
      */
-    static boolean duocKeuLai(Context app) {
-        boolean ngu = Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && ((PowerManager) app.getSystemService(Context.POWER_SERVICE)).isDeviceIdleMode();
-        if (ngu && Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return false;
-        return duocDungGio(app) || !ngu && !itSuatGoiDay(app);
+    static boolean duocKeuLai(Context app, long nay, Long nhacKe) {
+        PowerManager pin = (PowerManager) app.getSystemService(Context.POWER_SERVICE);
+        boolean dangHamPin = pin.isPowerSaveMode() || Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && pin.isDeviceIdleMode();
+        if (dangHamPin && (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || !duocDungGio(app))) return false;
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) return true;
+        int nhom = nhomHayMo(app);
+        if (nhom <= UsageStatsManager.STANDBY_BUCKET_ACTIVE) return true;
+        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && nhom <= UsageStatsManager.STANDBY_BUCKET_WORKING_SET
+                && (nhacKe == null || nhacKe - nay > MOT_GIO_MS);
     }
 
     private static PendingIntent goiDay(Context app, int so) {
@@ -95,6 +103,12 @@ final class HenGio {
 
     /** Chỉ Android 12 trở lên mới tới đây (đời cũ luôn hẹn đúng giờ được), nên không cần kiểm phiên bản. */
     private static boolean itSuatGoiDay(Context app) {
-        return ((UsageStatsManager) app.getSystemService(Context.USAGE_STATS_SERVICE)).getAppStandbyBucket() > UsageStatsManager.STANDBY_BUCKET_WORKING_SET;
+        return nhomHayMo(app) > UsageStatsManager.STANDBY_BUCKET_WORKING_SET;
+    }
+
+    /** Android 9 trở lên xếp App theo mức khách hay mở: số càng lớn càng ít mở. */
+    @TargetApi(Build.VERSION_CODES.P)
+    private static int nhomHayMo(Context app) {
+        return ((UsageStatsManager) app.getSystemService(Context.USAGE_STATS_SERVICE)).getAppStandbyBucket();
     }
 }

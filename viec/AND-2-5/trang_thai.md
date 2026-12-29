@@ -5,4 +5,11 @@ Bài thử viết trước, chạy trên mã Bước 4 để thấy đỏ. Viế
 PHẢI GIỮ NGUYÊN: nhắc không có tiếng riêng chạy y như Bước 3, 4 (cùng nhóm "Nhắc việc", báo một lần); cửa, hợp đồng tin, quyền, thông báo đơn của web, màn chờ, trang mở, số bản. App web chưa gọi nên khách không thấy khác.
 ## Chưa kiểm
 - Điện thoại thật (tai nghe thấy); Android khác bản 15 (Bước 7), nhất là Android 5 đến 7 chưa có nhóm thông báo.
+- Khách tắt riêng một nhóm chuông trong Cài đặt: chỉ đọc mã, máy ảo không có lệnh làm việc này.
+- Tiết kiệm pin, nhóm "hay dùng vừa" sắp có nhắc khác: chỉ đọc mã; máy ảo mới thử ngủ sâu (có và chưa có giờ chính xác) và nhóm ít mở.
+- Android 15, 16 có thể giảm âm các thông báo dồn dập, lần kêu hai có thể nhỏ hơn: chỉ đo được độ dài, không đo được độ to. Điện thoại nhân đôi App hay dùng nhiều người dùng: chưa thử.
 - Bản luật so với kho POS: lượt theo lịch không đọc được kho POS, vẫn dùng bản chép `9ca9986b` ngày 29.12.2026.
+## Soát độc lập
+Vòng 1 (771c7ff, đọc mã trong lúc máy chạy): KHÔNG ĐẠT, 2 nặng, 6 vừa. Đã sửa: hết chỗ ghi sổ thì reo hoài 30 giây một lần → ghi không được thì thôi kêu lại · Android 9 đến 11 và App ít mở, Tiết kiệm pin, vẫn kêu lại nên ăn suất của nhắc sau → tính lại lúc nào được kêu lại ·
+tắt nhóm thường làm mất cả nhắc có tiếng riêng, tắt nhóm tiếng riêng mà web không biết → kiểm đúng nhóm, trả `tieng_tat` · hợp đồng dặn gửi lại khi lỗi làm tiếng của khách trước quay lại → sửa câu dặn · hai chỗ bài thử xanh oan (nhóm chưa từng có, phép trừ số lần phát).
+Nhẹ cũng sửa: tiếng riêng hỏng thì về chuông thường chứ không mất nhắc; tệp gửi dở dọn khi phần riêng chạy lại; xoá hết phải nói rõ `tat_ca`; giờ trên thông báo giữ nguyên khi kêu lại; dời giờ khi thông báo cũ còn đó thì câm (có từ Bước 3).

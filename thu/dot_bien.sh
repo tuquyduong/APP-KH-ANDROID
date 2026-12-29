@@ -17,3 +17,7 @@ dot_bien moi_bac "$J/HenGio.java" 's/ || itSuatGoiDay(app)//'   # App ít suất
 dot_bien bo_luoi "$J/HenGio.java" 's/^        AlarmManagerCompat.setAndAllowWhileIdle.*$/        if (!duocDungGio(app)) &/'   # có giờ chính xác thì không hẹn thêm lần thường
 dot_bien con_tieng "$J/KhoTieng.java" 's/if (f.delete()) daXoa++;/daXoa++;/'   # đổi khách mà tiếng của người trước còn trên máy
 dot_bien keu_hoai "$J/NhacViec.java" 's/(!keuLai || BaoNhac.dangHien(app, n.optInt("id")))/true/'   # khách gạt bỏ rồi vẫn kêu
+dot_bien xoa_nhom "$J/KhoTieng.java" 's/^        BaoNhac.xoaNhomTieng(app, null);$//'   # đổi khách mà nhóm thông báo của người trước còn trong Cài đặt
+dot_bien con_do "$J/KhoTieng.java" 's/^        boDangNhan(app);$//'   # đổi khách giữa lúc đang gửi tiếng, phần sau vẫn được nhận
+dot_bien so_hong "$J/NhacViec.java" 's/ && !so.ghi(app)) so.boKeuLai();/) so.ghi(app);/'   # sổ không ghi được mà vẫn hẹn kêu lại: reo hoài
+dot_bien luon_keu "$J/HenGio.java" 's/^        if (nhom <= UsageStatsManager.STANDBY_BUCKET_ACTIVE) return true;$/        if (nhom > 0) return true;/'   # App ít mở vẫn kêu lại, ăn vào suất của nhắc sau
