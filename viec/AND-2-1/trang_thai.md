@@ -24,4 +24,8 @@ Tệp `assetlinks.json` trên web mới có quyền `handle_all_urls`. Tài li�
 ## Chưa kiểm
 - Quyền `use_as_origin` thật; điện thoại thật; Android khác bản 15; Chrome khác bản 124.
 - Bản luật so với kho POS: lượt theo lịch không đọc được kho POS. Vẫn dùng bản chép `9ca9986b` ngày 29.12.2026.
-- Soát độc lập cuối bước.
+- Ảnh màn chờ, thông báo đơn, khách đổi trình duyệt, Chrome tự cập nhật: đọc mã thấy giữ nguyên hoặc đã xử lý, chưa đo trên máy (Bước 7). App lạ bị bỏ qua mới đo trên Android 15; Android 8.1 trở xuống dùng dịch vụ gốc của thư viện.
+## Soát độc lập
+Vòng 1 (bd8ff40): KHÔNG ĐẠT, 1 nặng, 6 vừa, 5 nhẹ. Đã sửa ở lượt kế: đăng ký phiên SAU khi khung mở xong trang (Chrome từ 160 chỉ nghe nơi đăng ký sau cùng) · gọi `warmup` lại khi xin cửa bị từ chối · bọc lỗi trình duyệt ném ra ·
+đi theo trình duyệt khung đang dùng khi khách đổi mặc định · Chrome được cập nhật thì nối lại · thử bản rút gọn mã · thử chiều dọc, App lạ gọi không làm App chết.
+Để lại có lý do: App lạ nối vào dịch vụ thì đánh thức được phần riêng (tốn chút pin, không lộ gì; App lạ nào cũng tự làm vậy được với mọi dịch vụ mở).

@@ -44,7 +44,7 @@ public final class CuaTin extends PostMessageService {
     @Override
     public void onCreate() {
         super.onCreate();
-        CauNoiWeb.lay(this).noi(true);
+        CauNoiWeb.lay(this).noiLaiTrangDangMo();
     }
 
     @Override

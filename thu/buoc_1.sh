@@ -17,7 +17,9 @@ ca mo_trang "mở App"; chup b1_mo
 adb shell input keyevent KEYCODE_HOME; sleep 10; mo_app; dat_lenh ra_vao; ca ra_vao "ra màn chính rồi vào lại"
 
 adb shell settings put system accelerometer_rotation 0; adb shell settings put system user_rotation 1; sleep 3
-dat_lenh xoay; ca xoay "xoay máy"; chup b1_xoay; adb shell settings put system user_rotation 0
+dat_lenh xoay; ca xoay "xoay máy"; chup b1_xoay
+kiem "xoay máy: App vẫn giữ chiều dọc" bash -c "python3 -c 'import struct,sys; r,c=struct.unpack(\">II\",open(sys.argv[1],\"rb\").read()[16:24]); sys.exit(r>c)' $KQ/b1_xoay.png"
+adb shell settings put system user_rotation 0
 
 dat_lenh mat_mang; cho_toi 20 co '.su=="cho_mat_mang"'
 adb shell svc wifi disable; adb shell svc data disable; sleep 40; chup b1_mat_mang
@@ -86,12 +88,18 @@ adb logcat -d > "$KQ/b1_logcat.txt"
 adb install -r app-la.apk
 kiem "App lạ gọi được tới dịch vụ (đối chứng)" app_la b1_la_that.txt
 kiem "tin của App lạ bị bỏ qua" khong_lot b1_la_that.txt
+kiem "App lạ gọi mà App không chết" khong_chet "$KQ/b1_la_that.txt"
 adb install -r -g app-db-nguoi_goi.apk
 kiem "ĐỘT BIẾN bỏ phép kiểm người gọi: App lạ gọi được" app_la b1_la_db.txt
 kiem "ĐỘT BIẾN bỏ phép kiểm người gọi: tin LỌT, bài thử bắt được" tin_lot b1_la_db.txt
-adb install -r -g app-db-trang_dich.apk; mo_app; sleep 10
+adb install -r -g app-db-trang_dich.apk; adb shell am force-stop $GOI; mo_app; sleep 15
 truoc=$(dem '.su=="la_mo"'); adb shell input tap 540 2100; cho_toi 40 hon '.su=="la_mo"' "$truoc"
-kiem "ĐỘT BIẾN không khoá trang đích: trang lạ NHẬN cửa, bài thử bắt được" cho_toi 30 co '.su=="la_nhan" and .coCua'
+kiem "ĐỘT BIẾN mở cửa cho trang khác: trang lạ NHẬN cửa, bài thử bắt được" cho_toi 30 co '.su=="la_nhan" and .coCua'
+
+# Bản dựng như bản phát hành (mã đã rút gọn, đổi tên), ký khoá thử: không có phần dội tin nên chỉ xem web có nhận được cửa.
+adb install -r -g app-rut-gon.apk; adb shell am force-stop $GOI; adb logcat -c; truoc=$(dem '.su=="co_cua"'); mo_app
+kiem "bản rút gọn mã như phát hành: web nhận được cửa" cho_toi 60 hon '.su=="co_cua"' "$truoc"; chup b1_rut_gon; sleep 3; adb logcat -d > "$KQ/b1_rut_gon.txt"
+kiem "bản rút gọn mã không chết" khong_chet "$KQ/b1_rut_gon.txt"
 adb install -r -g app-thu.apk
 
 kiem "App không chết, không treo lần nào" khong_chet "$KQ/b1_logcat.txt"
