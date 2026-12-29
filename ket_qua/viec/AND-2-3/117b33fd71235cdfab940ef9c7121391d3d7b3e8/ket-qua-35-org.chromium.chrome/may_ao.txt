@@ -1,0 +1,525 @@
+Chromium bản dựng 1783396
+Performing Streamed Install
+Success
+Package com.android.chrome new state: disabled-user
+Android 15 · API 35
+Chrome versionName=162.0.8246.0
+Package com.android.vending new state: disabled-user
+Success
+/tmp/chrome-command-line: 1 file pushed, 0 skipped. 1.6 MB/s (134 bytes in 0.000s)
+== thu/buoc_0.sh
+  ✓ cài được gói
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.tuquyduong.app/.LauncherActivity
+TotalTime: 1647
+WaitTime: 1659
+Complete
+  ✓ Chrome mở trang trong App (tối đa 90 giây)
+  màn đang mở:     topResumedActivity=ActivityRecord{958ad4b u0 org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity t9}
+  ✓ qua màn mở, vào tới Trang chủ
+  ✓ không có thanh địa chỉ
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Warning: Activity not started, its current task has been brought to the front
+Status: ok
+LaunchState: HOT
+Activity: org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity
+TotalTime: 995
+WaitTime: 1002
+Complete
+  ✓ ra màn chính rồi mở lại vẫn vào App
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.tuquyduong.app/.LauncherActivity
+TotalTime: 1228
+WaitTime: 1299
+Complete
+  ✓ tắt hẳn cả hai rồi mở lại vẫn vào App
+  ✓ dải đầu màn vẫn màu hồng của App
+  ✓ ảnh màn chờ gửi được sang Chrome
+  ✓ App không chết, không treo lần nào
+BUOC_0: 9 đạt · 0 hỏng
+== thu/buoc_1.sh
+  ✓ máy chủ giả đang chạy
+Success
+/tmp/chrome-command-line: 1 file pushed, 0 skipped. 2.2 MB/s (251 bytes in 0.000s)
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.tuquyduong.app/.LauncherActivity
+TotalTime: 762
+WaitTime: 774
+Complete
+  ✓ trang giả mở được trong App
+  ✓ web nhận được cửa
+  ✓ web thấy đúng tên người gửi là App của mình
+  người gửi: android-app://tuquyduong.com 
+  ✓ mở App: đủ 100 tin mỗi chiều, đúng thứ tự
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Warning: Activity not started, its current task has been brought to the front
+Status: timeout
+LaunchState: UNKNOWN (-1)
+Activity: org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity
+WaitTime: 17
+Complete
+  ✓ ra màn chính rồi vào lại: đủ 100 tin mỗi chiều, đúng thứ tự
+  ✓ lệnh xoay máy có tác dụng (đối chứng: Cài đặt nằm ngang)
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Warning: Activity not started, its current task has been brought to the front
+Status: ok
+LaunchState: HOT
+Activity: org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity
+TotalTime: 561
+WaitTime: 562
+Complete
+  ✓ xoay máy: đủ 100 tin mỗi chiều, đúng thứ tự
+  ✓ xoay máy: App vẫn giữ chiều dọc
+  ✓ mất mạng: đủ 100 tin mỗi chiều, đúng thứ tự
+  ✓ ca mất mạng chạy đúng lúc không có mạng
+  ✓ trang tải lại
+  ✓ tải lại trang: đủ 100 tin mỗi chiều, đúng thứ tự
+  ✓ đã sang trang lạ
+  ✓ trang lạ chạy hết các cách gửi
+  ✓ trang lạ KHÔNG nhận được cửa
+  ✓ phần dội tin của gói thử có chạy (đối chứng cho ca dưới)
+  ✓ tin của trang lạ KHÔNG tới máy
+  ✓ về trang mình: web nhận cửa mới
+  ✓ từ trang lạ về: đủ 100 tin mỗi chiều, đúng thứ tự
+  Chrome: pid trước=6028 sau=6630
+  ✓ Chrome bị tắt thật (đối chứng)
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Warning: Activity not started, its current task has been brought to the front
+Status: ok
+LaunchState: WARM
+Activity: org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity
+TotalTime: 561
+WaitTime: 566
+Complete
+  ✓ Chrome bị tắt ở nền: đủ 100 tin mỗi chiều, đúng thứ tự
+  phần riêng: pid trước=6011 sau=6899
+  ✓ phần riêng bị tắt thật (đối chứng)
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Warning: Activity not started, its current task has been brought to the front
+Status: ok
+LaunchState: HOT
+Activity: org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity
+TotalTime: 586
+WaitTime: 588
+Complete
+  ✓ phần riêng bị tắt ở nền: đủ 100 tin mỗi chiều, đúng thứ tự
+Starting: Intent { act=android.intent.action.VIEW dat=https://tuquyduong.com/... pkg=com.tuquyduong.app }
+Status: ok
+LaunchState: WARM
+Activity: com.tuquyduong.app/.LauncherActivity
+TotalTime: 654
+WaitTime: 659
+Complete
+  ✓ phần riêng bị tắt, rồi khách chạm liên kết ở App khác: đủ 100 tin mỗi chiều, đúng thứ tự
+  ✓ phần riêng sống lại rồi tải lại trang: đủ 100 tin mỗi chiều, đúng thứ tự
+  ✓ cả hai bị tắt thật, lần 1 (đối chứng)
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Warning: Activity not started, its current task has been brought to the front
+Status: ok
+LaunchState: COLD
+Activity: org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity
+TotalTime: 684
+WaitTime: 692
+Complete
+  ✓ cả hai bị tắt, lần 1: web biết là chưa có cửa
+  ✓ chạm Nối lại máy, lần 1: có cửa mới
+  ✓ chạm Nối lại máy, lần 1: đủ 100 tin mỗi chiều, đúng thứ tự
+  ✓ cả hai bị tắt thật, lần 2 (đối chứng)
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Warning: Activity not started, its current task has been brought to the front
+Status: ok
+LaunchState: COLD
+Activity: org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity
+TotalTime: 676
+WaitTime: 681
+Complete
+  ✓ cả hai bị tắt, lần 2: web biết là chưa có cửa
+  ✓ chạm Nối lại máy, lần 2: có cửa mới
+  ✓ chạm Nối lại máy, lần 2: đủ 100 tin mỗi chiều, đúng thứ tự
+  ✓ nối lại rồi tải lại trang: đủ 100 tin mỗi chiều, đúng thứ tự
+  ✓ chạm Nối lại máy khi cửa vẫn đang mở: đủ 100 tin mỗi chiều, đúng thứ tự
+  ✓ đang mở App thì hai bên có nối (đối chứng)
+  ✓ đóng bằng phím Lùi: hai bên buông nhau
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Status: ok
+LaunchState: WARM
+Activity: com.tuquyduong.app/.LauncherActivity
+TotalTime: 217
+WaitTime: 235
+Complete
+  ✓ đóng bằng phím Lùi rồi mở lại: đủ 100 tin mỗi chiều, đúng thứ tự
+  ✓ vuốt bỏ App: hai bên buông nhau
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.tuquyduong.app/.LauncherActivity
+TotalTime: 748
+WaitTime: 756
+Complete
+  ✓ vuốt bỏ rồi mở lại: đủ 100 tin mỗi chiều, đúng thứ tự
+Performing Streamed Install
+Success
+  ✓ App lạ gọi được tới dịch vụ (đối chứng)
+  ✓ tin của App lạ bị bỏ qua
+  ✓ App lạ gọi mà App không chết
+Performing Streamed Install
+Success
+  ✓ ĐỘT BIẾN bỏ phép kiểm người gọi: App lạ gọi được
+  ✓ ĐỘT BIẾN bỏ phép kiểm người gọi: tin LỌT, bài thử bắt được
+Performing Streamed Install
+Success
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.tuquyduong.app/.LauncherActivity
+TotalTime: 875
+WaitTime: 911
+Complete
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Warning: Activity not started, its current task has been brought to the front
+Status: ok
+LaunchState: HOT
+Activity: org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity
+TotalTime: 372
+WaitTime: 373
+Complete
+Starting: Intent { act=android.intent.action.VIEW dat=https://tuquyduong.com/... pkg=com.tuquyduong.app }
+Status: ok
+LaunchState: WARM
+Activity: com.tuquyduong.app/.LauncherActivity
+TotalTime: 767
+WaitTime: 770
+Complete
+  ✓ ĐỘT BIẾN màn tạm đóng cũng ngắt cửa: mất tin, bài thử bắt được
+Performing Streamed Install
+Success
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.tuquyduong.app/.LauncherActivity
+TotalTime: 1620
+WaitTime: 1647
+Complete
+  ✓ ĐỘT BIẾN mở cửa cho trang khác: trang lạ NHẬN cửa, bài thử bắt được
+Performing Streamed Install
+Success
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.tuquyduong.app/.LauncherActivity
+TotalTime: 1221
+WaitTime: 1228
+Complete
+  ✓ bản rút gọn mã như phát hành: web nhận được cửa
+  ✓ bản rút gọn mã không chết
+Performing Streamed Install
+Success
+  ✓ App không chết, không treo lần nào
+BUOC_1: 51 đạt · 0 hỏng
+== thu/buoc_2.sh
+Performing Streamed Install
+Success
+Success
+/tmp/chrome-command-line: 1 file pushed, 0 skipped. 3.1 MB/s (251 bytes in 0.000s)
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.tuquyduong.app/.LauncherActivity
+TotalTime: 882
+WaitTime: 908
+Complete
+  ✓ web nhận được cửa
+  ✓ trang giả chạy hết bài hợp đồng
+  ✓ thongTinKhung: số cầu nối 1, máy android, bản 1.0.1
+  ✓ thongTinKhung: kể tên đúng các hàm đang có
+  ✓ không gửi du_lieu cũng được
+  ✓ hàm lạ: KHONG_CO_PLUGIN
+  ✓ du_lieu sai: LOI
+  ✓ mỗi lời gọi đúng dạng được trả đúng MỘT lần
+  ✓ tin rác không được trả lời
+  ✓ tin dài đúng 100.000 chữ vẫn nhận
+  ✓ sau đống tin rác vẫn trả lời bình thường
+  ✓ App không chết, không treo lần nào
+  ✓ nhật ký máy không có nội dung tin
+  ✓ bản rút gọn mã như phát hành cũng trả lời
+  ✓ bản rút gọn mã: đúng số cầu nối
+Performing Streamed Install
+Success
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.tuquyduong.app/.LauncherActivity
+TotalTime: 1321
+WaitTime: 1359
+Complete
+  ✓ ĐỘT BIẾN bỏ chặn độ dài: tin quá dài được trả, bài thử bắt được
+Performing Streamed Install
+Success
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.tuquyduong.app/.LauncherActivity
+TotalTime: 1206
+WaitTime: 1213
+Complete
+  ✓ ĐỘT BIẾN bỏ kiểm số hiệu: tin sai số hiệu được trả, bài thử bắt được
+Performing Streamed Install
+Success
+BUOC_2: 17 đạt · 0 hỏng
+== thu/buoc_3.sh
+Performing Streamed Install
+Success
+Success
+/tmp/chrome-command-line: 1 file pushed, 0 skipped. 5.3 MB/s (251 bytes in 0.000s)
+  ✓ web nhận được cửa
+  ✓ gửi một nhắc: máy nhận
+  ✓ 17 danh sách sai đều bị từ chối bằng LOI
+  ✓ danh sách sai không đụng nhắc đang có
+  ✓ tên việc CHỈ nằm ở phần không sao lưu
+  ✓ đúng 60 nhắc thì nhận
+  ✓ 60 nhắc mà máy chỉ giữ một lần hẹn
+  ✓ danh sách mới thay hẳn danh sách cũ
+  hẹn trước 20 phút, Android được gọi chậm nhất sau: 1199 giây
+  ✓ nhắc sau 20 phút: Android không được phép gọi trễ hơn giờ nhắc
+  hẹn trước hai ngày, dậy xem lại chậm nhất sau: 86398 giây
+  ✓ nhắc sau hai ngày: có một lần dậy xem lại, trước giờ nhắc ít nhất một ngày
+  ✓ đặt được App vào nhóm hiếm mở (đối chứng)
+  nhóm hiếm mở: 40, chậm nhất sau 2098 giây
+  ✓ App hiếm mở: hẹn thẳng giờ nhắc, không dậy sớm
+  nhóm 45, nhắc sau 36 giờ: chậm nhất sau 133198 giây
+  ✓ App bị Android hạn chế, nhắc sau 36 giờ: hẹn thẳng giờ nhắc, không dậy xem lại
+10
+  ✓ đang có hẹn trước khi buộc dừng App (đối chứng)
+  ✓ khách buộc dừng App: Android bỏ hẹn (đối chứng)
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity
+TotalTime: 0
+WaitTime: 6
+Complete
+  ✗ mở lại App là có hẹn
+  sau khi đóng: phần riêng=[] Chrome=[12212]
+  ✗ đóng App: có báo
+  ✗ đóng App: không sớm, trễ trong mức cho phép
+  ĐỘ TRỄ đóng App (hẹn trước 75 giây):  ms
+  ✗ thông báo đang hiện, đúng chữ
+UI hierchary dumped to: /sdcard/b3.xml
+/sdcard/b3.xml: 1 file pulled, 0 skipped. 34.7 MB/s (31763 bytes in 0.001s)
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+AttributeError: 'NoneType' object has no attribute 'groups'
+  ✗ chạm thông báo: App mở đúng đường dẫn của việc
+  ✓ chạm xong thông báo biến mất
+  ✗ đặt hai nhắc trước khi mất mạng
+  ✗ mất mạng: có báo
+  ✗ mất mạng: không sớm, trễ trong mức cho phép
+  ĐỘ TRỄ mất mạng (hẹn trước 60 giây):  ms
+  ✓ đổi được múi giờ của máy (đối chứng)
+  ✗ đổi múi giờ: có báo
+  ✗ đổi múi giờ: không sớm, trễ trong mức cho phép
+  ĐỘ TRỄ đổi múi giờ (hẹn trước 150 giây):  ms
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.tuquyduong.app/.LauncherActivity
+TotalTime: 843
+WaitTime: 851
+Complete
+  ✓ đặt nhắc khi máy đang ở múi giờ khác
+  ✓ máy đặt múi giờ khác: có báo
+  ✓ máy đặt múi giờ khác: không sớm, trễ trong mức cho phép
+  ĐỘ TRỄ máy đặt múi giờ khác (hẹn trước 45 giây): 33521 ms
+Performing Streamed Install
+Success
+  ✓ cập nhật App rồi không mở: có báo
+  ✓ cập nhật App rồi không mở: không sớm, trễ trong mức cho phép
+  ĐỘ TRỄ cập nhật App rồi không mở (hẹn trước 60 giây): 39111 ms
+Performing Streamed Install
+Success
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.tuquyduong.app/.LauncherActivity
+TotalTime: 1102
+WaitTime: 1108
+Complete
+  ✓ danh sách mới: có báo
+  ✓ danh sách mới: không sớm, trễ trong mức cho phép
+  ĐỘ TRỄ danh sách mới (hẹn trước 55 giây): 40537 ms
+  ✓ nhắc đã bỏ khỏi danh sách thì không kêu
+  ✓ web gửi lại đúng nhắc vừa báo: vẫn nhận
+  ✓ web gửi lại nhắc vừa báo: KHÔNG báo lần hai
+  ✓ đổi khách: đang có thông báo của người trước (đối chứng)
+  ✓ đổi khách: gửi danh sách rỗng
+  ✓ đổi khách: thông báo của người trước biến mất
+  ✓ đổi khách: không còn lần hẹn nào
+  ✓ đổi khách: sổ bị xoá
+  ✓ đổi khách: nhắc của người trước không kêu
+  ✓ ghi được sổ có nhắc quá giờ (đối chứng)
+  ✓ nhắc tới giờ chưa kịp báo: danh sách mới tới thì báo nốt
+/tmp/tmp.2KNBDbYWU0/so: 1 file pushed, 0 skipped. 2.6 MB/s (114 bytes in 0.000s)
+  ✓ nhắc tới giờ chưa kịp báo mà đổi khách: không báo
+  ✓ sổ ghi nhầm là đã báo (đối chứng)
+  ✓ đồng hồ chỉnh tới rồi chỉnh lại: nhắc gửi lại vẫn được nhận
+Now forced in to deep idle mode
+  ✓ máy đang ngủ sâu thật (đối chứng)
+  ✓ máy ngủ sâu: có báo
+  ✓ máy ngủ sâu: không sớm, trễ trong mức cho phép
+  ĐỘ TRỄ máy ngủ sâu (hẹn trước 240 giây): 179389 ms
+  ✓ máy ngủ sâu, nhắc thứ hai: có báo
+  ✓ máy ngủ sâu, nhắc thứ hai: không sớm, trễ trong mức cho phép
+  ĐỘ TRỄ máy ngủ sâu, nhắc thứ hai (hẹn trước 420 giây): 4396 ms
+  ✓ lúc báo máy vẫn đang ngủ sâu
+Light state: OVERRIDE, deep state: IDLE
+mForceModeManagerQuickDozeRequest: false
+mForceModeManagerOffBodyState: false
+  ✓ App không chết, không treo lần nào
+  ✓ nhật ký máy không có tên việc
+Performing Streamed Install
+Success
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.tuquyduong.app/.LauncherActivity
+TotalTime: 1050
+WaitTime: 1075
+Complete
+  ✓ ĐỘT BIẾN không thay danh sách cũ: nhắc của người trước KÊU, bài thử bắt được
+Performing Streamed Install
+Success
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.tuquyduong.app/.LauncherActivity
+TotalTime: 1677
+WaitTime: 1683
+Complete
+  ✓ ĐỘT BIẾN không xoá thông báo cũ: còn hiện, bài thử bắt được
+Performing Streamed Install
+Success
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.tuquyduong.app/.LauncherActivity
+TotalTime: 1172
+WaitTime: 1177
+Complete
+  ✓ ĐỘT BIẾN không nhớ nhắc đã báo: báo HAI lần, bài thử bắt được
+Performing Streamed Install
+Success
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.tuquyduong.app/.LauncherActivity
+TotalTime: 1224
+WaitTime: 1231
+Complete
+  hẹn thẳng giờ nhắc: chậm nhất 2098 giây
+  ✓ ĐỘT BIẾN hẹn thẳng giờ nhắc: Android được gọi trễ, bài thử bắt được
+Performing Streamed Install
+Success
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.tuquyduong.app/.LauncherActivity
+TotalTime: 1171
+WaitTime: 1179
+Complete
+  ✓ ĐỘT BIẾN không xoá sổ: tên việc của người trước còn trên máy, bài thử bắt được
+Performing Streamed Install
+Success
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.tuquyduong.app/.LauncherActivity
+TotalTime: 1143
+WaitTime: 1147
+Complete
+  ✓ ĐỘT BIẾN không bỏ hẹn: vẫn còn lần hẹn, bài thử bắt được
+Performing Streamed Install
+Success
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.tuquyduong.app/.LauncherActivity
+TotalTime: 1160
+WaitTime: 1167
+Complete
+/tmp/tmp.2KNBDbYWU0/so: 1 file pushed, 0 skipped. 2.8 MB/s (114 bytes in 0.000s)
+  ✓ ĐỘT BIẾN không báo nốt nhắc tới giờ: mất nhắc, bài thử bắt được
+Performing Streamed Install
+Success
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.tuquyduong.app/.LauncherActivity
+TotalTime: 1138
+WaitTime: 1181
+Complete
+/tmp/tmp.2KNBDbYWU0/so: 1 file pushed, 0 skipped. 0.8 MB/s (40 bytes in 0.000s)
+  ✓ ĐỘT BIẾN lọc cả nhắc chưa tới giờ: nhắc gửi lại bị bỏ, bài thử bắt được
+Performing Streamed Install
+Success
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.tuquyduong.app/.LauncherActivity
+TotalTime: 1259
+WaitTime: 1402
+Complete
+  ✓ đặt được App vào nhóm hiếm mở (đối chứng)
+  nhóm hiếm mở: 40, chậm nhất sau 1198 giây
+  ✓ ĐỘT BIẾN không xét nhóm hiếm mở: vẫn dậy sớm, bài thử bắt được
+10
+Performing Streamed Install
+Success
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.tuquyduong.app/.LauncherActivity
+TotalTime: 861
+WaitTime: 934
+Complete
+  ✓ bản rút gọn mã như phát hành: nhận nhắc
+  ✓ bản rút gọn mã: có báo
+  ✓ bản rút gọn mã: không sớm, trễ trong mức cho phép
+  ĐỘ TRỄ bản rút gọn mã (hẹn trước 20 giây): 3793 ms
+Performing Streamed Install
+Success
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.tuquyduong.app/.LauncherActivity
+TotalTime: 1826
+WaitTime: 1893
+Complete
+  ✓ đặt hai nhắc trước khi khởi động lại
+  ✓ máy lên lại
+  ✓ nhắc tới giờ lúc máy đang tắt: lên máy là báo
+  ĐỘ TRỄ lúc máy tắt: 25054 ms
+  ✓ sau khi khởi động lại, không mở App: có báo
+  ✓ sau khi khởi động lại, không mở App: không sớm, trễ trong mức cho phép
+  ĐỘ TRỄ sau khi khởi động lại, không mở App (hẹn trước 300 giây): 119875 ms
+  ✓ sau khi khởi động lại App không chết
+  id 11: 0 lần
+  id 12: 0 lần
+  id 13: 0 lần
+  id 14: 1 lần
+  id 15: 1 lần
+  id 19: 1 lần
+  id 20: 1 lần
+  id 23: 1 lần
+  id 41: 1 lần
+  id 21: 1 lần
+  id 22: 1 lần
+  ✓ không nhắc nào báo hai lần
+BUOC_3: 66 đạt · 10 hỏng
+TỔNG: CÓ BÀI HỎNG
