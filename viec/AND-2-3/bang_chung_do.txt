@@ -1,8 +1,8 @@
 AND-2-3 — bằng chứng đỏ
 Lượt 66158c8 (chỉ có bài thử, mã App của Bước 2, https://github.com/tuquyduong/APP-KH-ANDROID/actions/runs/52459574617): BUOC_3 1 đạt · 1 hỏng rồi dừng sớm ở "gửi một nhắc: máy nhận", trên cả Chrome 124 và Chromium 162. Bước 0, 1, 2 vẫn xanh.
-Lượt 65ecc41 (có mã, https://github.com/tuquyduong/APP-KH-ANDROID/actions/runs/52462765353): Chromium 162 BUOC_3 71 đạt · 3 hỏng, cả chín đột biến bị bắt. Ba ca hỏng là lỗi bài thử: trang giả tính nhầm giờ rỗng ở lệnh 60 nhắc (kéo theo hai ca), và đọc lịch hẹn quá sớm sau khi buộc dừng App (Android xoá hẹn sau một nhịp). Đã sửa bài thử, không đổi mã App.
+Lượt 65ecc41 (có mã, https://github.com/tuquyduong/APP-KH-ANDROID/actions/runs/52462765353): Chromium 162 BUOC_3 71 đạt · 3 hỏng, cả chín đột biến bị bắt. Ba ca hỏng là lỗi bài thử: trang giả tính nhầm giờ rỗng ở lệnh 60 nhắc (kéo theo hai ca); và hai lệnh dính liền một dòng nên lệnh buộc dừng App chưa hề chạy (ban đầu đoán nhầm là đọc quá sớm, người soát vòng 2 chỉ ra).
 SỐ CA tinh: 23
 SỐ CA buoc_0: 9
 SỐ CA buoc_1: 51
 SỐ CA buoc_2: 17
-SỐ CA buoc_3: 74
+SỐ CA buoc_3: 76

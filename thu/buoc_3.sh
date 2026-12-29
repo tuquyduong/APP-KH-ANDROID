@@ -54,7 +54,11 @@ kiem "nhắc sau hai ngày: có một lần dậy xem lại, trước giờ nh�
 # App lâu không mở: Android cho rất ít suất gọi dậy, dậy sớm là mất suất đúng giờ. Phải hẹn THẲNG giờ nhắc.
 bac() { adb shell am set-standby-bucket $GOI "$1"; sleep 1; adb shell am get-standby-bucket $GOI | tr -d '\r'; }
 it_suat() { kiem "đặt được App vào nhóm hiếm mở (đối chứng)" [ "$(bac rare)" = 40 ]; dat_duoc "$1" 1; h=$(hen); echo "  nhóm hiếm mở: $(adb shell am get-standby-bucket $GOI | tr -d '\r'), chậm nhất sau ${h#* } giây"; }
-it_suat nhac.hiem_mo.4x1200; kiem "App hiếm mở: hẹn thẳng giờ nhắc, không dậy sớm" [ "${h#* }" -gt 1205 ]; bac activeadb shell am force-stop $GOI; kiem "khách buộc dừng App: Android bỏ hẹn (đối chứng)" cho_toi 20 so_hen 0
+it_suat nhac.hiem_mo.4x1200; kiem "App hiếm mở: hẹn thẳng giờ nhắc, không dậy sớm" [ "${h#* }" -gt 1205 ]; adb shell am set-standby-bucket $GOI restricted; dat_duoc nhac.han_che.5x129600 1; h=$(hen); echo "  nhóm $(bac restricted), nhắc sau 36 giờ: chậm nhất sau ${h#* } giây"
+kiem "App bị Android hạn chế, nhắc sau 36 giờ: hẹn thẳng giờ nhắc, không dậy xem lại" [ "${h#* }" -gt 129000 ]
+bac active
+kiem "đang có hẹn trước khi buộc dừng App (đối chứng)" so_hen 1
+adb shell am force-stop $GOI; kiem "khách buộc dừng App: Android bỏ hẹn (đối chứng)" cho_toi 20 so_hen 0
 cua_moi mo_app; kiem "mở lại App là có hẹn" so_hen 1
 
 dat_duoc nhac.dong_app.11x75 1; dong_app; echo "  sau khi đóng: phần riêng=[$(pid $GOI)] Chrome=[$(pid $TD)]"

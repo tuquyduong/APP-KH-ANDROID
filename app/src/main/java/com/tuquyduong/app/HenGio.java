@@ -63,8 +63,8 @@ final class HenGio {
      */
     private static long lucGoiDay(Context app, long nay, long moc) {
         long con = moc - nay;
-        if (con > MOT_NGAY_MS + 2 * MOT_GIO_MS) return moc - MOT_NGAY_MS - MOT_GIO_MS;
         if (con <= DA_GAN_MS || itSuatGoiDay(app)) return moc;
+        if (con > MOT_NGAY_MS + 2 * MOT_GIO_MS) return moc - MOT_NGAY_MS - MOT_GIO_MS;
         return moc - Math.min(con * 3 / 7, MOT_GIO_MS);
     }
 

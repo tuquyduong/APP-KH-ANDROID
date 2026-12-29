@@ -48,4 +48,4 @@ Mã lỗi: `KHONG_CO_PLUGIN` · `TU_CHOI` · `HET_GIO` · `KHONG_HO_TRO` · `LOI
 - Nhắc cùng `id` và `luc` mà máy vừa báo thì không báo lại. Nhắc đã tới giờ mà máy chưa kịp báo thì báo trước khi thay danh sách (trừ khi `ds` rỗng).
 - Khách chạm thông báo: App mở thẳng `duong_dan` như mở một liên kết, KHÔNG có hàm `khiChamNhac` như iPhone.
 - Độ trễ do Android quyết định khi chưa có quyền giờ chính xác: khách hay mở App thì nhiều nhất khoảng 10 phút; App vài ngày không mở thì có thể tới 1 giờ, tệ hơn nếu Android xếp App vào nhóm bị hạn chế mà trong ngày có nhiều nhắc.
-  Có quyền giờ chính xác (Bước 4) thì đúng giờ. Máy tắt lúc tới giờ thì báo sau khi mở máy và mở khoá lần đầu; lỡ quá 24 giờ thì thôi.
+  Có quyền giờ chính xác (Bước 4) thì đúng giờ; riêng Android 9 đến 11, App lâu không mở vẫn có thể trễ một hai giờ. Máy tắt lúc tới giờ thì báo sau khi mở máy và mở khoá lần đầu; lỡ quá 24 giờ thì thôi.
