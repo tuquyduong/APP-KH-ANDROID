@@ -1,0 +1,960 @@
+--------- beginning of main
+12-29 04:50:22.479   564   564 W binder:564_6: type=1400 audit(0.0:114): avc:  denied  { getopt } for  scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+12-29 04:50:22.525   564   674 I RoleService: Granting default roles...
+12-29 04:50:22.526  1465  1831 W PackageManager: Failure retrieving text 0x7f130786 in package com.android.systemui
+12-29 04:50:22.526  1465  1831 W PackageManager: android.content.res.Resources$NotFoundException: String resource ID #0x7f130786
+12-29 04:50:22.526  1465  1831 W PackageManager: 	at android.content.res.Resources.getText(Resources.java:466)
+12-29 04:50:22.526  1465  1831 W PackageManager: 	at android.app.ApplicationPackageManager.getText(ApplicationPackageManager.java:2405)
+12-29 04:50:22.526  1465  1831 W PackageManager: 	at android.appwidget.AppWidgetProviderInfo.loadDescription(AppWidgetProviderInfo.java:484)
+12-29 04:50:22.526  1465  1831 W PackageManager: 	at kml.a(PG:341)
+12-29 04:50:22.526  1465  1831 W PackageManager: 	at kmg.b(PG:39)
+12-29 04:50:22.526  1465  1831 W PackageManager: 	at aaer.g(PG:13)
+12-29 04:50:22.526  1465  1831 W PackageManager: 	at kotlinx.coroutines.DispatchedTask.run(PG:114)
+12-29 04:50:22.526  1465  1831 W PackageManager: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+12-29 04:50:22.526  1465  1831 W PackageManager: 	at wqm.a(PG:3)
+12-29 04:50:22.526  1465  1831 W PackageManager: 	at wpo.run(PG:21)
+12-29 04:50:22.526  1465  1831 W PackageManager: 	at wqn.run(PG:5)
+12-29 04:50:22.526  1465  1831 W PackageManager: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+12-29 04:50:22.526  1465  1831 W PackageManager: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-29 04:50:22.526  1465  1831 W PackageManager: 	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:307)
+12-29 04:50:22.526  1465  1831 W PackageManager: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-29 04:50:22.526  1465  1831 W PackageManager: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-29 04:50:22.526  1465  1831 W PackageManager: 	at hqv.run(PG:221)
+12-29 04:50:22.526  1465  1831 W PackageManager: 	at java.lang.Thread.run(Thread.java:1012)
+12-29 04:50:22.528   564   564 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 04:50:22.529   564   564 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 04:50:22.529   564   564 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 04:50:22.529   564   564 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 04:50:22.529   564   564 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 04:50:22.529   564   564 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 04:50:22.536  1465  2551 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-29 04:50:22.537  7019  7056 W chromium: [WARNING:ev_root_ca_metadata.cc(119)] Not implemented
+12-29 04:50:22.538  1142  1142 E SmsApplication: com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+12-29 04:50:22.541   564  1107 W Role    : Default holder doesn't have required signing certificate: com.google.android.retaildemo:6547c73dee150c103980bfdffe55cc9a011d785dd694a5f99afd8205bcaf1f80
+12-29 04:50:22.542   964   964 I SafetyLabelChangedBroadcastReceiver: received broadcast packageName: com.tuquyduong.thula, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
+12-29 04:50:22.543  1142  1142 E CellBroadcastUtils: getDefaultCellBroadcastReceiverPackageName: no package found
+12-29 04:50:22.549   564  1107 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+12-29 04:50:22.552  1465  1831 I AiAiEcho: EchoSearch: WidgetFetcherImpl is initialized with [33] widgets [reason=package added for userId: 0]
+--------- beginning of system
+12-29 04:50:22.553   564  1794 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = RECEIVE_SMS, mode = allow, callingUid = 1001, oldMode = allow
+12-29 04:50:22.554   564  1794 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = RECEIVE_WAP_PUSH, mode = allow, callingUid = 1001, oldMode = allow
+12-29 04:50:22.554   564  1794 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = SEND_SMS, mode = allow, callingUid = 1001, oldMode = allow
+12-29 04:50:22.554   964  2260 I PermissionControllerServiceImpl: Updating user sensitive for uid 10210
+12-29 04:50:22.554   964  2260 I PermissionControllerServiceImpl: Updating user sensitive for uid 10210
+12-29 04:50:22.555   564   923 D ShortcutService: received package broadcast intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package: flg=0x4000010 (has extras) }
+12-29 04:50:22.555   564   923 D ShortcutService: adding package: com.tuquyduong.thula userId0
+12-29 04:50:22.555   564   923 D ShortcutService: handlePackageAdded: com.tuquyduong.thula user=0
+12-29 04:50:22.555   564   923 D ShortcutService: rescanPackageIfNeeded 0@com.tuquyduong.thula, forceRescan=true , isNewApp=true
+12-29 04:50:22.556   564   923 D ShortcutService: Package com.tuquyduong.thula has 0 manifest shortcut(s), and 0 share target(s)
+12-29 04:50:22.556   564   923 D ShortcutService: received package broadcast intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package: flg=0x5000010 (has extras) }
+12-29 04:50:22.556   564   923 D ShortcutService: changing package: com.tuquyduong.thula userId0
+12-29 04:50:22.556   564   923 D ShortcutService: handlePackageChanged: com.tuquyduong.thula user=0
+12-29 04:50:22.556   564   923 D ShortcutService: rescanPackageIfNeeded 0@com.tuquyduong.thula, forceRescan=true , isNewApp=true
+12-29 04:50:22.556   564   923 D ShortcutService: Package com.tuquyduong.thula has 0 manifest shortcut(s), and 0 share target(s)
+12-29 04:50:22.557   564  1056 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = READ_CELL_BROADCASTS, mode = allow, callingUid = 1001, oldMode = allow
+12-29 04:50:22.558  1465  1769 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-29 04:50:22.558  1465  1769 I AiAiEcho: EchoTargets: 
+12-29 04:50:22.558  1465  1769 I AiAiEcho: Filtered by AiAi flag check: 
+12-29 04:50:22.558  1465  1769 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-29 04:50:22.558  1465  1769 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-29 04:50:22.558  1465  1769 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-29 04:50:22.558  1465  1769 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-29 04:50:22.558  1465  1769 I AiAiEcho: EchoTargets: 
+12-29 04:50:22.558  1465  1769 I AiAiEcho: Filtered by AiAi flag check: 
+12-29 04:50:22.558  1465  1769 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-29 04:50:22.558  1465  1769 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-29 04:50:22.558  1465  1769 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-29 04:50:22.559   564  1107 W Role    : Default holder doesn't have required signing certificate: com.google.android.apps.work.clouddpc:23962F4B43B9857638EA66F4D419518EAE282491ACDA4B94707BD59003C45E58
+12-29 04:50:22.560  1465  1769 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-29 04:50:22.560   961   961 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-29 04:50:22.560  1465  1769 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-29 04:50:22.565  1142  1427 D ImsResolver: maybeAddedImsService, packageName: com.tuquyduong.thula
+12-29 04:50:22.573  1200  1200 D SsBaseTemplateCard: No text view can be set up
+12-29 04:50:22.573  1200  1200 D SsBaseTemplateCard: Passed-in item info is null
+12-29 04:50:22.573  1200  1200 D SsBaseTemplateCard: Passed-in item info is null
+12-29 04:50:22.573  1200  1200 D SsBaseTemplateCard: Passed-in item info is null
+12-29 04:50:22.573  1200  1200 I SsBaseTemplateCard: Secondary card pane is null
+12-29 04:50:22.575  1465  1811 I AiAiStatsd: Successfully logged feature enablement for HYBRID_HOTSEAT.
+12-29 04:50:22.577  1465  1811 I AiAiStatsd: Successfully logged feature enablement for ECHO_ALL_APPS.
+12-29 04:50:22.579  1142  1142 D CarrierSvcBindHelper: onPackageModified: com.tuquyduong.thula
+12-29 04:50:22.579  1142  1142 D CarrierSvcBindHelper: No carrier app for: 0
+12-29 04:50:22.581  1142  1142 E SmsApplication: com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+12-29 04:50:22.581   564  1809 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 10142, code = READ_CELL_BROADCASTS, mode = allow, callingUid = 1001, oldMode = allow
+12-29 04:50:22.582  1142  1142 E CellBroadcastUtils: getDefaultCellBroadcastReceiverPackageName: no package found
+12-29 04:50:22.582   564  1809 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = READ_SMS, mode = allow, callingUid = 1001, oldMode = allow
+12-29 04:50:22.582   564  1809 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = RECEIVE_SMS, mode = allow, callingUid = 1001, oldMode = allow
+12-29 04:50:22.582   564  1809 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = RECEIVE_WAP_PUSH, mode = allow, callingUid = 1001, oldMode = allow
+12-29 04:50:22.582   564  1809 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = SEND_SMS, mode = allow, callingUid = 1001, oldMode = allow
+12-29 04:50:22.583   564  1794 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = READ_CELL_BROADCASTS, mode = allow, callingUid = 1001, oldMode = allow
+12-29 04:50:22.584  1142  1427 D ImsResolver: maybeAddedImsService, packageName: com.tuquyduong.thula
+12-29 04:50:22.586  1200  1241 D PackageUpdatedTask: Package updated: mOp=UPDATE packages=[com.tuquyduong.thula]
+12-29 04:50:22.587  1465  1465 I AiAiEcho: AppFetcherImpl onPackageChanged com.tuquyduong.thula.
+12-29 04:50:22.587   564   594 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-29 04:50:22.587  1465  7162 I AiAiEcho: AppIndexer Package:[com.tuquyduong.thula] UserProfile:[0] Enabled:[true].
+12-29 04:50:22.587  1465  7162 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.tuquyduong.thula], userId:[0], reason:[package is updated.].
+12-29 04:50:22.587   564   564 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 04:50:22.587   564   564 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 04:50:22.587   564   564 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 04:50:22.587   564   564 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 04:50:22.587   564   564 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 04:50:22.588   564   564 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 04:50:22.589  1200  1241 W AllAppsList: updatePromiseInstallInfo: no Activities matched updated package, removing all apps from package=com.tuquyduong.thula
+12-29 04:50:22.596   564  1107 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.WALLET
+12-29 04:50:22.606   564  1107 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.devicelockcontroller, role: android.app.role.SYSTEM_FINANCED_DEVICE_CONTROLLER
+12-29 04:50:22.628   564   575 I system_server: Background concurrent mark compact GC freed 27MB AllocSpace bytes, 105(2076KB) LOS objects, 47% free, 26MB/50MB, paused 1.007ms,1.326ms total 153.541ms
+12-29 04:50:22.628   564  1794 I ActivityManager: Force stopping com.tuquyduong.thula appid=10210 user=0: from pid 7166
+12-29 04:50:22.629   564  1794 I AppsFilter: interaction: PackageSetting{677ded4 com.android.microdroid.empty_payload/10186} -> PackageSetting{2e6a87d com.tuquyduong.thula/10210} BLOCKED
+12-29 04:50:22.629   564  1794 I AppsFilter: interaction: PackageSetting{13a0372 com.tuquyduong.app/10209} -> PackageSetting{2e6a87d com.tuquyduong.thula/10210} BLOCKED
+12-29 04:50:22.630  1142  1142 D CarrierSvcBindHelper: onHandleForceStop: [com.tuquyduong.thula]
+12-29 04:50:22.630  1142  1142 D CarrierSvcBindHelper: No carrier app for: 0
+12-29 04:50:22.632   564   577 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/LatinIMEGooglePrebuilt/LatinIMEGooglePrebuilt.apk' with 1 weak references
+12-29 04:50:22.632   564   577 W System  : A resource failed to call HardwareBuffer.close. 
+12-29 04:50:22.633   564   577 W System  : A resource failed to call HardwareBuffer.close. 
+12-29 04:50:22.634   564   577 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/InputDevices/InputDevices.apk' with 1 weak references
+12-29 04:50:22.634   564   577 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/GoogleTTS/GoogleTTS.apk' with 1 weak references
+12-29 04:50:22.635   564   577 W System  : A resource failed to call release. 
+12-29 04:50:22.635   564   577 W System  : A resource failed to call HardwareBuffer.close. 
+12-29 04:50:22.636   564   577 W System  : A resource failed to call release. 
+12-29 04:50:22.636   564   577 W System  : A resource failed to call close. 
+12-29 04:50:22.637   564   577 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/app/AccessibilityMenu/AccessibilityMenu.apk' with 1 weak references
+12-29 04:50:22.637   564   577 W system_server: ApkAssets: Deleting an ApkAssets object '/product/overlay/AccessibilityMenu__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+12-29 04:50:22.637   564   577 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/talkback/talkback.apk' with 1 weak references
+12-29 04:50:22.637   564   577 W system_server: ApkAssets: Deleting an ApkAssets object '/vendor/overlay/EmulatorTalkBackOverlay/EmulatorTalkBackOverlay.apk' with 1 weak references
+12-29 04:50:22.637   564   577 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/PrebuiltGmail/PrebuiltGmail.apk' with 1 weak references
+12-29 04:50:22.649   564  1794 W ActivityTaskManager: callingPackage for (uid=2000, pid=7171) has no WPC
+12-29 04:50:22.650   564  1794 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_USER_ASPECT_RATIO_OVERRIDE
+12-29 04:50:22.650   564  1794 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_USER_ASPECT_RATIO_FULLSCREEN_OVERRIDE
+12-29 04:50:22.650   564  1794 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_ORIENTATION_OVERRIDE
+12-29 04:50:22.650   564  1794 V GrammaticalInflectionUtils: AttributionSource: android.content.AttributionSource@72814113 does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-29 04:50:22.651   564  1794 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_RESIZEABLE_ACTIVITY_OVERRIDES
+12-29 04:50:22.651   564  1794 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_MIN_ASPECT_RATIO_OVERRIDE
+12-29 04:50:22.655   961  1008 V WindowManagerShell: Transition requested (#64): android.os.BinderProxy@9364a62 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=12 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.tuquyduong.thula/.GoiThu } baseActivity=ComponentInfo{com.tuquyduong.thula/com.tuquyduong.thula.GoiThu} topActivity=ComponentInfo{com.tuquyduong.thula/com.tuquyduong.thula.GoiThu} origActivity=null realActivity=ComponentInfo{com.tuquyduong.thula/com.tuquyduong.thula.GoiThu} numActivities=1 lastActiveTime=418962 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@93b7f3} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{9e38cb0 com.tuquyduong.thula.GoiThu} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=1080 topActivityLetterboxHeight=2400 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 64 }
+12-29 04:50:22.655   564  1794 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.tuquyduong.thula/.GoiThu} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-29 04:50:22.656  7019  7019 I cr_VideoPersist: Attempted picture-in-picture with result: 8
+12-29 04:50:22.662   564   586 V GrammaticalInflectionUtils: AttributionSource: android.content.AttributionSource@72814113 does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-29 04:50:22.663  1200  1200 I TopTaskTracker: onTaskMovedToFront: (moved taskInfo to front) taskId=12, baseIntent=Intent { flg=0x10000000 cmp=com.tuquyduong.thula/.GoiThu }
+12-29 04:50:22.667   564  1809 I AppsFilter: interaction: PackageSetting{677ded4 com.android.microdroid.empty_payload/10186} -> PackageSetting{1b62663 com.tuquyduong.thula/10210} BLOCKED
+12-29 04:50:22.667   564  1809 I AppsFilter: interaction: PackageSetting{13a0372 com.tuquyduong.app/10209} -> PackageSetting{1b62663 com.tuquyduong.thula/10210} BLOCKED
+12-29 04:50:22.679   447   447 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-29 04:50:22.685   376   376 D Zygote  : Forked child process 7174
+12-29 04:50:22.686   564   596 I ActivityManager: Start proc 7174:com.tuquyduong.thula/u0a210 for next-top-activity {com.tuquyduong.thula/com.tuquyduong.thula.GoiThu}
+12-29 04:50:22.686   486  2294 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 04:50:22.698   564  1809 D CoreBackPreview: Window{17ffedb u0 Splash Screen com.tuquyduong.thula}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@d415c51, mPriority=0, mIsAnimationCallback=false}
+12-29 04:50:22.705  7174  7174 I uquyduong.thula: Late-enabling -Xcheck:jni
+12-29 04:50:22.747  7174  7174 I uquyduong.thula: Using CollectorTypeCMC GC.
+12-29 04:50:22.748  7174  7174 W uquyduong.thula: Unexpected CPU variant for x86: x86_64.
+12-29 04:50:22.748  7174  7174 W uquyduong.thula: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-29 04:50:22.753  7174  7174 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-29 04:50:22.754  2010  2020 I adbd    : jdwp connection from 7174
+12-29 04:50:22.805  7174  7174 W ziparchive: Unable to open '/data/app/~~CLwWkWwsAme32bGC8N_WSA==/com.tuquyduong.thula-3God_vsGh7fndM_GHuZGYA==/base.dm': No such file or directory
+12-29 04:50:22.805  7174  7174 W ziparchive: Unable to open '/data/app/~~CLwWkWwsAme32bGC8N_WSA==/com.tuquyduong.thula-3God_vsGh7fndM_GHuZGYA==/base.dm': No such file or directory
+12-29 04:50:22.858  7019  7025 W .android.chrome: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~kIH9tDJaGlTNyXtWAVzFWQ==/com.tuquyduong.app-EeDwEk_l9G4UVqH_W4Tc2w==/base.apk' with 1 weak references
+12-29 04:50:22.884   961  3575 V WindowManagerShell: onTransitionReady(transaction=2422361556743)
+12-29 04:50:22.884   961  1008 V WindowManagerShell: onTransitionReady (#64) android.os.BinderProxy@9364a62: {id=64 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@bcf8955} m=OPEN f=NONE leash=Surface(name=Task=12)/@0x1751b5e sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 taskParent=-1},{WCT{android.window.IWindowContainerToken$Stub$Proxy@ff38f6a} m=TO_BACK f=NONE leash=Surface(name=Task=11)/@0x5e77b3f sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 taskParent=-1}]}
+12-29 04:50:22.885   961  1008 V WindowManagerShell: Playing animation for (#64) android.os.BinderProxy@9364a62@0
+12-29 04:50:22.885   961  1008 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultMixedHandler@7babb42
+12-29 04:50:22.885   961  1008 V WindowManagerShell:  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@69c0753
+12-29 04:50:22.885   961  1008 V WindowManagerShell:  try handler com.android.wm.shell.pip.PipTransition@7dc9890
+12-29 04:50:22.885   961  1008 V WindowManagerShell:  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@ec90589
+12-29 04:50:22.885   961  1008 V WindowManagerShell:  try handler com.android.wm.shell.recents.RecentsTransitionHandler@c3d498e
+12-29 04:50:22.885   961  1008 V ShellRecents: RecentsTransitionHandler.startAnimation: no controller found
+12-29 04:50:22.885   961  1008 V WindowManagerShell:  try handler com.android.wm.shell.splitscreen.StageCoordinator@455c5af
+12-29 04:50:22.885   961  1008 V WindowManagerShell:  try handler com.android.wm.shell.transition.RemoteTransitionHandler@f1aadbc
+12-29 04:50:22.885   961  1008 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=64 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@bcf8955} m=OPEN f=NONE leash=Surface(name=Task=12)/@0x1751b5e sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 taskParent=-1},{WCT{android.window.IWindowContainerToken$Stub$Proxy@ff38f6a} m=TO_BACK f=NONE leash=Surface(name=Task=11)/@0x5e77b3f sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 taskParent=-1}]}
+12-29 04:50:22.885   961  1008 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=undefined independent=true modes=[OPEN,TO_FRONT] flags=IN_TASK_WITH_EMBEDDED_ACTIVITY mustBeTask=false order=ANY topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} launchCookie=null},{atype=undefined independent=true modes=[CLOSE,TO_BACK] flags=IN_TASK_WITH_EMBEDDED_ACTIVITY mustBeTask=false order=ANY topActivity=null launchCookie=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@2bd1e44, appThread = android.app.IApplicationThread$Stub$Proxy@656cb2d, debugName = OverlaySwipeBack }}
+12-29 04:50:22.885   961  1008 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@6aa6862, appThread = android.app.IApplicationThread$Stub$Proxy@287df3, debugName = LauncherToDream }}
+12-29 04:50:22.885   961  1008 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} launchCookie=null},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@48fdab0, appThread = android.app.IApplicationThread$Stub$Proxy@a01ed29, debugName = QuickstepLaunchHome }}
+12-29 04:50:22.885   961  1008 V WindowManagerShell:  Delegate animation for (#64) to null
+12-29 04:50:22.885   961  1008 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultTransitionHandler@c72bba7
+12-29 04:50:22.885   961  1008 V WindowManagerShell: start default transition animation, info = {id=64 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@bcf8955} m=OPEN f=NONE leash=Surface(name=Task=12)/@0x1751b5e sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 taskParent=-1},{WCT{android.window.IWindowContainerToken$Stub$Proxy@ff38f6a} m=TO_BACK f=NONE leash=Surface(name=Task=11)/@0x5e77b3f sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 taskParent=-1}]}
+12-29 04:50:22.895   961  1008 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@24c65d1 animAttr=0x9 type=OPEN isEntrance=false
+12-29 04:50:22.938  7019  7099 D EGL_emulation: app_time_stats: avg=1569.29ms min=67.43ms max=8068.77ms count=6
+12-29 04:50:22.993  1491  1491 I GsaVoiceInteractionSrv: (REDACTED) O received %s
+12-29 04:50:23.000   564  1923 D ActivityManager: sync unfroze 1408 com.google.android.apps.wellbeing for 7
+12-29 04:50:23.003   961   961 D ControlsListingControllerImpl: ServiceConfig reloaded, count: 0
+12-29 04:50:23.003   961   961 D ControlsListingControllerImpl: ServiceConfig reloaded, count: 0
+12-29 04:50:23.043   961  1008 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@44d180e animAttr=0x8 type=OPEN isEntrance=true
+12-29 04:50:23.043   564   583 V WindowManager: Sent Transition (#64) createdAt=12-29 04:50:22.651 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=12 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.tuquyduong.thula/.GoiThu } baseActivity=ComponentInfo{com.tuquyduong.thula/com.tuquyduong.thula.GoiThu} topActivity=ComponentInfo{com.tuquyduong.thula/com.tuquyduong.thula.GoiThu} origActivity=null realActivity=ComponentInfo{com.tuquyduong.thula/com.tuquyduong.thula.GoiThu} numActivities=1 lastActiveTime=418962 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{8a1356d Task{9e3b8c4 #12 type=standard A=10210:com.tuquyduong.thula}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{a3925a2 com.tuquyduong.thula.GoiThu} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=1080 topActivityLetterboxHeight=2400 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 64 }
+12-29 04:50:23.043   564   583 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-29 04:50:23.043   564   583 V WindowManager:     info={id=64 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[
+12-29 04:50:23.043   564   583 V WindowManager:         {WCT{RemoteToken{8a1356d Task{9e3b8c4 #12 type=standard A=10210:com.tuquyduong.thula}}} m=OPEN f=NONE leash=Surface(name=Task=12)/@0x969caf sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 taskParent=-1},
+12-29 04:50:23.043   564   583 V WindowManager:         {WCT{RemoteToken{93b5ef5 Task{c8d3441 #11 type=standard A=10209:com.tuquyduong.app}}} m=TO_BACK f=NONE leash=Surface(name=Task=11)/@0x2947839 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 taskParent=-1}
+12-29 04:50:23.043   564   583 V WindowManager:     ]}
+12-29 04:50:23.048   564  1056 W UserManagerService: Requested status bar icon for non-badged user 0
+12-29 04:50:23.059  1275  7154 I Fitness : (REDACTED) OnPackageChangedOperation got intent: %s
+12-29 04:50:23.068   961  1008 V WindowManagerShell:  animated by com.android.wm.shell.transition.DefaultTransitionHandler@c72bba7
+12-29 04:50:23.082   961  1008 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#64) android.os.BinderProxy@9364a62@0
+12-29 04:50:23.086   564   583 V WindowManager: Finish Transition (#64): created at 12-29 04:50:22.651 collect-started=0.034ms request-sent=3.148ms started=4.002ms ready=229.241ms sent=231.362ms finished=434.607ms
+12-29 04:50:23.086  1275  7153 I ProximityAuth: [RecentAppsMediator] Package added: (user=UserHandle{0}) com.tuquyduong.thula
+12-29 04:50:23.088  1275  7192 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package: flg=0x4000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-29 04:50:23.089  1275  7192 W NetworkScheduler: Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package: flg=0x4000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-29 04:50:23.090  1275  7199 I FontLog : (REDACTED) Package %s has no metadata
+12-29 04:50:23.090   961  1008 V WindowManagerShell: Track 0 became idle
+12-29 04:50:23.090   961  1008 V WindowManagerShell: All active transition animations finished
+12-29 04:50:23.091  7019  7019 D VRI[TranslucentCustomTabActivity]: visibilityChanged oldVisibility=true newVisibility=false
+12-29 04:50:23.093   564  1929 W UserManagerService: Requested status bar icon for non-badged user 0
+12-29 04:50:23.107  1465  2064 I AiAiTextClassifier: [VisualCortexAdapter]: provideRegistration: Registered Prominent Screen Entities for updates.
+12-29 04:50:23.109   564  1923 W UserManagerService: Requested status bar icon for non-badged user 0
+12-29 04:50:23.110  1275  7154 I Fitness : (REDACTED) FitCleanupIntentOperation received Intent %s
+12-29 04:50:23.110  7019  7019 E cr_CompositorSurfaceMgr: surfaceDestroyed format : -3
+12-29 04:50:23.111  1465  2064 I AiAiTextClassifier: [VisualCortexAdapter]: provideRegistration: Registered Prominent Screen Entities for updates.
+12-29 04:50:23.116  1275  7153 I Fitness : (REDACTED) OnPackageChangedOperation got intent: %s
+12-29 04:50:23.129  7174  7174 D nativeloader: Configuring clns-7 for other apk /data/app/~~CLwWkWwsAme32bGC8N_WSA==/com.tuquyduong.thula-3God_vsGh7fndM_GHuZGYA==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~CLwWkWwsAme32bGC8N_WSA==/com.tuquyduong.thula-3God_vsGh7fndM_GHuZGYA==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.tuquyduong.thula
+12-29 04:50:23.133  1275  7199 I Fitness : (REDACTED) FitCleanupIntentOperation received Intent %s
+12-29 04:50:23.135  1540  7193 I Auth    : [SupervisedAccountIntentOperation] onHandleIntent(): android.intent.action.PACKAGE_ADDED
+12-29 04:50:23.138  1540  7193 I Blockstore: (REDACTED) [DataStoreImpl] Clearing Blockstore Data for package %s
+12-29 04:50:23.138  1540  7193 I Blockstore: [DataStoreImpl] Keyless data not found or its IsLastInstallationData = false. [CONTEXT service_id=258 ]
+12-29 04:50:23.139  1540  1540 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-29 04:50:23.139  1540  1540 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-29 04:50:23.139  1540  7193 I Dck     : (REDACTED) disableDckSupport: %s
+12-29 04:50:23.141  1540  7193 I Dck     : (REDACTED) doesDeviceHaveSupportedWirelessCapabilities: wccSysProp:%d, wccMendel:%d, deviceWccOverride:%s
+12-29 04:50:23.141  1540  7193 I Dck     : Dck module condition - hasWccSupport: false [CONTEXT service_id=289 ]
+12-29 04:50:23.141  1540  7193 I Dck     : Dck module condition - downloadAllowed: false [CONTEXT service_id=289 ]
+12-29 04:50:23.141  1540  7193 W Dck     : Dck module not eligible for asynchronous downloading [CONTEXT service_id=289 ]
+12-29 04:50:23.147  1465  2064 I AiAiTextClassifier: [VisualCortexAdapter]: provideRegistration: Registered Prominent Screen Entities for updates.
+12-29 04:50:23.170  7174  7174 V GraphicsEnvironment: Currently set values for:
+12-29 04:50:23.171  7174  7174 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-29 04:50:23.171  7174  7174 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-29 04:50:23.171  7174  7174 V GraphicsEnvironment: Global.Settings values are invalid: number of packages: 0, number of values: 0
+12-29 04:50:23.171  7174  7174 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-29 04:50:23.201   564  1924 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ENABLE_FAKE_FOCUS
+12-29 04:50:23.244  7174  7174 I TQD_LA  : noi: true
+12-29 04:50:23.342  7174  7174 W HWUI    : Unknown dataspace 0
+12-29 04:50:23.355  7174  7174 I TQD_LA  : da goi xong
+12-29 04:50:23.357   961  1008 V WindowManagerShell: Transition requested (#65): android.os.BinderProxy@d9b424b TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=12 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=com.tuquyduong.thula/.GoiThu } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{com.tuquyduong.thula/com.tuquyduong.thula.GoiThu} numActivities=0 lastActiveTime=419509 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@a504428} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 65 }
+12-29 04:50:23.366  1200  1200 I TopTaskTracker: onTaskMovedToFront: (moved taskInfo to front) taskId=11, baseIntent=Intent { flg=0x10000000 cmp=com.tuquyduong.app/.LauncherActivity }
+12-29 04:50:23.371   564  1794 D CoreBackPreview: Window{70cd820 u0 com.tuquyduong.thula/com.tuquyduong.thula.GoiThu}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@663fb9e, mPriority=0, mIsAnimationCallback=false}
+12-29 04:50:23.376   447   447 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-29 04:50:23.391   447   508 W ServiceManagerCppClient: Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10210 pid=0
+12-29 04:50:23.391   447   508 D PermissionCache: checking android.permission.ACCESS_SURFACE_FLINGER for uid=10210 => denied (3028 us)
+12-29 04:50:23.391   447   457 W ServiceManagerCppClient: Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10210 pid=7174
+12-29 04:50:23.391   447   457 D PermissionCache: checking android.permission.ACCESS_SURFACE_FLINGER for uid=10210 => denied (264 us)
+12-29 04:50:23.391   447   457 W ServiceManagerCppClient: Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10210 pid=7174
+12-29 04:50:23.391   447   457 D PermissionCache: checking android.permission.ROTATE_SURFACE_FLINGER for uid=10210 => denied (66 us)
+12-29 04:50:23.391   447   457 W ServiceManagerCppClient: Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10210 pid=7174
+12-29 04:50:23.391   447   457 D PermissionCache: checking android.permission.INTERNAL_SYSTEM_WINDOW for uid=10210 => denied (40 us)
+12-29 04:50:23.391   447   508 W ServiceManagerCppClient: Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10210 pid=0
+12-29 04:50:23.391   447   508 D PermissionCache: checking android.permission.ROTATE_SURFACE_FLINGER for uid=10210 => denied (603 us)
+12-29 04:50:23.391  7174  7216 I EGL_emulation: Opening libGLESv1_CM_emulation.so
+12-29 04:50:23.392  7174  7216 I EGL_emulation: Opening libGLESv2_emulation.so
+12-29 04:50:23.454  7174  7216 W HWUI    : Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-29 04:50:23.495   156   156 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-29 04:50:23.496  7174  7216 I Gralloc4: mapper 4.x is not supported
+12-29 04:50:23.496   564  1925 I ActivityManager: Background started FGS: Allowed [callingPackage: com.google.android.apps.wellbeing; callingUid: 10143; uidState: BFGS; uidBFSL: [BFSL]; intent: Intent { cmp=com.google.android.apps.wellbeing/com.google.apps.tiktok.concurrent.InternalForegroundService (has extras) }; code:BACKGROUND_ACTIVITY_PERMISSION; tempAllowListReason:<null>; targetSdkVersion:34; callerTargetSdkVersion:34; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-29 04:50:23.497   564  1925 D OomAdjuster: Not killing cached processes
+12-29 04:50:23.515   564  1925 W ForegroundServiceTypeLoggerModule: Foreground service start for UID: 10143 does not have any types
+12-29 04:50:23.517   564  1794 W ForegroundServiceTypeLoggerModule: FGS stop call for: 10143 has no types!
+12-29 04:50:23.732   564   564 I NotificationService: Cannot find enqueued record for key: 0|com.google.android.apps.wellbeing|174344743|null|10143
+12-29 04:50:23.749   564  1924 W ServiceManagerCppClient: Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10210 pid=0
+12-29 04:50:23.749   564  1924 D PermissionCache: checking android.permission.ACCESS_SURFACE_FLINGER for uid=10210 => denied (107 us)
+12-29 04:50:23.749   564  1924 W ServiceManagerCppClient: Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10210 pid=0
+12-29 04:50:23.749   564  1924 D PermissionCache: checking android.permission.ROTATE_SURFACE_FLINGER for uid=10210 => denied (27 us)
+12-29 04:50:23.749   564  1924 W ServiceManagerCppClient: Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10210 pid=0
+12-29 04:50:23.749   564  1924 D PermissionCache: checking android.permission.INTERNAL_SYSTEM_WINDOW for uid=10210 => denied (21 us)
+12-29 04:50:23.754  7019  7019 D VRI[TranslucentCustomTabActivity]: visibilityChanged oldVisibility=false newVisibility=true
+12-29 04:50:23.763  7019  7019 I cr_CompositorSurfaceMgr: surfaceCreated format: 0
+12-29 04:50:23.862  1275  1297 I FontLog : (REDACTED) Received query %s, URI %s
+12-29 04:50:23.862  1275  1297 I FontLog : (REDACTED) Query [%s] resolved to %s
+12-29 04:50:23.874  1275  1297 I FontLog : (REDACTED) Fetch %s end status %s
+12-29 04:50:23.875  7174  7179 I uquyduong.thula: Compiler allocated 4219KB to compile void android.widget.TextView.<init>(android.content.Context, android.util.AttributeSet, int, int)
+12-29 04:50:23.881  7019  7082 E FrameEvents: addRelease: Did not find frame.
+12-29 04:50:23.888  1275  1297 I FontLog : (REDACTED) Pulling font file for id = %d, cache size = %d
+12-29 04:50:23.889  7019  7019 I cr_A11yState: Enabled accessibility services list updated.
+12-29 04:50:23.891  7019  7019 I cr_A11yState: Informing listeners of changes.
+12-29 04:50:23.891  7019  7019 I cr_A11yState: New AccessibilityState: State{isScreenReaderEnabled=false, isTouchExplorationEnabled=false, isPerformGesturesEnabled=false, isAnyAccessibilityServiceEnabled=false, isAccessibilityToolPresent=false, isSpokenFeedbackServicePresent=false, isTextShowPasswordEnabled=true, isOnlyPasswordManagersEnabled=false}
+12-29 04:50:23.896  1275  1297 I FontLog : (REDACTED) Pulling font file for id = %d, cache size = %d
+12-29 04:50:23.920   564   885 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 04:50:23.920   564   885 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 04:50:23.921  7019  7019 I cr_VideoPersist: Exited picture in picture with reason: 0
+12-29 04:50:23.932  4195  4456 I BugleRcsEngine: handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[18d81c6e-7a83]>Handler" thread_id=70 ]
+12-29 04:50:23.939  1275  1297 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-29 04:50:23.939  1275  1297 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
+12-29 04:50:23.949   961  1076 V WindowManagerShell: onTransitionReady(transaction=2422361556766)
+12-29 04:50:23.949   961  1008 V WindowManagerShell: onTransitionReady (#65) android.os.BinderProxy@d9b424b: {id=65 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@b1e147d} m=TO_FRONT f=NONE leash=Surface(name=Task=11)/@0x9181ae6 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 taskParent=-1},{WCT{android.window.IWindowContainerToken$Stub$Proxy@bbaff72} m=CLOSE f=NONE leash=Surface(name=Task=12)/@0xb59b827 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 taskParent=-1}]}
+12-29 04:50:23.949   961  1008 V WindowManagerShell: Playing animation for (#65) android.os.BinderProxy@d9b424b@0
+12-29 04:50:23.949   961  1008 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultMixedHandler@7babb42
+12-29 04:50:23.949   961  1008 V WindowManagerShell:  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@69c0753
+12-29 04:50:23.949   961  1008 V WindowManagerShell:  try handler com.android.wm.shell.pip.PipTransition@7dc9890
+12-29 04:50:23.949   961  1008 V WindowManagerShell:  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@ec90589
+12-29 04:50:23.949   961  1008 V WindowManagerShell:  try handler com.android.wm.shell.recents.RecentsTransitionHandler@c3d498e
+12-29 04:50:23.949   961  1008 V ShellRecents: RecentsTransitionHandler.startAnimation: no controller found
+12-29 04:50:23.949   961  1008 V WindowManagerShell:  try handler com.android.wm.shell.splitscreen.StageCoordinator@455c5af
+12-29 04:50:23.949   961  1008 V WindowManagerShell:  try handler com.android.wm.shell.transition.RemoteTransitionHandler@f1aadbc
+12-29 04:50:23.949   961  1008 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=65 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@b1e147d} m=TO_FRONT f=NONE leash=Surface(name=Task=11)/@0x9181ae6 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 taskParent=-1},{WCT{android.window.IWindowContainerToken$Stub$Proxy@bbaff72} m=CLOSE f=NONE leash=Surface(name=Task=12)/@0xb59b827 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 taskParent=-1}]}
+12-29 04:50:23.949   961  1008 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=undefined independent=true modes=[OPEN,TO_FRONT] flags=IN_TASK_WITH_EMBEDDED_ACTIVITY mustBeTask=false order=ANY topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} launchCookie=null},{atype=undefined independent=true modes=[CLOSE,TO_BACK] flags=IN_TASK_WITH_EMBEDDED_ACTIVITY mustBeTask=false order=ANY topActivity=null launchCookie=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@2bd1e44, appThread = android.app.IApplicationThread$Stub$Proxy@656cb2d, debugName = OverlaySwipeBack }}
+12-29 04:50:23.950   961  1008 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@6aa6862, appThread = android.app.IApplicationThread$Stub$Proxy@287df3, debugName = LauncherToDream }}
+12-29 04:50:23.950   961  1008 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} launchCookie=null},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@48fdab0, appThread = android.app.IApplicationThread$Stub$Proxy@a01ed29, debugName = QuickstepLaunchHome }}
+12-29 04:50:23.950   961  1008 V WindowManagerShell:  Delegate animation for (#65) to null
+12-29 04:50:23.950   961  1008 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultTransitionHandler@c72bba7
+12-29 04:50:23.950   961  1008 V WindowManagerShell: start default transition animation, info = {id=65 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@b1e147d} m=TO_FRONT f=NONE leash=Surface(name=Task=11)/@0x9181ae6 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 taskParent=-1},{WCT{android.window.IWindowContainerToken$Stub$Proxy@bbaff72} m=CLOSE f=NONE leash=Surface(name=Task=12)/@0xb59b827 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 taskParent=-1}]}
+12-29 04:50:23.950   961  1008 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@b5d7040 animAttr=0xb type=CLOSE isEntrance=false
+12-29 04:50:23.950   961  1008 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@b35a0be animAttr=0xa type=CLOSE isEntrance=true
+12-29 04:50:23.951   961  1008 V WindowManagerShell:  animated by com.android.wm.shell.transition.DefaultTransitionHandler@c72bba7
+12-29 04:50:23.952  4195  4276 I BugleRcsEngine: Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=59 ]
+12-29 04:50:23.962   409   437 I RanchuHwc: logCompositionFallbackIfChanged: layer 93 CompositionType fallback from 3 to 1
+12-29 04:50:23.969   961  1008 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#65) android.os.BinderProxy@d9b424b@0
+12-29 04:50:23.971   564   583 V WindowManager: Sent Transition (#65) createdAt=12-29 04:50:23.356 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=12 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=com.tuquyduong.thula/.GoiThu } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{com.tuquyduong.thula/com.tuquyduong.thula.GoiThu} numActivities=0 lastActiveTime=419509 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{8a1356d Task{9e3b8c4 #12 type=standard A=10210:com.tuquyduong.thula}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 65 }
+12-29 04:50:23.971   961  1008 V WindowManagerShell: Track 0 became idle
+12-29 04:50:23.971   961  1008 V WindowManagerShell: All active transition animations finished
+12-29 04:50:23.972  7174  7174 D VRI[GoiThu]: visibilityChanged oldVisibility=true newVisibility=false
+12-29 04:50:23.976  4195  4456 I BugleRcsEngine: No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897] [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=70 ]
+12-29 04:50:23.976   564   583 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-29 04:50:23.976   564   583 V WindowManager:     info={id=65 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[
+12-29 04:50:23.976   564   583 V WindowManager:         {WCT{RemoteToken{93b5ef5 Task{c8d3441 #11 type=standard A=10209:com.tuquyduong.app}}} m=TO_FRONT f=NONE leash=Surface(name=Task=11)/@0x2947839 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 taskParent=-1},
+12-29 04:50:23.976   564   583 V WindowManager:         {WCT{RemoteToken{8a1356d Task{9e3b8c4 #12 type=standard A=10210:com.tuquyduong.thula}}} m=CLOSE f=NONE leash=Surface(name=Task=12)/@0x969caf sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 taskParent=-1}
+12-29 04:50:23.976   564   583 V WindowManager:     ]}
+12-29 04:50:23.976   564   583 V WindowManager: Finish Transition (#65): created at 12-29 04:50:23.356 collect-started=0.028ms request-sent=0.195ms started=8.041ms ready=398.188ms sent=590.371ms finished=614.194ms
+12-29 04:50:24.024   564  1932 W UserManagerService: Requested status bar icon for non-badged user 0
+12-29 04:50:24.024   564  1932 W UserManagerService: Requested status bar icon for non-badged user 0
+12-29 04:50:24.024   564  1932 W UserManagerService: Requested status bar icon for non-badged user 0
+12-29 04:50:24.029   961  1041 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda11@632839d
+12-29 04:50:24.029   564  1929 D CoreBackPreview: Window{17ffedb u0 Splash Screen com.tuquyduong.thula}: Setting back callback null
+12-29 04:50:24.030   564   689 I ImeTracker: com.android.chrome:1b01b1fb: onRequestHide at ORIGIN_SERVER reason HIDE_SAME_WINDOW_FOCUSED_WITHOUT_EDITOR fromUser false
+12-29 04:50:24.030   564   689 I ImeTracker: com.android.chrome:1b01b1fb: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-29 04:50:24.047  1367  1367 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3157 
+12-29 04:50:24.048  1367  1367 I SystemSubtypesReportModule: SystemSubtypesReportModule$2.onEnabledInputMethodEntriesChanged():122 1 entries
+12-29 04:50:24.048  1367  1671 I DelightKLPDownloader: DelightKLPDownloader.downloadKLPInternal():185 downloading KLP for en_840
+12-29 04:50:24.048  1367  1671 I ManifestedDataDownloader: ManifestedDataDownloader.download():57 downloading manifest https://www.gstatic.com/android/keyboard/dictionarypack/2024070918/metadata.json-perlang/en-840.json?v=2024071002
+12-29 04:50:24.048  1367  1671 I DataFileManager: DataFileManager.removeDataWithoutNotify():219 removing data vi mdd
+12-29 04:50:24.057   564  1056 W InputManager-JNI: Input channel object '17ffedb Splash Screen com.tuquyduong.thula (client)' was disposed without first being removed with the input manager!
+12-29 04:50:24.057   447   447 E SurfaceFlinger: Out of order buffers detected for RequestedLayerState{com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity#499 parentId=498} producedId=3 frameNumber=8 -> producedId=3 frameNumber=2
+12-29 04:50:24.068  1367  1638 I SP      : Registering emoticon_content_description.2022081613, url: https://www.gstatic.com/android/keyboard/emoticon_content_desc/202208161305/superpacks_manifest.json, constraints: W:*:*:*, flags: bg, requested: 2022081613, current: 2022081613
+12-29 04:50:24.079   486  2294 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 04:50:24.086  1367  1638 I SP      : Syncing emoticon_content_description (2022081613) with slices: [7a635888cb828dfa2fc744b7b9b50f04], metadata: false
+12-29 04:50:24.099   564   682 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS
+12-29 04:50:24.101  1367  1735 I DownloadManager: DownloadManager.downloadInternal():390 Download for __KLP_manifest_delight__en-840 scheduled with params DownloadParams{allowMetered=true, requireCharging=false, foreground=false, immediately=true, priority=0}
+12-29 04:50:24.101  1367  1735 I DownloadManager: DownloadManager.startDownload():484 start download of __KLP_manifest_delight__en-840
+12-29 04:50:24.102  1367  1680 I DelightKLPDownloader: DelightKLPDownloader$1.onSuccess():139 removing filegroup __KLP_manifest_delight__vi
+12-29 04:50:24.102  1367  1680 I DelightKLPDownloader: DelightKLPDownloader$1.onSuccess():139 removing filegroup __KLP_delight__vi
+12-29 04:50:24.107   447   447 E SurfaceFlinger: Out of order buffers detected for RequestedLayerState{com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity#499 parentId=498} producedId=3 frameNumber=8 -> producedId=3 frameNumber=3
+12-29 04:50:24.107  1367  1367 W NotificationCenter: NotificationCenter$ListenerData.notifyOnExecutor():672 Heavy notify work detected on UI thread: |kck->lrc| takes 60ms
+12-29 04:50:24.107  1367  1367 I InputMethodEntryManager: InputMethodEntryManager.changeCurrentInputMethodEntry():2829 Set current input method entry: source=UNSPECIFIED, entryChanged=true, kct{languageTag=en-US, variant=qwerty, hasLocalizedResources=true, conditionCacheKey=_cache_additional_ime_defs_for_condition_change=false_cache_ime_defs_for_condition_change=false_device=phone_device_size=default_enable_flick_symbols=false_enable_more_candidates_view_for_multilingual=false_enable_number_row=false_enable_preemptive_decode=true_enable_secondary_digits=true_enable_secondary_symbols=false_enable_show_foldable_layout_on_small_tablet=true_expressions=normal_four_or_more_letter_rows=false_keyboard_mode=normal_language=en-US_orientation=portrait_physical_keyboard=qwerty_rtl_layout=false_show_secondary_digits=true_show_suggestions=true_split_with_duplicate_keys=true_variant=qwerty, imeDef.stringId=ime_english_united_states, imeDef.className=com.google.android.apps.inputmethod.libs.latin5.LatinIme, imeDef.languageTag=en-US}
+12-29 04:50:24.107  1367  1367 I InputMethodEntryManager: InputMethodEntryManager.loadAdditionalImeDefsForCurrentEntry():2851 loadAdditionalImeDefsForCurrentEntry(): kct{languageTag=en-US, variant=qwerty, hasLocalizedResources=true, conditionCacheKey=_cache_additional_ime_defs_for_condition_change=false_cache_ime_defs_for_condition_change=false_device=phone_device_size=default_enable_flick_symbols=false_enable_more_candidates_view_for_multilingual=false_enable_number_row=false_enable_preemptive_decode=true_enable_secondary_digits=true_enable_secondary_symbols=false_enable_show_foldable_layout_on_small_tablet=true_expressions=normal_four_or_more_letter_rows=false_keyboard_mode=normal_language=en-US_orientation=portrait_physical_keyboard=qwerty_rtl_layout=false_show_secondary_digits=true_show_suggestions=true_split_with_duplicate_keys=true_variant=qwerty, imeDef.stringId=ime_english_united_states, imeDef.className=com.google.android.apps.inputmethod.libs.latin5.LatinIme, imeDef.languageTag=en-US}
+12-29 04:50:24.109  1367  1367 I InputMethodEntryManager: InputMethodEntryManager$6.onSuccess():2864 Success load additional ImeDefs, entryChanged=true, additionalImeDefsChanged=false, [ktt{stringId=password, language=und-Latn-x-password, languageTag=und-Latn-x-password, processedConditions={variant=qwerty, enable_number_row=false, device=phone}, className=com.google.android.libraries.inputmethod.ime.password.PasswordIme, label=2132018743, keyEventInterpreter=null, inlineComposing=true, autoCapital=true, announceAutoSelectedCandidate=true, statusIcon=0, primeKeyboardType=SOFT, indicatorIcon=0, indicatorLabel=null, displayAppCompletions=false, extraValues=ktl{}, processors=kvl@f0a11a2, unacceptableMetaKeys=4098, languageSpecificSettings=0, asciiCapable=false, alwaysShowSuggestions=false, useAsciiPasswordKeyboard=false, secondaryIme=null, keyboardGroupDef=kut@df50e33, phenotypeFlagId=0, localizationLanguageTag=null, supportsInlineSuggestion=false, supportsAccessPoints=false}, ktt{stringId=number, language=und-Latn-x-number, languageTag=und-Latn-x-number, processedConditions={}, className=com.google.android.libraries.inputmethod.ime.DummyIme, label=2132018692, keyEventInterpreter=null, inlineComposing=true, autoCapital=false, announceAutoSelectedCandidate=false, statusIcon=0, primeKeyboardType=SOFT, indicatorIcon=0, indicatorLabel=null, displayAppCompletions=false, extraValues=ktl{}, processors=kvl@f0a11a2, unacceptableMetaKeys=4098, languageSpecificSettings=0, asciiCapable=false, alwaysShowSuggestions=false, useAsciiPasswordKeyboard=false, secondaryIme=null, keyboardGroupDef=kut@a1cc5f0, phenotypeFlagId=0, localizationLanguageTag=null, supportsInlineSuggestion=false, supportsAccessPoints=false}, ktt{stringId=number_password, language=und-Latn-x-number-password, languageTag=und-Latn-x-number-password, processedConditions={}, className=com.google.android.libraries.inputmethod.ime.DummyIme, label=2132018693, keyEventInterpreter=null, inlineComposing=true, autoCapital=false, announceAutoSelectedCandidate=false, statusIcon=0, primeKeyboardType=SOFT, indicatorIcon=0, indicatorLabel=null, displayAppCompletions=false, extraValues=ktl{}, processors=kvl@f0a11a2, unacceptableMetaKeys=4098, languageSpecificSettings=0, asciiCapable=false, alwaysShowSuggestions=false, useAsciiPasswordKeyboard=false, secondaryIme=null, keyboardGroupDef=kut@a2f9769, phenotypeFlagId=0, localizationLanguageTag=null, supportsInlineSuggestion=false, supportsAccessPoints=false}, ktt{stringId=phone_number, language=und-Latn-x-phone-number, languageTag=und-Latn-x-phone-number, processedConditions={}, className=com.google.android.libraries.inputmethod.ime.DummyIme, label=2132018778, keyEventInterpreter=null, inlineComposing=true, autoCapital=false, announceAutoSelectedCandidate=false, statusIcon=0, primeKeyboardType=SOFT, indicatorIcon=0, indicatorLabel=null, displayAppCompletions=false, extraValues=ktl{}, processors=kvl@f0a11a2, unacceptableMetaKeys=4098, languageSpecificSettings=0, asciiCapable=false, alwaysShowSuggestions=false, useAsciiPasswordKeyboard=false, secondaryIme=null, keyboardGroupDef=kut@a9ba5ee, phenotypeFlagId=0, localizationLanguageTag=null, supportsInlineSuggestion=false, supportsAccessPoints=false}, ktt{stringId=date_time, language=und-Latn-x-date-time, languageTag=und-Latn-x-date-time, processedConditions={}, className=com.google.android.libraries.inputmethod.ime.DummyIme, label=2132017511, keyEventInterpreter=null, inlineComposing=true, autoCapital=false, announceAutoSelectedCandidate=false, statusIcon=0, primeKeyboardType=SOFT, indicatorIcon=0, indicatorLabel=null, displayAppCompletions=false, extraValues=ktl{}, processors=kvl@f0a11a2, unacceptableMetaKeys=4098, languageSpecificSettings=0, asciiCapable=false, alwaysShowSuggestions=false, useAsciiPasswordKeyboard=false, secondaryIme=null, keyboardGroupDef=kut@4e85a8f, phenotypeFlagId=0, localizationLanguageTag=null, supportsInlineSuggestion=false, supportsAccessPoints=false}, ktt{stringId=dummy_hard, language=en, languageTag=en, processedConditions={device=unknown}
+12-29 04:50:24.109  1367  1367 I InputMethodEntryManager: , className=com.google.android.apps.inputmethod.libs.latin5.LatinDummyIme, label=0, keyEventInterpreter=null, inlineComposing=true, autoCapital=false, announceAutoSelectedCandidate=true, statusIcon=0, primeKeyboardType=HARD_QWERTY, indicatorIcon=0, indicatorLabel=null, displayAppCompletions=false, extraValues=ktl{}, processors=kvl@f0a11a2, unacceptableMetaKeys=4098, languageSpecificSettings=0, asciiCapable=false, alwaysShowSuggestions=false, useAsciiPasswordKeyboard=false, secondaryIme=null, keyboardGroupDef=kut@c20511c, phenotypeFlagId=0, localizationLanguageTag=null, supportsInlineSuggestion=false, supportsAccessPoints=false}, ktt{stringId=password_floating_hard_qwerty, language=und-Latn-x-password, languageTag=und-Latn-x-password, processedConditions={}, className=com.google.android.libraries.inputmethod.ime.DummyIme, label=2132018779, keyEventInterpreter=null, inlineComposing=true, autoCapital=false, announceAutoSelectedCandidate=false, statusIcon=2131231632, primeKeyboardType=HARD_QWERTY, indicatorIcon=0, indicatorLabel=null, displayAppCompletions=false, extraValues=ktl{}, processors=kvl@f0a11a2, unacceptableMetaKeys=4098, languageSpecificSettings=0, asciiCapable=false, alwaysShowSuggestions=false, useAsciiPasswordKeyboard=false, secondaryIme=null, keyboardGroupDef=kut@a214125, phenotypeFlagId=0, localizationLanguageTag=null, supportsInlineSuggestion=false, supportsAccessPoints=false}, ktt{stringId=phone_number_floating_hard_qwerty, language=und-Latn-x-phone-number, languageTag=und-Latn-x-phone-number, processedConditions={}, className=com.google.android.libraries.inputmethod.ime.DummyIme, label=2132018779, keyEventInterpreter=null, inlineComposing=true, autoCapital=false, announceAutoSelectedCandidate=false, statusIcon=2131231823, primeKeyboardType=HARD_QWERTY, indicatorIcon=0, indicatorLabel=null, displayAppCompletions=false, extraValues=ktl{}, processors=kvl@f0a11a2, unacceptableMetaKeys=4098, languageSpecificSettings=0, asciiCapable=false, alwaysShowSuggestions=false, useAsciiPasswordKeyboard=false, secondaryIme=null, keyboardGroupDef=kut@9a032fa, phenotypeFlagId=0, localizationLanguageTag=null, supportsInlineSuggestion=false, supportsAccessPoints=false}, ktt{stringId=number_floating_hard_qwerty, language=und-Latn-x-number, languageTag=und-Latn-x-number, processedConditions={}, className=com.google.android.libraries.inputmethod.ime.DummyIme, label=2132018779, keyEventInterpreter=null, inlineComposing=true, autoCapital=false, announceAutoSelectedCandidate=false, statusIcon=2131231823, primeKeyboardType=HARD_QWERTY, indicatorIcon=0, indicatorLabel=null, displayAppCompletions=false, extraValues=ktl{}, processors=kvl@f0a11a2, unacceptableMetaKeys=4098, languageSpecificSettings=0, asciiCapable=false, alwaysShowSuggestions=false, useAsciiPasswordKeyboard=false, secondaryIme=null, keyboardGroupDef=kut@1a10ab, phenotypeFlagId=0, localizationLanguageTag=null, supportsInlineSuggestion=false, supportsAccessPoints=false}, ktt{stringId=date_time_floating_hard_qwerty, language=und-Latn-x-date-time, languageTag=und-Latn-x-date-time, processedConditions={}, className=com.google.android.libraries.inputmethod.ime.DummyIme, label=2132018779, keyEventInterpreter=null, inlineComposing=true, autoCapital=false, announceAutoSelectedCandidate=false, statusIcon=2131231823, primeKeyboardType=HARD_QWERTY, indicatorIcon=0, indicatorLabel=null, displayAppCompletions=false, extraValues=ktl{}, processors=kvl@f0a11a2, unacceptableMetaKeys=4098, languageSpecificSettings=0, asciiCapable=false, alwaysShowSuggestions=false, useAsciiPasswordKeyboard=false, secondaryIme=null, keyboardGroupDef=kut@b6f6308, phenotypeFlagId=0, localizationLanguageTag=null, supportsInlineSuggestion=false, supportsAccessPoints=false}]
+12-29 04:50:24.109  1367  1367 I InputMethodEntryManager: InputMethodEntryManager.onSuccessLoadingAdditionalImeDefs():2918 Additional ImeDefs have been loaded, maybe notify entry change: true
+12-29 04:50:24.109  1367  1367 I SystemSubtypesReportModule: SystemSubtypesReportModule$3.onCurrentInputMethodEntryChanged():136 entry: en-US, source: UNSPECIFIED
+12-29 04:50:24.109  1367  1367 I SystemSubtypesReportModule: SystemSubtypesReportModule.switchToSubtypeByEntry():205 en-US
+12-29 04:50:24.109  1367  1665 I LatinImeEntryActivation: LatinImeActivationContentObserver.activeLanguagesHaveChanged():70 Active entries changed: [vi, en-US] -> {en-US}
+12-29 04:50:24.109  1367  1665 I LmManager: LmManager.asyncUpdateEnabledLanguageModels():96 asyncUpdateEnabledLanguageModels()
+12-29 04:50:24.109  1367  1665 I SuperDelight: SuperDelightManager.initializeOverridesSuperpacks():400 initializeOverridesSuperpacks()
+12-29 04:50:24.110  1367  1665 I DelightKLPDownloader: DelightKLPDownloader.downloadKLPInternal():185 downloading KLP for en_840
+12-29 04:50:24.110  1367  1665 I ManifestedDataDownloader: ManifestedDataDownloader.download():57 downloading manifest https://www.gstatic.com/android/keyboard/dictionarypack/2024070918/metadata.json-perlang/en-840.json?v=2024071002
+12-29 04:50:24.110  1367  1665 I SuperDelight: SuperDelightManager.initializeBundledDelightSuperpacks():374 initializeBundledDelightSuperpacks()
+12-29 04:50:24.116  7174  7174 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda11@ebbb250
+12-29 04:50:24.116   564  1923 D CoreBackPreview: Window{70cd820 u0 com.tuquyduong.thula/com.tuquyduong.thula.GoiThu}: Setting back callback null
+12-29 04:50:24.117   564  1923 W InputManager-JNI: Input channel object '70cd820 com.tuquyduong.thula/com.tuquyduong.thula.GoiThu (client)' was disposed without first being removed with the input manager!
+12-29 04:50:24.133  1367  1367 W NotificationCenter: NotificationCenter$ListenerData.notifyOnExecutor():672 Heavy notify work detected on UI thread: |kcd->lrd| takes 23ms
+12-29 04:50:24.133  1367  1367 I GoogleInputMethodService: GoogleInputMethodService.onCurrentInputMethodEntryChanged():3655 onCurrentInputMethodEntryChanged(): imeDefsChanged=true, initializedEntryChanged=true, keyboardContextChanged=true
+12-29 04:50:24.133  1367  1367 I GoogleInputMethodService: GoogleInputMethodService.clearInputMethodServiceData():1613 clearInputMethodServiceData for entryChange
+12-29 04:50:24.133  1367  1367 I KeyboardHeightUtil: KeyboardHeightUtil.calculateMaxKeyboardBodyHeight():45 leave 281 height for app when ime window height:2272, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1875
+12-29 04:50:24.133  1367  1367 I KeyboardHeightUtil: KeyboardHeightUtil.calculateMaxKeyboardBodyHeight():45 leave 281 height for app when ime window height:2272, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1875
+12-29 04:50:24.133  1367  1367 I KeyboardModeManager: KeyboardModeManager.onCurrentInputMethodEntryChanged():1133 Reload data for context change
+12-29 04:50:24.134  1367  1367 I GoogleInputMethodService: GoogleInputMethodService.initializeInputMethodServiceData():1382 initializeInputMethodServiceData for kct{languageTag=en-US, variant=qwerty, hasLocalizedResources=true, conditionCacheKey=_cache_additional_ime_defs_for_condition_change=false_cache_ime_defs_for_condition_change=false_device=phone_device_size=default_enable_flick_symbols=false_enable_more_candidates_view_for_multilingual=false_enable_number_row=false_enable_preemptive_decode=true_enable_secondary_digits=true_enable_secondary_symbols=false_enable_show_foldable_layout_on_small_tablet=true_expressions=normal_four_or_more_letter_rows=false_keyboard_mode=normal_language=en-US_orientation=portrait_physical_keyboard=qwerty_rtl_layout=false_show_secondary_digits=true_show_suggestions=true_split_with_duplicate_keys=true_variant=qwerty, imeDef.stringId=ime_english_united_states, imeDef.className=com.google.android.apps.inputmethod.libs.latin5.LatinIme, imeDef.languageTag=en-US}
+12-29 04:50:24.134  1367  1367 I StyledKeyboardThemeBuilder: StyledKeyboardThemeBuilder.build():132 Pref: [], themeName: [silk:], darkMode: [false], cacheKey: [overlay_builtin_dynamic_color_light_base.binarypb:dynamic-gm3-light-fffefbff-ff475d92-21eef06c8465a51eb0abebf952ba428b]
+12-29 04:50:24.134  1367  1367 I KeyboardThemeProvider: KeyboardThemeProvider.applyKeyboardTheme():27 Apply keyboard theme: theme_border_stylesheet_noshadow_gsans_pillkey_silkpopup_hover_light_phone_bottom4dp_navredesign_400_overlay_builtin_dynamic_color_light_base.binarypb:dynamic-gm3-light-fffefbff-ff475d92-21eef06c8465a51eb0abebf952ba428b_port
+12-29 04:50:24.135   564   594 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 04:50:24.144  1367  1367 I AndroidIME: InputBundleManager.loadActiveInputBundleId():450 loadActiveInputBundleId: und-Latn-x-password, password
+12-29 04:50:24.145  1367  1367 W NotificationCenter: NotificationCenter$ListenerData.notifyOnExecutor():672 Heavy notify work detected on UI thread: |kga->jjc| takes 97ms
+12-29 04:50:24.147  1367  1638 I SP      : Registering bundled_delight.2024043000, url: null, constraints: *:*:*:*, flags: *, requested: 2024043000, current: 2024043000
+12-29 04:50:24.150  1367  1735 I DownloadManager: DownloadManager$5.onSuccess():613 Data __KLP_manifest_delight__vi removed!
+12-29 04:50:24.151  1367  1735 I DownloadManager: DownloadManager$5.onSuccess():613 Data __KLP_delight__vi removed!
+12-29 04:50:24.152  1367  1735 I DownloadManager: DownloadManager.downloadInternal():390 Download for __KLP_delight__en-840 scheduled with params DownloadParams{allowMetered=false, requireCharging=false, foreground=false, immediately=false, priority=500}
+12-29 04:50:24.152  1367  1735 I DownloadManager: DownloadManager.downloadInternal():390 Download for __KLP_manifest_delight__en-840 scheduled with params DownloadParams{allowMetered=true, requireCharging=false, foreground=false, immediately=true, priority=0}
+12-29 04:50:24.152  1367  1735 I DownloadManager: DownloadManager.startDownload():484 start download of __KLP_manifest_delight__en-840
+12-29 04:50:24.156  1367  1735 I DownloadManager: DownloadManager.downloadInternal():390 Download for __KLP_delight__en-840 scheduled with params DownloadParams{allowMetered=false, requireCharging=false, foreground=false, immediately=false, priority=500}
+12-29 04:50:24.156  1367  1664 I SuperDelight: SuperDelightManager.lambda$syncOverridesLanguageModels$14():683 SuperDelightManager#syncOverridesLanguageModels(): Superpack delight_overrides not found or negative version provided
+12-29 04:50:24.161  1367  1638 I SP      : Sync for emoticon_content_description succeeded in 76 ms: {removed: [32d728000a7003a7c11d528d5f452107], metadata: false
+12-29 04:50:24.165   564   594 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 04:50:24.165  1367  1367 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2248 repeatCheckTimes = 0, locked = false
+12-29 04:50:24.165  1367  1367 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=com.android.chrome, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000000, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-29 04:50:24.165  1367  1367 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2248 repeatCheckTimes = 1, locked = false
+12-29 04:50:24.165  1367  1367 I AndroidIME: InputBundleManager.loadActiveInputBundleId():450 loadActiveInputBundleId: und-Latn-x-password, password
+12-29 04:50:24.166  1367  1679 I DelightKLPDownloader: DelightKLPDownloader.downloadKLPInternal():185 downloading KLP for en_840
+12-29 04:50:24.166  1367  1679 I ManifestedDataDownloader: ManifestedDataDownloader.download():57 downloading manifest https://www.gstatic.com/android/keyboard/dictionarypack/2024070918/metadata.json-perlang/en-840.json?v=2024071002
+12-29 04:50:24.166  1367  1679 I DelightKLPDownloader: DelightKLPDownloader.downloadKLPInternal():185 downloading KLP for vi
+12-29 04:50:24.166  1367  1679 I ManifestedDataDownloader: ManifestedDataDownloader.download():57 downloading manifest https://www.gstatic.com/android/keyboard/dictionarypack/2024070918/metadata.json-perlang/vi.json?v=2024071002
+12-29 04:50:24.167  1367  1735 I DownloadManager: DownloadManager.downloadInternal():390 Download for __KLP_manifest_delight__en-840 scheduled with params DownloadParams{allowMetered=true, requireCharging=false, foreground=false, immediately=true, priority=0}
+12-29 04:50:24.167  1367  1735 I DownloadManager: DownloadManager.startDownload():484 start download of __KLP_manifest_delight__en-840
+12-29 04:50:24.168  1367  1367 I SystemSubtypesReportModule: SystemSubtypesReportModule$2.onEnabledInputMethodEntriesChanged():122 2 entries
+12-29 04:50:24.174  1367  1665 I SuperDelight: SuperDelightManager.lambda$syncBundledLanguageModels$16():769 SuperDelightManager#syncBundledLanguageModels(): Syncing for version 2024043000
+12-29 04:50:24.195  1200  1200 I TopTaskTracker: onTaskRemoved: taskId=12
+12-29 04:50:24.196  1200  1200 I TopTaskTracker: onTaskRemoved: taskId=12
+12-29 04:50:24.203  1367  1664 I SuperDelight: SuperDelightManager$2.onSuccess():631 delight_overrides sync success, adding to data file manager
+12-29 04:50:24.226  1367  1638 I SP      : GC for 'emoticon_content_description' (10) with ttl of 0 ms took 0 ms (0/0/0)
+12-29 04:50:24.226  1367  1638 I SP      : Registering emoticon_content_description.2022081613, url: https://www.gstatic.com/android/keyboard/emoticon_content_desc/202208161305/superpacks_manifest.json, constraints: W:*:*:*, flags: bg, requested: 2022081613, current: 2022081613
+12-29 04:50:24.226  1367  1638 I SuperDelight: SuperDelightBundledSlicingStrategy.getSlices():41 BundledSlicing#getSlices() : Locale = [en_US]
+12-29 04:50:24.227  1367  1638 I SuperDelight: SuperDelightBundledSlicingStrategy.getSlices():67 BundledSlicing#getSlices(): result {slices=[bundled_delight:main_en_us_2024022600_2], last batch=true, sync metadata=false}
+12-29 04:50:24.227  1367  1638 I SP      : Syncing bundled_delight (2024043000) with slices: [main_en_us_2024022600_2], metadata: false
+12-29 04:50:24.236  1367  1735 I DownloadManager: DownloadManager.downloadInternal():390 Download for __KLP_manifest_delight__vi scheduled with params DownloadParams{allowMetered=true, requireCharging=false, foreground=false, immediately=true, priority=0}
+12-29 04:50:24.236  1367  1735 I DownloadManager: DownloadManager.startDownload():484 start download of __KLP_manifest_delight__vi
+12-29 04:50:24.247  1367  1367 W NotificationCenter: NotificationCenter$ListenerData.notifyOnExecutor():672 Heavy notify work detected on UI thread: |kck->lrc| takes 79ms
+12-29 04:50:24.247  1367  1367 I InputMethodEntryManager: InputMethodEntryManager.changeCurrentInputMethodEntry():2829 Set current input method entry: source=UNSPECIFIED, entryChanged=true, kct{languageTag=vi-VN, variant=qwerty, hasLocalizedResources=true, conditionCacheKey=_cache_additional_ime_defs_for_condition_change=false_cache_ime_defs_for_condition_change=false_device=phone_device_size=default_enable_flick_symbols=false_enable_more_candidates_view_for_multilingual=false_enable_number_row=false_enable_preemptive_decode=true_enable_secondary_digits=true_enable_secondary_symbols=false_enable_show_foldable_layout_on_small_tablet=true_expressions=normal_four_or_more_letter_rows=false_keyboard_mode=normal_language=vi-VN_orientation=portrait_physical_keyboard=qwerty_rtl_layout=false_show_secondary_digits=true_show_suggestions=true_split_with_duplicate_keys=true_variant=qwerty, imeDef.stringId=ime_vietnamese, imeDef.className=com.google.android.apps.inputmethod.libs.latin5.LatinIme, imeDef.languageTag=vi}
+12-29 04:50:24.247  1367  1367 I InputMethodEntryManager: InputMethodEntryManager.loadAdditionalImeDefsForCurrentEntry():2851 loadAdditionalImeDefsForCurrentEntry(): kct{languageTag=vi-VN, variant=qwerty, hasLocalizedResources=true, conditionCacheKey=_cache_additional_ime_defs_for_condition_change=false_cache_ime_defs_for_condition_change=false_device=phone_device_size=default_enable_flick_symbols=false_enable_more_candidates_view_for_multilingual=false_enable_number_row=false_enable_preemptive_decode=true_enable_secondary_digits=true_enable_secondary_symbols=false_enable_show_foldable_layout_on_small_tablet=true_expressions=normal_four_or_more_letter_rows=false_keyboard_mode=normal_language=vi-VN_orientation=portrait_physical_keyboard=qwerty_rtl_layout=false_show_secondary_digits=true_show_suggestions=true_split_with_duplicate_keys=true_variant=qwerty, imeDef.stringId=ime_vietnamese, imeDef.className=com.google.android.apps.inputmethod.libs.latin5.LatinIme, imeDef.languageTag=vi}
+12-29 04:50:24.247  1367  1367 I InputMethodEntryManager: InputMethodEntryManager$6.onSuccess():2864 Success load additional ImeDefs, entryChanged=true, additionalImeDefsChanged=false, [ktt{stringId=password, language=und-Latn-x-password, languageTag=und-Latn-x-password, processedConditions={variant=qwerty, enable_number_row=false, device=phone}, className=com.google.android.libraries.inputmethod.ime.password.PasswordIme, label=2132018743, keyEventInterpreter=null, inlineComposing=true, autoCapital=true, announceAutoSelectedCandidate=true, statusIcon=0, primeKeyboardType=SOFT, indicatorIcon=0, indicatorLabel=null, displayAppCompletions=false, extraValues=ktl{}, processors=kvl@f0a11a2, unacceptableMetaKeys=4098, languageSpecificSettings=0, asciiCapable=false, alwaysShowSuggestions=false, useAsciiPasswordKeyboard=false, secondaryIme=null, keyboardGroupDef=kut@e22d767, phenotypeFlagId=0, localizationLanguageTag=null, supportsInlineSuggestion=false, supportsAccessPoints=false}, ktt{stringId=number, language=und-Latn-x-number, languageTag=und-Latn-x-number, processedConditions={}, className=com.google.android.libraries.inputmethod.ime.DummyIme, label=2132018692, keyEventInterpreter=null, inlineComposing=true, autoCapital=false, announceAutoSelectedCandidate=false, statusIcon=0, primeKeyboardType=SOFT, indicatorIcon=0, indicatorLabel=null, displayAppCompletions=false, extraValues=ktl{}, processors=kvl@f0a11a2, unacceptableMetaKeys=4098, languageSpecificSettings=0, asciiCapable=false, alwaysShowSuggestions=false, useAsciiPasswordKeyboard=false, secondaryIme=null, keyboardGroupDef=kut@a1cc5f0, phenotypeFlagId=0, localizationLanguageTag=null, supportsInlineSuggestion=false, supportsAccessPoints=false}, ktt{stringId=number_password, language=und-Latn-x-number-password, languageTag=und-Latn-x-number-password, processedConditions={}, className=com.google.android.libraries.inputmethod.ime.DummyIme, label=2132018693, keyEventInterpreter=null, inlineComposing=true, autoCapital=false, announceAutoSelectedCandidate=false, statusIcon=0, primeKeyboardType=SOFT, indicatorIcon=0, indicatorLabel=null, displayAppCompletions=false, extraValues=ktl{}, processors=kvl@f0a11a2, unacceptableMetaKeys=4098, languageSpecificSettings=0, asciiCapable=false, alwaysShowSuggestions=false, useAsciiPasswordKeyboard=false, secondaryIme=null, keyboardGroupDef=kut@a2f9769, phenotypeFlagId=0, localizationLanguageTag=null, supportsInlineSuggestion=false, supportsAccessPoints=false}, ktt{stringId=phone_number, language=und-Latn-x-phone-number, languageTag=und-Latn-x-phone-number, processedConditions={}, className=com.google.android.libraries.inputmethod.ime.DummyIme, label=2132018778, keyEventInterpreter=null, inlineComposing=true, autoCapital=false, announceAutoSelectedCandidate=false, statusIcon=0, primeKeyboardType=SOFT, indicatorIcon=0, indicatorLabel=null, displayAppCompletions=false, extraValues=ktl{}, processors=kvl@f0a11a2, unacceptableMetaKeys=4098, languageSpecificSettings=0, asciiCapable=false, alwaysShowSuggestions=false, useAsciiPasswordKeyboard=false, secondaryIme=null, keyboardGroupDef=kut@a9ba5ee, phenotypeFlagId=0, localizationLanguageTag=null, supportsInlineSuggestion=false, supportsAccessPoints=false}, ktt{stringId=date_time, language=und-Latn-x-date-time, languageTag=und-Latn-x-date-time, processedConditions={}, className=com.google.android.libraries.inputmethod.ime.DummyIme, label=2132017511, keyEventInterpreter=null, inlineComposing=true, autoCapital=false, announceAutoSelectedCandidate=false, statusIcon=0, primeKeyboardType=SOFT, indicatorIcon=0, indicatorLabel=null, displayAppCompletions=false, extraValues=ktl{}, processors=kvl@f0a11a2, unacceptableMetaKeys=4098, languageSpecificSettings=0, asciiCapable=false, alwaysShowSuggestions=false, useAsciiPasswordKeyboard=false, secondaryIme=null, keyboardGroupDef=kut@4e85a8f, phenotypeFlagId=0, localizationLanguageTag=null, supportsInlineSuggestion=false, supportsAccessPoints=false}, ktt{stringId=dummy_hard, language=en, languageTag=en, processedConditions={device=unknown}
+12-29 04:50:24.247  1367  1367 I InputMethodEntryManager: , className=com.google.android.apps.inputmethod.libs.latin5.LatinDummyIme, label=0, keyEventInterpreter=null, inlineComposing=true, autoCapital=false, announceAutoSelectedCandidate=true, statusIcon=0, primeKeyboardType=HARD_QWERTY, indicatorIcon=0, indicatorLabel=null, displayAppCompletions=false, extraValues=ktl{}, processors=kvl@f0a11a2, unacceptableMetaKeys=4098, languageSpecificSettings=0, asciiCapable=false, alwaysShowSuggestions=false, useAsciiPasswordKeyboard=false, secondaryIme=null, keyboardGroupDef=kut@c20511c, phenotypeFlagId=0, localizationLanguageTag=null, supportsInlineSuggestion=false, supportsAccessPoints=false}, ktt{stringId=password_floating_hard_qwerty, language=und-Latn-x-password, languageTag=und-Latn-x-password, processedConditions={}, className=com.google.android.libraries.inputmethod.ime.DummyIme, label=2132018779, keyEventInterpreter=null, inlineComposing=true, autoCapital=false, announceAutoSelectedCandidate=false, statusIcon=2131231632, primeKeyboardType=HARD_QWERTY, indicatorIcon=0, indicatorLabel=null, displayAppCompletions=false, extraValues=ktl{}, processors=kvl@f0a11a2, unacceptableMetaKeys=4098, languageSpecificSettings=0, asciiCapable=false, alwaysShowSuggestions=false, useAsciiPasswordKeyboard=false, secondaryIme=null, keyboardGroupDef=kut@a214125, phenotypeFlagId=0, localizationLanguageTag=null, supportsInlineSuggestion=false, supportsAccessPoints=false}, ktt{stringId=phone_number_floating_hard_qwerty, language=und-Latn-x-phone-number, languageTag=und-Latn-x-phone-number, processedConditions={}, className=com.google.android.libraries.inputmethod.ime.DummyIme, label=2132018779, keyEventInterpreter=null, inlineComposing=true, autoCapital=false, announceAutoSelectedCandidate=false, statusIcon=2131231823, primeKeyboardType=HARD_QWERTY, indicatorIcon=0, indicatorLabel=null, displayAppCompletions=false, extraValues=ktl{}, processors=kvl@f0a11a2, unacceptableMetaKeys=4098, languageSpecificSettings=0, asciiCapable=false, alwaysShowSuggestions=false, useAsciiPasswordKeyboard=false, secondaryIme=null, keyboardGroupDef=kut@9a032fa, phenotypeFlagId=0, localizationLanguageTag=null, supportsInlineSuggestion=false, supportsAccessPoints=false}, ktt{stringId=number_floating_hard_qwerty, language=und-Latn-x-number, languageTag=und-Latn-x-number, processedConditions={}, className=com.google.android.libraries.inputmethod.ime.DummyIme, label=2132018779, keyEventInterpreter=null, inlineComposing=true, autoCapital=false, announceAutoSelectedCandidate=false, statusIcon=2131231823, primeKeyboardType=HARD_QWERTY, indicatorIcon=0, indicatorLabel=null, displayAppCompletions=false, extraValues=ktl{}, processors=kvl@f0a11a2, unacceptableMetaKeys=4098, languageSpecificSettings=0, asciiCapable=false, alwaysShowSuggestions=false, useAsciiPasswordKeyboard=false, secondaryIme=null, keyboardGroupDef=kut@1a10ab, phenotypeFlagId=0, localizationLanguageTag=null, supportsInlineSuggestion=false, supportsAccessPoints=false}, ktt{stringId=date_time_floating_hard_qwerty, language=und-Latn-x-date-time, languageTag=und-Latn-x-date-time, processedConditions={}, className=com.google.android.libraries.inputmethod.ime.DummyIme, label=2132018779, keyEventInterpreter=null, inlineComposing=true, autoCapital=false, announceAutoSelectedCandidate=false, statusIcon=2131231823, primeKeyboardType=HARD_QWERTY, indicatorIcon=0, indicatorLabel=null, displayAppCompletions=false, extraValues=ktl{}, processors=kvl@f0a11a2, unacceptableMetaKeys=4098, languageSpecificSettings=0, asciiCapable=false, alwaysShowSuggestions=false, useAsciiPasswordKeyboard=false, secondaryIme=null, keyboardGroupDef=kut@b6f6308, phenotypeFlagId=0, localizationLanguageTag=null, supportsInlineSuggestion=false, supportsAccessPoints=false}]
+12-29 04:50:24.247  1367  1367 I InputMethodEntryManager: InputMethodEntryManager.onSuccessLoadingAdditionalImeDefs():2918 Additional ImeDefs have been loaded, maybe notify entry change: true
+12-29 04:50:24.247  1367  1367 I SystemSubtypesReportModule: SystemSubtypesReportModule$3.onCurrentInputMethodEntryChanged():136 entry: vi-VN, source: UNSPECIFIED
+12-29 04:50:24.247  1367  1367 I SystemSubtypesReportModule: SystemSubtypesReportModule.switchToSubtypeByEntry():205 vi-VN
+12-29 04:50:24.251  1465  2551 I AiAiEcho: Settings changed for uri: content://settings/secure/enabled_input_methods
+12-29 04:50:24.251  1465  1769 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-29 04:50:24.252  1465  1769 I AiAiEcho: EchoTargets: 
+12-29 04:50:24.252  1465  1769 I AiAiEcho: Filtered by AiAi flag check: 
+12-29 04:50:24.252  1465  1769 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-29 04:50:24.259  1465  1769 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-29 04:50:24.259  1465  1769 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-29 04:50:24.259  1465  1769 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-29 04:50:24.259  1465  1769 I AiAiEcho: EchoTargets: 
+12-29 04:50:24.259  1465  1769 I AiAiEcho: Filtered by AiAi flag check: 
+12-29 04:50:24.259  1465  1769 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-29 04:50:24.259  1465  1769 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-29 04:50:24.259  1465  1769 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-29 04:50:24.259  1465  1769 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-29 04:50:24.259  1367  1664 I LatinImeEntryActivation: LatinImeActivationContentObserver.activeLanguagesHaveChanged():70 Active entries changed: [en-US] -> {vi, en-US}
+12-29 04:50:24.260  1367  1664 I LmManager: LmManager.asyncUpdateEnabledLanguageModels():96 asyncUpdateEnabledLanguageModels()
+12-29 04:50:24.260  1367  1664 I SuperDelight: SuperDelightManager.initializeOverridesSuperpacks():400 initializeOverridesSuperpacks()
+12-29 04:50:24.260   961   961 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-29 04:50:24.260  1367  1664 I DelightKLPDownloader: DelightKLPDownloader.downloadKLPInternal():185 downloading KLP for en_840
+12-29 04:50:24.260  1367  1664 I ManifestedDataDownloader: ManifestedDataDownloader.download():57 downloading manifest https://www.gstatic.com/android/keyboard/dictionarypack/2024070918/metadata.json-perlang/en-840.json?v=2024071002
+12-29 04:50:24.260  1465  1769 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-29 04:50:24.260  1367  1664 I DelightKLPDownloader: DelightKLPDownloader.downloadKLPInternal():185 downloading KLP for vi
+12-29 04:50:24.260  1367  1664 I ManifestedDataDownloader: ManifestedDataDownloader.download():57 downloading manifest https://www.gstatic.com/android/keyboard/dictionarypack/2024070918/metadata.json-perlang/vi.json?v=2024071002
+12-29 04:50:24.260  1367  1664 I SuperDelight: SuperDelightManager.initializeBundledDelightSuperpacks():374 initializeBundledDelightSuperpacks()
+12-29 04:50:24.260  1367  1664 I SuperDelight: SuperDelightManager.lambda$syncOverridesLanguageModels$14():683 SuperDelightManager#syncOverridesLanguageModels(): Superpack delight_overrides not found or negative version provided
+12-29 04:50:24.268  1367  1735 I DownloadManager: DownloadManager.downloadInternal():390 Download for __KLP_manifest_delight__en-840 scheduled with params DownloadParams{allowMetered=true, requireCharging=false, foreground=false, immediately=true, priority=0}
+12-29 04:50:24.268  1367  1735 I DownloadManager: DownloadManager.startDownload():484 start download of __KLP_manifest_delight__en-840
+12-29 04:50:24.268  1367  1735 I DownloadManager: DownloadManager.downloadInternal():390 Download for __KLP_manifest_delight__vi scheduled with params DownloadParams{allowMetered=true, requireCharging=false, foreground=false, immediately=true, priority=0}
+12-29 04:50:24.268  1367  1735 I DownloadManager: DownloadManager.startDownload():484 start download of __KLP_manifest_delight__vi
+12-29 04:50:24.269  1367  1735 I DownloadManager: DownloadManager.downloadInternal():390 Download for __KLP_delight__en-840 scheduled with params DownloadParams{allowMetered=false, requireCharging=false, foreground=false, immediately=false, priority=500}
+12-29 04:50:24.276  1367  1367 W NotificationCenter: NotificationCenter$ListenerData.notifyOnExecutor():672 Heavy notify work detected on UI thread: |kcd->lrd| takes 28ms
+12-29 04:50:24.276  1367  1367 I GoogleInputMethodService: GoogleInputMethodService.onCurrentInputMethodEntryChanged():3655 onCurrentInputMethodEntryChanged(): imeDefsChanged=true, initializedEntryChanged=true, keyboardContextChanged=true
+12-29 04:50:24.276   564   682 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS
+12-29 04:50:24.276  1367  1367 I GoogleInputMethodService: GoogleInputMethodService.clearInputMethodServiceData():1613 clearInputMethodServiceData for entryChange
+12-29 04:50:24.277  1367  1367 I KeyboardHeightUtil: KeyboardHeightUtil.calculateMaxKeyboardBodyHeight():45 leave 281 height for app when ime window height:2272, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1875
+12-29 04:50:24.277   564   586 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 04:50:24.277   564   586 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 04:50:24.277   564   586 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 04:50:24.278  1367  1367 I KeyboardHeightUtil: KeyboardHeightUtil.calculateMaxKeyboardBodyHeight():45 leave 281 height for app when ime window height:2272, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1875
+12-29 04:50:24.278  1367  1367 I KeyboardModeManager: KeyboardModeManager.onCurrentInputMethodEntryChanged():1133 Reload data for context change
+12-29 04:50:24.278  1367  1367 I GoogleInputMethodService: GoogleInputMethodService.initializeInputMethodServiceData():1382 initializeInputMethodServiceData for kct{languageTag=vi-VN, variant=qwerty, hasLocalizedResources=true, conditionCacheKey=_cache_additional_ime_defs_for_condition_change=false_cache_ime_defs_for_condition_change=false_device=phone_device_size=default_enable_flick_symbols=false_enable_more_candidates_view_for_multilingual=false_enable_number_row=false_enable_preemptive_decode=true_enable_secondary_digits=true_enable_secondary_symbols=false_enable_show_foldable_layout_on_small_tablet=true_expressions=normal_four_or_more_letter_rows=false_keyboard_mode=normal_language=vi-VN_orientation=portrait_physical_keyboard=qwerty_rtl_layout=false_show_secondary_digits=true_show_suggestions=true_split_with_duplicate_keys=true_variant=qwerty, imeDef.stringId=ime_vietnamese, imeDef.className=com.google.android.apps.inputmethod.libs.latin5.LatinIme, imeDef.languageTag=vi}
+12-29 04:50:24.280  1367  1367 I StyledKeyboardThemeBuilder: StyledKeyboardThemeBuilder.build():132 Pref: [], themeName: [silk:], darkMode: [false], cacheKey: [overlay_builtin_dynamic_color_light_base.binarypb:dynamic-gm3-light-fffefbff-ff475d92-21eef06c8465a51eb0abebf952ba428b]
+12-29 04:50:24.280  1367  1367 I KeyboardThemeProvider: KeyboardThemeProvider.applyKeyboardTheme():27 Apply keyboard theme: theme_border_stylesheet_noshadow_gsans_pillkey_silkpopup_hover_light_phone_bottom4dp_navredesign_400_overlay_builtin_dynamic_color_light_base.binarypb:dynamic-gm3-light-fffefbff-ff475d92-21eef06c8465a51eb0abebf952ba428b_port
+12-29 04:50:24.281  1367  1367 I AndroidIME: InputBundleManager.loadActiveInputBundleId():450 loadActiveInputBundleId: und-Latn-x-password, password
+12-29 04:50:24.281  1367  1367 W NotificationCenter: NotificationCenter$ListenerData.notifyOnExecutor():672 Heavy notify work detected on UI thread: |kga->jjc| takes 116ms
+12-29 04:50:24.284  1367  1367 I HandwritingSuperpacks: HandwritingSuperpacks.register():273 register(): version '86', url 'https://dl.google.com/handwriting/models/handwriting_release.superpack_manifest.20231127.json' [ONLINE]
+12-29 04:50:24.285  1367  1367 I HandwritingOfflineSuperpacks: HandwritingOfflineSuperpacks.syncInternal():80 no bundled lm for handwriting.
+12-29 04:50:24.285  1367  1367 I DictionarySuperpacksManager: DictionarySuperpacksManager$1.onEnabledInputMethodEntriesChanged():65 onEnabledInputMethodEntriesChanged
+12-29 04:50:24.285  1367  1367 I SystemSubtypesReportModule: SystemSubtypesReportModule$4.onSetCurrentInputMethodSubtype():160 en_US
+12-29 04:50:24.285  1367  1367 I InputMethodEntryManager: InputMethodEntryManager.changeCurrentInputMethodEntry():2829 Set current input method entry: source=SUBTYPE, entryChanged=true, kct{languageTag=en-US, variant=qwerty, hasLocalizedResources=true, conditionCacheKey=_cache_additional_ime_defs_for_condition_change=false_cache_ime_defs_for_condition_change=false_device=phone_device_size=default_enable_flick_symbols=false_enable_more_candidates_view_for_multilingual=false_enable_number_row=false_enable_preemptive_decode=true_enable_secondary_digits=true_enable_secondary_symbols=false_enable_show_foldable_layout_on_small_tablet=true_expressions=normal_four_or_more_letter_rows=false_keyboard_mode=normal_language=en-US_orientation=portrait_physical_keyboard=qwerty_rtl_layout=false_show_secondary_digits=true_show_suggestions=true_split_with_duplicate_keys=true_variant=qwerty, imeDef.stringId=ime_english_united_states, imeDef.className=com.google.android.apps.inputmethod.libs.latin5.LatinIme, imeDef.languageTag=en-US}
+12-29 04:50:24.285  1367  1367 I InputMethodEntryManager: InputMethodEntryManager.loadAdditionalImeDefsForCurrentEntry():2851 loadAdditionalImeDefsForCurrentEntry(): kct{languageTag=en-US, variant=qwerty, hasLocalizedResources=true, conditionCacheKey=_cache_additional_ime_defs_for_condition_change=false_cache_ime_defs_for_condition_change=false_device=phone_device_size=default_enable_flick_symbols=false_enable_more_candidates_view_for_multilingual=false_enable_number_row=false_enable_preemptive_decode=true_enable_secondary_digits=true_enable_secondary_symbols=false_enable_show_foldable_layout_on_small_tablet=true_expressions=normal_four_or_more_letter_rows=false_keyboard_mode=normal_language=en-US_orientation=portrait_physical_keyboard=qwerty_rtl_layout=false_show_secondary_digits=true_show_suggestions=true_split_with_duplicate_keys=true_variant=qwerty, imeDef.stringId=ime_english_united_states, imeDef.className=com.google.android.apps.inputmethod.libs.latin5.LatinIme, imeDef.languageTag=en-US}
+12-29 04:50:24.293  1367  1638 I SP      : Syncing emoticon_content_description (2022081613) with slices: [7a635888cb828dfa2fc744b7b9b50f04, 32d728000a7003a7c11d528d5f452107], metadata: false
+12-29 04:50:24.300  1367  1735 I DownloadManager: DownloadManager.downloadInternal():390 Download for __KLP_delight__vi scheduled with params DownloadParams{allowMetered=true, requireCharging=false, foreground=true, immediately=false, priority=500}
+12-29 04:50:24.302  1367  1367 I InputMethodEntryManager: InputMethodEntryManager$6.onSuccess():2864 Success load additional ImeDefs, entryChanged=true, additionalImeDefsChanged=false, [ktt{stringId=password, language=und-Latn-x-password, languageTag=und-Latn-x-password, processedConditions={variant=qwerty, enable_number_row=false, device=phone}, className=com.google.android.libraries.inputmethod.ime.password.PasswordIme, label=2132018743, keyEventInterpreter=null, inlineComposing=true, autoCapital=true, announceAutoSelectedCandidate=true, statusIcon=0, primeKeyboardType=SOFT, indicatorIcon=0, indicatorLabel=null, displayAppCompletions=false, extraValues=ktl{}, processors=kvl@f0a11a2, unacceptableMetaKeys=4098, languageSpecificSettings=0, asciiCapable=false, alwaysShowSuggestions=false, useAsciiPasswordKeyboard=false, secondaryIme=null, keyboardGroupDef=kut@df50e33, phenotypeFlagId=0, localizationLanguageTag=null, supportsInlineSuggestion=false, supportsAccessPoints=false}, ktt{stringId=number, language=und-Latn-x-number, languageTag=und-Latn-x-number, processedConditions={}, className=com.google.android.libraries.inputmethod.ime.DummyIme, label=2132018692, keyEventInterpreter=null, inlineComposing=true, autoCapital=false, announceAutoSelectedCandidate=false, statusIcon=0, primeKeyboardType=SOFT, indicatorIcon=0, indicatorLabel=null, displayAppCompletions=false, extraValues=ktl{}, processors=kvl@f0a11a2, unacceptableMetaKeys=4098, languageSpecificSettings=0, asciiCapable=false, alwaysShowSuggestions=false, useAsciiPasswordKeyboard=false, secondaryIme=null, keyboardGroupDef=kut@a1cc5f0, phenotypeFlagId=0, localizationLanguageTag=null, supportsInlineSuggestion=false, supportsAccessPoints=false}, ktt{stringId=number_password, language=und-Latn-x-number-password, languageTag=und-Latn-x-number-password, processedConditions={}, className=com.google.android.libraries.inputmethod.ime.DummyIme, label=2132018693, keyEventInterpreter=null, inlineComposing=true, autoCapital=false, announceAutoSelectedCandidate=false, statusIcon=0, primeKeyboardType=SOFT, indicatorIcon=0, indicatorLabel=null, displayAppCompletions=false, extraValues=ktl{}, processors=kvl@f0a11a2, unacceptableMetaKeys=4098, languageSpecificSettings=0, asciiCapable=false, alwaysShowSuggestions=false, useAsciiPasswordKeyboard=false, secondaryIme=null, keyboardGroupDef=kut@a2f9769, phenotypeFlagId=0, localizationLanguageTag=null, supportsInlineSuggestion=false, supportsAccessPoints=false}, ktt{stringId=phone_number, language=und-Latn-x-phone-number, languageTag=und-Latn-x-phone-number, processedConditions={}, className=com.google.android.libraries.inputmethod.ime.DummyIme, label=2132018778, keyEventInterpreter=null, inlineComposing=true, autoCapital=false, announceAutoSelectedCandidate=false, statusIcon=0, primeKeyboardType=SOFT, indicatorIcon=0, indicatorLabel=null, displayAppCompletions=false, extraValues=ktl{}, processors=kvl@f0a11a2, unacceptableMetaKeys=4098, languageSpecificSettings=0, asciiCapable=false, alwaysShowSuggestions=false, useAsciiPasswordKeyboard=false, secondaryIme=null, keyboardGroupDef=kut@a9ba5ee, phenotypeFlagId=0, localizationLanguageTag=null, supportsInlineSuggestion=false, supportsAccessPoints=false}, ktt{stringId=date_time, language=und-Latn-x-date-time, languageTag=und-Latn-x-date-time, processedConditions={}, className=com.google.android.libraries.inputmethod.ime.DummyIme, label=2132017511, keyEventInterpreter=null, inlineComposing=true, autoCapital=false, announceAutoSelectedCandidate=false, statusIcon=0, primeKeyboardType=SOFT, indicatorIcon=0, indicatorLabel=null, displayAppCompletions=false, extraValues=ktl{}, processors=kvl@f0a11a2, unacceptableMetaKeys=4098, languageSpecificSettings=0, asciiCapable=false, alwaysShowSuggestions=false, useAsciiPasswordKeyboard=false, secondaryIme=null, keyboardGroupDef=kut@4e85a8f, phenotypeFlagId=0, localizationLanguageTag=null, supportsInlineSuggestion=false, supportsAccessPoints=false}, ktt{stringId=dummy_hard, language=en, languageTag=en, processedConditions={device=unknown}
+12-29 04:50:24.302  1367  1367 I InputMethodEntryManager: , className=com.google.android.apps.inputmethod.libs.latin5.LatinDummyIme, label=0, keyEventInterpreter=null, inlineComposing=true, autoCapital=false, announceAutoSelectedCandidate=true, statusIcon=0, primeKeyboardType=HARD_QWERTY, indicatorIcon=0, indicatorLabel=null, displayAppCompletions=false, extraValues=ktl{}, processors=kvl@f0a11a2, unacceptableMetaKeys=4098, languageSpecificSettings=0, asciiCapable=false, alwaysShowSuggestions=false, useAsciiPasswordKeyboard=false, secondaryIme=null, keyboardGroupDef=kut@c20511c, phenotypeFlagId=0, localizationLanguageTag=null, supportsInlineSuggestion=false, supportsAccessPoints=false}, ktt{stringId=password_floating_hard_qwerty, language=und-Latn-x-password, languageTag=und-Latn-x-password, processedConditions={}, className=com.google.android.libraries.inputmethod.ime.DummyIme, label=2132018779, keyEventInterpreter=null, inlineComposing=true, autoCapital=false, announceAutoSelectedCandidate=false, statusIcon=2131231632, primeKeyboardType=HARD_QWERTY, indicatorIcon=0, indicatorLabel=null, displayAppCompletions=false, extraValues=ktl{}, processors=kvl@f0a11a2, unacceptableMetaKeys=4098, languageSpecificSettings=0, asciiCapable=false, alwaysShowSuggestions=false, useAsciiPasswordKeyboard=false, secondaryIme=null, keyboardGroupDef=kut@a214125, phenotypeFlagId=0, localizationLanguageTag=null, supportsInlineSuggestion=false, supportsAccessPoints=false}, ktt{stringId=phone_number_floating_hard_qwerty, language=und-Latn-x-phone-number, languageTag=und-Latn-x-phone-number, processedConditions={}, className=com.google.android.libraries.inputmethod.ime.DummyIme, label=2132018779, keyEventInterpreter=null, inlineComposing=true, autoCapital=false, announceAutoSelectedCandidate=false, statusIcon=2131231823, primeKeyboardType=HARD_QWERTY, indicatorIcon=0, indicatorLabel=null, displayAppCompletions=false, extraValues=ktl{}, processors=kvl@f0a11a2, unacceptableMetaKeys=4098, languageSpecificSettings=0, asciiCapable=false, alwaysShowSuggestions=false, useAsciiPasswordKeyboard=false, secondaryIme=null, keyboardGroupDef=kut@9a032fa, phenotypeFlagId=0, localizationLanguageTag=null, supportsInlineSuggestion=false, supportsAccessPoints=false}, ktt{stringId=number_floating_hard_qwerty, language=und-Latn-x-number, languageTag=und-Latn-x-number, processedConditions={}, className=com.google.android.libraries.inputmethod.ime.DummyIme, label=2132018779, keyEventInterpreter=null, inlineComposing=true, autoCapital=false, announceAutoSelectedCandidate=false, statusIcon=2131231823, primeKeyboardType=HARD_QWERTY, indicatorIcon=0, indicatorLabel=null, displayAppCompletions=false, extraValues=ktl{}, processors=kvl@f0a11a2, unacceptableMetaKeys=4098, languageSpecificSettings=0, asciiCapable=false, alwaysShowSuggestions=false, useAsciiPasswordKeyboard=false, secondaryIme=null, keyboardGroupDef=kut@1a10ab, phenotypeFlagId=0, localizationLanguageTag=null, supportsInlineSuggestion=false, supportsAccessPoints=false}, ktt{stringId=date_time_floating_hard_qwerty, language=und-Latn-x-date-time, languageTag=und-Latn-x-date-time, processedConditions={}, className=com.google.android.libraries.inputmethod.ime.DummyIme, label=2132018779, keyEventInterpreter=null, inlineComposing=true, autoCapital=false, announceAutoSelectedCandidate=false, statusIcon=2131231823, primeKeyboardType=HARD_QWERTY, indicatorIcon=0, indicatorLabel=null, displayAppCompletions=false, extraValues=ktl{}, processors=kvl@f0a11a2, unacceptableMetaKeys=4098, languageSpecificSettings=0, asciiCapable=false, alwaysShowSuggestions=false, useAsciiPasswordKeyboard=false, secondaryIme=null, keyboardGroupDef=kut@b6f6308, phenotypeFlagId=0, localizationLanguageTag=null, supportsInlineSuggestion=false, supportsAccessPoints=false}]
+12-29 04:50:24.302  1367  1367 I InputMethodEntryManager: InputMethodEntryManager.onSuccessLoadingAdditionalImeDefs():2918 Additional ImeDefs have been loaded, maybe notify entry change: true
+12-29 04:50:24.303  1367  1367 I SystemSubtypesReportModule: SystemSubtypesReportModule$3.onCurrentInputMethodEntryChanged():136 entry: en-US, source: SUBTYPE
+12-29 04:50:24.303  1367  1367 I GoogleInputMethodService: GoogleInputMethodService.onCurrentInputMethodEntryChanged():3655 onCurrentInputMethodEntryChanged(): imeDefsChanged=true, initializedEntryChanged=true, keyboardContextChanged=true
+12-29 04:50:24.303  1367  1367 I GoogleInputMethodService: GoogleInputMethodService.clearInputMethodServiceData():1613 clearInputMethodServiceData for entryChange
+12-29 04:50:24.303  1367  1367 I KeyboardHeightUtil: KeyboardHeightUtil.calculateMaxKeyboardBodyHeight():45 leave 281 height for app when ime window height:2272, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1875
+12-29 04:50:24.303  1367  1367 I KeyboardHeightUtil: KeyboardHeightUtil.calculateMaxKeyboardBodyHeight():45 leave 281 height for app when ime window height:2272, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1875
+12-29 04:50:24.303  1367  1367 I KeyboardModeManager: KeyboardModeManager.onCurrentInputMethodEntryChanged():1133 Reload data for context change
+12-29 04:50:24.303  1367  1367 I GoogleInputMethodService: GoogleInputMethodService.initializeInputMethodServiceData():1382 initializeInputMethodServiceData for kct{languageTag=en-US, variant=qwerty, hasLocalizedResources=true, conditionCacheKey=_cache_additional_ime_defs_for_condition_change=false_cache_ime_defs_for_condition_change=false_device=phone_device_size=default_enable_flick_symbols=false_enable_more_candidates_view_for_multilingual=false_enable_number_row=false_enable_preemptive_decode=true_enable_secondary_digits=true_enable_secondary_symbols=false_enable_show_foldable_layout_on_small_tablet=true_expressions=normal_four_or_more_letter_rows=false_keyboard_mode=normal_language=en-US_orientation=portrait_physical_keyboard=qwerty_rtl_layout=false_show_secondary_digits=true_show_suggestions=true_split_with_duplicate_keys=true_variant=qwerty, imeDef.stringId=ime_english_united_states, imeDef.className=com.google.android.apps.inputmethod.libs.latin5.LatinIme, imeDef.languageTag=en-US}
+12-29 04:50:24.304  1367  1367 I StyledKeyboardThemeBuilder: StyledKeyboardThemeBuilder.build():132 Pref: [], themeName: [silk:], darkMode: [false], cacheKey: [overlay_builtin_dynamic_color_light_base.binarypb:dynamic-gm3-light-fffefbff-ff475d92-21eef06c8465a51eb0abebf952ba428b]
+12-29 04:50:24.304  1367  1367 I KeyboardThemeProvider: KeyboardThemeProvider.applyKeyboardTheme():27 Apply keyboard theme: theme_border_stylesheet_noshadow_gsans_pillkey_silkpopup_hover_light_phone_bottom4dp_navredesign_400_overlay_builtin_dynamic_color_light_base.binarypb:dynamic-gm3-light-fffefbff-ff475d92-21eef06c8465a51eb0abebf952ba428b_port
+12-29 04:50:24.305  1367  1367 I AndroidIME: InputBundleManager.loadActiveInputBundleId():450 loadActiveInputBundleId: und-Latn-x-password, password
+12-29 04:50:24.305  1367  1367 W NotificationCenter: NotificationCenter$ListenerData.notifyOnExecutor():672 Heavy notify work detected on UI thread: |kcf->kce| takes 21ms
+12-29 04:50:24.306  1367  1367 I SystemSubtypesReportModule: SystemSubtypesReportModule$4.onSetCurrentInputMethodSubtype():160 vi_VN
+12-29 04:50:24.306  1367  1367 I InputMethodEntryManager: InputMethodEntryManager.changeCurrentInputMethodEntry():2829 Set current input method entry: source=SUBTYPE, entryChanged=true, kct{languageTag=vi-VN, variant=qwerty, hasLocalizedResources=true, conditionCacheKey=_cache_additional_ime_defs_for_condition_change=false_cache_ime_defs_for_condition_change=false_device=phone_device_size=default_enable_flick_symbols=false_enable_more_candidates_view_for_multilingual=false_enable_number_row=false_enable_preemptive_decode=true_enable_secondary_digits=true_enable_secondary_symbols=false_enable_show_foldable_layout_on_small_tablet=true_expressions=normal_four_or_more_letter_rows=false_keyboard_mode=normal_language=vi-VN_orientation=portrait_physical_keyboard=qwerty_rtl_layout=false_show_secondary_digits=true_show_suggestions=true_split_with_duplicate_keys=true_variant=qwerty, imeDef.stringId=ime_vietnamese, imeDef.className=com.google.android.apps.inputmethod.libs.latin5.LatinIme, imeDef.languageTag=vi}
+12-29 04:50:24.306  1367  1367 I InputMethodEntryManager: InputMethodEntryManager.loadAdditionalImeDefsForCurrentEntry():2851 loadAdditionalImeDefsForCurrentEntry(): kct{languageTag=vi-VN, variant=qwerty, hasLocalizedResources=true, conditionCacheKey=_cache_additional_ime_defs_for_condition_change=false_cache_ime_defs_for_condition_change=false_device=phone_device_size=default_enable_flick_symbols=false_enable_more_candidates_view_for_multilingual=false_enable_number_row=false_enable_preemptive_decode=true_enable_secondary_digits=true_enable_secondary_symbols=false_enable_show_foldable_layout_on_small_tablet=true_expressions=normal_four_or_more_letter_rows=false_keyboard_mode=normal_language=vi-VN_orientation=portrait_physical_keyboard=qwerty_rtl_layout=false_show_secondary_digits=true_show_suggestions=true_split_with_duplicate_keys=true_variant=qwerty, imeDef.stringId=ime_vietnamese, imeDef.className=com.google.android.apps.inputmethod.libs.latin5.LatinIme, imeDef.languageTag=vi}
+12-29 04:50:24.307  1367  1367 I InputMethodEntryManager: InputMethodEntryManager$6.onSuccess():2864 Success load additional ImeDefs, entryChanged=true, additionalImeDefsChanged=false, [ktt{stringId=password, language=und-Latn-x-password, languageTag=und-Latn-x-password, processedConditions={variant=qwerty, enable_number_row=false, device=phone}, className=com.google.android.libraries.inputmethod.ime.password.PasswordIme, label=2132018743, keyEventInterpreter=null, inlineComposing=true, autoCapital=true, announceAutoSelectedCandidate=true, statusIcon=0, primeKeyboardType=SOFT, indicatorIcon=0, indicatorLabel=null, displayAppCompletions=false, extraValues=ktl{}, processors=kvl@f0a11a2, unacceptableMetaKeys=4098, languageSpecificSettings=0, asciiCapable=false, alwaysShowSuggestions=false, useAsciiPasswordKeyboard=false, secondaryIme=null, keyboardGroupDef=kut@e22d767, phenotypeFlagId=0, localizationLanguageTag=null, supportsInlineSuggestion=false, supportsAccessPoints=false}, ktt{stringId=number, language=und-Latn-x-number, languageTag=und-Latn-x-number, processedConditions={}, className=com.google.android.libraries.inputmethod.ime.DummyIme, label=2132018692, keyEventInterpreter=null, inlineComposing=true, autoCapital=false, announceAutoSelectedCandidate=false, statusIcon=0, primeKeyboardType=SOFT, indicatorIcon=0, indicatorLabel=null, displayAppCompletions=false, extraValues=ktl{}, processors=kvl@f0a11a2, unacceptableMetaKeys=4098, languageSpecificSettings=0, asciiCapable=false, alwaysShowSuggestions=false, useAsciiPasswordKeyboard=false, secondaryIme=null, keyboardGroupDef=kut@a1cc5f0, phenotypeFlagId=0, localizationLanguageTag=null, supportsInlineSuggestion=false, supportsAccessPoints=false}, ktt{stringId=number_password, language=und-Latn-x-number-password, languageTag=und-Latn-x-number-password, processedConditions={}, className=com.google.android.libraries.inputmethod.ime.DummyIme, label=2132018693, keyEventInterpreter=null, inlineComposing=true, autoCapital=false, announceAutoSelectedCandidate=false, statusIcon=0, primeKeyboardType=SOFT, indicatorIcon=0, indicatorLabel=null, displayAppCompletions=false, extraValues=ktl{}, processors=kvl@f0a11a2, unacceptableMetaKeys=4098, languageSpecificSettings=0, asciiCapable=false, alwaysShowSuggestions=false, useAsciiPasswordKeyboard=false, secondaryIme=null, keyboardGroupDef=kut@a2f9769, phenotypeFlagId=0, localizationLanguageTag=null, supportsInlineSuggestion=false, supportsAccessPoints=false}, ktt{stringId=phone_number, language=und-Latn-x-phone-number, languageTag=und-Latn-x-phone-number, processedConditions={}, className=com.google.android.libraries.inputmethod.ime.DummyIme, label=2132018778, keyEventInterpreter=null, inlineComposing=true, autoCapital=false, announceAutoSelectedCandidate=false, statusIcon=0, primeKeyboardType=SOFT, indicatorIcon=0, indicatorLabel=null, displayAppCompletions=false, extraValues=ktl{}, processors=kvl@f0a11a2, unacceptableMetaKeys=4098, languageSpecificSettings=0, asciiCapable=false, alwaysShowSuggestions=false, useAsciiPasswordKeyboard=false, secondaryIme=null, keyboardGroupDef=kut@a9ba5ee, phenotypeFlagId=0, localizationLanguageTag=null, supportsInlineSuggestion=false, supportsAccessPoints=false}, ktt{stringId=date_time, language=und-Latn-x-date-time, languageTag=und-Latn-x-date-time, processedConditions={}, className=com.google.android.libraries.inputmethod.ime.DummyIme, label=2132017511, keyEventInterpreter=null, inlineComposing=true, autoCapital=false, announceAutoSelectedCandidate=false, statusIcon=0, primeKeyboardType=SOFT, indicatorIcon=0, indicatorLabel=null, displayAppCompletions=false, extraValues=ktl{}, processors=kvl@f0a11a2, unacceptableMetaKeys=4098, languageSpecificSettings=0, asciiCapable=false, alwaysShowSuggestions=false, useAsciiPasswordKeyboard=false, secondaryIme=null, keyboardGroupDef=kut@4e85a8f, phenotypeFlagId=0, localizationLanguageTag=null, supportsInlineSuggestion=false, supportsAccessPoints=false}, ktt{stringId=dummy_hard, language=en, languageTag=en, processedConditions={device=unknown}
+12-29 04:50:24.307  1367  1367 I InputMethodEntryManager: , className=com.google.android.apps.inputmethod.libs.latin5.LatinDummyIme, label=0, keyEventInterpreter=null, inlineComposing=true, autoCapital=false, announceAutoSelectedCandidate=true, statusIcon=0, primeKeyboardType=HARD_QWERTY, indicatorIcon=0, indicatorLabel=null, displayAppCompletions=false, extraValues=ktl{}, processors=kvl@f0a11a2, unacceptableMetaKeys=4098, languageSpecificSettings=0, asciiCapable=false, alwaysShowSuggestions=false, useAsciiPasswordKeyboard=false, secondaryIme=null, keyboardGroupDef=kut@c20511c, phenotypeFlagId=0, localizationLanguageTag=null, supportsInlineSuggestion=false, supportsAccessPoints=false}, ktt{stringId=password_floating_hard_qwerty, language=und-Latn-x-password, languageTag=und-Latn-x-password, processedConditions={}, className=com.google.android.libraries.inputmethod.ime.DummyIme, label=2132018779, keyEventInterpreter=null, inlineComposing=true, autoCapital=false, announceAutoSelectedCandidate=false, statusIcon=2131231632, primeKeyboardType=HARD_QWERTY, indicatorIcon=0, indicatorLabel=null, displayAppCompletions=false, extraValues=ktl{}, processors=kvl@f0a11a2, unacceptableMetaKeys=4098, languageSpecificSettings=0, asciiCapable=false, alwaysShowSuggestions=false, useAsciiPasswordKeyboard=false, secondaryIme=null, keyboardGroupDef=kut@a214125, phenotypeFlagId=0, localizationLanguageTag=null, supportsInlineSuggestion=false, supportsAccessPoints=false}, ktt{stringId=phone_number_floating_hard_qwerty, language=und-Latn-x-phone-number, languageTag=und-Latn-x-phone-number, processedConditions={}, className=com.google.android.libraries.inputmethod.ime.DummyIme, label=2132018779, keyEventInterpreter=null, inlineComposing=true, autoCapital=false, announceAutoSelectedCandidate=false, statusIcon=2131231823, primeKeyboardType=HARD_QWERTY, indicatorIcon=0, indicatorLabel=null, displayAppCompletions=false, extraValues=ktl{}, processors=kvl@f0a11a2, unacceptableMetaKeys=4098, languageSpecificSettings=0, asciiCapable=false, alwaysShowSuggestions=false, useAsciiPasswordKeyboard=false, secondaryIme=null, keyboardGroupDef=kut@9a032fa, phenotypeFlagId=0, localizationLanguageTag=null, supportsInlineSuggestion=false, supportsAccessPoints=false}, ktt{stringId=number_floating_hard_qwerty, language=und-Latn-x-number, languageTag=und-Latn-x-number, processedConditions={}, className=com.google.android.libraries.inputmethod.ime.DummyIme, label=2132018779, keyEventInterpreter=null, inlineComposing=true, autoCapital=false, announceAutoSelectedCandidate=false, statusIcon=2131231823, primeKeyboardType=HARD_QWERTY, indicatorIcon=0, indicatorLabel=null, displayAppCompletions=false, extraValues=ktl{}, processors=kvl@f0a11a2, unacceptableMetaKeys=4098, languageSpecificSettings=0, asciiCapable=false, alwaysShowSuggestions=false, useAsciiPasswordKeyboard=false, secondaryIme=null, keyboardGroupDef=kut@1a10ab, phenotypeFlagId=0, localizationLanguageTag=null, supportsInlineSuggestion=false, supportsAccessPoints=false}, ktt{stringId=date_time_floating_hard_qwerty, language=und-Latn-x-date-time, languageTag=und-Latn-x-date-time, processedConditions={}, className=com.google.android.libraries.inputmethod.ime.DummyIme, label=2132018779, keyEventInterpreter=null, inlineComposing=true, autoCapital=false, announceAutoSelectedCandidate=false, statusIcon=2131231823, primeKeyboardType=HARD_QWERTY, indicatorIcon=0, indicatorLabel=null, displayAppCompletions=false, extraValues=ktl{}, processors=kvl@f0a11a2, unacceptableMetaKeys=4098, languageSpecificSettings=0, asciiCapable=false, alwaysShowSuggestions=false, useAsciiPasswordKeyboard=false, secondaryIme=null, keyboardGroupDef=kut@b6f6308, phenotypeFlagId=0, localizationLanguageTag=null, supportsInlineSuggestion=false, supportsAccessPoints=false}]
+12-29 04:50:24.307  1367  1367 I InputMethodEntryManager: InputMethodEntryManager.onSuccessLoadingAdditionalImeDefs():2918 Additional ImeDefs have been loaded, maybe notify entry change: true
+12-29 04:50:24.307  1367  1367 I SystemSubtypesReportModule: SystemSubtypesReportModule$3.onCurrentInputMethodEntryChanged():136 entry: vi-VN, source: SUBTYPE
+12-29 04:50:24.307  1367  1367 I GoogleInputMethodService: GoogleInputMethodService.onCurrentInputMethodEntryChanged():3655 onCurrentInputMethodEntryChanged(): imeDefsChanged=true, initializedEntryChanged=true, keyboardContextChanged=true
+12-29 04:50:24.307  1367  1367 I GoogleInputMethodService: GoogleInputMethodService.clearInputMethodServiceData():1613 clearInputMethodServiceData for entryChange
+12-29 04:50:24.307  1367  1367 I KeyboardHeightUtil: KeyboardHeightUtil.calculateMaxKeyboardBodyHeight():45 leave 281 height for app when ime window height:2272, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1875
+12-29 04:50:24.307  1367  1367 I KeyboardHeightUtil: KeyboardHeightUtil.calculateMaxKeyboardBodyHeight():45 leave 281 height for app when ime window height:2272, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1875
+12-29 04:50:24.307  1367  1367 I KeyboardModeManager: KeyboardModeManager.onCurrentInputMethodEntryChanged():1133 Reload data for context change
+12-29 04:50:24.307  1367  1367 I GoogleInputMethodService: GoogleInputMethodService.initializeInputMethodServiceData():1382 initializeInputMethodServiceData for kct{languageTag=vi-VN, variant=qwerty, hasLocalizedResources=true, conditionCacheKey=_cache_additional_ime_defs_for_condition_change=false_cache_ime_defs_for_condition_change=false_device=phone_device_size=default_enable_flick_symbols=false_enable_more_candidates_view_for_multilingual=false_enable_number_row=false_enable_preemptive_decode=true_enable_secondary_digits=true_enable_secondary_symbols=false_enable_show_foldable_layout_on_small_tablet=true_expressions=normal_four_or_more_letter_rows=false_keyboard_mode=normal_language=vi-VN_orientation=portrait_physical_keyboard=qwerty_rtl_layout=false_show_secondary_digits=true_show_suggestions=true_split_with_duplicate_keys=true_variant=qwerty, imeDef.stringId=ime_vietnamese, imeDef.className=com.google.android.apps.inputmethod.libs.latin5.LatinIme, imeDef.languageTag=vi}
+12-29 04:50:24.308  1367  1367 I StyledKeyboardThemeBuilder: StyledKeyboardThemeBuilder.build():132 Pref: [], themeName: [silk:], darkMode: [false], cacheKey: [overlay_builtin_dynamic_color_light_base.binarypb:dynamic-gm3-light-fffefbff-ff475d92-21eef06c8465a51eb0abebf952ba428b]
+12-29 04:50:24.308  1367  1367 I KeyboardThemeProvider: KeyboardThemeProvider.applyKeyboardTheme():27 Apply keyboard theme: theme_border_stylesheet_noshadow_gsans_pillkey_silkpopup_hover_light_phone_bottom4dp_navredesign_400_overlay_builtin_dynamic_color_light_base.binarypb:dynamic-gm3-light-fffefbff-ff475d92-21eef06c8465a51eb0abebf952ba428b_port
+12-29 04:50:24.308  1367  1367 I AndroidIME: InputBundleManager.loadActiveInputBundleId():450 loadActiveInputBundleId: und-Latn-x-password, password
+12-29 04:50:24.311  1367  1665 I SuperDelight: SuperDelightManager$2.onSuccess():631 delight_overrides sync success, adding to data file manager
+12-29 04:50:24.316   564   586 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 04:50:24.316   564   586 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 04:50:24.316   564   586 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 04:50:24.317  1367  1735 I DownloadManager: DownloadManager.downloadInternal():390 Download for __KLP_delight__en-840 scheduled with params DownloadParams{allowMetered=false, requireCharging=false, foreground=false, immediately=false, priority=500}
+12-29 04:50:24.317  1367  1735 I DownloadManager: DownloadManager.downloadInternal():390 Download for __KLP_delight__vi scheduled with params DownloadParams{allowMetered=true, requireCharging=false, foreground=true, immediately=false, priority=500}
+12-29 04:50:24.317  1200  1200 D SsBaseTemplateCard: No text view can be set up
+12-29 04:50:24.317  1200  1200 D SsBaseTemplateCard: Passed-in item info is null
+12-29 04:50:24.317  1200  1200 D SsBaseTemplateCard: Passed-in item info is null
+12-29 04:50:24.317  1200  1200 D SsBaseTemplateCard: Passed-in item info is null
+12-29 04:50:24.317  1200  1200 I SsBaseTemplateCard: Secondary card pane is null
+12-29 04:50:24.322  1465  2551 I AiAiEcho: Settings changed for uri: content://settings/secure/selected_input_method_subtype
+12-29 04:50:24.322  1465  2551 I AiAiEcho: Settings changed for uri: content://settings/secure/enabled_input_methods
+12-29 04:50:24.322  1465  2551 I AiAiEcho: Settings changed for uri: content://settings/secure/selected_input_method_subtype
+12-29 04:50:24.323  1465  1769 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-29 04:50:24.324   564  1932 W JobScheduler: Job didn't exist in JobStore: 1be055 #u0a155/105 com.google.android.inputmethod.latin/androidx.work.impl.background.systemjob.SystemJobService
+12-29 04:50:24.347   564  1924 W JobScheduler: Job didn't exist in JobStore: ddbec41 #u0a155/106 com.google.android.inputmethod.latin/androidx.work.impl.background.systemjob.SystemJobService
+12-29 04:50:24.363  1465  1769 I AiAiEcho: EchoTargets: 
+12-29 04:50:24.363  1465  1769 I AiAiEcho: Filtered by AiAi flag check: 
+12-29 04:50:24.363  1465  1769 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-29 04:50:24.364  1465  1769 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-29 04:50:24.364  1465  1769 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-29 04:50:24.364  1465  1769 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-29 04:50:24.364  1465  1769 I AiAiEcho: EchoTargets: 
+12-29 04:50:24.364  1465  1769 I AiAiEcho: Filtered by AiAi flag check: 
+12-29 04:50:24.364  1465  1769 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-29 04:50:24.364  1465  1769 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-29 04:50:24.364  1465  1769 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-29 04:50:24.364  1465  1769 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-29 04:50:24.364  1465  1769 I AiAiEcho: EchoTargets: 
+12-29 04:50:24.364  1465  1769 I AiAiEcho: Filtered by AiAi flag check: 
+12-29 04:50:24.364  1465  1769 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-29 04:50:24.364  1465  1769 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-29 04:50:24.364  1465  1769 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-29 04:50:24.364  1465  1769 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-29 04:50:24.364  1465  1769 I AiAiEcho: EchoTargets: 
+12-29 04:50:24.364  1465  1769 I AiAiEcho: Filtered by AiAi flag check: 
+12-29 04:50:24.364  1465  1769 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-29 04:50:24.364  1465  1769 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-29 04:50:24.364  1465  1769 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-29 04:50:24.364  1465  1769 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-29 04:50:24.364  1465  1769 I AiAiEcho: EchoTargets: 
+12-29 04:50:24.364  1465  1769 I AiAiEcho: Filtered by AiAi flag check: 
+12-29 04:50:24.364  1465  1769 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-29 04:50:24.364  1465  1769 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-29 04:50:24.364  1465  1769 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-29 04:50:24.365  1465  1769 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-29 04:50:24.365  1465  1769 I AiAiEcho: EchoTargets: 
+12-29 04:50:24.365  1465  1769 I AiAiEcho: Filtered by AiAi flag check: 
+12-29 04:50:24.365  1465  1769 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-29 04:50:24.365  1465  1769 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-29 04:50:24.365  1465  1769 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-29 04:50:24.365  1465  1769 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-29 04:50:24.365  1465  1769 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-29 04:50:24.369   961   973 I ndroid.systemui: NativeAlloc concurrent mark compact GC freed 17MB AllocSpace bytes, 13(372KB) LOS objects, 50% free, 22MB/44MB, paused 399us,2.183ms total 399.737ms
+12-29 04:50:24.371   961   961 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-29 04:50:24.373  1465  1769 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-29 04:50:24.373  1465  1769 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-29 04:50:24.373  1465  1769 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-29 04:50:24.373  1465  1769 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-29 04:50:24.374   961   961 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-29 04:50:24.374   961   961 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-29 04:50:24.376  1200  1200 D SsBaseTemplateCard: No text view can be set up
+12-29 04:50:24.377  1200  1200 D SsBaseTemplateCard: Passed-in item info is null
+12-29 04:50:24.380  1200  1200 D SsBaseTemplateCard: Passed-in item info is null
+12-29 04:50:24.380  1200  1200 D SsBaseTemplateCard: Passed-in item info is null
+12-29 04:50:24.380  1200  1200 I SsBaseTemplateCard: Secondary card pane is null
+12-29 04:50:24.380  1200  1200 D SsBaseTemplateCard: No text view can be set up
+12-29 04:50:24.380  1200  1200 D SsBaseTemplateCard: Passed-in item info is null
+12-29 04:50:24.380  1200  1200 D SsBaseTemplateCard: Passed-in item info is null
+12-29 04:50:24.380  1200  1200 D SsBaseTemplateCard: Passed-in item info is null
+12-29 04:50:24.380  1200  1200 I SsBaseTemplateCard: Secondary card pane is null
+12-29 04:50:24.380  1200  1200 D SsBaseTemplateCard: No text view can be set up
+12-29 04:50:24.380  1200  1200 D SsBaseTemplateCard: Passed-in item info is null
+12-29 04:50:24.380  1200  1200 D SsBaseTemplateCard: Passed-in item info is null
+12-29 04:50:24.380  1200  1200 D SsBaseTemplateCard: Passed-in item info is null
+12-29 04:50:24.380  1200  1200 I SsBaseTemplateCard: Secondary card pane is null
+12-29 04:50:24.399   961   976 W System  : A resource failed to call release. 
+12-29 04:50:24.400   961   976 W System  : A resource failed to call release. 
+12-29 04:50:24.400   961   976 W System  : A resource failed to call release. 
+12-29 04:50:24.400   961   976 W System  : A resource failed to call release. 
+12-29 04:50:24.400   961   976 W System  : A resource failed to call release. 
+12-29 04:50:24.400   961   976 W System  : A resource failed to call release. 
+12-29 04:50:24.401   961   976 W System  : A resource failed to call release. 
+12-29 04:50:24.401   961   976 W System  : A resource failed to call release. 
+12-29 04:50:24.401   961   976 W System  : A resource failed to call release. 
+12-29 04:50:24.401   961   976 W System  : A resource failed to call release. 
+12-29 04:50:24.402   961   976 W System  : A resource failed to call release. 
+12-29 04:50:24.402   961   976 W System  : A resource failed to call release. 
+12-29 04:50:24.402   961   976 W System  : A resource failed to call release. 
+12-29 04:50:24.402   961   976 W System  : A resource failed to call release. 
+12-29 04:50:24.402   961   976 W System  : A resource failed to call release. 
+12-29 04:50:24.402   961   976 W System  : A resource failed to call release. 
+12-29 04:50:24.402   961   976 W System  : A resource failed to call release. 
+12-29 04:50:24.403   961   976 W System  : A resource failed to call release. 
+12-29 04:50:24.403   961   976 W System  : A resource failed to call release. 
+12-29 04:50:24.403   961   976 W System  : A resource failed to call release. 
+12-29 04:50:24.403   961   976 W System  : A resource failed to call release. 
+12-29 04:50:24.403   961   976 W System  : A resource failed to call release. 
+12-29 04:50:24.403   961   976 W System  : A resource failed to call release. 
+12-29 04:50:24.409  7174  7179 I uquyduong.thula: Compiler allocated 5174KB to compile void android.view.ViewRootImpl.performTraversals()
+12-29 04:50:24.410   961   976 W System  : A resource failed to call release. 
+12-29 04:50:24.410   961   976 W System  : A resource failed to call release. 
+12-29 04:50:24.410   961   976 W System  : A resource failed to call release. 
+12-29 04:50:24.410   961   976 W System  : A resource failed to call release. 
+12-29 04:50:24.410   961   976 W System  : A resource failed to call release. 
+12-29 04:50:24.411   961   976 W System  : A resource failed to call release. 
+12-29 04:50:24.411   961   976 W System  : A resource failed to call release. 
+12-29 04:50:24.411   961   976 W System  : A resource failed to call release. 
+12-29 04:50:24.411   961   976 W System  : A resource failed to call release. 
+12-29 04:50:24.411   961   976 W System  : A resource failed to call release. 
+12-29 04:50:24.411   961   976 W System  : A resource failed to call release. 
+12-29 04:50:24.411   961   976 W System  : A resource failed to call release. 
+12-29 04:50:24.412   961   976 W ndroid.systemui: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~CLwWkWwsAme32bGC8N_WSA==/com.tuquyduong.thula-3God_vsGh7fndM_GHuZGYA==/base.apk' with 2 weak references
+12-29 04:50:24.413   961   976 W System  : A resource failed to call release. 
+12-29 04:50:24.413   961   976 W System  : A resource failed to call release. 
+12-29 04:50:24.424   564  1925 W JobScheduler: Job didn't exist in JobStore: 3ba0b7d #u0a155/107 com.google.android.inputmethod.latin/androidx.work.impl.background.systemjob.SystemJobService
+12-29 04:50:24.440  1367  1374 I putmethod.latin: Background concurrent mark compact GC freed 13MB AllocSpace bytes, 72(3056KB) LOS objects, 49% free, 14MB/28MB, paused 223us,2.022ms total 171.090ms
+12-29 04:50:24.445  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_tflite_20231010_zip[226]
+12-29 04:50:24.445  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_vietnamese_20231123_recospec_zip[113]
+12-29 04:50:24.445  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: qrnn_en_us_reco_20231010_fst_20230613_recospec_zip[226]
+12-29 04:50:24.445  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: pack_mapping_v1_lstm_20231127[170]
+12-29 04:50:24.445  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_seg_tflite_20231010_zip[226]
+12-29 04:50:24.445  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_vietnamese_tflite_20230514_zip[113]
+12-29 04:50:24.445  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_latin_20231123_recospec_zip[226]
+12-29 04:50:24.446  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: en_us_20230613_compact_fst_zip[226]
+12-29 04:50:24.446  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_latin_20231123_tflite_zip[226]
+12-29 04:50:24.446  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_conf_tflite_20231010_zip[226]
+12-29 04:50:24.449  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: vi_20230409_compact_fst_zip[113]
+12-29 04:50:24.449  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_vietnamese_20231123_tflite_zip[113]
+12-29 04:50:24.449  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: qrnn_vi_reco_20230514_fst_20230409_recospec_zip[113]
+12-29 04:50:24.449  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_tflite_20231010_zip[226]
+12-29 04:50:24.449  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_vietnamese_20231123_recospec_zip[113]
+12-29 04:50:24.449  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: qrnn_en_us_reco_20231010_fst_20230613_recospec_zip[226]
+12-29 04:50:24.449  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: pack_mapping_v1_lstm_20231127[170]
+12-29 04:50:24.449  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_seg_tflite_20231010_zip[226]
+12-29 04:50:24.449  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_vietnamese_tflite_20230514_zip[113]
+12-29 04:50:24.449  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_latin_20231123_recospec_zip[226]
+12-29 04:50:24.449  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: en_us_20230613_compact_fst_zip[226]
+12-29 04:50:24.449  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_latin_20231123_tflite_zip[226]
+12-29 04:50:24.449  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_conf_tflite_20231010_zip[226]
+12-29 04:50:24.449  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: vi_20230409_compact_fst_zip[113]
+12-29 04:50:24.449  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_vietnamese_20231123_tflite_zip[113]
+12-29 04:50:24.449  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: qrnn_vi_reco_20230514_fst_20230409_recospec_zip[113]
+12-29 04:50:24.449  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_latin_20231123_recospec_zip[226]
+12-29 04:50:24.449  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_latin_20231123_tflite_zip[226]
+12-29 04:50:24.449  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: qrnn_en_us_reco_20231010_fst_20230613_recospec_zip[226]
+12-29 04:50:24.449  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_conf_tflite_20231010_zip[226]
+12-29 04:50:24.449  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_seg_tflite_20231010_zip[226]
+12-29 04:50:24.449  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_tflite_20231010_zip[226]
+12-29 04:50:24.449  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: en_us_20230613_compact_fst_zip[226]
+12-29 04:50:24.449  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_tflite_20231010_zip[226]
+12-29 04:50:24.449  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_vietnamese_20231123_recospec_zip[113]
+12-29 04:50:24.449  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: qrnn_en_us_reco_20231010_fst_20230613_recospec_zip[226]
+12-29 04:50:24.449  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: pack_mapping_v1_lstm_20231127[170]
+12-29 04:50:24.449  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_seg_tflite_20231010_zip[226]
+12-29 04:50:24.449  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_vietnamese_tflite_20230514_zip[113]
+12-29 04:50:24.449  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_latin_20231123_recospec_zip[226]
+12-29 04:50:24.449  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: en_us_20230613_compact_fst_zip[226]
+12-29 04:50:24.449  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_latin_20231123_tflite_zip[226]
+12-29 04:50:24.449  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_conf_tflite_20231010_zip[226]
+12-29 04:50:24.449  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: vi_20230409_compact_fst_zip[113]
+12-29 04:50:24.449  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_vietnamese_20231123_tflite_zip[113]
+12-29 04:50:24.449  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: qrnn_vi_reco_20230514_fst_20230409_recospec_zip[113]
+12-29 04:50:24.449  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_tflite_20231010_zip[226]
+12-29 04:50:24.449  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_vietnamese_20231123_recospec_zip[113]
+12-29 04:50:24.449  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: qrnn_en_us_reco_20231010_fst_20230613_recospec_zip[226]
+12-29 04:50:24.449  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: pack_mapping_v1_lstm_20231127[170]
+12-29 04:50:24.449  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_seg_tflite_20231010_zip[226]
+12-29 04:50:24.449  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_vietnamese_tflite_20230514_zip[113]
+12-29 04:50:24.449  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_latin_20231123_recospec_zip[226]
+12-29 04:50:24.449  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: en_us_20230613_compact_fst_zip[226]
+12-29 04:50:24.449  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_latin_20231123_tflite_zip[226]
+12-29 04:50:24.449  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_conf_tflite_20231010_zip[226]
+12-29 04:50:24.449  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: vi_20230409_compact_fst_zip[113]
+12-29 04:50:24.449  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_vietnamese_20231123_tflite_zip[113]
+12-29 04:50:24.449  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: qrnn_vi_reco_20230514_fst_20230409_recospec_zip[113]
+12-29 04:50:24.449  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_vietnamese_20231123_recospec_zip[113]
+12-29 04:50:24.449  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_vietnamese_20231123_tflite_zip[113]
+12-29 04:50:24.449  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: qrnn_vi_reco_20230514_fst_20230409_recospec_zip[113]
+12-29 04:50:24.449  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_vietnamese_tflite_20230514_zip[113]
+12-29 04:50:24.449  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: vi_20230409_compact_fst_zip[113]
+12-29 04:50:24.449  1367  1638 I SP      : Registering bundled_delight.2024043000, url: null, constraints: *:*:*:*, flags: *, requested: 2024043000, current: 2024043000
+12-29 04:50:24.450  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: main_en_us_2024022600_2[56]
+12-29 04:50:24.450  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: main_en_us_2024022600_2[56]
+12-29 04:50:24.450  1367  1638 I SP      : Registering handwriting_recognition.86, url: https://dl.google.com/handwriting/models/handwriting_release.superpack_manifest.20231127.json, constraints: m:*:*:*, flags: fg, requested: 86, current: 86
+12-29 04:50:24.450  1367  1638 I SP      : Sync for bundled_delight succeeded in 225 ms: no changes
+12-29 04:50:24.450  1367  1638 I SP      : GC for 'bundled_delight' (10) with ttl of 0 ms took 0 ms (0/0/0)
+12-29 04:50:24.450  1367  1638 I LmManager: LmManager$1.onSuccess():82 Bundled delight sync success
+12-29 04:50:24.453  1367  1676 I HandwritingOnlineSuperpacks: HandwritingOnlineSuperpacks$2.apply():184 syncPackMapping()
+12-29 04:50:24.456   564  1925 W JobScheduler: Job didn't exist in JobStore: c60e279 #u0a155/108 com.google.android.inputmethod.latin/androidx.work.impl.background.systemjob.SystemJobService
+12-29 04:50:24.458  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_tflite_20231010_zip[226]
+12-29 04:50:24.458  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_vietnamese_20231123_recospec_zip[113]
+12-29 04:50:24.458  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: qrnn_en_us_reco_20231010_fst_20230613_recospec_zip[226]
+12-29 04:50:24.458  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: pack_mapping_v1_lstm_20231127[170]
+12-29 04:50:24.458  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_seg_tflite_20231010_zip[226]
+12-29 04:50:24.458  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_vietnamese_tflite_20230514_zip[113]
+12-29 04:50:24.458  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_latin_20231123_recospec_zip[226]
+12-29 04:50:24.458  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: en_us_20230613_compact_fst_zip[226]
+12-29 04:50:24.458  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_latin_20231123_tflite_zip[226]
+12-29 04:50:24.458  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_conf_tflite_20231010_zip[226]
+12-29 04:50:24.458  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: vi_20230409_compact_fst_zip[113]
+12-29 04:50:24.458  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_vietnamese_20231123_tflite_zip[113]
+12-29 04:50:24.458  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: qrnn_vi_reco_20230514_fst_20230409_recospec_zip[113]
+12-29 04:50:24.458  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_tflite_20231010_zip[226]
+12-29 04:50:24.458  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_vietnamese_20231123_recospec_zip[113]
+12-29 04:50:24.458  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: qrnn_en_us_reco_20231010_fst_20230613_recospec_zip[226]
+12-29 04:50:24.458  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: pack_mapping_v1_lstm_20231127[170]
+12-29 04:50:24.458  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_seg_tflite_20231010_zip[226]
+12-29 04:50:24.458  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_vietnamese_tflite_20230514_zip[113]
+12-29 04:50:24.458  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_latin_20231123_recospec_zip[226]
+12-29 04:50:24.458  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: en_us_20230613_compact_fst_zip[226]
+12-29 04:50:24.458  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_latin_20231123_tflite_zip[226]
+12-29 04:50:24.458  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_conf_tflite_20231010_zip[226]
+12-29 04:50:24.458  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: vi_20230409_compact_fst_zip[113]
+12-29 04:50:24.458  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_vietnamese_20231123_tflite_zip[113]
+12-29 04:50:24.458  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: qrnn_vi_reco_20230514_fst_20230409_recospec_zip[113]
+12-29 04:50:24.458  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_latin_20231123_recospec_zip[226]
+12-29 04:50:24.458  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_latin_20231123_tflite_zip[226]
+12-29 04:50:24.458  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: qrnn_en_us_reco_20231010_fst_20230613_recospec_zip[226]
+12-29 04:50:24.458  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_conf_tflite_20231010_zip[226]
+12-29 04:50:24.458  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_seg_tflite_20231010_zip[226]
+12-29 04:50:24.458  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_tflite_20231010_zip[226]
+12-29 04:50:24.458  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: en_us_20230613_compact_fst_zip[226]
+12-29 04:50:24.458  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: main_en_us_2024022600_2[56]
+12-29 04:50:24.458  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: main_en_us_2024022600_2[56]
+12-29 04:50:24.458  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_tflite_20231010_zip[226]
+12-29 04:50:24.458  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_latin_20231123_tflite_zip[226]
+12-29 04:50:24.458  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: qrnn_en_us_reco_20231010_fst_20230613_recospec_zip[226]
+12-29 04:50:24.458  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_conf_tflite_20231010_zip[226]
+12-29 04:50:24.458  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: pack_mapping_v1_lstm_20231127[170]
+12-29 04:50:24.458  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_seg_tflite_20231010_zip[226]
+12-29 04:50:24.458  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_latin_20231123_recospec_zip[226]
+12-29 04:50:24.458  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: en_us_20230613_compact_fst_zip[226]
+12-29 04:50:24.458  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_tflite_20231010_zip[226]
+12-29 04:50:24.458  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_latin_20231123_tflite_zip[226]
+12-29 04:50:24.458  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: qrnn_en_us_reco_20231010_fst_20230613_recospec_zip[226]
+12-29 04:50:24.458  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_conf_tflite_20231010_zip[226]
+12-29 04:50:24.458  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: pack_mapping_v1_lstm_20231127[170]
+12-29 04:50:24.458  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_seg_tflite_20231010_zip[226]
+12-29 04:50:24.458  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_latin_20231123_recospec_zip[226]
+12-29 04:50:24.458  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: en_us_20230613_compact_fst_zip[226]
+12-29 04:50:24.458  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_latin_20231123_recospec_zip[226]
+12-29 04:50:24.458  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_latin_20231123_tflite_zip[226]
+12-29 04:50:24.458  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: qrnn_en_us_reco_20231010_fst_20230613_recospec_zip[226]
+12-29 04:50:24.458  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_conf_tflite_20231010_zip[226]
+12-29 04:50:24.458  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_seg_tflite_20231010_zip[226]
+12-29 04:50:24.458  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_tflite_20231010_zip[226]
+12-29 04:50:24.458  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: en_us_20230613_compact_fst_zip[226]
+12-29 04:50:24.458  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_tflite_20231010_zip[226]
+12-29 04:50:24.458  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_latin_20231123_tflite_zip[226]
+12-29 04:50:24.458  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: qrnn_en_us_reco_20231010_fst_20230613_recospec_zip[226]
+12-29 04:50:24.458  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_conf_tflite_20231010_zip[226]
+12-29 04:50:24.458  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: pack_mapping_v1_lstm_20231127[170]
+12-29 04:50:24.458  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_seg_tflite_20231010_zip[226]
+12-29 04:50:24.458  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_latin_20231123_recospec_zip[226]
+12-29 04:50:24.458  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: en_us_20230613_compact_fst_zip[226]
+12-29 04:50:24.458  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_tflite_20231010_zip[226]
+12-29 04:50:24.459  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_latin_20231123_tflite_zip[226]
+12-29 04:50:24.459  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: qrnn_en_us_reco_20231010_fst_20230613_recospec_zip[226]
+12-29 04:50:24.459  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_conf_tflite_20231010_zip[226]
+12-29 04:50:24.459  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: pack_mapping_v1_lstm_20231127[170]
+12-29 04:50:24.459  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_seg_tflite_20231010_zip[226]
+12-29 04:50:24.459  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_latin_20231123_recospec_zip[226]
+12-29 04:50:24.459  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: en_us_20230613_compact_fst_zip[226]
+12-29 04:50:24.459  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_latin_20231123_recospec_zip[226]
+12-29 04:50:24.459  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_latin_20231123_tflite_zip[226]
+12-29 04:50:24.459  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: qrnn_en_us_reco_20231010_fst_20230613_recospec_zip[226]
+12-29 04:50:24.459  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_conf_tflite_20231010_zip[226]
+12-29 04:50:24.459  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_seg_tflite_20231010_zip[226]
+12-29 04:50:24.459  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_tflite_20231010_zip[226]
+12-29 04:50:24.459  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: en_us_20230613_compact_fst_zip[226]
+12-29 04:50:24.459  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_tflite_20231010_zip[226]
+12-29 04:50:24.459  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_latin_20231123_tflite_zip[226]
+12-29 04:50:24.459  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: qrnn_en_us_reco_20231010_fst_20230613_recospec_zip[226]
+12-29 04:50:24.459  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_conf_tflite_20231010_zip[226]
+12-29 04:50:24.459  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: pack_mapping_v1_lstm_20231127[170]
+12-29 04:50:24.459  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_seg_tflite_20231010_zip[226]
+12-29 04:50:24.459  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_latin_20231123_recospec_zip[226]
+12-29 04:50:24.459  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: en_us_20230613_compact_fst_zip[226]
+12-29 04:50:24.459  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_tflite_20231010_zip[226]
+12-29 04:50:24.459  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_latin_20231123_tflite_zip[226]
+12-29 04:50:24.459  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: qrnn_en_us_reco_20231010_fst_20230613_recospec_zip[226]
+12-29 04:50:24.459  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_conf_tflite_20231010_zip[226]
+12-29 04:50:24.459  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: pack_mapping_v1_lstm_20231127[170]
+12-29 04:50:24.459  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_seg_tflite_20231010_zip[226]
+12-29 04:50:24.459  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_latin_20231123_recospec_zip[226]
+12-29 04:50:24.459  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: en_us_20230613_compact_fst_zip[226]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: main_en_us_2024022600_2[56]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: main_en_us_2024022600_2[56]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_tflite_20231010_zip[226]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_vietnamese_20231123_recospec_zip[113]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: qrnn_en_us_reco_20231010_fst_20230613_recospec_zip[226]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: pack_mapping_v1_lstm_20231127[170]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_seg_tflite_20231010_zip[226]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_vietnamese_tflite_20230514_zip[113]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_latin_20231123_recospec_zip[226]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: en_us_20230613_compact_fst_zip[226]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_latin_20231123_tflite_zip[226]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_conf_tflite_20231010_zip[226]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: vi_20230409_compact_fst_zip[113]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_vietnamese_20231123_tflite_zip[113]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: qrnn_vi_reco_20230514_fst_20230409_recospec_zip[113]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_tflite_20231010_zip[226]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_vietnamese_20231123_recospec_zip[113]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: qrnn_en_us_reco_20231010_fst_20230613_recospec_zip[226]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: pack_mapping_v1_lstm_20231127[170]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_seg_tflite_20231010_zip[226]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_vietnamese_tflite_20230514_zip[113]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_latin_20231123_recospec_zip[226]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: en_us_20230613_compact_fst_zip[226]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_latin_20231123_tflite_zip[226]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_conf_tflite_20231010_zip[226]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: vi_20230409_compact_fst_zip[113]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_vietnamese_20231123_tflite_zip[113]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: qrnn_vi_reco_20230514_fst_20230409_recospec_zip[113]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_latin_20231123_recospec_zip[226]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_latin_20231123_tflite_zip[226]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: qrnn_en_us_reco_20231010_fst_20230613_recospec_zip[226]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_conf_tflite_20231010_zip[226]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_seg_tflite_20231010_zip[226]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_tflite_20231010_zip[226]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: en_us_20230613_compact_fst_zip[226]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_tflite_20231010_zip[226]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_vietnamese_20231123_recospec_zip[113]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: qrnn_en_us_reco_20231010_fst_20230613_recospec_zip[226]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: pack_mapping_v1_lstm_20231127[170]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_seg_tflite_20231010_zip[226]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_vietnamese_tflite_20230514_zip[113]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_latin_20231123_recospec_zip[226]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: en_us_20230613_compact_fst_zip[226]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_latin_20231123_tflite_zip[226]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_conf_tflite_20231010_zip[226]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: vi_20230409_compact_fst_zip[113]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_vietnamese_20231123_tflite_zip[113]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: qrnn_vi_reco_20230514_fst_20230409_recospec_zip[113]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_tflite_20231010_zip[226]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_vietnamese_20231123_recospec_zip[113]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: qrnn_en_us_reco_20231010_fst_20230613_recospec_zip[226]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: pack_mapping_v1_lstm_20231127[170]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_seg_tflite_20231010_zip[226]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_vietnamese_tflite_20230514_zip[113]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_latin_20231123_recospec_zip[226]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: en_us_20230613_compact_fst_zip[226]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_latin_20231123_tflite_zip[226]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_conf_tflite_20231010_zip[226]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: vi_20230409_compact_fst_zip[113]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_vietnamese_20231123_tflite_zip[113]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: qrnn_vi_reco_20230514_fst_20230409_recospec_zip[113]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_vietnamese_20231123_recospec_zip[113]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_vietnamese_20231123_tflite_zip[113]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: qrnn_vi_reco_20230514_fst_20230409_recospec_zip[113]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_vietnamese_tflite_20230514_zip[113]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: vi_20230409_compact_fst_zip[113]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_tflite_20231010_zip[226]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_vietnamese_20231123_recospec_zip[113]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: qrnn_en_us_reco_20231010_fst_20230613_recospec_zip[226]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: pack_mapping_v1_lstm_20231127[170]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_seg_tflite_20231010_zip[226]
+12-29 04:50:24.460  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_vietnamese_tflite_20230514_zip[113]
+12-29 04:50:24.461  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_latin_20231123_recospec_zip[226]
+12-29 04:50:24.461  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: en_us_20230613_compact_fst_zip[226]
+12-29 04:50:24.461  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_latin_20231123_tflite_zip[226]
+12-29 04:50:24.461  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_conf_tflite_20231010_zip[226]
+12-29 04:50:24.464  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: vi_20230409_compact_fst_zip[113]
+12-29 04:50:24.464  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_vietnamese_20231123_tflite_zip[113]
+12-29 04:50:24.464  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: qrnn_vi_reco_20230514_fst_20230409_recospec_zip[113]
+12-29 04:50:24.464  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_tflite_20231010_zip[226]
+12-29 04:50:24.464  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_vietnamese_20231123_recospec_zip[113]
+12-29 04:50:24.464  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: qrnn_en_us_reco_20231010_fst_20230613_recospec_zip[226]
+12-29 04:50:24.464  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: pack_mapping_v1_lstm_20231127[170]
+12-29 04:50:24.464  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_seg_tflite_20231010_zip[226]
+12-29 04:50:24.464  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_vietnamese_tflite_20230514_zip[113]
+12-29 04:50:24.464  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_latin_20231123_recospec_zip[226]
+12-29 04:50:24.464  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: en_us_20230613_compact_fst_zip[226]
+12-29 04:50:24.464  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_latin_20231123_tflite_zip[226]
+12-29 04:50:24.464  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_conf_tflite_20231010_zip[226]
+12-29 04:50:24.464  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: vi_20230409_compact_fst_zip[113]
+12-29 04:50:24.464  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_vietnamese_20231123_tflite_zip[113]
+12-29 04:50:24.464  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: qrnn_vi_reco_20230514_fst_20230409_recospec_zip[113]
+12-29 04:50:24.464  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_latin_20231123_recospec_zip[226]
+12-29 04:50:24.464  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_latin_20231123_tflite_zip[226]
+12-29 04:50:24.464  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: qrnn_en_us_reco_20231010_fst_20230613_recospec_zip[226]
+12-29 04:50:24.464  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_conf_tflite_20231010_zip[226]
+12-29 04:50:24.464  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_seg_tflite_20231010_zip[226]
+12-29 04:50:24.464  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_tflite_20231010_zip[226]
+12-29 04:50:24.464  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: en_us_20230613_compact_fst_zip[226]
+12-29 04:50:24.464  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_latin_20231123_recospec_zip[226]
+12-29 04:50:24.464  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_latin_20231123_tflite_zip[226]
+12-29 04:50:24.464  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: qrnn_en_us_reco_20231010_fst_20230613_recospec_zip[226]
+12-29 04:50:24.464  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_conf_tflite_20231010_zip[226]
+12-29 04:50:24.464  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_seg_tflite_20231010_zip[226]
+12-29 04:50:24.464  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_tflite_20231010_zip[226]
+12-29 04:50:24.464  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: en_us_20230613_compact_fst_zip[226]
+12-29 04:50:24.464  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_tflite_20231010_zip[226]
+12-29 04:50:24.464  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_vietnamese_20231123_recospec_zip[113]
+12-29 04:50:24.464  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: qrnn_en_us_reco_20231010_fst_20230613_recospec_zip[226]
+12-29 04:50:24.464  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: pack_mapping_v1_lstm_20231127[170]
+12-29 04:50:24.464  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_seg_tflite_20231010_zip[226]
+12-29 04:50:24.464  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_vietnamese_tflite_20230514_zip[113]
+12-29 04:50:24.464  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_latin_20231123_recospec_zip[226]
+12-29 04:50:24.464  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: en_us_20230613_compact_fst_zip[226]
+12-29 04:50:24.464  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_latin_20231123_tflite_zip[226]
+12-29 04:50:24.464  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_conf_tflite_20231010_zip[226]
+12-29 04:50:24.464  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: vi_20230409_compact_fst_zip[113]
+12-29 04:50:24.464  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_vietnamese_20231123_tflite_zip[113]
+12-29 04:50:24.464  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: qrnn_vi_reco_20230514_fst_20230409_recospec_zip[113]
+12-29 04:50:24.464  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_tflite_20231010_zip[226]
+12-29 04:50:24.464  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_vietnamese_20231123_recospec_zip[113]
+12-29 04:50:24.464  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: qrnn_en_us_reco_20231010_fst_20230613_recospec_zip[226]
+12-29 04:50:24.464  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: pack_mapping_v1_lstm_20231127[170]
+12-29 04:50:24.464  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_seg_tflite_20231010_zip[226]
+12-29 04:50:24.464  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_vietnamese_tflite_20230514_zip[113]
+12-29 04:50:24.464  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_latin_20231123_recospec_zip[226]
+12-29 04:50:24.464  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: en_us_20230613_compact_fst_zip[226]
+12-29 04:50:24.464  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_latin_20231123_tflite_zip[226]
+12-29 04:50:24.464  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_conf_tflite_20231010_zip[226]
+12-29 04:50:24.464  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: vi_20230409_compact_fst_zip[113]
+12-29 04:50:24.464  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_vietnamese_20231123_tflite_zip[113]
+12-29 04:50:24.464  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: qrnn_vi_reco_20230514_fst_20230409_recospec_zip[113]
+12-29 04:50:24.464  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_vietnamese_20231123_recospec_zip[113]
+12-29 04:50:24.464  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: scribe_vietnamese_20231123_tflite_zip[113]
+12-29 04:50:24.464  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: qrnn_vi_reco_20230514_fst_20230409_recospec_zip[113]
+12-29 04:50:24.464  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: transformer_vietnamese_tflite_20230514_zip[113]
+12-29 04:50:24.464  1367  1376 W SP      : File ref is being finalized but wasn't closed, file: vi_20230409_compact_fst_zip[113]
+12-29 04:50:24.466  1367  1638 I SP      : Sync for emoticon_content_description succeeded in 207 ms: {added: [32d728000a7003a7c11d528d5f452107], metadata: false
+12-29 04:50:24.467  1367  1664 I SuperDelight: SuperDelightManager.lambda$syncBundledLanguageModels$16():769 SuperDelightManager#syncBundledLanguageModels(): Syncing for version 2024043000
+12-29 04:50:24.467  1367  1665 I SuperDelight: SuperDelightManager$2.onSuccess():631 bundled_delight sync success, adding to data file manager
+12-29 04:50:24.467  1367  1665 I DataFileManager: DataFileManager.addDataWithoutNotify():181 data en-US already exists
+12-29 04:50:24.467  1367  1680 W WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=ae29aadc-15a8-4623-8c1c-6129cdeca617, generation=0)
+12-29 04:50:24.468  1367  1679 W WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=7f0047ca-1cc4-4d82-9031-53f1ccf14441, generation=0)
+12-29 04:50:24.468  1367  1679 W WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=e459ce92-6d84-45a4-b72e-b9aaf560977a, generation=0)
+12-29 04:50:24.491  1367  1638 I SP      : GC for 'emoticon_content_description' (10) with ttl of 0 ms took 0 ms (0/0/0)
+12-29 04:50:24.491  1367  1638 I HandwritingSlicingStrategy: HandwritingSlicingStrategy.getSlices():44 getSlices(): handwriting_recognition.86 useForeground=true
+12-29 04:50:24.492  1367  1638 I HandwritingSlicingStrategy: HandwritingSlicingStrategy.getSlices():103 getSlices(): result {slices=[{handwriting_recognition:pack_mapping_v1_lstm_20231127, m:*:*:*, fg}, {handwriting_recognition:transformer_latin_tflite_20231010_zip, m:*:*:*, fg}, {handwriting_recognition:qrnn_en_us_reco_20231010_fst_20230613_recospec_zip, m:*:*:*, fg}, {handwriting_recognition:transformer_latin_conf_tflite_20231010_zip, m:*:*:*, fg}, {handwriting_recognition:transformer_latin_seg_tflite_20231010_zip, m:*:*:*, fg}, {handwriting_recognition:en_us_20230613_compact_fst_zip, m:*:*:*, fg}, {handwriting_recognition:scribe_latin_20231123_tflite_zip, m:*:*:*, fg}, {handwriting_recognition:scribe_latin_20231123_recospec_zip, m:*:*:*, fg}, {handwriting_recognition:vi_20230409_compact_fst_zip, m:*:*:*, fg}, {handwriting_recognition:transformer_vietnamese_tflite_20230514_zip, m:*:*:*, fg}, {handwriting_recognition:qrnn_vi_reco_20230514_fst_20230409_recospec_zip, m:*:*:*, fg}, {handwriting_recognition:scribe_vietnamese_20231123_recospec_zip, m:*:*:*, fg}, {handwriting_recognition:scribe_vietnamese_20231123_tflite_zip, m:*:*:*, fg}], last batch=true, sync metadata=false}
+12-29 04:50:24.492  1367  1367 I MDDTaskScheduler: MDDTaskScheduler$Worker.startWorkInner():122 work mdd_download_work started
+12-29 04:50:24.492  1367  1367 I DownloadManager: DownloadManager.startDownload():484 start download of __KLP_delight__en-840
+12-29 04:50:24.492  1367  1638 I SP      : Syncing handwriting_recognition (86) with slices: [{pack_mapping_v1_lstm_20231127, m:*:*:*, fg}, {transformer_latin_tflite_20231010_zip, m:*:*:*, fg}, {qrnn_en_us_reco_20231010_fst_20230613_recospec_zip, m:*:*:*, fg}, {transformer_latin_conf_tflite_20231010_zip, m:*:*:*, fg}, {transformer_latin_seg_tflite_20231010_zip, m:*:*:*, fg}, {en_us_20230613_compact_fst_zip, m:*:*:*, fg}, {scribe_latin_20231123_tflite_zip, m:*:*:*, fg}, {scribe_latin_20231123_recospec_zip, m:*:*:*, fg}, {vi_20230409_compact_fst_zip, m:*:*:*, fg}, {transformer_vietnamese_tflite_20230514_zip, m:*:*:*, fg}, {qrnn_vi_reco_20230514_fst_20230409_recospec_zip, m:*:*:*, fg}, {scribe_vietnamese_20231123_recospec_zip, m:*:*:*, fg}, {scribe_vietnamese_20231123_tflite_zip, m:*:*:*, fg}], metadata: false
+12-29 04:50:24.492  1367  1367 I DownloadManager: DownloadManager.startDownload():484 start download of __KLP_delight__vi
+12-29 04:50:24.499  1367  1735 I ForegroundDownloadTaskWorker: ForegroundDownloadTaskWorker$1.onSuccess():68 onSuccess
+12-29 04:50:24.500  1367  1679 I DelightKLPDownloader: DelightKLPDownloader$2.onSuccess():207 klp en_840 downloaded with version 2024070900
+12-29 04:50:24.500  1367  1679 I DelightKLPDownloader: DelightKLPDownloader$2.onSuccess():207 klp en_840 downloaded with version 2024070900
+12-29 04:50:24.500  1367  1679 I DelightKLPDownloader: DelightKLPDownloader$2.onSuccess():207 klp en_840 downloaded with version 2024070900
+12-29 04:50:24.500  1367  1679 I DelightKLPDownloader: DelightKLPDownloader$2.onSuccess():207 klp en_840 downloaded with version 2024070900
+12-29 04:50:24.500  1367  1679 I DataFileManager: DataFileManager.addDataWithoutNotify():185 adding data vi mdd
+12-29 04:50:24.500  1367  1679 I DelightKLPDownloader: DelightKLPDownloader$2.onSuccess():207 klp vi downloaded with version 2024022700
+12-29 04:50:24.500  1367  1679 I DelightKLPDownloader: DelightKLPDownloader$2.onSuccess():207 klp vi downloaded with version 2024022700
+12-29 04:50:24.508   564  1924 W JobScheduler: Job didn't exist in JobStore: 181817 #u0a155/110 com.google.android.inputmethod.latin/androidx.work.impl.background.systemjob.SystemJobService
+12-29 04:50:24.519   564  1925 D ConnectivityService: requestNetwork for uid/pid:10155/1367 activeRequest: null callbackRequest: 323 [NetworkRequest [ REQUEST id=324, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10155 RequestorUid: 10155 RequestorPkg: com.google.android.inputmethod.latin UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: false
+12-29 04:50:24.520  1367  1671 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=2989037b-c443-4dbd-a2a1-d360670384f7, tags={ com.google.android.libraries.inputmethod.mdd.MDDTaskScheduler$Worker } ]
+12-29 04:50:24.520   564   878 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=324, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10155 RequestorUid: 10155 RequestorPkg: com.google.android.inputmethod.latin UnderlyingNetworks: Null] ]
+12-29 04:50:24.520   564   878 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=324, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10155 RequestorUid: 10155 RequestorPkg: com.google.android.inputmethod.latin UnderlyingNetworks: Null] ]
+12-29 04:50:24.520   564   878 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=324, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10155 RequestorUid: 10155 RequestorPkg: com.google.android.inputmethod.latin UnderlyingNetworks: Null] ]
+12-29 04:50:24.520   564   878 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=324, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10155 RequestorUid: 10155 RequestorPkg: com.google.android.inputmethod.latin UnderlyingNetworks: Null] ]
+12-29 04:50:24.520   564   885 D ConnectivityService: NetReassign [324 : null → 103] [c 0] [a 0] [i 1]
+12-29 04:50:24.520  1367  1676 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=ea1d618d-5933-4631-baf7-e3b910013e40, tags={ com.google.android.libraries.inputmethod.mdd.ForegroundDownloadTaskWorker } ]
+12-29 04:50:24.525   564  1056 D ConnectivityService: requestNetwork for uid/pid:10155/1367 activeRequest: null callbackRequest: 325 [NetworkRequest [ REQUEST id=326, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10155 RequestorUid: 10155 RequestorPkg: com.google.android.inputmethod.latin UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: false
+12-29 04:50:24.525   564   878 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=326, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10155 RequestorUid: 10155 RequestorPkg: com.google.android.inputmethod.latin UnderlyingNetworks: Null] ]
+12-29 04:50:24.525   564   878 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=326, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10155 RequestorUid: 10155 RequestorPkg: com.google.android.inputmethod.latin UnderlyingNetworks: Null] ]
+12-29 04:50:24.525   564   878 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=326, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10155 RequestorUid: 10155 RequestorPkg: com.google.android.inputmethod.latin UnderlyingNetworks: Null] ]
+12-29 04:50:24.525   564   885 D ConnectivityService: NetReassign [326 : null → 103] [c 0] [a 0] [i 0]
+12-29 04:50:24.525   564   878 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=326, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10155 RequestorUid: 10155 RequestorPkg: com.google.android.inputmethod.latin UnderlyingNetworks: Null] ]
+12-29 04:50:24.546  1367  1638 I SuperDelight: SuperDelightBundledSlicingStrategy.getSlices():41 BundledSlicing#getSlices() : Locale = [en_US, vi]
+12-29 04:50:24.546  1367  1638 I SuperDelight: SuperDelightBundledSlicingStrategy.getSlices():67 BundledSlicing#getSlices(): result {slices=[bundled_delight:main_en_us_2024022600_2], last batch=true, sync metadata=false}
+12-29 04:50:24.546  1367  1638 I SP      : Syncing bundled_delight (2024043000) with slices: [main_en_us_2024022600_2], metadata: false
+12-29 04:50:24.593  1367  1638 I SP      : Sync for handwriting_recognition succeeded in 102 ms: no changes
+12-29 04:50:24.596  1367  1638 I SP      : GC for 'handwriting_recognition' (10) with ttl of 0 ms took 0 ms (0/0/0)
+12-29 04:50:24.597  1367  1671 I HandwritingOnlineSuperpacks: HandwritingOnlineSuperpacks.lambda$syncInternal$1():204 syncInternal(): syncing packs
+12-29 04:50:24.597  1367  1638 I SP      : Sync for bundled_delight succeeded in 51 ms: no changes
+12-29 04:50:24.597  1367  1680 I HandwritingOnlineSuperpacks: HandwritingOnlineSuperpacks$3.onSyncSuccess():252 syncInternal(): complete {old=[en_us_20230613_compact_fst_zip, pack_mapping_v1_lstm_20231127, qrnn_en_us_reco_20231010_fst_20230613_recospec_zip, qrnn_vi_reco_20230514_fst_20230409_recospec_zip, scribe_latin_20231123_recospec_zip, scribe_latin_20231123_tflite_zip, scribe_vietnamese_20231123_recospec_zip, scribe_vietnamese_20231123_tflite_zip, transformer_latin_conf_tflite_20231010_zip, transformer_latin_seg_tflite_20231010_zip, transformer_latin_tflite_20231010_zip, transformer_vietnamese_tflite_20230514_zip, vi_20230409_compact_fst_zip], new=[en_us_20230613_compact_fst_zip, pack_mapping_v1_lstm_20231127, qrnn_en_us_reco_20231010_fst_20230613_recospec_zip, qrnn_vi_reco_20230514_fst_20230409_recospec_zip, scribe_latin_20231123_recospec_zip, scribe_latin_20231123_tflite_zip, scribe_vietnamese_20231123_recospec_zip, scribe_vietnamese_20231123_tflite_zip, transformer_latin_conf_tflite_20231010_zip, transformer_latin_seg_tflite_20231010_zip, transformer_latin_tflite_20231010_zip, transformer_vietnamese_tflite_20230514_zip, vi_20230409_compact_fst_zip], metadata=false, last batch=true}
+12-29 04:50:24.597  1367  1638 I SP      : GC for 'bundled_delight' (10) with ttl of 0 ms took 0 ms (0/0/0)
+12-29 04:50:24.597  1367  1638 I LmManager: LmManager$1.onSuccess():82 Bundled delight sync success
+12-29 04:50:24.597  1367  1676 E HandwritingSuperpacksUtil: HandwritingSuperpacksUtil.getPackMappingPackName():40 No pack mapping pack found in []
+12-29 04:50:24.597  1367  1676 I HandwritingSuperpacks: HandwritingSuperpacks.lambda$reloadCache$0():237 updatePackMappingsCache(): pack mapping pack unavailable [OFFLINE]
+12-29 04:50:24.600  1367  1664 I SuperDelight: SuperDelightManager$2.onSuccess():631 bundled_delight sync success, adding to data file manager
+12-29 04:50:24.600  1367  1664 I DataFileManager: DataFileManager.addDataWithoutNotify():181 data en-US already exists
+12-29 04:50:26.661   564  3063 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-29 04:50:28.853  7174  7227 D ProfileInstaller: Installing profile for com.tuquyduong.thula
+12-29 04:50:29.150   564   594 D OomAdjuster: Not killing cached processes
