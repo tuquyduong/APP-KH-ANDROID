@@ -11,4 +11,15 @@ chup() { adb exec-out screencap -p > "$KQ/$1.png" || true; }
 # da_vao_app <tệp chữ trên màn>: đã qua màn mở (không còn nút "Bỏ qua") VÀ có thanh điều hướng của App web.
 da_vao_app() { [ -s "$1" ] && ! grep -q 'text="Bỏ qua' "$1" && grep -q 'text="Trang chủ"' "$1" && grep -q 'text="Tài khoản"' "$1"; }
 man_dang_mo() { adb shell dumpsys activity activities | grep -m1 -E 'topResumedActivity|mResumedActivity' | tr -d '\r'; }
+# dat_chrome <cờ thêm…>: đưa Chrome về trạng thái mới tinh, CHỈ trên máy ảo. Gói thử ký bằng khoá debug nên Chrome không nhận là chủ trang:
+# bỏ màn chào và coi trang này là của App.
+dat_chrome() {
+  adb shell pm clear com.android.chrome
+  echo "_ --disable-fre --no-default-browser-check --no-first-run --disable-digital-asset-link-verification-for-url=\"https://tuquyduong.com\" $*" > /tmp/chrome-command-line
+  adb push /tmp/chrome-command-line /data/local/tmp/chrome-command-line
+  adb shell am set-debug-app --persistent com.android.chrome
+  adb shell cmd locale set-app-locales com.android.chrome --locales vi-VN || true
+  adb shell pm grant com.android.chrome android.permission.POST_NOTIFICATIONS
+  adb shell am force-stop com.android.chrome
+}
 ket() { echo "$TEN: $DAT đạt · $HONG hỏng"; [ "$HONG" -eq 0 ] && [ "$DAT" -gt 0 ]; }

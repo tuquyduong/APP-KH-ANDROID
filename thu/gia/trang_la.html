@@ -1,0 +1,12 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Trang lạ</title>
+<h1>TRANG LẠ</h1><pre id="so"></pre><script>
+// Trang lạ: thử nhận cửa và gửi tin vào máy bằng mọi cách nó có.
+const bao = (o) => fetch('/ket', { method: 'POST', body: JSON.stringify(o) }).catch(() => {});
+addEventListener('message', (e) => {
+  bao({ su: 'la_nhan', coCua: !!e.ports[0], tin: String(e.data).slice(0, 80) });
+  if (e.ports[0]) e.ports[0].postMessage(JSON.stringify({ loai: 'thu', ca: 'LA', so: 1 }));
+});
+postMessage(JSON.stringify({ loai: 'thu', ca: 'LA', so: 2 }), '*');
+bao({ su: 'la_mo' });
+setTimeout(() => bao({ su: 'la_xong' }), 12000);
+</script></html>
