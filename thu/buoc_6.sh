@@ -43,6 +43,7 @@ kiem "đăng xuất: máy sạch cả nhắc lẫn chuông" cho_toi 40 may_sach;
 kiem "đăng nhập lại" vao; web 'gieo(60)'; kiem "nhắc và chuông sang máy lần nữa (đối chứng)" cho_toi 60 co_tieng
 kiem "mở lại App lần nữa" mo_moi; kiem "mở lại xong máy có đủ chuông" cho_toi 60 co_tieng; sang /taikhoan; ve_nha; adb shell am force-stop $GOI; mo_app; sleep 15; kiem "bấm Đăng xuất khi phần riêng đã bị tắt" cho_toi 30 la 'bamChu("Đăng xuất")' '"ok"'; echo "  dấu trên máy: $(web 'dau()')"
 kiem "đăng xuất lúc phần riêng đã bị tắt: App nhớ là chưa xoá" cho_toi 40 la 'dau()' '"xoa_het"'; kiem "lúc đó máy còn giữ chuông (đối chứng)" co_tieng
+ve_nha; sleep 15   # trình duyệt ghi kho xuống máy sau vài giây; tắt ngang sớm hơn thì mất luôn lần đăng xuất (lượt ff54afc)
 kiem "mở lại App" mo_moi; kiem "vẫn chưa đăng nhập (đối chứng)" la 'localStorage.getItem("kh_token")' null; kiem "mở lại App là máy tự sạch" cho_toi 60 may_sach; kiem "xoá xong thì thôi nhớ" cho_toi 20 la 'dau()' '"1"'
 
 adb logcat -d > "$KQ/b6_logcat.txt"; kiem "App không sập, không treo" khong_chet "$KQ/b6_logcat.txt"
