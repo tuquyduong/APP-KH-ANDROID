@@ -19,5 +19,5 @@ dot_bien() {
   printf '%s\n' "$goc" > "$2"
 }
 . thu/dot_bien.sh
-git diff --stat -- app; git diff --quiet -- app  # mã App phải về nguyên như cũ
+git diff --exit-code --stat -- '*.java' '*/AndroidManifest.xml'  # mã App phải về nguyên như cũ (shortcuts.xml thì lần dựng nào cũng tự sinh)
 ls -l ./*.apk
