@@ -19,13 +19,17 @@
 PHẢI GIỮ NGUYÊN: mã gói, trang mở, thông báo đơn qua `DelegationService`, màn chờ, chiều dọc, `QualityEnforcer` của thư viện (`CauNoiWeb` kế thừa). Web thật chưa gửi tin gì nên khách không thấy khác.
 main, `dung_goi.yml`, Release không đụng.
 ## Phát hiện
+**Bản 1.0.1 đang có nhiều khả năng mất ảnh màn chờ trên Chrome từ bản 152** (cùng thư viện 2.6.2, thư viện chưa tự cấp quyền đọc ảnh). Thấy trên Chromium 162 với mã nhánh này, chưa chạy riêng bản 1.0.1. Nhánh này đã sửa; khách chỉ có bản sửa khi phát hành bản mới.
 Cho Bước 2, 6: web hỏi "có cửa không" bằng cách chờ; không có thì hiện nút "Nối lại", chạm là đi đường A. Không được im lặng coi như đã đặt nhắc.
 Tệp `assetlinks.json` trên web mới có quyền `handle_all_urls`. Tài liệu Google đòi thêm `delegate_permission/common.use_as_origin` thì App thật mới gửi nhận tin được. Trên máy ảo đang bỏ qua phép kiểm này nên không lộ ra. Cần nhờ App KH thêm ở Bước 6 (giữ mọi vân tay đang có, báo Face ID).
 ## Chưa kiểm
 - Quyền `use_as_origin` thật; điện thoại thật; Android khác bản 15 (Bước 7); Samsung Internet và trình duyệt khác.
 - Bản luật so với kho POS: lượt theo lịch không đọc được kho POS. Vẫn dùng bản chép `9ca9986b` ngày 29.12.2026.
-- Ảnh màn chờ, thông báo đơn, khách đổi trình duyệt, Chrome tự cập nhật: đọc mã thấy giữ nguyên hoặc đã xử lý, chưa đo trên máy (Bước 7). App lạ bị bỏ qua mới đo trên Android 15; Android 8.1 trở xuống dùng dịch vụ gốc của thư viện.
+- Trình duyệt mới đo bằng Chromium 162 bản cho Android máy bàn (bản duy nhất có cho máy ảo), không phải Chrome điện thoại; 160 và 161 chưa thử. Chưa có đột biến đưa lỗi "phiên sau cùng" trở lại: thứ tự hai kết nối do Android quyết định, dựng không ổn định; bằng chứng là nhật ký 326d2cf (bị từ chối lúc 04:47:43, đăng ký lại thì được).
+- Máy chưa từng mở Chrome (còn màn chào): mã có gọi lại, bài thử đang bỏ màn chào nên chưa đo.
+- Thông báo đơn, khách đổi trình duyệt, Chrome tự cập nhật: đọc mã thấy giữ nguyên hoặc đã xử lý, chưa đo trên máy (Bước 7). App lạ bị bỏ qua mới đo trên Android 15; Android 8.1 trở xuống dùng dịch vụ gốc của thư viện.
 ## Soát độc lập
 Vòng 1 (bd8ff40): KHÔNG ĐẠT, 1 nặng, 6 vừa, 5 nhẹ. Đã sửa ở lượt kế: đăng ký phiên SAU khi khung mở xong trang (Chrome từ 160 chỉ nghe nơi đăng ký sau cùng) · gọi `warmup` lại khi xin cửa bị từ chối · bọc lỗi trình duyệt ném ra ·
 đi theo trình duyệt khung đang dùng khi khách đổi mặc định · Chrome được cập nhật thì nối lại · thử bản rút gọn mã · thử chiều dọc, App lạ gọi không làm App chết.
 Để lại có lý do: App lạ nối vào dịch vụ thì đánh thức được phần riêng (tốn chút pin, không lộ gì; App lạ nào cũng tự làm vậy được với mọi dịch vụ mở).
+Vòng 2 (4a3246a): KHÔNG ĐẠT, 0 nặng, 2 vừa, 5 nhẹ. Đã sửa: `gui` thôi tự đăng ký lại (có thể làm web tưởng còn cửa) · cấp quyền để Chrome mới nhận ảnh màn chờ · nhường khung đăng ký trước khi Chrome vừa sống lại · đối chứng cho ca chiều dọc · ghim bản Chromium · mẫu phải từ chối cho phép dải hồng.

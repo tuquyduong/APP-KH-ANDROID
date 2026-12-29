@@ -16,9 +16,11 @@ ca mo_trang "mở App"; chup b1_mo
 
 adb shell input keyevent KEYCODE_HOME; sleep 10; mo_app; dat_lenh ra_vao; ca ra_vao "ra màn chính rồi vào lại"
 
-adb shell settings put system accelerometer_rotation 0; adb shell settings put system user_rotation 1; sleep 3
-dat_lenh xoay; ca xoay "xoay máy"; chup b1_xoay
-kiem "xoay máy: App vẫn giữ chiều dọc" bash -c "python3 -c 'import struct,sys; r,c=struct.unpack(\">II\",open(sys.argv[1],\"rb\").read()[16:24]); sys.exit(r>c)' $KQ/b1_xoay.png"
+chieu() { chup "$2"; [ "$(python3 -c 'import struct,sys; r,c=struct.unpack(">II",open(sys.argv[1],"rb").read()[16:24]); print("ngang" if r>c else "doc")' "$KQ/$2.png")" = "$1" ]; }   # chieu <ngang|doc> <tên ảnh>
+adb shell settings put system accelerometer_rotation 0; adb shell settings put system user_rotation 1
+adb shell am start -W -a android.settings.SETTINGS >/dev/null; kiem "lệnh xoay máy có tác dụng (đối chứng: Cài đặt nằm ngang)" cho_toi 20 chieu ngang b1_xoay_cai_dat
+mo_app; sleep 3
+dat_lenh xoay; ca xoay "xoay máy"; kiem "xoay máy: App vẫn giữ chiều dọc" chieu doc b1_xoay
 adb shell settings put system user_rotation 0
 
 dat_lenh mat_mang; cho_toi 20 co '.su=="cho_mat_mang"'

@@ -15,10 +15,12 @@
  */
 package com.tuquyduong.app;
 
+import android.content.Intent;
 import android.content.pm.ActivityInfo;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.util.Log;
 
 import com.google.androidbrowserhelper.trusted.SharedPreferencesTokenStore;
 import com.google.androidbrowserhelper.trusted.TwaLauncher;
@@ -65,7 +67,22 @@ public class LauncherActivity
     protected TwaLauncher createTwaLauncher() {
         TwaLauncher khung = new TwaLauncher(this, null, CauNoiWeb.MA_PHIEN, new SharedPreferencesTokenStore(this));
         if (khung.getProviderPackage() != null) CauNoiWeb.lay(this).noiDeMoTrang(khung.getProviderPackage());
+        choChromeDocAnhManCho();
         return khung;
+    }
+
+    /**
+     * Chrome từ bản 152 chỉ nhận ảnh màn chờ khi chính App có quyền ghi rõ trên ảnh đó. Thư viện 2.6.2 chưa tự cấp (bản sau của họ có sửa đúng
+     * như vậy). Thiếu thì khách không thấy ảnh màn chờ.
+     */
+    private void choChromeDocAnhManCho() {
+        Uri anh = Uri.parse("content://" + getString(R.string.providerAuthority) + "/twa_splash/splash_image.png");
+        try {
+            grantUriPermission(getPackageName(), anh,
+                    Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION); // Android chỉ ghi nhận quyền tự cấp khi có cờ thứ hai
+        } catch (RuntimeException e) {
+            Log.w("TQD_KHUNG", "anh man cho: " + e.getClass().getSimpleName());
+        }
     }
 
     @Override

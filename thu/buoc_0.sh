@@ -21,5 +21,6 @@ kiem "tắt hẳn cả hai rồi mở lại vẫn vào App" cho_toi 60 vao_app
 dai_hong() { adb exec-out screencap > /tmp/b0_dai.raw && python3 thu/do_sang.py /tmp/b0_dai.raw dai | grep -qx hong; }
 kiem "dải đầu màn vẫn màu hồng của App" cho_toi 20 dai_hong; chup b0_mo_lan_3
 adb logcat -d > "$KQ/b0_logcat.txt"
+kiem "ảnh màn chờ gửi được sang Chrome" bash -c "grep -q 'TWALauncherActivity\|TQD_CUA' '$KQ/b0_logcat.txt' && ! grep -q 'Failed to transfer splash image' '$KQ/b0_logcat.txt'"
 kiem "App không chết, không treo lần nào" khong_chet "$KQ/b0_logcat.txt"
 ket

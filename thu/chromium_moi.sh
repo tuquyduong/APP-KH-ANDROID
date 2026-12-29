@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
-# Cài Chromium mới nhất (bản dựng công khai của Google) vào máy ảo, làm trình duyệt mặc định và tắt Chrome cũ. CHỈ trên máy ảo.
+# Cài Chromium mới (bản dựng công khai của Google cho Android máy bàn, vì chỉ bản này có cho máy ảo x86_64) vào máy ảo, làm trình duyệt mặc định và tắt Chrome cũ. CHỈ trên máy ảo.
 set -uo pipefail
 cd "$(dirname "$0")/.."; KQ="${1:?}"; . thu/chung.sh; T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
 B=https://commondatastorage.googleapis.com/chromium-browser-snapshots/AndroidDesktop_x64
-so=$(curl -sf "$B/LAST_CHANGE") && curl -sf -o "$T/c.zip" "$B/$so/chrome-android-desktop.zip" || exit 1
+so=1783396   # Chromium 162; ghim để hai lượt cùng mã cho cùng kết quả
+curl -sf -o "$T/c.zip" "$B/$so/chrome-android-desktop.zip" || exit 1
 echo "Chromium bản dựng $so"; unzip -l "$T/c.zip" | grep -E '\.(apk|apks|aab)$' > "$KQ/chromium_tep.txt"; unzip -q -o "$T/c.zip" '*.apk' -d "$T/c"
 AAPT=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | tail -1)
 find "$T/c" -name '*.apk' | while read -r f; do echo "$("$AAPT" dump packagename "$f" 2>/dev/null) $(stat -c %s "$f") $f"; done | tee -a "$KQ/chromium_tep.txt" > "$T/ds"

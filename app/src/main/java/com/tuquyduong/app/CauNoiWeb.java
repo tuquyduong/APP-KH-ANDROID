@@ -97,6 +97,7 @@ final class CauNoiWeb extends QualityEnforcer {
     void noiDeMoTrang(String trinhDuyetSeMo) {
         if (daNoi && !trinhDuyetSeMo.equals(trinhDuyet)) ngat();
         phien = null; // khung sắp đăng ký đè lên phiên cũ
+        noiLaDangKy = false; // Chrome đang sống lại thì nhường khung đăng ký trước, khung còn phải gửi ảnh màn chờ
         noi(trinhDuyetSeMo, false, false);
     }
 
@@ -135,10 +136,6 @@ final class CauNoiWeb extends QualityEnforcer {
 
     /** @return true khi Chrome đã nhận tin. Web có thể đang ở trang khác hay chưa xử lý: cần chắc thì web phải trả lời. */
     boolean gui(String tin) {
-        return guiMotLan(tin) || (dangKy() && guiMotLan(tin)); // khung vừa đăng ký đè thì giành lại rồi gửi
-    }
-
-    private boolean guiMotLan(String tin) {
         return phien != null && thu("gui", () -> phien.postMessage(tin, null) == CustomTabsService.RESULT_SUCCESS);
     }
 
