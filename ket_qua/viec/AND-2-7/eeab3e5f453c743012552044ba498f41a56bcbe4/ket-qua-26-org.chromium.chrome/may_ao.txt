@@ -1,0 +1,1339 @@
+Chromium bản dựng 1460026
+Performing Streamed Install
+Success
+cmd: Can't find service: role
+Package com.android.chrome new state: disabled-user
+Android 8.0.0 · API 26
+Chrome versionName=138.0.7179.0
+Package com.android.vending new state: disabled-user
+Success
+/tmp/chrome-command-line: 1 file pushed, 0 skipped. 1.4 MB/s (134 bytes in 0.000s)
+cmd: Can't find service: locale
+Bad argument: java.lang.IllegalArgumentException: Unknown permission: android.permission.POST_NOTIFICATIONS
+usage: pm path [--user USER_ID] PACKAGE
+       pm dump PACKAGE
+       pm install [-lrtsfd] [-i PACKAGE] [--user USER_ID] [PATH]
+       pm install-create [-lrtsfdp] [-i PACKAGE] [-S BYTES]
+               [--install-location 0/1/2]
+               [--force-uuid internal|UUID]
+       pm install-write [-S BYTES] SESSION_ID SPLIT_NAME [PATH]
+       pm install-commit SESSION_ID
+       pm install-abandon SESSION_ID
+       pm uninstall [-k] [--user USER_ID] [--versionCode VERSION_CODE] PACKAGE
+       pm set-installer PACKAGE INSTALLER
+       pm move-package PACKAGE [internal|UUID]
+       pm move-primary-storage [internal|UUID]
+       pm clear [--user USER_ID] PACKAGE
+       pm enable [--user USER_ID] PACKAGE_OR_COMPONENT
+       pm disable [--user USER_ID] PACKAGE_OR_COMPONENT
+       pm disable-user [--user USER_ID] PACKAGE_OR_COMPONENT
+       pm disable-until-used [--user USER_ID] PACKAGE_OR_COMPONENT
+       pm default-state [--user USER_ID] PACKAGE_OR_COMPONENT
+       pm set-user-restriction [--user USER_ID] RESTRICTION VALUE
+       pm hide [--user USER_ID] PACKAGE_OR_COMPONENT
+       pm unhide [--user USER_ID] PACKAGE_OR_COMPONENT
+       pm grant [--user USER_ID] PACKAGE PERMISSION
+       pm revoke [--user USER_ID] PACKAGE PERMISSION
+       pm reset-permissions
+       pm set-app-link [--user USER_ID] PACKAGE {always|ask|never|undefined}
+       pm get-app-link [--user USER_ID] PACKAGE
+       pm set-install-location [0/auto] [1/internal] [2/external]
+       pm get-install-location
+       pm set-permission-enforced PERMISSION [true|false]
+       pm trim-caches DESIRED_FREE_SPACE [internal|UUID]
+       pm create-user [--profileOf USER_ID] [--managed] [--restricted] [--ephemeral] [--guest] USER_NAME
+       pm remove-user USER_ID
+       pm get-max-users
+
+NOTE: 'pm list' commands have moved! Run 'adb shell cmd package'
+  to display the new commands.
+
+pm path: print the path to the .apk of the given PACKAGE.
+
+pm dump: print system state associated with the given PACKAGE.
+
+pm install: install a single legacy package
+pm install-create: create an install session
+    -l: forward lock application
+    -r: replace existing application
+    -t: allow test packages
+    -i: specify the installer package name
+    -s: install application on sdcard
+    -f: install application on internal flash
+    -d: allow version code downgrade (debuggable packages only)
+    -p: partial application install
+    -g: grant all runtime permissions
+    -S: size in bytes of entire session
+
+pm install-write: write a package into existing session; path may
+  be '-' to read from stdin
+    -S: size in bytes of package, required for stdin
+
+pm install-commit: perform install of fully staged session
+pm install-abandon: abandon session
+
+pm set-installer: set installer package name
+
+pm uninstall: removes a package from the system. Options:
+    -k: keep the data and cache directories around after package removal.
+
+pm clear: deletes all data associated with a package.
+
+pm enable, disable, disable-user, disable-until-used, default-state:
+  these commands change the enabled state of a given package or
+  component (written as "package/class").
+
+pm grant, revoke: these commands either grant or revoke permissions
+    to apps. The permissions must be declared as used in the app's
+    manifest, be runtime permissions (protection level dangerous),
+    and the app targeting SDK greater than Lollipop MR1.
+
+pm reset-permissions: revert all runtime permissions to their default state.
+
+pm get-install-location: returns the current install location.
+    0 [auto]: Let system decide the best location
+    1 [internal]: Install on internal device storage
+    2 [external]: Install on external media
+
+pm set-install-location: changes the default install location.
+  NOTE: this is only intended for debugging; using this can cause
+  applications to break and other undersireable behavior.
+    0 [auto]: Let system decide the best location
+    1 [internal]: Install on internal device storage
+    2 [external]: Install on external media
+
+pm trim-caches: trim cache files to reach the given free space.
+
+pm create-user: create a new user with the given USER_NAME,
+  printing the new user identifier of the user.
+
+pm remove-user: remove the user with the given USER_IDENTIFIER,
+  deleting all data associated with that user
+
+CHỈ CHẠY BƯỚC 7 để lấy bằng chứng đỏ, KHÔNG tính là đạt
+== thu/buoc_7.sh
+  SDK 26 · org.chromium.chrome versionName=138.0.7179.0
+
+Exception occurred while executing:
+java.lang.IllegalArgumentException: Unknown package: com.tuquyduong.app
+	at com.android.server.pm.Settings.isOrphaned(Settings.java:4400)
+	at com.android.server.pm.PackageManagerService.isOrphaned(PackageManagerService.java:21529)
+	at com.android.server.pm.PackageManagerService.deletePackageVersioned(PackageManagerService.java:18603)
+	at com.android.server.pm.PackageInstallerService.uninstall(PackageInstallerService.java:913)
+	at com.android.server.pm.PackageManagerShellCommand.runUninstall(PackageManagerShellCommand.java:912)
+	at com.android.server.pm.PackageManagerShellCommand.onCommand(PackageManagerShellCommand.java:134)
+	at android.os.ShellCommand.exec(ShellCommand.java:96)
+	at com.android.server.pm.PackageManagerService.onShellCommand(PackageManagerService.java:21828)
+	at android.os.Binder.shellCommand(Binder.java:573)
+	at android.os.Binder.onTransact(Binder.java:473)
+	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:2644)
+	at com.android.server.pm.PackageManagerService.onTransact(PackageManagerService.java:3486)
+	at android.os.Binder.execTransact(Binder.java:674)
+Performing Streamed Install
+Success
+Success
+/tmp/chrome-command-line: 1 file pushed, 0 skipped. 3.2 MB/s (276 bytes in 0.000s)
+cmd: Can't find service: locale
+Bad argument: java.lang.IllegalArgumentException: Unknown permission: android.permission.POST_NOTIFICATIONS
+usage: pm path [--user USER_ID] PACKAGE
+       pm dump PACKAGE
+       pm install [-lrtsfd] [-i PACKAGE] [--user USER_ID] [PATH]
+       pm install-create [-lrtsfdp] [-i PACKAGE] [-S BYTES]
+               [--install-location 0/1/2]
+               [--force-uuid internal|UUID]
+       pm install-write [-S BYTES] SESSION_ID SPLIT_NAME [PATH]
+       pm install-commit SESSION_ID
+       pm install-abandon SESSION_ID
+       pm uninstall [-k] [--user USER_ID] [--versionCode VERSION_CODE] PACKAGE
+       pm set-installer PACKAGE INSTALLER
+       pm move-package PACKAGE [internal|UUID]
+       pm move-primary-storage [internal|UUID]
+       pm clear [--user USER_ID] PACKAGE
+       pm enable [--user USER_ID] PACKAGE_OR_COMPONENT
+       pm disable [--user USER_ID] PACKAGE_OR_COMPONENT
+       pm disable-user [--user USER_ID] PACKAGE_OR_COMPONENT
+       pm disable-until-used [--user USER_ID] PACKAGE_OR_COMPONENT
+       pm default-state [--user USER_ID] PACKAGE_OR_COMPONENT
+       pm set-user-restriction [--user USER_ID] RESTRICTION VALUE
+       pm hide [--user USER_ID] PACKAGE_OR_COMPONENT
+       pm unhide [--user USER_ID] PACKAGE_OR_COMPONENT
+       pm grant [--user USER_ID] PACKAGE PERMISSION
+       pm revoke [--user USER_ID] PACKAGE PERMISSION
+       pm reset-permissions
+       pm set-app-link [--user USER_ID] PACKAGE {always|ask|never|undefined}
+       pm get-app-link [--user USER_ID] PACKAGE
+       pm set-install-location [0/auto] [1/internal] [2/external]
+       pm get-install-location
+       pm set-permission-enforced PERMISSION [true|false]
+       pm trim-caches DESIRED_FREE_SPACE [internal|UUID]
+       pm create-user [--profileOf USER_ID] [--managed] [--restricted] [--ephemeral] [--guest] USER_NAME
+       pm remove-user USER_ID
+       pm get-max-users
+
+NOTE: 'pm list' commands have moved! Run 'adb shell cmd package'
+  to display the new commands.
+
+pm path: print the path to the .apk of the given PACKAGE.
+
+pm dump: print system state associated with the given PACKAGE.
+
+pm install: install a single legacy package
+pm install-create: create an install session
+    -l: forward lock application
+    -r: replace existing application
+    -t: allow test packages
+    -i: specify the installer package name
+    -s: install application on sdcard
+    -f: install application on internal flash
+    -d: allow version code downgrade (debuggable packages only)
+    -p: partial application install
+    -g: grant all runtime permissions
+    -S: size in bytes of entire session
+
+pm install-write: write a package into existing session; path may
+  be '-' to read from stdin
+    -S: size in bytes of package, required for stdin
+
+pm install-commit: perform install of fully staged session
+pm install-abandon: abandon session
+
+pm set-installer: set installer package name
+
+pm uninstall: removes a package from the system. Options:
+    -k: keep the data and cache directories around after package removal.
+
+pm clear: deletes all data associated with a package.
+
+pm enable, disable, disable-user, disable-until-used, default-state:
+  these commands change the enabled state of a given package or
+  component (written as "package/class").
+
+pm grant, revoke: these commands either grant or revoke permissions
+    to apps. The permissions must be declared as used in the app's
+    manifest, be runtime permissions (protection level dangerous),
+    and the app targeting SDK greater than Lollipop MR1.
+
+pm reset-permissions: revert all runtime permissions to their default state.
+
+pm get-install-location: returns the current install location.
+    0 [auto]: Let system decide the best location
+    1 [internal]: Install on internal device storage
+    2 [external]: Install on external media
+
+pm set-install-location: changes the default install location.
+  NOTE: this is only intended for debugging; using this can cause
+  applications to break and other undersireable behavior.
+    0 [auto]: Let system decide the best location
+    1 [internal]: Install on internal device storage
+    2 [external]: Install on external media
+
+pm trim-caches: trim cache files to reach the given free space.
+
+pm create-user: create a new user with the given USER_NAME,
+  printing the new user identifier of the user.
+
+pm remove-user: remove the user with the given USER_IDENTIFIER,
+  deleting all data associated with that user
+
+failed to clear the 'main' log
+9222
+  ✓ máy đang có bản 1.0.1 (đối chứng)
+  ✓ bản 1.0.1 + web hôm nay: mở được
+  ✓ bản 1.0.1: đăng nhập
+"2026-12-30"
+"ok"
+  việc đã lưu: "khach-thu|v1 Viec that 1 2026-12-30 00:25|v2 Viec that 2 2026-12-30 09:00|Thuoc thu"
+  ✓ có việc đã lưu trước khi nâng (đối chứng)
+"ok"
+  1.0.1: "co 21.03 · van tay false · hien standalone · push true" "thong bao granted"  · đơn do com.tuquyduong.app báo
+  ✓ web lên bản mới, App vẫn 1.0.1: mở được
+  ✓ đúng là web mới (đối chứng)
+  ✓ App 1.0.1 + web mới: còn đăng nhập, còn việc
+"ok"
+  ✓ App 1.0.1 + web mới: không hiện gì mới
+  ✓ nâng lên bản mới (cài đè, không xoá)
+  ✓ bản mới có phần nhắc việc
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Status: ok
+Activity: com.tuquyduong.app/.LauncherActivity
+ThisTime: 300
+TotalTime: 300
+WaitTime: 323
+Complete
+  ✓ nâng lúc trang còn nằm nền: chạm biểu tượng là vào App
+  nâng lúc trang còn nằm nền: dấu nối "1"
+  ✓ đóng App mở lại sau khi nâng
+  ✓ nâng xong: còn đăng nhập, còn đủ việc
+  ✓ nâng xong: web nối được với phần riêng
+  ✓ nâng xong: nhắc tự sang máy, khách không phải làm gì
+  ✓ nâng xong: chuông của khách tự sang máy
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Status: ok
+Activity: com.tuquyduong.app/.LauncherActivity
+ThisTime: 107
+TotalTime: 107
+WaitTime: 117
+Complete
+"ok"
+  ✓ bấm Lùi rồi mở lại: trình duyệt không bị tắt (đối chứng)
+  ✓ bấm Lùi, mở lại, tải trang lần hai: việc mới sang máy
+  nối: mất nối, chạm Bật lại là được
+"ok"
+0
+  tiến trình vẽ trang bị dọn: 1
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Warning: Activity not started, its current task has been brought to the front
+Status: ok
+Activity: org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity
+ThisTime: 296
+TotalTime: 296
+WaitTime: 300
+Complete
+  ✓ máy dọn trang đang nằm nền (đối chứng)
+  ✓ máy dọn trang rồi quay lại: việc mới sang máy
+  nối: mất nối, chạm Bật lại là được
+  ✓ chạm lời nhắc lúc App đang mở: vào đúng màn
+  ✓ chạm lời nhắc lúc App đang mở: việc mới sang máy
+  nối: ngay
+"ok"
+"ok"
+  bản mới: "co 21.03 · van tay false · hien standalone · push true" "thong bao granted"  · đơn do com.tuquyduong.app báo
+  ✓ vị trí lấy được (đối chứng)
+  ✓ vị trí, vân tay, thông báo, cách hiện: y như 1.0.1
+  ✓ thông báo đơn vẫn hiện, đứng tên y như 1.0.1
+  ✓ mở lại App, có nối
+  ✓ đặt việc 3 phút nữa: sang máy (đối chứng)
+  ✓ đóng App: máy có báo
+  ✓ đóng App: không sớm, trễ dưới 10 giây
+  ĐỘ TRỄ đóng App: 3 ms
+  ✓ đóng App: đúng việc của khách
+  ✓ báo bằng nhóm chuông của khách
+  ✓ chạm lời nhắc: mở đúng ngày, hiện bảng việc
+  ✓ chạm lời nhắc: khách nhìn thấy đúng bảng đó
+  ✓ chạm lời nhắc: màn vẽ xong
+  ✓ mở lại App
+"2026-12-29"
+Now forced in to deep idle mode
+  ✓ máy đang ngủ sâu (đối chứng)
+  ✓ máy ngủ sâu: máy có báo
+  ✓ máy ngủ sâu: không sớm, trễ dưới 560 giây
+  ĐỘ TRỄ máy ngủ sâu: 2 ms
+  ✓ máy ngủ sâu: đúng việc của khách
+Light state: OVERRIDE, deep state: IDLE
+  ✓ nho: mở được
+"ok"
+  ✓ nho: đã qua màn mở (đối chứng)
+  ✓ nho: Trang chủ không tràn
+Error: Unknown operation string: SCHEDULE_EXACT_ALARM
+"ok"
+undefined
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Status: ok
+Activity: com.tuquyduong.app/.LauncherActivity
+ThisTime: 341
+TotalTime: 341
+WaitTime: 347
+Complete
+"ok"
+  ✓ nho: buộc dừng App rồi mở lại là nối được ngay
+  ✓ nho: Kế hoạch không tràn, dải không bị cắt
+  nho: " · rộng 360 · chữ dải cao 15"
+  ✓ nho_chu_to: mở được
+"ok"
+  ✓ nho_chu_to: đã qua màn mở (đối chứng)
+  ✓ nho_chu_to: Trang chủ không tràn
+Error: Unknown operation string: SCHEDULE_EXACT_ALARM
+"ok"
+undefined
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Status: ok
+Activity: com.tuquyduong.app/.LauncherActivity
+ThisTime: 321
+TotalTime: 321
+WaitTime: 361
+Complete
+"ok"
+  ✓ nho_chu_to: buộc dừng App rồi mở lại là nối được ngay
+  ✓ nho_chu_to: Kế hoạch không tràn, dải không bị cắt
+  nho_chu_to: " · rộng 360 · chữ dải cao 15"
+  ✓ chu_rat_to: mở được
+"ok"
+  ✓ chu_rat_to: đã qua màn mở (đối chứng)
+  ✓ chu_rat_to: Trang chủ không tràn
+Error: Unknown operation string: SCHEDULE_EXACT_ALARM
+"ok"
+undefined
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Status: ok
+Activity: com.tuquyduong.app/.LauncherActivity
+ThisTime: 329
+TotalTime: 329
+WaitTime: 340
+Complete
+"ok"
+  ✓ chu_rat_to: buộc dừng App rồi mở lại là nối được ngay
+  ✓ chu_rat_to: Kế hoạch không tràn, dải không bị cắt
+  chu_rat_to: " · rộng 411 · chữ dải cao 15"
+  ✓ may_tinh_bang: mở được
+"ok"
+  ✓ may_tinh_bang: đã qua màn mở (đối chứng)
+  ✓ may_tinh_bang: Trang chủ không tràn
+Error: Unknown operation string: SCHEDULE_EXACT_ALARM
+"ok"
+undefined
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Status: ok
+Activity: com.tuquyduong.app/.LauncherActivity
+ThisTime: 351
+TotalTime: 351
+WaitTime: 357
+Complete
+"ok"
+  ✓ may_tinh_bang: buộc dừng App rồi mở lại là nối được ngay
+  ✓ may_tinh_bang: Kế hoạch không tràn, dải không bị cắt
+  may_tinh_bang: " · rộng 800 · chữ dải cao 15"
+  ✓ phép đo tràn bắt được khối rộng quá màn (đối chứng)
+Error: Unknown operation string: SCHEDULE_EXACT_ALARM
+  ✓ mở lại App trước khi khởi động lại máy
+"2026-12-29"
+  ✓ việc đã sang máy trước khi khởi động lại (đối chứng)
+user=0 
+  In-memory daily stats
+  timeRange="12/29/2026, 3:54 – 4:12 PM" 
+    packages
+      package=org.chromium.chrome totalTime="07:10" lastTime="12/29/2026, 4:12 PM" 
+      package=com.tuquyduong.app totalTime="00:06" lastTime="12/29/2026, 4:12 PM" 
+      package=com.google.android.googlequicksearchbox totalTime="00:00" lastTime="1/1/1970, 12:00 AM" 
+      package=com.android.providers.calendar totalTime="00:00" lastTime="1/1/1970, 12:00 AM" 
+      package=com.android.providers.media totalTime="00:00" lastTime="1/1/1970, 12:00 AM" 
+      package=com.android.providers.downloads totalTime="00:00" lastTime="1/1/1970, 12:00 AM" 
+      package=com.google.android.configupdater totalTime="00:00" lastTime="1/1/1970, 12:00 AM" 
+      package=com.android.defcontainer totalTime="00:00" lastTime="1/1/1970, 12:00 AM" 
+      package=android totalTime="00:00" lastTime="12/29/2026, 4:03 PM" 
+      package=com.android.printspooler totalTime="00:00" lastTime="1/1/1970, 12:00 AM" 
+      package=com.android.keychain totalTime="00:00" lastTime="1/1/1970, 12:00 AM" 
+      package=com.google.android.gms totalTime="00:00" lastTime="1/1/1970, 12:00 AM" 
+      package=com.google.android.gsf totalTime="00:00" lastTime="1/1/1970, 12:00 AM" 
+      package=com.google.android.partnersetup totalTime="00:00" lastTime="1/1/1970, 12:00 AM" 
+      package=com.google.android.apps.nexuslauncher totalTime="07:37" lastTime="12/29/2026, 4:12 PM" 
+      package=com.android.providers.blockednumber totalTime="00:00" lastTime="1/1/1970, 12:00 AM" 
+      package=com.android.providers.userdictionary totalTime="00:00" lastTime="1/1/1970, 12:00 AM" 
+      package=com.android.providers.contacts totalTime="00:00" lastTime="1/1/1970, 12:00 AM" 
+    
+    ChooserCounts
+      package=org.chromium.chrome 
+      package=com.tuquyduong.app 
+      package=com.google.android.googlequicksearchbox 
+      package=com.android.providers.calendar 
+      package=com.android.providers.media 
+      package=com.android.providers.downloads 
+      package=com.google.android.configupdater 
+      package=com.android.defcontainer 
+      package=android 
+      package=com.android.printspooler 
+      package=com.android.keychain 
+      package=com.google.android.gms 
+      package=com.google.android.gsf 
+      package=com.google.android.partnersetup 
+      package=com.google.android.apps.nexuslauncher 
+      package=com.android.providers.blockednumber 
+      package=com.android.providers.userdictionary 
+      package=com.android.providers.contacts 
+    configurations
+      config=mcc310-mnc260-en-rUS-ldltr-sw360dp-w360dp-h545dp-normal-notlong-notround-lowdr-nowidecg-port-notnight-xhdpi-finger-keysexposed-nokeys-navhidden-nonav-v26 totalTime="00:00" lastTime="12/29/2026, 4:07 PM" count=1 
+      config=mcc310-mnc260-en-rUS-ldltr-sw360dp-w360dp-h568dp-normal-notlong-notround-lowdr-nowidecg-port-notnight-xhdpi-finger-keysexposed-nokeys-navhidden-nonav-v26 totalTime="01:12" lastTime="12/29/2026, 4:08 PM" count=1 
+      config=mcc310-mnc260-en-rUS-ldltr-sw540dp-w540dp-h1128dp-large-long-notround-lowdr-nowidecg-port-notnight-xhdpi-finger-keysexposed-nokeys-navhidden-nonav-v26 totalTime="00:00" lastTime="12/29/2026, 4:09 PM" count=1 
+      config=mcc310-mnc260-en-rUS-ldltr-sw609dp-w609dp-h903dp-large-notlong-notround-lowdr-nowidecg-port-notnight-420dpi-finger-keysexposed-nokeys-navhidden-nonav-v26 totalTime="00:00" lastTime="12/29/2026, 4:10 PM" count=1 
+      config=mcc310-mnc260-en-rUS-ldltr-sw360dp-w360dp-h568dp-normal-notlong-notround-lowdr-nowidecg-port-notnight-xhdpi-finger-keysexposed-nokeys-navhidden-nonav-v26 totalTime="01:13" lastTime="12/29/2026, 4:09 PM" count=1 
+      config=mcc310-mnc260-en-rUS-ldltr-sw411dp-w411dp-h842dp-normal-long-notround-lowdr-nowidecg-port-notnight-420dpi-finger-keysexposed-nokeys-navhidden-nonav-v26 totalTime="01:21" lastTime="12/29/2026, 4:10 PM" count=1 
+      config=mcc310-mnc260-en-rUS-ldltr-sw411dp-w411dp-h842dp-normal-long-notround-lowdr-nowidecg-port-notnight-420dpi-finger-keysexposed-nokeys-navhidden-nonav-v26 totalTime="00:00" lastTime="12/29/2026, 4:12 PM" count=1 
+      config=mcc310-mnc260-en-rUS-ldltr-sw411dp-w411dp-h859dp-normal-long-notround-lowdr-nowidecg-port-notnight-420dpi-finger-keysexposed-nokeys-navhidden-nonav-v26 totalTime="00:00" lastTime="12/29/2026, 4:12 PM" count=1 
+      config=mcc310-mnc260-en-rUS-ldltr-sw274dp-w274dp-h415dp-small-notlong-notround-lowdr-nowidecg-port-notnight-420dpi-finger-keysexposed-nokeys-navhidden-nonav-v26 totalTime="00:00" lastTime="12/29/2026, 4:07 PM" count=1 
+      config=mcc310-mnc260-en-rUS-ldltr-sw800dp-w800dp-h1185dp-xlarge-notlong-notround-lowdr-nowidecg-port-notnight-xhdpi-finger-keysexposed-nokeys-navhidden-nonav-v26 totalTime="00:00" lastTime="12/29/2026, 4:10 PM" count=1 
+      config=mcc310-mnc260-en-rUS-ldltr-sw411dp-w411dp-h859dp-normal-long-notround-lowdr-nowidecg-port-notnight-420dpi-finger-keysexposed-nokeys-navhidden-nonav-v26 totalTime="00:00" lastTime="12/29/2026, 4:09 PM" count=1 
+      config=mcc310-mnc260-en-rUS-ldltr-sw800dp-w800dp-h1208dp-xlarge-notlong-notround-lowdr-nowidecg-port-notnight-xhdpi-finger-keysexposed-nokeys-navhidden-nonav-v26 totalTime="01:23" lastTime="12/29/2026, 4:12 PM" count=1 
+      config=mcc310-mnc260-en-rUS-ldltr-sw540dp-w540dp-h1128dp-large-long-notround-lowdr-nowidecg-port-notnight-xhdpi-finger-keysexposed-nokeys-navhidden-nonav-v26 totalTime="00:00" lastTime="12/29/2026, 4:12 PM" count=1 
+    events
+      time="12/29/2026, 3:54 PM" type=MOVE_TO_FOREGROUND package=com.google.android.apps.nexuslauncher class=com.google.android.apps.nexuslauncher.NexusLauncherActivity flags=0x0 
+      time="12/29/2026, 3:55 PM" type=MOVE_TO_BACKGROUND package=com.google.android.apps.nexuslauncher class=com.google.android.apps.nexuslauncher.NexusLauncherActivity flags=0x0 
+      time="12/29/2026, 3:55 PM" type=MOVE_TO_FOREGROUND package=com.tuquyduong.app class=com.tuquyduong.app.LauncherActivity flags=0x0 
+      time="12/29/2026, 3:55 PM" type=MOVE_TO_BACKGROUND package=com.tuquyduong.app class=com.tuquyduong.app.LauncherActivity flags=0x0 
+      time="12/29/2026, 3:55 PM" type=MOVE_TO_FOREGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.document.ChromeLauncherActivity flags=0x0 
+      time="12/29/2026, 3:55 PM" type=MOVE_TO_BACKGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.document.ChromeLauncherActivity flags=0x0 
+      time="12/29/2026, 3:55 PM" type=MOVE_TO_FOREGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity flags=0x0 
+      time="12/29/2026, 3:55 PM" type=USER_INTERACTION package=org.chromium.chrome flags=0x0 
+      time="12/29/2026, 3:55 PM" type=MOVE_TO_BACKGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity flags=0x0 
+      time="12/29/2026, 3:55 PM" type=MOVE_TO_FOREGROUND package=com.google.android.apps.nexuslauncher class=com.google.android.apps.nexuslauncher.NexusLauncherActivity flags=0x0 
+      time="12/29/2026, 3:56 PM" type=MOVE_TO_BACKGROUND package=com.google.android.apps.nexuslauncher class=com.google.android.apps.nexuslauncher.NexusLauncherActivity flags=0x0 
+      time="12/29/2026, 3:56 PM" type=MOVE_TO_FOREGROUND package=com.tuquyduong.app class=com.tuquyduong.app.LauncherActivity flags=0x0 
+      time="12/29/2026, 3:56 PM" type=MOVE_TO_BACKGROUND package=com.tuquyduong.app class=com.tuquyduong.app.LauncherActivity flags=0x0 
+      time="12/29/2026, 3:56 PM" type=MOVE_TO_FOREGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.document.ChromeLauncherActivity flags=0x0 
+      time="12/29/2026, 3:56 PM" type=MOVE_TO_BACKGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.document.ChromeLauncherActivity flags=0x0 
+      time="12/29/2026, 3:56 PM" type=MOVE_TO_FOREGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity flags=0x0 
+      time="12/29/2026, 3:56 PM" type=MOVE_TO_BACKGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity flags=0x0 
+      time="12/29/2026, 3:56 PM" type=MOVE_TO_FOREGROUND package=com.google.android.apps.nexuslauncher class=com.google.android.apps.nexuslauncher.NexusLauncherActivity flags=0x0 
+      time="12/29/2026, 3:56 PM" type=MOVE_TO_BACKGROUND package=com.google.android.apps.nexuslauncher class=com.google.android.apps.nexuslauncher.NexusLauncherActivity flags=0x0 
+      time="12/29/2026, 3:56 PM" type=MOVE_TO_FOREGROUND package=com.tuquyduong.app class=com.tuquyduong.app.LauncherActivity flags=0x0 
+      time="12/29/2026, 3:56 PM" type=MOVE_TO_BACKGROUND package=com.tuquyduong.app class=com.tuquyduong.app.LauncherActivity flags=0x0 
+      time="12/29/2026, 3:56 PM" type=MOVE_TO_FOREGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.document.ChromeLauncherActivity flags=0x0 
+      time="12/29/2026, 3:56 PM" type=MOVE_TO_BACKGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.document.ChromeLauncherActivity flags=0x0 
+      time="12/29/2026, 3:56 PM" type=MOVE_TO_FOREGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity flags=0x0 
+      time="12/29/2026, 3:56 PM" type=MOVE_TO_BACKGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity flags=0x0 
+      time="12/29/2026, 3:56 PM" type=MOVE_TO_FOREGROUND package=com.google.android.apps.nexuslauncher class=com.google.android.apps.nexuslauncher.NexusLauncherActivity flags=0x0 
+      time="12/29/2026, 3:57 PM" type=MOVE_TO_BACKGROUND package=com.google.android.apps.nexuslauncher class=com.google.android.apps.nexuslauncher.NexusLauncherActivity flags=0x0 
+      time="12/29/2026, 3:57 PM" type=MOVE_TO_FOREGROUND package=com.tuquyduong.app class=com.tuquyduong.app.LauncherActivity flags=0x0 
+      time="12/29/2026, 3:57 PM" type=MOVE_TO_BACKGROUND package=com.tuquyduong.app class=com.tuquyduong.app.LauncherActivity flags=0x0 
+      time="12/29/2026, 3:57 PM" type=MOVE_TO_FOREGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.document.ChromeLauncherActivity flags=0x0 
+      time="12/29/2026, 3:57 PM" type=MOVE_TO_BACKGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.document.ChromeLauncherActivity flags=0x0 
+      time="12/29/2026, 3:57 PM" type=MOVE_TO_FOREGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity flags=0x0 
+      time="12/29/2026, 3:57 PM" type=MOVE_TO_BACKGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity flags=0x0 
+      time="12/29/2026, 3:57 PM" type=MOVE_TO_FOREGROUND package=com.tuquyduong.app class=com.tuquyduong.app.LauncherActivity flags=0x0 
+      time="12/29/2026, 3:57 PM" type=MOVE_TO_BACKGROUND package=com.tuquyduong.app class=com.tuquyduong.app.LauncherActivity flags=0x0 
+      time="12/29/2026, 3:57 PM" type=MOVE_TO_FOREGROUND package=com.google.android.apps.nexuslauncher class=com.google.android.apps.nexuslauncher.NexusLauncherActivity flags=0x0 
+      time="12/29/2026, 3:57 PM" type=MOVE_TO_BACKGROUND package=com.google.android.apps.nexuslauncher class=com.google.android.apps.nexuslauncher.NexusLauncherActivity flags=0x0 
+      time="12/29/2026, 3:57 PM" type=MOVE_TO_FOREGROUND package=com.tuquyduong.app class=com.tuquyduong.app.LauncherActivity flags=0x0 
+      time="12/29/2026, 3:57 PM" type=MOVE_TO_BACKGROUND package=com.tuquyduong.app class=com.tuquyduong.app.LauncherActivity flags=0x0 
+      time="12/29/2026, 3:57 PM" type=MOVE_TO_FOREGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.document.ChromeLauncherActivity flags=0x0 
+      time="12/29/2026, 3:57 PM" type=MOVE_TO_BACKGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.document.ChromeLauncherActivity flags=0x0 
+      time="12/29/2026, 3:57 PM" type=MOVE_TO_FOREGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity flags=0x0 
+      time="12/29/2026, 3:58 PM" type=MOVE_TO_BACKGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity flags=0x0 
+      time="12/29/2026, 3:58 PM" type=MOVE_TO_FOREGROUND package=com.tuquyduong.app class=com.tuquyduong.app.LauncherActivity flags=0x0 
+      time="12/29/2026, 3:58 PM" type=MOVE_TO_BACKGROUND package=com.tuquyduong.app class=com.tuquyduong.app.LauncherActivity flags=0x0 
+      time="12/29/2026, 3:58 PM" type=MOVE_TO_FOREGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.document.ChromeLauncherActivity flags=0x0 
+      time="12/29/2026, 3:58 PM" type=MOVE_TO_BACKGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.document.ChromeLauncherActivity flags=0x0 
+      time="12/29/2026, 3:58 PM" type=MOVE_TO_FOREGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity flags=0x0 
+      time="12/29/2026, 3:58 PM" type=MOVE_TO_BACKGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity flags=0x0 
+      time="12/29/2026, 3:58 PM" type=MOVE_TO_FOREGROUND package=com.google.android.apps.nexuslauncher class=com.google.android.apps.nexuslauncher.NexusLauncherActivity flags=0x0 
+      time="12/29/2026, 3:59 PM" type=MOVE_TO_BACKGROUND package=com.google.android.apps.nexuslauncher class=com.google.android.apps.nexuslauncher.NexusLauncherActivity flags=0x0 
+      time="12/29/2026, 3:59 PM" type=MOVE_TO_FOREGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity flags=0x0 
+      time="12/29/2026, 3:59 PM" type=MOVE_TO_BACKGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity flags=0x0 
+      time="12/29/2026, 3:59 PM" type=MOVE_TO_FOREGROUND package=com.tuquyduong.app class=com.tuquyduong.app.LauncherActivity flags=0x0 
+      time="12/29/2026, 3:59 PM" type=MOVE_TO_BACKGROUND package=com.tuquyduong.app class=com.tuquyduong.app.LauncherActivity flags=0x0 
+      time="12/29/2026, 3:59 PM" type=MOVE_TO_FOREGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.document.ChromeLauncherActivity flags=0x0 
+      time="12/29/2026, 3:59 PM" type=MOVE_TO_BACKGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.document.ChromeLauncherActivity flags=0x0 
+      time="12/29/2026, 3:59 PM" type=MOVE_TO_FOREGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity flags=0x0 
+      time="12/29/2026, 3:59 PM" type=MOVE_TO_BACKGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity flags=0x0 
+      time="12/29/2026, 3:59 PM" type=MOVE_TO_FOREGROUND package=com.tuquyduong.app class=com.tuquyduong.app.LauncherActivity flags=0x0 
+      time="12/29/2026, 3:59 PM" type=MOVE_TO_BACKGROUND package=com.tuquyduong.app class=com.tuquyduong.app.LauncherActivity flags=0x0 
+      time="12/29/2026, 3:59 PM" type=MOVE_TO_FOREGROUND package=com.tuquyduong.app class=com.tuquyduong.app.LauncherActivity flags=0x0 
+      time="12/29/2026, 3:59 PM" type=MOVE_TO_BACKGROUND package=com.tuquyduong.app class=com.tuquyduong.app.LauncherActivity flags=0x0 
+      time="12/29/2026, 3:59 PM" type=MOVE_TO_FOREGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.document.ChromeLauncherActivity flags=0x0 
+      time="12/29/2026, 3:59 PM" type=MOVE_TO_BACKGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.document.ChromeLauncherActivity flags=0x0 
+      time="12/29/2026, 3:59 PM" type=MOVE_TO_FOREGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity flags=0x0 
+      time="12/29/2026, 4:00 PM" type=MOVE_TO_BACKGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity flags=0x0 
+      time="12/29/2026, 4:00 PM" type=MOVE_TO_FOREGROUND package=com.google.android.apps.nexuslauncher class=com.google.android.apps.nexuslauncher.NexusLauncherActivity flags=0x0 
+      time="12/29/2026, 4:00 PM" type=MOVE_TO_BACKGROUND package=com.google.android.apps.nexuslauncher class=com.google.android.apps.nexuslauncher.NexusLauncherActivity flags=0x0 
+      time="12/29/2026, 4:00 PM" type=MOVE_TO_FOREGROUND package=com.tuquyduong.app class=com.tuquyduong.app.LauncherActivity flags=0x0 
+      time="12/29/2026, 4:00 PM" type=MOVE_TO_BACKGROUND package=com.tuquyduong.app class=com.tuquyduong.app.LauncherActivity flags=0x0 
+      time="12/29/2026, 4:00 PM" type=MOVE_TO_FOREGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.document.ChromeLauncherActivity flags=0x0 
+      time="12/29/2026, 4:00 PM" type=MOVE_TO_BACKGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.document.ChromeLauncherActivity flags=0x0 
+      time="12/29/2026, 4:00 PM" type=MOVE_TO_FOREGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity flags=0x0 
+      time="12/29/2026, 4:00 PM" type=MOVE_TO_BACKGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity flags=0x0 
+      time="12/29/2026, 4:00 PM" type=MOVE_TO_FOREGROUND package=com.google.android.apps.nexuslauncher class=com.google.android.apps.nexuslauncher.NexusLauncherActivity flags=0x0 
+      time="12/29/2026, 4:03 PM" type=USER_INTERACTION package=com.tuquyduong.app flags=0x0 
+      time="12/29/2026, 4:03 PM" type=USER_INTERACTION package=android flags=0x0 
+      time="12/29/2026, 4:03 PM" type=MOVE_TO_BACKGROUND package=com.google.android.apps.nexuslauncher class=com.google.android.apps.nexuslauncher.NexusLauncherActivity flags=0x0 
+      time="12/29/2026, 4:03 PM" type=MOVE_TO_FOREGROUND package=com.tuquyduong.app class=com.tuquyduong.app.LauncherActivity flags=0x0 
+      time="12/29/2026, 4:03 PM" type=MOVE_TO_BACKGROUND package=com.tuquyduong.app class=com.tuquyduong.app.LauncherActivity flags=0x0 
+      time="12/29/2026, 4:03 PM" type=MOVE_TO_FOREGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.document.ChromeLauncherActivity flags=0x0 
+      time="12/29/2026, 4:03 PM" type=MOVE_TO_BACKGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.document.ChromeLauncherActivity flags=0x0 
+      time="12/29/2026, 4:03 PM" type=MOVE_TO_FOREGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity flags=0x0 
+      time="12/29/2026, 4:03 PM" type=MOVE_TO_BACKGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity flags=0x0 
+      time="12/29/2026, 4:03 PM" type=MOVE_TO_FOREGROUND package=com.google.android.apps.nexuslauncher class=com.google.android.apps.nexuslauncher.NexusLauncherActivity flags=0x0 
+      time="12/29/2026, 4:03 PM" type=MOVE_TO_BACKGROUND package=com.google.android.apps.nexuslauncher class=com.google.android.apps.nexuslauncher.NexusLauncherActivity flags=0x0 
+      time="12/29/2026, 4:03 PM" type=MOVE_TO_FOREGROUND package=com.tuquyduong.app class=com.tuquyduong.app.LauncherActivity flags=0x0 
+      time="12/29/2026, 4:03 PM" type=MOVE_TO_BACKGROUND package=com.tuquyduong.app class=com.tuquyduong.app.LauncherActivity flags=0x0 
+      time="12/29/2026, 4:03 PM" type=MOVE_TO_FOREGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.document.ChromeLauncherActivity flags=0x0 
+      time="12/29/2026, 4:03 PM" type=MOVE_TO_BACKGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.document.ChromeLauncherActivity flags=0x0 
+      time="12/29/2026, 4:03 PM" type=MOVE_TO_FOREGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity flags=0x0 
+      time="12/29/2026, 4:03 PM" type=MOVE_TO_BACKGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity flags=0x0 
+      time="12/29/2026, 4:03 PM" type=MOVE_TO_FOREGROUND package=com.google.android.apps.nexuslauncher class=com.google.android.apps.nexuslauncher.NexusLauncherActivity flags=0x0 
+      time="12/29/2026, 4:03 PM" type=MOVE_TO_BACKGROUND package=com.google.android.apps.nexuslauncher class=com.google.android.apps.nexuslauncher.NexusLauncherActivity flags=0x0 
+      time="12/29/2026, 4:07 PM" type=MOVE_TO_FOREGROUND package=com.google.android.apps.nexuslauncher class=com.google.android.apps.nexuslauncher.NexusLauncherActivity flags=0x0 
+      time="12/29/2026, 4:07 PM" type=CONFIGURATION_CHANGE package=android config=mcc310-mnc260-en-rUS-ldltr-sw274dp-w274dp-h415dp-small-notlong-notround-lowdr-nowidecg-port-notnight-420dpi-finger-keysexposed-nokeys-navhidden-nonav-v26 flags=0x0 
+      time="12/29/2026, 4:07 PM" type=CONFIGURATION_CHANGE package=android config=sw360dp-w360dp-h545dp-normal-xhdpi-v26 flags=0x0 
+      time="12/29/2026, 4:07 PM" type=CONFIGURATION_CHANGE package=android config=h568dp-v26 flags=0x0 
+      time="12/29/2026, 4:07 PM" type=MOVE_TO_FOREGROUND package=com.google.android.apps.nexuslauncher class=com.google.android.apps.nexuslauncher.NexusLauncherActivity flags=0x0 
+      time="12/29/2026, 4:07 PM" type=MOVE_TO_BACKGROUND package=com.google.android.apps.nexuslauncher class=com.google.android.apps.nexuslauncher.NexusLauncherActivity flags=0x0 
+      time="12/29/2026, 4:07 PM" type=MOVE_TO_FOREGROUND package=com.tuquyduong.app class=com.tuquyduong.app.LauncherActivity flags=0x0 
+      time="12/29/2026, 4:07 PM" type=MOVE_TO_BACKGROUND package=com.tuquyduong.app class=com.tuquyduong.app.LauncherActivity flags=0x0 
+      time="12/29/2026, 4:07 PM" type=MOVE_TO_FOREGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.document.ChromeLauncherActivity flags=0x0 
+      time="12/29/2026, 4:07 PM" type=MOVE_TO_BACKGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.document.ChromeLauncherActivity flags=0x0 
+      time="12/29/2026, 4:07 PM" type=MOVE_TO_FOREGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity flags=0x0 
+      time="12/29/2026, 4:08 PM" type=MOVE_TO_BACKGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity flags=0x0 
+      time="12/29/2026, 4:08 PM" type=MOVE_TO_FOREGROUND package=com.google.android.apps.nexuslauncher class=com.google.android.apps.nexuslauncher.NexusLauncherActivity flags=0x0 
+      time="12/29/2026, 4:08 PM" type=MOVE_TO_BACKGROUND package=com.google.android.apps.nexuslauncher class=com.google.android.apps.nexuslauncher.NexusLauncherActivity flags=0x0 
+      time="12/29/2026, 4:08 PM" type=MOVE_TO_FOREGROUND package=com.tuquyduong.app class=com.tuquyduong.app.LauncherActivity flags=0x0 
+      time="12/29/2026, 4:08 PM" type=MOVE_TO_BACKGROUND package=com.tuquyduong.app class=com.tuquyduong.app.LauncherActivity flags=0x0 
+      time="12/29/2026, 4:08 PM" type=MOVE_TO_FOREGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.document.ChromeLauncherActivity flags=0x0 
+      time="12/29/2026, 4:08 PM" type=MOVE_TO_BACKGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.document.ChromeLauncherActivity flags=0x0 
+      time="12/29/2026, 4:08 PM" type=MOVE_TO_FOREGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity flags=0x0 
+      time="12/29/2026, 4:08 PM" type=CONFIGURATION_CHANGE package=android config=v26 flags=0x0 
+      time="12/29/2026, 4:08 PM" type=MOVE_TO_BACKGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity flags=0x0 
+      time="12/29/2026, 4:08 PM" type=MOVE_TO_FOREGROUND package=com.google.android.apps.nexuslauncher class=com.google.android.apps.nexuslauncher.NexusLauncherActivity flags=0x0 
+      time="12/29/2026, 4:08 PM" type=MOVE_TO_BACKGROUND package=com.google.android.apps.nexuslauncher class=com.google.android.apps.nexuslauncher.NexusLauncherActivity flags=0x0 
+      time="12/29/2026, 4:08 PM" type=MOVE_TO_FOREGROUND package=com.tuquyduong.app class=com.tuquyduong.app.LauncherActivity flags=0x0 
+      time="12/29/2026, 4:08 PM" type=MOVE_TO_BACKGROUND package=com.tuquyduong.app class=com.tuquyduong.app.LauncherActivity flags=0x0 
+      time="12/29/2026, 4:08 PM" type=MOVE_TO_FOREGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.document.ChromeLauncherActivity flags=0x0 
+      time="12/29/2026, 4:08 PM" type=MOVE_TO_BACKGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.document.ChromeLauncherActivity flags=0x0 
+      time="12/29/2026, 4:08 PM" type=MOVE_TO_FOREGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity flags=0x0 
+      time="12/29/2026, 4:09 PM" type=MOVE_TO_BACKGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity flags=0x0 
+      time="12/29/2026, 4:09 PM" type=MOVE_TO_FOREGROUND package=com.google.android.apps.nexuslauncher class=com.google.android.apps.nexuslauncher.NexusLauncherActivity flags=0x0 
+      time="12/29/2026, 4:09 PM" type=MOVE_TO_BACKGROUND package=com.google.android.apps.nexuslauncher class=com.google.android.apps.nexuslauncher.NexusLauncherActivity flags=0x0 
+      time="12/29/2026, 4:09 PM" type=MOVE_TO_FOREGROUND package=com.tuquyduong.app class=com.tuquyduong.app.LauncherActivity flags=0x0 
+      time="12/29/2026, 4:09 PM" type=MOVE_TO_BACKGROUND package=com.tuquyduong.app class=com.tuquyduong.app.LauncherActivity flags=0x0 
+      time="12/29/2026, 4:09 PM" type=MOVE_TO_FOREGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.document.ChromeLauncherActivity flags=0x0 
+      time="12/29/2026, 4:09 PM" type=MOVE_TO_BACKGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.document.ChromeLauncherActivity flags=0x0 
+      time="12/29/2026, 4:09 PM" type=MOVE_TO_FOREGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity flags=0x0 
+      time="12/29/2026, 4:09 PM" type=CONFIGURATION_CHANGE package=android config=sw540dp-w540dp-h1128dp-large-long-v26 flags=0x0 
+      time="12/29/2026, 4:09 PM" type=CONFIGURATION_CHANGE package=android config=sw411dp-w411dp-h859dp-normal-420dpi-v26 flags=0x0 
+      time="12/29/2026, 4:09 PM" type=CONFIGURATION_CHANGE package=android config=h842dp-v26 flags=0x0 
+      time="12/29/2026, 4:09 PM" type=MOVE_TO_BACKGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity flags=0x0 
+      time="12/29/2026, 4:09 PM" type=MOVE_TO_FOREGROUND package=com.google.android.apps.nexuslauncher class=com.google.android.apps.nexuslauncher.NexusLauncherActivity flags=0x0 
+      time="12/29/2026, 4:10 PM" type=MOVE_TO_BACKGROUND package=com.google.android.apps.nexuslauncher class=com.google.android.apps.nexuslauncher.NexusLauncherActivity flags=0x0 
+      time="12/29/2026, 4:10 PM" type=MOVE_TO_FOREGROUND package=com.tuquyduong.app class=com.tuquyduong.app.LauncherActivity flags=0x0 
+      time="12/29/2026, 4:10 PM" type=MOVE_TO_BACKGROUND package=com.tuquyduong.app class=com.tuquyduong.app.LauncherActivity flags=0x0 
+      time="12/29/2026, 4:10 PM" type=MOVE_TO_FOREGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.document.ChromeLauncherActivity flags=0x0 
+      time="12/29/2026, 4:10 PM" type=MOVE_TO_BACKGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.document.ChromeLauncherActivity flags=0x0 
+      time="12/29/2026, 4:10 PM" type=MOVE_TO_FOREGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity flags=0x0 
+      time="12/29/2026, 4:10 PM" type=MOVE_TO_BACKGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity flags=0x0 
+      time="12/29/2026, 4:10 PM" type=MOVE_TO_FOREGROUND package=com.google.android.apps.nexuslauncher class=com.google.android.apps.nexuslauncher.NexusLauncherActivity flags=0x0 
+      time="12/29/2026, 4:10 PM" type=MOVE_TO_BACKGROUND package=com.google.android.apps.nexuslauncher class=com.google.android.apps.nexuslauncher.NexusLauncherActivity flags=0x0 
+      time="12/29/2026, 4:10 PM" type=MOVE_TO_FOREGROUND package=com.tuquyduong.app class=com.tuquyduong.app.LauncherActivity flags=0x0 
+      time="12/29/2026, 4:10 PM" type=MOVE_TO_BACKGROUND package=com.tuquyduong.app class=com.tuquyduong.app.LauncherActivity flags=0x0 
+      time="12/29/2026, 4:10 PM" type=MOVE_TO_FOREGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.document.ChromeLauncherActivity flags=0x0 
+      time="12/29/2026, 4:10 PM" type=MOVE_TO_BACKGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.document.ChromeLauncherActivity flags=0x0 
+      time="12/29/2026, 4:10 PM" type=MOVE_TO_FOREGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity flags=0x0 
+      time="12/29/2026, 4:10 PM" type=CONFIGURATION_CHANGE package=android config=sw609dp-w609dp-h903dp-large-notlong-v26 flags=0x0 
+      time="12/29/2026, 4:10 PM" type=CONFIGURATION_CHANGE package=android config=sw800dp-w800dp-h1185dp-xlarge-xhdpi-v26 flags=0x0 
+      time="12/29/2026, 4:10 PM" type=CONFIGURATION_CHANGE package=android config=h1208dp-v26 flags=0x0 
+      time="12/29/2026, 4:10 PM" type=MOVE_TO_BACKGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity flags=0x0 
+      time="12/29/2026, 4:10 PM" type=MOVE_TO_FOREGROUND package=com.google.android.apps.nexuslauncher class=com.google.android.apps.nexuslauncher.NexusLauncherActivity flags=0x0 
+      time="12/29/2026, 4:11 PM" type=MOVE_TO_BACKGROUND package=com.google.android.apps.nexuslauncher class=com.google.android.apps.nexuslauncher.NexusLauncherActivity flags=0x0 
+      time="12/29/2026, 4:11 PM" type=MOVE_TO_FOREGROUND package=com.tuquyduong.app class=com.tuquyduong.app.LauncherActivity flags=0x0 
+      time="12/29/2026, 4:11 PM" type=MOVE_TO_BACKGROUND package=com.tuquyduong.app class=com.tuquyduong.app.LauncherActivity flags=0x0 
+      time="12/29/2026, 4:11 PM" type=MOVE_TO_FOREGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.document.ChromeLauncherActivity flags=0x0 
+      time="12/29/2026, 4:11 PM" type=MOVE_TO_BACKGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.document.ChromeLauncherActivity flags=0x0 
+      time="12/29/2026, 4:11 PM" type=MOVE_TO_FOREGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity flags=0x0 
+      time="12/29/2026, 4:11 PM" type=MOVE_TO_BACKGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity flags=0x0 
+      time="12/29/2026, 4:11 PM" type=MOVE_TO_FOREGROUND package=com.google.android.apps.nexuslauncher class=com.google.android.apps.nexuslauncher.NexusLauncherActivity flags=0x0 
+      time="12/29/2026, 4:12 PM" type=MOVE_TO_BACKGROUND package=com.google.android.apps.nexuslauncher class=com.google.android.apps.nexuslauncher.NexusLauncherActivity flags=0x0 
+      time="12/29/2026, 4:12 PM" type=MOVE_TO_FOREGROUND package=com.tuquyduong.app class=com.tuquyduong.app.LauncherActivity flags=0x0 
+      time="12/29/2026, 4:12 PM" type=MOVE_TO_BACKGROUND package=com.tuquyduong.app class=com.tuquyduong.app.LauncherActivity flags=0x0 
+      time="12/29/2026, 4:12 PM" type=MOVE_TO_FOREGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.document.ChromeLauncherActivity flags=0x0 
+      time="12/29/2026, 4:12 PM" type=MOVE_TO_BACKGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.document.ChromeLauncherActivity flags=0x0 
+      time="12/29/2026, 4:12 PM" type=MOVE_TO_FOREGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity flags=0x0 
+      time="12/29/2026, 4:12 PM" type=CONFIGURATION_CHANGE package=android config=sw540dp-w540dp-h1128dp-large-long-v26 flags=0x0 
+      time="12/29/2026, 4:12 PM" type=CONFIGURATION_CHANGE package=android config=sw411dp-w411dp-h859dp-normal-420dpi-v26 flags=0x0 
+      time="12/29/2026, 4:12 PM" type=CONFIGURATION_CHANGE package=android config=h842dp-v26 flags=0x0 
+      time="12/29/2026, 4:12 PM" type=MOVE_TO_BACKGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity flags=0x0 
+      time="12/29/2026, 4:12 PM" type=MOVE_TO_FOREGROUND package=com.google.android.apps.nexuslauncher class=com.google.android.apps.nexuslauncher.NexusLauncherActivity flags=0x0 
+      time="12/29/2026, 4:12 PM" type=MOVE_TO_BACKGROUND package=com.google.android.apps.nexuslauncher class=com.google.android.apps.nexuslauncher.NexusLauncherActivity flags=0x0 
+      time="12/29/2026, 4:12 PM" type=MOVE_TO_FOREGROUND package=com.tuquyduong.app class=com.tuquyduong.app.LauncherActivity flags=0x0 
+      time="12/29/2026, 4:12 PM" type=MOVE_TO_BACKGROUND package=com.tuquyduong.app class=com.tuquyduong.app.LauncherActivity flags=0x0 
+      time="12/29/2026, 4:12 PM" type=MOVE_TO_FOREGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.document.ChromeLauncherActivity flags=0x0 
+      time="12/29/2026, 4:12 PM" type=MOVE_TO_BACKGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.document.ChromeLauncherActivity flags=0x0 
+      time="12/29/2026, 4:12 PM" type=MOVE_TO_FOREGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity flags=0x0 
+      time="12/29/2026, 4:12 PM" type=MOVE_TO_BACKGROUND package=org.chromium.chrome class=org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity flags=0x0 
+      time="12/29/2026, 4:12 PM" type=MOVE_TO_FOREGROUND package=com.google.android.apps.nexuslauncher class=com.google.android.apps.nexuslauncher.NexusLauncherActivity flags=0x0 
+  In-memory weekly stats
+  timeRange="12/29/2026, 3:54 – 4:12 PM" 
+    packages
+      package=org.chromium.chrome totalTime="07:10" lastTime="12/29/2026, 4:12 PM" 
+      package=com.tuquyduong.app totalTime="00:06" lastTime="12/29/2026, 4:12 PM" 
+      package=com.google.android.googlequicksearchbox totalTime="00:00" lastTime="1/1/1970, 12:00 AM" 
+      package=com.android.providers.calendar totalTime="00:00" lastTime="1/1/1970, 12:00 AM" 
+      package=com.android.providers.media totalTime="00:00" lastTime="1/1/1970, 12:00 AM" 
+      package=com.android.providers.downloads totalTime="00:00" lastTime="1/1/1970, 12:00 AM" 
+      package=com.google.android.configupdater totalTime="00:00" lastTime="1/1/1970, 12:00 AM" 
+      package=com.android.defcontainer totalTime="00:00" lastTime="1/1/1970, 12:00 AM" 
+      package=android totalTime="00:00" lastTime="12/29/2026, 4:03 PM" 
+      package=com.android.printspooler totalTime="00:00" lastTime="1/1/1970, 12:00 AM" 
+      package=com.android.keychain totalTime="00:00" lastTime="1/1/1970, 12:00 AM" 
+      package=com.google.android.gms totalTime="00:00" lastTime="1/1/1970, 12:00 AM" 
+      package=com.google.android.gsf totalTime="00:00" lastTime="1/1/1970, 12:00 AM" 
+      package=com.google.android.partnersetup totalTime="00:00" lastTime="1/1/1970, 12:00 AM" 
+      package=com.google.android.apps.nexuslauncher totalTime="07:37" lastTime="12/29/2026, 4:12 PM" 
+      package=com.android.providers.blockednumber totalTime="00:00" lastTime="1/1/1970, 12:00 AM" 
+      package=com.android.providers.userdictionary totalTime="00:00" lastTime="1/1/1970, 12:00 AM" 
+      package=com.android.providers.contacts totalTime="00:00" lastTime="1/1/1970, 12:00 AM" 
+    
+    ChooserCounts
+      package=org.chromium.chrome 
+      package=com.tuquyduong.app 
+      package=com.google.android.googlequicksearchbox 
+      package=com.android.providers.calendar 
+      package=com.android.providers.media 
+      package=com.android.providers.downloads 
+      package=com.google.android.configupdater 
+      package=com.android.defcontainer 
+      package=android 
+      package=com.android.printspooler 
+      package=com.android.keychain 
+      package=com.google.android.gms 
+      package=com.google.android.gsf 
+      package=com.google.android.partnersetup 
+      package=com.google.android.apps.nexuslauncher 
+      package=com.android.providers.blockednumber 
+      package=com.android.providers.userdictionary 
+      package=com.android.providers.contacts 
+    configurations
+      config=mcc310-mnc260-en-rUS-ldltr-sw360dp-w360dp-h545dp-normal-notlong-notround-lowdr-nowidecg-port-notnight-xhdpi-finger-keysexposed-nokeys-navhidden-nonav-v26 totalTime="00:00" lastTime="12/29/2026, 4:07 PM" count=1 
+      config=mcc310-mnc260-en-rUS-ldltr-sw360dp-w360dp-h568dp-normal-notlong-notround-lowdr-nowidecg-port-notnight-xhdpi-finger-keysexposed-nokeys-navhidden-nonav-v26 totalTime="01:12" lastTime="12/29/2026, 4:08 PM" count=1 
+      config=mcc310-mnc260-en-rUS-ldltr-sw540dp-w540dp-h1128dp-large-long-notround-lowdr-nowidecg-port-notnight-xhdpi-finger-keysexposed-nokeys-navhidden-nonav-v26 totalTime="00:00" lastTime="12/29/2026, 4:09 PM" count=1 
+      config=mcc310-mnc260-en-rUS-ldltr-sw609dp-w609dp-h903dp-large-notlong-notround-lowdr-nowidecg-port-notnight-420dpi-finger-keysexposed-nokeys-navhidden-nonav-v26 totalTime="00:00" lastTime="12/29/2026, 4:10 PM" count=1 
+      config=mcc310-mnc260-en-rUS-ldltr-sw360dp-w360dp-h568dp-normal-notlong-notround-lowdr-nowidecg-port-notnight-xhdpi-finger-keysexposed-nokeys-navhidden-nonav-v26 totalTime="01:13" lastTime="12/29/2026, 4:09 PM" count=1 
+      config=mcc310-mnc260-en-rUS-ldltr-sw411dp-w411dp-h842dp-normal-long-notround-lowdr-nowidecg-port-notnight-420dpi-finger-keysexposed-nokeys-navhidden-nonav-v26 totalTime="01:21" lastTime="12/29/2026, 4:10 PM" count=1 
+      config=mcc310-mnc260-en-rUS-ldltr-sw411dp-w411dp-h842dp-normal-long-notround-lowdr-nowidecg-port-notnight-420dpi-finger-keysexposed-nokeys-navhidden-nonav-v26 totalTime="00:00" lastTime="12/29/2026, 4:12 PM" count=1 
+      config=mcc310-mnc260-en-rUS-ldltr-sw411dp-w411dp-h859dp-normal-long-notround-lowdr-nowidecg-port-notnight-420dpi-finger-keysexposed-nokeys-navhidden-nonav-v26 totalTime="00:00" lastTime="12/29/2026, 4:12 PM" count=1 
+      config=mcc310-mnc260-en-rUS-ldltr-sw274dp-w274dp-h415dp-small-notlong-notround-lowdr-nowidecg-port-notnight-420dpi-finger-keysexposed-nokeys-navhidden-nonav-v26 totalTime="00:00" lastTime="12/29/2026, 4:07 PM" count=1 
+      config=mcc310-mnc260-en-rUS-ldltr-sw800dp-w800dp-h1185dp-xlarge-notlong-notround-lowdr-nowidecg-port-notnight-xhdpi-finger-keysexposed-nokeys-navhidden-nonav-v26 totalTime="00:00" lastTime="12/29/2026, 4:10 PM" count=1 
+      config=mcc310-mnc260-en-rUS-ldltr-sw411dp-w411dp-h859dp-normal-long-notround-lowdr-nowidecg-port-notnight-420dpi-finger-keysexposed-nokeys-navhidden-nonav-v26 totalTime="00:00" lastTime="12/29/2026, 4:09 PM" count=1 
+      config=mcc310-mnc260-en-rUS-ldltr-sw800dp-w800dp-h1208dp-xlarge-notlong-notround-lowdr-nowidecg-port-notnight-xhdpi-finger-keysexposed-nokeys-navhidden-nonav-v26 totalTime="01:23" lastTime="12/29/2026, 4:12 PM" count=1 
+      config=mcc310-mnc260-en-rUS-ldltr-sw540dp-w540dp-h1128dp-large-long-notround-lowdr-nowidecg-port-notnight-xhdpi-finger-keysexposed-nokeys-navhidden-nonav-v26 totalTime="00:00" lastTime="12/29/2026, 4:12 PM" count=1 
+    events
+  In-memory monthly stats
+  timeRange="12/29/2026, 3:54 – 4:12 PM" 
+    packages
+      package=org.chromium.chrome totalTime="07:10" lastTime="12/29/2026, 4:12 PM" 
+      package=com.tuquyduong.app totalTime="00:06" lastTime="12/29/2026, 4:12 PM" 
+      package=com.google.android.googlequicksearchbox totalTime="00:00" lastTime="1/1/1970, 12:00 AM" 
+      package=com.android.providers.calendar totalTime="00:00" lastTime="1/1/1970, 12:00 AM" 
+      package=com.android.providers.media totalTime="00:00" lastTime="1/1/1970, 12:00 AM" 
+      package=com.android.providers.downloads totalTime="00:00" lastTime="1/1/1970, 12:00 AM" 
+      package=com.google.android.configupdater totalTime="00:00" lastTime="1/1/1970, 12:00 AM" 
+      package=com.android.defcontainer totalTime="00:00" lastTime="1/1/1970, 12:00 AM" 
+      package=android totalTime="00:00" lastTime="12/29/2026, 4:03 PM" 
+      package=com.android.printspooler totalTime="00:00" lastTime="1/1/1970, 12:00 AM" 
+      package=com.android.keychain totalTime="00:00" lastTime="1/1/1970, 12:00 AM" 
+      package=com.google.android.gms totalTime="00:00" lastTime="1/1/1970, 12:00 AM" 
+      package=com.google.android.gsf totalTime="00:00" lastTime="1/1/1970, 12:00 AM" 
+      package=com.google.android.partnersetup totalTime="00:00" lastTime="1/1/1970, 12:00 AM" 
+      package=com.google.android.apps.nexuslauncher totalTime="07:37" lastTime="12/29/2026, 4:12 PM" 
+      package=com.android.providers.blockednumber totalTime="00:00" lastTime="1/1/1970, 12:00 AM" 
+      package=com.android.providers.userdictionary totalTime="00:00" lastTime="1/1/1970, 12:00 AM" 
+      package=com.android.providers.contacts totalTime="00:00" lastTime="1/1/1970, 12:00 AM" 
+    
+    ChooserCounts
+      package=org.chromium.chrome 
+      package=com.tuquyduong.app 
+      package=com.google.android.googlequicksearchbox 
+      package=com.android.providers.calendar 
+      package=com.android.providers.media 
+      package=com.android.providers.downloads 
+      package=com.google.android.configupdater 
+      package=com.android.defcontainer 
+      package=android 
+      package=com.android.printspooler 
+      package=com.android.keychain 
+      package=com.google.android.gms 
+      package=com.google.android.gsf 
+      package=com.google.android.partnersetup 
+      package=com.google.android.apps.nexuslauncher 
+      package=com.android.providers.blockednumber 
+      package=com.android.providers.userdictionary 
+      package=com.android.providers.contacts 
+    configurations
+      config=mcc310-mnc260-en-rUS-ldltr-sw360dp-w360dp-h545dp-normal-notlong-notround-lowdr-nowidecg-port-notnight-xhdpi-finger-keysexposed-nokeys-navhidden-nonav-v26 totalTime="00:00" lastTime="12/29/2026, 4:07 PM" count=1 
+      config=mcc310-mnc260-en-rUS-ldltr-sw360dp-w360dp-h568dp-normal-notlong-notround-lowdr-nowidecg-port-notnight-xhdpi-finger-keysexposed-nokeys-navhidden-nonav-v26 totalTime="01:12" lastTime="12/29/2026, 4:08 PM" count=1 
+      config=mcc310-mnc260-en-rUS-ldltr-sw540dp-w540dp-h1128dp-large-long-notround-lowdr-nowidecg-port-notnight-xhdpi-finger-keysexposed-nokeys-navhidden-nonav-v26 totalTime="00:00" lastTime="12/29/2026, 4:09 PM" count=1 
+      config=mcc310-mnc260-en-rUS-ldltr-sw609dp-w609dp-h903dp-large-notlong-notround-lowdr-nowidecg-port-notnight-420dpi-finger-keysexposed-nokeys-navhidden-nonav-v26 totalTime="00:00" lastTime="12/29/2026, 4:10 PM" count=1 
+      config=mcc310-mnc260-en-rUS-ldltr-sw360dp-w360dp-h568dp-normal-notlong-notround-lowdr-nowidecg-port-notnight-xhdpi-finger-keysexposed-nokeys-navhidden-nonav-v26 totalTime="01:13" lastTime="12/29/2026, 4:09 PM" count=1 
+      config=mcc310-mnc260-en-rUS-ldltr-sw411dp-w411dp-h842dp-normal-long-notround-lowdr-nowidecg-port-notnight-420dpi-finger-keysexposed-nokeys-navhidden-nonav-v26 totalTime="01:21" lastTime="12/29/2026, 4:10 PM" count=1 
+      config=mcc310-mnc260-en-rUS-ldltr-sw411dp-w411dp-h842dp-normal-long-notround-lowdr-nowidecg-port-notnight-420dpi-finger-keysexposed-nokeys-navhidden-nonav-v26 totalTime="00:00" lastTime="12/29/2026, 4:12 PM" count=1 
+      config=mcc310-mnc260-en-rUS-ldltr-sw411dp-w411dp-h859dp-normal-long-notround-lowdr-nowidecg-port-notnight-420dpi-finger-keysexposed-nokeys-navhidden-nonav-v26 totalTime="00:00" lastTime="12/29/2026, 4:12 PM" count=1 
+      config=mcc310-mnc260-en-rUS-ldltr-sw274dp-w274dp-h415dp-small-notlong-notround-lowdr-nowidecg-port-notnight-420dpi-finger-keysexposed-nokeys-navhidden-nonav-v26 totalTime="00:00" lastTime="12/29/2026, 4:07 PM" count=1 
+      config=mcc310-mnc260-en-rUS-ldltr-sw800dp-w800dp-h1185dp-xlarge-notlong-notround-lowdr-nowidecg-port-notnight-xhdpi-finger-keysexposed-nokeys-navhidden-nonav-v26 totalTime="00:00" lastTime="12/29/2026, 4:10 PM" count=1 
+      config=mcc310-mnc260-en-rUS-ldltr-sw411dp-w411dp-h859dp-normal-long-notround-lowdr-nowidecg-port-notnight-420dpi-finger-keysexposed-nokeys-navhidden-nonav-v26 totalTime="00:00" lastTime="12/29/2026, 4:09 PM" count=1 
+      config=mcc310-mnc260-en-rUS-ldltr-sw800dp-w800dp-h1208dp-xlarge-notlong-notround-lowdr-nowidecg-port-notnight-xhdpi-finger-keysexposed-nokeys-navhidden-nonav-v26 totalTime="01:23" lastTime="12/29/2026, 4:12 PM" count=1 
+      config=mcc310-mnc260-en-rUS-ldltr-sw540dp-w540dp-h1128dp-large-long-notround-lowdr-nowidecg-port-notnight-xhdpi-finger-keysexposed-nokeys-navhidden-nonav-v26 totalTime="00:00" lastTime="12/29/2026, 4:12 PM" count=1 
+    events
+  In-memory yearly stats
+  timeRange="12/29/2026, 3:54 – 4:12 PM" 
+    packages
+      package=org.chromium.chrome totalTime="07:10" lastTime="12/29/2026, 4:12 PM" 
+      package=com.tuquyduong.app totalTime="00:06" lastTime="12/29/2026, 4:12 PM" 
+      package=com.google.android.googlequicksearchbox totalTime="00:00" lastTime="1/1/1970, 12:00 AM" 
+      package=com.android.providers.calendar totalTime="00:00" lastTime="1/1/1970, 12:00 AM" 
+      package=com.android.providers.media totalTime="00:00" lastTime="1/1/1970, 12:00 AM" 
+      package=com.android.providers.downloads totalTime="00:00" lastTime="1/1/1970, 12:00 AM" 
+      package=com.google.android.configupdater totalTime="00:00" lastTime="1/1/1970, 12:00 AM" 
+      package=com.android.defcontainer totalTime="00:00" lastTime="1/1/1970, 12:00 AM" 
+      package=android totalTime="00:00" lastTime="12/29/2026, 4:03 PM" 
+      package=com.android.printspooler totalTime="00:00" lastTime="1/1/1970, 12:00 AM" 
+      package=com.android.keychain totalTime="00:00" lastTime="1/1/1970, 12:00 AM" 
+      package=com.google.android.gms totalTime="00:00" lastTime="1/1/1970, 12:00 AM" 
+      package=com.google.android.gsf totalTime="00:00" lastTime="1/1/1970, 12:00 AM" 
+      package=com.google.android.partnersetup totalTime="00:00" lastTime="1/1/1970, 12:00 AM" 
+      package=com.google.android.apps.nexuslauncher totalTime="07:37" lastTime="12/29/2026, 4:12 PM" 
+      package=com.android.providers.blockednumber totalTime="00:00" lastTime="1/1/1970, 12:00 AM" 
+      package=com.android.providers.userdictionary totalTime="00:00" lastTime="1/1/1970, 12:00 AM" 
+      package=com.android.providers.contacts totalTime="00:00" lastTime="1/1/1970, 12:00 AM" 
+    
+    ChooserCounts
+      package=org.chromium.chrome 
+      package=com.tuquyduong.app 
+      package=com.google.android.googlequicksearchbox 
+      package=com.android.providers.calendar 
+      package=com.android.providers.media 
+      package=com.android.providers.downloads 
+      package=com.google.android.configupdater 
+      package=com.android.defcontainer 
+      package=android 
+      package=com.android.printspooler 
+      package=com.android.keychain 
+      package=com.google.android.gms 
+      package=com.google.android.gsf 
+      package=com.google.android.partnersetup 
+      package=com.google.android.apps.nexuslauncher 
+      package=com.android.providers.blockednumber 
+      package=com.android.providers.userdictionary 
+      package=com.android.providers.contacts 
+    configurations
+      config=mcc310-mnc260-en-rUS-ldltr-sw360dp-w360dp-h545dp-normal-notlong-notround-lowdr-nowidecg-port-notnight-xhdpi-finger-keysexposed-nokeys-navhidden-nonav-v26 totalTime="00:00" lastTime="12/29/2026, 4:07 PM" count=1 
+      config=mcc310-mnc260-en-rUS-ldltr-sw360dp-w360dp-h568dp-normal-notlong-notround-lowdr-nowidecg-port-notnight-xhdpi-finger-keysexposed-nokeys-navhidden-nonav-v26 totalTime="01:12" lastTime="12/29/2026, 4:08 PM" count=1 
+      config=mcc310-mnc260-en-rUS-ldltr-sw540dp-w540dp-h1128dp-large-long-notround-lowdr-nowidecg-port-notnight-xhdpi-finger-keysexposed-nokeys-navhidden-nonav-v26 totalTime="00:00" lastTime="12/29/2026, 4:09 PM" count=1 
+      config=mcc310-mnc260-en-rUS-ldltr-sw609dp-w609dp-h903dp-large-notlong-notround-lowdr-nowidecg-port-notnight-420dpi-finger-keysexposed-nokeys-navhidden-nonav-v26 totalTime="00:00" lastTime="12/29/2026, 4:10 PM" count=1 
+      config=mcc310-mnc260-en-rUS-ldltr-sw360dp-w360dp-h568dp-normal-notlong-notround-lowdr-nowidecg-port-notnight-xhdpi-finger-keysexposed-nokeys-navhidden-nonav-v26 totalTime="01:13" lastTime="12/29/2026, 4:09 PM" count=1 
+      config=mcc310-mnc260-en-rUS-ldltr-sw411dp-w411dp-h842dp-normal-long-notround-lowdr-nowidecg-port-notnight-420dpi-finger-keysexposed-nokeys-navhidden-nonav-v26 totalTime="01:21" lastTime="12/29/2026, 4:10 PM" count=1 
+      config=mcc310-mnc260-en-rUS-ldltr-sw411dp-w411dp-h842dp-normal-long-notround-lowdr-nowidecg-port-notnight-420dpi-finger-keysexposed-nokeys-navhidden-nonav-v26 totalTime="00:00" lastTime="12/29/2026, 4:12 PM" count=1 
+      config=mcc310-mnc260-en-rUS-ldltr-sw411dp-w411dp-h859dp-normal-long-notround-lowdr-nowidecg-port-notnight-420dpi-finger-keysexposed-nokeys-navhidden-nonav-v26 totalTime="00:00" lastTime="12/29/2026, 4:12 PM" count=1 
+      config=mcc310-mnc260-en-rUS-ldltr-sw274dp-w274dp-h415dp-small-notlong-notround-lowdr-nowidecg-port-notnight-420dpi-finger-keysexposed-nokeys-navhidden-nonav-v26 totalTime="00:00" lastTime="12/29/2026, 4:07 PM" count=1 
+      config=mcc310-mnc260-en-rUS-ldltr-sw800dp-w800dp-h1185dp-xlarge-notlong-notround-lowdr-nowidecg-port-notnight-xhdpi-finger-keysexposed-nokeys-navhidden-nonav-v26 totalTime="00:00" lastTime="12/29/2026, 4:10 PM" count=1 
+      config=mcc310-mnc260-en-rUS-ldltr-sw411dp-w411dp-h859dp-normal-long-notround-lowdr-nowidecg-port-notnight-420dpi-finger-keysexposed-nokeys-navhidden-nonav-v26 totalTime="00:00" lastTime="12/29/2026, 4:09 PM" count=1 
+      config=mcc310-mnc260-en-rUS-ldltr-sw800dp-w800dp-h1208dp-xlarge-notlong-notround-lowdr-nowidecg-port-notnight-xhdpi-finger-keysexposed-nokeys-navhidden-nonav-v26 totalTime="01:23" lastTime="12/29/2026, 4:12 PM" count=1 
+      config=mcc310-mnc260-en-rUS-ldltr-sw540dp-w540dp-h1128dp-large-long-notround-lowdr-nowidecg-port-notnight-xhdpi-finger-keysexposed-nokeys-navhidden-nonav-v26 totalTime="00:00" lastTime="12/29/2026, 4:12 PM" count=1 
+    events
+  
+Flushed stats to disk
+  Package idle stats:
+    package=com.android.cts.priv.ctsshim lastUsedElapsed=+18m45s779ms lastUsedScreenOn=+15m36s967ms idle=n
+    package=com.google.android.youtube lastUsedElapsed=+18m29s953ms lastUsedScreenOn=+15m21s672ms idle=n
+    package=org.chromium.chrome lastUsedElapsed=+9s222ms lastUsedScreenOn=+9s222ms idle=n
+    package=com.google.android.ext.services lastUsedElapsed=+18m42s433ms lastUsedScreenOn=+15m34s152ms idle=n
+    package=com.tuquyduong.app lastUsedElapsed=+12s43ms lastUsedScreenOn=+12s43ms idle=n
+    package=com.android.providers.telephony lastUsedElapsed=+18m44s750ms lastUsedScreenOn=+15m36s469ms idle=n
+    package=com.google.android.googlequicksearchbox lastUsedElapsed=+9s135ms lastUsedScreenOn=+9s135ms idle=n
+    package=com.android.providers.calendar lastUsedElapsed=+18m23s798ms lastUsedScreenOn=+15m15s517ms idle=n
+    package=com.android.providers.media lastUsedElapsed=+18m16s567ms lastUsedScreenOn=+15m8s286ms idle=n
+    package=com.google.android.onetimeinitializer lastUsedElapsed=+18m45s779ms lastUsedScreenOn=+15m36s967ms idle=n
+    package=com.google.android.ext.shared lastUsedElapsed=+18m45s779ms lastUsedScreenOn=+15m36s967ms idle=n
+    package=com.android.protips lastUsedElapsed=+18m45s779ms lastUsedScreenOn=+15m36s967ms idle=n
+    package=com.android.documentsui lastUsedElapsed=+18m45s779ms lastUsedScreenOn=+15m36s967ms idle=n
+    package=com.android.externalstorage lastUsedElapsed=+18m45s779ms lastUsedScreenOn=+15m36s967ms idle=n
+    package=com.android.htmlviewer lastUsedElapsed=+18m45s779ms lastUsedScreenOn=+15m36s967ms idle=n
+    package=com.android.companiondevicemanager lastUsedElapsed=+18m45s779ms lastUsedScreenOn=+15m36s967ms idle=n
+    package=com.android.mms.service lastUsedElapsed=+18m45s779ms lastUsedScreenOn=+15m36s967ms idle=n
+    package=com.android.providers.downloads lastUsedElapsed=+18m16s567ms lastUsedScreenOn=+15m8s286ms idle=n
+    package=com.google.android.apps.messaging lastUsedElapsed=+18m26s553ms lastUsedScreenOn=+15m18s272ms idle=n
+    package=com.google.android.configupdater lastUsedElapsed=+18m5s291ms lastUsedScreenOn=+14m57s10ms idle=n
+    package=com.android.defcontainer lastUsedElapsed=+16m17s536ms lastUsedScreenOn=+13m9s255ms idle=n
+    package=com.android.providers.downloads.ui lastUsedElapsed=+18m45s779ms lastUsedScreenOn=+15m36s967ms idle=n
+    package=com.android.vending lastUsedElapsed=+18m45s779ms lastUsedScreenOn=+15m36s967ms idle=n
+    package=com.android.pacprocessor lastUsedElapsed=+18m45s779ms lastUsedScreenOn=+15m36s967ms idle=n
+    package=com.android.certinstaller lastUsedElapsed=+18m45s779ms lastUsedScreenOn=+15m36s967ms idle=n
+    package=com.android.carrierconfig lastUsedElapsed=+18m42s730ms lastUsedScreenOn=+15m34s449ms idle=n
+    package=android lastUsedElapsed=+9m56s321ms lastUsedScreenOn=+6m48s40ms idle=n
+    package=com.android.contacts lastUsedElapsed=+18m45s779ms lastUsedScreenOn=+15m36s967ms idle=n
+    package=com.android.camera2 lastUsedElapsed=+18m45s779ms lastUsedScreenOn=+15m36s967ms idle=n
+    package=com.google.android.apps.inputmethod.hindi lastUsedElapsed=+18m45s779ms lastUsedScreenOn=+15m36s967ms idle=n
+    package=com.android.egg lastUsedElapsed=+18m45s779ms lastUsedScreenOn=+15m36s967ms idle=n
+    package=com.android.mtp lastUsedElapsed=+18m45s779ms lastUsedScreenOn=+15m36s967ms idle=n
+    package=com.android.backupconfirm lastUsedElapsed=+18m45s779ms lastUsedScreenOn=+15m36s967ms idle=n
+    package=com.google.android.deskclock lastUsedElapsed=+18m45s779ms lastUsedScreenOn=+15m36s967ms idle=n
+    package=com.android.statementservice lastUsedElapsed=+18m45s779ms lastUsedScreenOn=+15m36s967ms idle=n
+    package=com.google.android.gm lastUsedElapsed=+2d0h0m41s504ms lastUsedScreenOn=+42s504ms idle=n
+    package=com.google.android.apps.tachyon lastUsedElapsed=+18m45s779ms lastUsedScreenOn=+15m36s967ms idle=n
+    package=com.google.android.setupwizard lastUsedElapsed=+18m44s308ms lastUsedScreenOn=+15m36s27ms idle=n
+    package=com.android.providers.settings lastUsedElapsed=+18m45s779ms lastUsedScreenOn=+15m36s967ms idle=n
+    package=com.android.sharedstoragebackup lastUsedElapsed=+18m45s779ms lastUsedScreenOn=+15m36s967ms idle=n
+    package=com.google.android.music lastUsedElapsed=+18m45s779ms lastUsedScreenOn=+15m36s967ms idle=n
+    package=com.android.printspooler lastUsedElapsed=+16m15s870ms lastUsedScreenOn=+13m7s589ms idle=n
+    package=com.android.dreams.basic lastUsedElapsed=+18m45s779ms lastUsedScreenOn=+15m36s967ms idle=n
+    package=com.android.inputdevices lastUsedElapsed=+18m45s779ms lastUsedScreenOn=+15m36s967ms idle=n
+    package=com.google.android.dialer lastUsedElapsed=+18m30s380ms lastUsedScreenOn=+15m22s99ms idle=n
+    package=com.android.bips lastUsedElapsed=+18m45s779ms lastUsedScreenOn=+15m36s967ms idle=n
+    package=com.google.android.apps.docs lastUsedElapsed=+18m45s779ms lastUsedScreenOn=+15m36s967ms idle=n
+    package=com.google.android.apps.maps lastUsedElapsed=+18m45s779ms lastUsedScreenOn=+15m36s967ms idle=n
+    package=com.android.cellbroadcastreceiver lastUsedElapsed=+18m45s779ms lastUsedScreenOn=+15m36s967ms idle=n
+    package=com.google.android.webview lastUsedElapsed=+18m45s779ms lastUsedScreenOn=+15m36s967ms idle=n
+    package=com.android.server.telecom lastUsedElapsed=+18m45s779ms lastUsedScreenOn=+15m36s967ms idle=n
+    package=com.google.android.syncadapters.contacts lastUsedElapsed=+2d0h0m41s504ms lastUsedScreenOn=+42s504ms idle=n
+    package=com.android.keychain lastUsedElapsed=+18m14s52ms lastUsedScreenOn=+15m5s771ms idle=n
+    package=com.android.chrome lastUsedElapsed=+18m40s279ms lastUsedScreenOn=+15m31s998ms idle=n
+    package=com.google.android.packageinstaller lastUsedElapsed=+18m45s779ms lastUsedScreenOn=+15m36s967ms idle=n
+    package=com.google.android.gms lastUsedElapsed=+11s617ms lastUsedScreenOn=+11s617ms idle=n
+    package=com.google.android.gsf lastUsedElapsed=+776ms lastUsedScreenOn=+776ms idle=n
+    package=com.google.android.tts lastUsedElapsed=+18m45s779ms lastUsedScreenOn=+15m36s967ms idle=n
+    package=com.ustwo.lwp lastUsedElapsed=+18m45s779ms lastUsedScreenOn=+15m36s967ms idle=n
+    package=com.android.calllogbackup lastUsedElapsed=+18m45s779ms lastUsedScreenOn=+15m36s967ms idle=n
+    package=com.google.android.partnersetup lastUsedElapsed=+17m50s300ms lastUsedScreenOn=+14m42s19ms idle=n
+    package=com.google.android.apps.wallpaper.nexus lastUsedElapsed=+18m45s779ms lastUsedScreenOn=+15m36s967ms idle=n
+    package=com.google.android.videos lastUsedElapsed=+18m45s779ms lastUsedScreenOn=+15m36s967ms idle=n
+    package=com.google.android.apps.nexuslauncher lastUsedElapsed=+9s204ms lastUsedScreenOn=+9s204ms idle=n
+    package=com.android.proxyhandler lastUsedElapsed=+18m45s779ms lastUsedScreenOn=+15m36s967ms idle=n
+    package=com.breel.geswallpapers lastUsedElapsed=+18m45s779ms lastUsedScreenOn=+15m36s967ms idle=n
+    package=org.chromium.webview_shell lastUsedElapsed=+18m45s779ms lastUsedScreenOn=+15m36s967ms idle=n
+    package=com.google.android.feedback lastUsedElapsed=+18m45s779ms lastUsedScreenOn=+15m36s967ms idle=n
+    package=com.google.android.printservice.recommendation lastUsedElapsed=+18m45s779ms lastUsedScreenOn=+15m36s967ms idle=n
+    package=com.google.android.apps.photos lastUsedElapsed=+18m45s779ms lastUsedScreenOn=+15m36s967ms idle=n
+    package=com.google.android.calendar lastUsedElapsed=+2d0h18m23s795ms lastUsedScreenOn=+15m16s514ms idle=n
+    package=com.android.managedprovisioning lastUsedElapsed=+18m45s779ms lastUsedScreenOn=+15m36s967ms idle=n
+    package=com.android.providers.partnerbookmarks lastUsedElapsed=+18m45s779ms lastUsedScreenOn=+15m36s967ms idle=n
+    package=com.android.wallpaper.livepicker lastUsedElapsed=+18m45s779ms lastUsedScreenOn=+15m36s967ms idle=n
+    package=com.android.netspeed lastUsedElapsed=+18m45s779ms lastUsedScreenOn=+15m36s967ms idle=n
+    package=com.google.android.sdksetup lastUsedElapsed=+18m41s762ms lastUsedScreenOn=+15m33s481ms idle=n
+    package=com.google.android.backuptransport lastUsedElapsed=+18m45s779ms lastUsedScreenOn=+15m36s967ms idle=n
+    package=com.android.storagemanager lastUsedElapsed=+18m45s779ms lastUsedScreenOn=+15m36s967ms idle=n
+    package=jp.co.omronsoft.openwnn lastUsedElapsed=+18m45s779ms lastUsedScreenOn=+15m36s967ms idle=n
+    package=com.android.bookmarkprovider lastUsedElapsed=+18m45s779ms lastUsedScreenOn=+15m36s967ms idle=n
+    package=com.android.settings lastUsedElapsed=+18m41s763ms lastUsedScreenOn=+15m33s482ms idle=n
+    package=com.google.android.inputmethod.pinyin lastUsedElapsed=+18m45s779ms lastUsedScreenOn=+15m36s967ms idle=n
+    package=com.android.calculator2 lastUsedElapsed=+18m45s779ms lastUsedScreenOn=+15m36s967ms idle=n
+    package=com.android.cts.ctsshim lastUsedElapsed=+18m45s779ms lastUsedScreenOn=+15m36s967ms idle=n
+    package=com.android.vpndialogs lastUsedElapsed=+18m45s779ms lastUsedScreenOn=+15m36s967ms idle=n
+    package=com.google.android.apps.wallpaper lastUsedElapsed=+18m45s779ms lastUsedScreenOn=+15m36s967ms idle=n
+    package=com.android.phone lastUsedElapsed=+18m44s749ms lastUsedScreenOn=+15m36s468ms idle=n
+    package=com.android.shell lastUsedElapsed=+18m45s779ms lastUsedScreenOn=+15m36s967ms idle=n
+    package=com.android.wallpaperbackup lastUsedElapsed=+18m45s779ms lastUsedScreenOn=+15m36s967ms idle=n
+    package=com.android.providers.blockednumber lastUsedElapsed=+41s507ms lastUsedScreenOn=+41s507ms idle=n
+    package=com.android.providers.userdictionary lastUsedElapsed=+41s507ms lastUsedScreenOn=+41s507ms idle=n
+    package=com.android.emergency lastUsedElapsed=+18m45s779ms lastUsedScreenOn=+15m36s967ms idle=n
+    package=com.android.location.fused lastUsedElapsed=+18m45s779ms lastUsedScreenOn=+15m36s967ms idle=n
+    package=com.android.systemui lastUsedElapsed=+18m44s962ms lastUsedScreenOn=+15m36s681ms idle=n
+    package=com.android.customlocale2 lastUsedElapsed=+18m45s779ms lastUsedScreenOn=+15m36s967ms idle=n
+    package=com.android.development lastUsedElapsed=+18m45s779ms lastUsedScreenOn=+15m36s967ms idle=n
+    package=com.android.providers.contacts lastUsedElapsed=+41s507ms lastUsedScreenOn=+41s507ms idle=n
+    package=com.android.captiveportallogin lastUsedElapsed=+18m45s779ms lastUsedScreenOn=+15m36s967ms idle=n
+    package=com.google.android.inputmethod.latin lastUsedElapsed=+18m45s779ms lastUsedScreenOn=+15m36s967ms idle=n
+    
+    totalElapsedTime=+18m45s970ms
+    totalScreenOnTime=+15m36s967ms
+
+Carrier privileged apps (have=false): null
+
+Settings:
+  mAppIdleDurationMillis=+12h0m0s0ms
+  mAppIdleWallclockThresholdMillis=+2d0h0m0s0ms
+  mCheckIdleIntervalMillis=+3h0m0s0ms
+  mAppIdleParoleIntervalMillis=+1d0h0m0s0ms
+  mAppIdleParoleDurationMillis=+10m0s0ms
+
+mAppIdleEnabled=true mAppIdleTempParoled=true mCharging=true mLastAppIdleParoledTime=0
+  ✓ máy lên lại
+  ✓ đã khởi động lại thật (đối chứng)
+  ✓ sau khi khởi động lại, không mở App: máy có báo
+  ✓ sau khi khởi động lại, không mở App: không sớm, trễ dưới 10 giây
+  ĐỘ TRỄ sau khi khởi động lại, không mở App: 41 ms
+  ✓ sau khi khởi động lại, không mở App: đúng việc của khách
+  nhóm hay mở của App sau khi khởi động lại: Unknown command: get-standby-bucket
+9222
+  ✓ mở App sau khi khởi động lại: còn đăng nhập
+  ✓ nhắc và chuông còn trong máy (đối chứng)
+"ok"
+  ✓ bấm Đăng xuất
+  ✓ đăng xuất: máy sạch cả nhắc lẫn chuông
+  ✓ App không chết, không treo lần nào
+  ✓ sau khi khởi động lại App không chết
+  ✓ nhật ký máy không có tên việc
+Success
+Performing Streamed Install
+Success
+Success
+/tmp/chrome-command-line: 1 file pushed, 0 skipped. 3.4 MB/s (276 bytes in 0.000s)
+cmd: Can't find service: locale
+Bad argument: java.lang.IllegalArgumentException: Unknown permission: android.permission.POST_NOTIFICATIONS
+usage: pm path [--user USER_ID] PACKAGE
+       pm dump PACKAGE
+       pm install [-lrtsfd] [-i PACKAGE] [--user USER_ID] [PATH]
+       pm install-create [-lrtsfdp] [-i PACKAGE] [-S BYTES]
+               [--install-location 0/1/2]
+               [--force-uuid internal|UUID]
+       pm install-write [-S BYTES] SESSION_ID SPLIT_NAME [PATH]
+       pm install-commit SESSION_ID
+       pm install-abandon SESSION_ID
+       pm uninstall [-k] [--user USER_ID] [--versionCode VERSION_CODE] PACKAGE
+       pm set-installer PACKAGE INSTALLER
+       pm move-package PACKAGE [internal|UUID]
+       pm move-primary-storage [internal|UUID]
+       pm clear [--user USER_ID] PACKAGE
+       pm enable [--user USER_ID] PACKAGE_OR_COMPONENT
+       pm disable [--user USER_ID] PACKAGE_OR_COMPONENT
+       pm disable-user [--user USER_ID] PACKAGE_OR_COMPONENT
+       pm disable-until-used [--user USER_ID] PACKAGE_OR_COMPONENT
+       pm default-state [--user USER_ID] PACKAGE_OR_COMPONENT
+       pm set-user-restriction [--user USER_ID] RESTRICTION VALUE
+       pm hide [--user USER_ID] PACKAGE_OR_COMPONENT
+       pm unhide [--user USER_ID] PACKAGE_OR_COMPONENT
+       pm grant [--user USER_ID] PACKAGE PERMISSION
+       pm revoke [--user USER_ID] PACKAGE PERMISSION
+       pm reset-permissions
+       pm set-app-link [--user USER_ID] PACKAGE {always|ask|never|undefined}
+       pm get-app-link [--user USER_ID] PACKAGE
+       pm set-install-location [0/auto] [1/internal] [2/external]
+       pm get-install-location
+       pm set-permission-enforced PERMISSION [true|false]
+       pm trim-caches DESIRED_FREE_SPACE [internal|UUID]
+       pm create-user [--profileOf USER_ID] [--managed] [--restricted] [--ephemeral] [--guest] USER_NAME
+       pm remove-user USER_ID
+       pm get-max-users
+
+NOTE: 'pm list' commands have moved! Run 'adb shell cmd package'
+  to display the new commands.
+
+pm path: print the path to the .apk of the given PACKAGE.
+
+pm dump: print system state associated with the given PACKAGE.
+
+pm install: install a single legacy package
+pm install-create: create an install session
+    -l: forward lock application
+    -r: replace existing application
+    -t: allow test packages
+    -i: specify the installer package name
+    -s: install application on sdcard
+    -f: install application on internal flash
+    -d: allow version code downgrade (debuggable packages only)
+    -p: partial application install
+    -g: grant all runtime permissions
+    -S: size in bytes of entire session
+
+pm install-write: write a package into existing session; path may
+  be '-' to read from stdin
+    -S: size in bytes of package, required for stdin
+
+pm install-commit: perform install of fully staged session
+pm install-abandon: abandon session
+
+pm set-installer: set installer package name
+
+pm uninstall: removes a package from the system. Options:
+    -k: keep the data and cache directories around after package removal.
+
+pm clear: deletes all data associated with a package.
+
+pm enable, disable, disable-user, disable-until-used, default-state:
+  these commands change the enabled state of a given package or
+  component (written as "package/class").
+
+pm grant, revoke: these commands either grant or revoke permissions
+    to apps. The permissions must be declared as used in the app's
+    manifest, be runtime permissions (protection level dangerous),
+    and the app targeting SDK greater than Lollipop MR1.
+
+pm reset-permissions: revert all runtime permissions to their default state.
+
+pm get-install-location: returns the current install location.
+    0 [auto]: Let system decide the best location
+    1 [internal]: Install on internal device storage
+    2 [external]: Install on external media
+
+pm set-install-location: changes the default install location.
+  NOTE: this is only intended for debugging; using this can cause
+  applications to break and other undersireable behavior.
+    0 [auto]: Let system decide the best location
+    1 [internal]: Install on internal device storage
+    2 [external]: Install on external media
+
+pm trim-caches: trim cache files to reach the given free space.
+
+pm create-user: create a new user with the given USER_NAME,
+  printing the new user identifier of the user.
+
+pm remove-user: remove the user with the given USER_IDENTIFIER,
+  deleting all data associated with that user
+
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Status: ok
+Activity: com.tuquyduong.app/.LauncherActivity
+ThisTime: 323
+TotalTime: 323
+WaitTime: 329
+Complete
+"ok"
+"2026-12-30"
+Performing Streamed Install
+Success
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Status: ok
+Activity: com.tuquyduong.app/.LauncherActivity
+ThisTime: 319
+TotalTime: 319
+WaitTime: 323
+Complete
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Status: ok
+Activity: com.tuquyduong.app/.LauncherActivity
+ThisTime: 393
+TotalTime: 393
+WaitTime: 432
+Complete
+  ✓ ĐỘT BIẾN mở lại trong ô cũ: vẫn nâng được (đối chứng)
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Status: ok
+Activity: com.tuquyduong.app/.LauncherActivity
+ThisTime: 103
+TotalTime: 103
+WaitTime: 109
+Complete
+"ok"
+  ô cũ, bấm Lùi: mất nối, chạm Bật lại là được
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Status: ok
+Activity: com.tuquyduong.app/.LauncherActivity
+ThisTime: 380
+TotalTime: 380
+WaitTime: 417
+Complete
+"ok"
+0
+  tiến trình vẽ trang bị dọn: 1
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Warning: Activity not started, its current task has been brought to the front
+Status: ok
+Activity: org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity
+ThisTime: 278
+TotalTime: 278
+WaitTime: 282
+Complete
+  ô cũ, máy dọn trang: ngay
+  ✗ ĐỘT BIẾN mở lại trong ô cũ: có cảnh chạm Bật lại cũng không cứu được, bài thử bắt được
+Performing Streamed Install
+Success
+Package com.android.chrome new state: enabled
+cmd: Can't find service: role
+Package org.chromium.chrome new state: disabled-user
+  trình duyệt quá cũ: Chrome 69
+Success
+/tmp/chrome-command-line: 1 file pushed, 0 skipped. 5.2 MB/s (276 bytes in 0.000s)
+cmd: Can't find service: locale
+Bad argument: java.lang.IllegalArgumentException: Unknown permission: android.permission.POST_NOTIFICATIONS
+usage: pm path [--user USER_ID] PACKAGE
+       pm dump PACKAGE
+       pm install [-lrtsfd] [-i PACKAGE] [--user USER_ID] [PATH]
+       pm install-create [-lrtsfdp] [-i PACKAGE] [-S BYTES]
+               [--install-location 0/1/2]
+               [--force-uuid internal|UUID]
+       pm install-write [-S BYTES] SESSION_ID SPLIT_NAME [PATH]
+       pm install-commit SESSION_ID
+       pm install-abandon SESSION_ID
+       pm uninstall [-k] [--user USER_ID] [--versionCode VERSION_CODE] PACKAGE
+       pm set-installer PACKAGE INSTALLER
+       pm move-package PACKAGE [internal|UUID]
+       pm move-primary-storage [internal|UUID]
+       pm clear [--user USER_ID] PACKAGE
+       pm enable [--user USER_ID] PACKAGE_OR_COMPONENT
+       pm disable [--user USER_ID] PACKAGE_OR_COMPONENT
+       pm disable-user [--user USER_ID] PACKAGE_OR_COMPONENT
+       pm disable-until-used [--user USER_ID] PACKAGE_OR_COMPONENT
+       pm default-state [--user USER_ID] PACKAGE_OR_COMPONENT
+       pm set-user-restriction [--user USER_ID] RESTRICTION VALUE
+       pm hide [--user USER_ID] PACKAGE_OR_COMPONENT
+       pm unhide [--user USER_ID] PACKAGE_OR_COMPONENT
+       pm grant [--user USER_ID] PACKAGE PERMISSION
+       pm revoke [--user USER_ID] PACKAGE PERMISSION
+       pm reset-permissions
+       pm set-app-link [--user USER_ID] PACKAGE {always|ask|never|undefined}
+       pm get-app-link [--user USER_ID] PACKAGE
+       pm set-install-location [0/auto] [1/internal] [2/external]
+       pm get-install-location
+       pm set-permission-enforced PERMISSION [true|false]
+       pm trim-caches DESIRED_FREE_SPACE [internal|UUID]
+       pm create-user [--profileOf USER_ID] [--managed] [--restricted] [--ephemeral] [--guest] USER_NAME
+       pm remove-user USER_ID
+       pm get-max-users
+
+NOTE: 'pm list' commands have moved! Run 'adb shell cmd package'
+  to display the new commands.
+
+pm path: print the path to the .apk of the given PACKAGE.
+
+pm dump: print system state associated with the given PACKAGE.
+
+pm install: install a single legacy package
+pm install-create: create an install session
+    -l: forward lock application
+    -r: replace existing application
+    -t: allow test packages
+    -i: specify the installer package name
+    -s: install application on sdcard
+    -f: install application on internal flash
+    -d: allow version code downgrade (debuggable packages only)
+    -p: partial application install
+    -g: grant all runtime permissions
+    -S: size in bytes of entire session
+
+pm install-write: write a package into existing session; path may
+  be '-' to read from stdin
+    -S: size in bytes of package, required for stdin
+
+pm install-commit: perform install of fully staged session
+pm install-abandon: abandon session
+
+pm set-installer: set installer package name
+
+pm uninstall: removes a package from the system. Options:
+    -k: keep the data and cache directories around after package removal.
+
+pm clear: deletes all data associated with a package.
+
+pm enable, disable, disable-user, disable-until-used, default-state:
+  these commands change the enabled state of a given package or
+  component (written as "package/class").
+
+pm grant, revoke: these commands either grant or revoke permissions
+    to apps. The permissions must be declared as used in the app's
+    manifest, be runtime permissions (protection level dangerous),
+    and the app targeting SDK greater than Lollipop MR1.
+
+pm reset-permissions: revert all runtime permissions to their default state.
+
+pm get-install-location: returns the current install location.
+    0 [auto]: Let system decide the best location
+    1 [internal]: Install on internal device storage
+    2 [external]: Install on external media
+
+pm set-install-location: changes the default install location.
+  NOTE: this is only intended for debugging; using this can cause
+  applications to break and other undersireable behavior.
+    0 [auto]: Let system decide the best location
+    1 [internal]: Install on internal device storage
+    2 [external]: Install on external media
+
+pm trim-caches: trim cache files to reach the given free space.
+
+pm create-user: create a new user with the given USER_NAME,
+  printing the new user identifier of the user.
+
+pm remove-user: remove the user with the given USER_IDENTIFIER,
+  deleting all data associated with that user
+
+failed to clear the 'main' log
+Performing Streamed Install
+Success
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Status: ok
+Activity: com.tuquyduong.app/.LauncherActivity
+ThisTime: 305
+TotalTime: 305
+WaitTime: 313
+Complete
+Success
+/tmp/chrome-command-line: 1 file pushed, 0 skipped. 3.9 MB/s (276 bytes in 0.000s)
+cmd: Can't find service: locale
+Bad argument: java.lang.IllegalArgumentException: Unknown permission: android.permission.POST_NOTIFICATIONS
+usage: pm path [--user USER_ID] PACKAGE
+       pm dump PACKAGE
+       pm install [-lrtsfd] [-i PACKAGE] [--user USER_ID] [PATH]
+       pm install-create [-lrtsfdp] [-i PACKAGE] [-S BYTES]
+               [--install-location 0/1/2]
+               [--force-uuid internal|UUID]
+       pm install-write [-S BYTES] SESSION_ID SPLIT_NAME [PATH]
+       pm install-commit SESSION_ID
+       pm install-abandon SESSION_ID
+       pm uninstall [-k] [--user USER_ID] [--versionCode VERSION_CODE] PACKAGE
+       pm set-installer PACKAGE INSTALLER
+       pm move-package PACKAGE [internal|UUID]
+       pm move-primary-storage [internal|UUID]
+       pm clear [--user USER_ID] PACKAGE
+       pm enable [--user USER_ID] PACKAGE_OR_COMPONENT
+       pm disable [--user USER_ID] PACKAGE_OR_COMPONENT
+       pm disable-user [--user USER_ID] PACKAGE_OR_COMPONENT
+       pm disable-until-used [--user USER_ID] PACKAGE_OR_COMPONENT
+       pm default-state [--user USER_ID] PACKAGE_OR_COMPONENT
+       pm set-user-restriction [--user USER_ID] RESTRICTION VALUE
+       pm hide [--user USER_ID] PACKAGE_OR_COMPONENT
+       pm unhide [--user USER_ID] PACKAGE_OR_COMPONENT
+       pm grant [--user USER_ID] PACKAGE PERMISSION
+       pm revoke [--user USER_ID] PACKAGE PERMISSION
+       pm reset-permissions
+       pm set-app-link [--user USER_ID] PACKAGE {always|ask|never|undefined}
+       pm get-app-link [--user USER_ID] PACKAGE
+       pm set-install-location [0/auto] [1/internal] [2/external]
+       pm get-install-location
+       pm set-permission-enforced PERMISSION [true|false]
+       pm trim-caches DESIRED_FREE_SPACE [internal|UUID]
+       pm create-user [--profileOf USER_ID] [--managed] [--restricted] [--ephemeral] [--guest] USER_NAME
+       pm remove-user USER_ID
+       pm get-max-users
+
+NOTE: 'pm list' commands have moved! Run 'adb shell cmd package'
+  to display the new commands.
+
+pm path: print the path to the .apk of the given PACKAGE.
+
+pm dump: print system state associated with the given PACKAGE.
+
+pm install: install a single legacy package
+pm install-create: create an install session
+    -l: forward lock application
+    -r: replace existing application
+    -t: allow test packages
+    -i: specify the installer package name
+    -s: install application on sdcard
+    -f: install application on internal flash
+    -d: allow version code downgrade (debuggable packages only)
+    -p: partial application install
+    -g: grant all runtime permissions
+    -S: size in bytes of entire session
+
+pm install-write: write a package into existing session; path may
+  be '-' to read from stdin
+    -S: size in bytes of package, required for stdin
+
+pm install-commit: perform install of fully staged session
+pm install-abandon: abandon session
+
+pm set-installer: set installer package name
+
+pm uninstall: removes a package from the system. Options:
+    -k: keep the data and cache directories around after package removal.
+
+pm clear: deletes all data associated with a package.
+
+pm enable, disable, disable-user, disable-until-used, default-state:
+  these commands change the enabled state of a given package or
+  component (written as "package/class").
+
+pm grant, revoke: these commands either grant or revoke permissions
+    to apps. The permissions must be declared as used in the app's
+    manifest, be runtime permissions (protection level dangerous),
+    and the app targeting SDK greater than Lollipop MR1.
+
+pm reset-permissions: revert all runtime permissions to their default state.
+
+pm get-install-location: returns the current install location.
+    0 [auto]: Let system decide the best location
+    1 [internal]: Install on internal device storage
+    2 [external]: Install on external media
+
+pm set-install-location: changes the default install location.
+  NOTE: this is only intended for debugging; using this can cause
+  applications to break and other undersireable behavior.
+    0 [auto]: Let system decide the best location
+    1 [internal]: Install on internal device storage
+    2 [external]: Install on external media
+
+pm trim-caches: trim cache files to reach the given free space.
+
+pm create-user: create a new user with the given USER_NAME,
+  printing the new user identifier of the user.
+
+pm remove-user: remove the user with the given USER_IDENTIFIER,
+  deleting all data associated with that user
+
+Performing Streamed Install
+Success
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Status: ok
+Activity: com.tuquyduong.app/.LauncherActivity
+ThisTime: 434
+TotalTime: 434
+WaitTime: 468
+Complete
+  ✓ trình duyệt quá cũ: trang web được tải thật
+  ✓ trình duyệt quá cũ: App mở ra trang trong trình duyệt
+  ✓ trình duyệt quá cũ: App không chết
+thu/buoc_7.sh: line 147: kill: (8538) - No such process
+BUOC_7: 78 đạt · 1 hỏng
+TỔNG: CÓ BÀI HỎNG

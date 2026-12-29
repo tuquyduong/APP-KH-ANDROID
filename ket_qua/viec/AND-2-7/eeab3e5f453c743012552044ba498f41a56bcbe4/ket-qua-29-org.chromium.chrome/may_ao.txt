@@ -1,0 +1,344 @@
+Chromium bản dựng 1783396
+Performing Streamed Install
+Success
+Package com.android.chrome new state: disabled-user
+Android 10 · API 29
+Chrome versionName=162.0.8246.0
+Package com.android.vending new state: disabled-user
+Success
+/tmp/chrome-command-line: 1 file pushed, 0 skipped. 2.0 MB/s (134 bytes in 0.000s)
+cmd: Can't find service: locale
+
+Exception occurred while executing:
+java.lang.IllegalArgumentException: Unknown permission: android.permission.POST_NOTIFICATIONS
+	at com.android.server.pm.permission.PermissionManagerService.grantRuntimePermission(PermissionManagerService.java:2090)
+	at com.android.server.pm.permission.PermissionManagerService.access$900(PermissionManagerService.java:120)
+	at com.android.server.pm.permission.PermissionManagerService$PermissionManagerServiceInternalImpl.grantRuntimePermission(PermissionManagerService.java:2999)
+	at com.android.server.pm.PackageManagerService.grantRuntimePermission(PackageManagerService.java:5734)
+	at com.android.server.pm.PackageManagerShellCommand.runGrantRevokePermission(PackageManagerShellCommand.java:1955)
+	at com.android.server.pm.PackageManagerShellCommand.onCommand(PackageManagerShellCommand.java:230)
+	at android.os.ShellCommand.exec(ShellCommand.java:104)
+	at com.android.server.pm.PackageManagerService.onShellCommand(PackageManagerService.java:21729)
+	at android.os.Binder.shellCommand(Binder.java:881)
+	at android.os.Binder.onTransact(Binder.java:765)
+	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:4860)
+	at com.android.server.pm.PackageManagerService.onTransact(PackageManagerService.java:4014)
+	at android.os.Binder.execTransactInternal(Binder.java:1021)
+	at android.os.Binder.execTransact(Binder.java:994)
+CHỈ CHẠY BƯỚC 7 để lấy bằng chứng đỏ, KHÔNG tính là đạt
+== thu/buoc_7.sh
+  SDK 29 · org.chromium.chrome versionName=162.0.8246.0
+Failure [DELETE_FAILED_INTERNAL_ERROR]
+Performing Streamed Install
+Success
+Success
+/tmp/chrome-command-line: 1 file pushed, 0 skipped. 4.0 MB/s (276 bytes in 0.000s)
+cmd: Can't find service: locale
+
+Exception occurred while executing:
+java.lang.IllegalArgumentException: Unknown permission: android.permission.POST_NOTIFICATIONS
+	at com.android.server.pm.permission.PermissionManagerService.grantRuntimePermission(PermissionManagerService.java:2090)
+	at com.android.server.pm.permission.PermissionManagerService.access$900(PermissionManagerService.java:120)
+	at com.android.server.pm.permission.PermissionManagerService$PermissionManagerServiceInternalImpl.grantRuntimePermission(PermissionManagerService.java:2999)
+	at com.android.server.pm.PackageManagerService.grantRuntimePermission(PackageManagerService.java:5734)
+	at com.android.server.pm.PackageManagerShellCommand.runGrantRevokePermission(PackageManagerShellCommand.java:1955)
+	at com.android.server.pm.PackageManagerShellCommand.onCommand(PackageManagerShellCommand.java:230)
+	at android.os.ShellCommand.exec(ShellCommand.java:104)
+	at com.android.server.pm.PackageManagerService.onShellCommand(PackageManagerService.java:21729)
+	at android.os.Binder.shellCommand(Binder.java:881)
+	at android.os.Binder.onTransact(Binder.java:765)
+	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:4860)
+	at com.android.server.pm.PackageManagerService.onTransact(PackageManagerService.java:4014)
+	at android.os.Binder.execTransactInternal(Binder.java:1021)
+	at android.os.Binder.execTransact(Binder.java:994)
+9222
+  ✓ máy đang có bản 1.0.1 (đối chứng)
+  ✓ bản 1.0.1 + web hôm nay: mở được
+  ✓ bản 1.0.1: đăng nhập
+"2026-12-30"
+"ok"
+  việc đã lưu: "khach-thu|v1 Viec that 1 2026-12-30 00:26|v2 Viec that 2 2026-12-30 09:00|Thuoc thu"
+  ✓ có việc đã lưu trước khi nâng (đối chứng)
+"ok"
+  1.0.1: "co 21.03 · van tay false · hien standalone · push true" "thong bao granted"  · đơn do com.tuquyduong.app báo
+  ✓ web lên bản mới, App vẫn 1.0.1: mở được
+  ✓ đúng là web mới (đối chứng)
+  ✓ App 1.0.1 + web mới: còn đăng nhập, còn việc
+"ok"
+  ✓ App 1.0.1 + web mới: không hiện gì mới
+  ✓ nâng lên bản mới (cài đè, không xoá)
+  ✓ bản mới có phần nhắc việc
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Warning: Activity not started, its current task has been brought to the front
+Status: ok
+LaunchState: HOT
+Activity: org.chromium.chrome/.browser.customtabs.CustomTabActivity
+TotalTime: 11
+WaitTime: 55
+Complete
+  ✓ nâng lúc trang còn nằm nền: chạm biểu tượng là vào App
+  nâng lúc trang còn nằm nền: dấu nối null
+  ✓ đóng App mở lại sau khi nâng
+  ✓ nâng xong: còn đăng nhập, còn đủ việc
+  ✓ nâng xong: web nối được với phần riêng
+  ✓ nâng xong: nhắc tự sang máy, khách không phải làm gì
+  ✓ nâng xong: chuông của khách tự sang máy
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Status: ok
+LaunchState: WARM
+Activity: com.tuquyduong.app/.LauncherActivity
+TotalTime: 279
+WaitTime: 298
+Complete
+  ✓ bấm Lùi rồi mở lại: trình duyệt không bị tắt (đối chứng)
+  ✓ bấm Lùi, mở lại, tải trang lần hai: việc mới sang máy
+  nối: ngay
+"ok"
+0
+  tiến trình vẽ trang bị dọn: 1
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Warning: Activity not started, its current task has been brought to the front
+Status: ok
+LaunchState: HOT
+Activity: org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity
+TotalTime: 642
+WaitTime: 646
+Complete
+  ✓ máy dọn trang đang nằm nền (đối chứng)
+  ✓ máy dọn trang rồi quay lại: việc mới sang máy
+  nối: mất nối, chạm Bật lại là được
+  ✓ chạm lời nhắc lúc App đang mở: vào đúng màn
+  ✗ chạm lời nhắc lúc App đang mở: việc mới sang máy
+  nối: mất nối, không thấy dải Bật lại: ["/kehoach","1",""]
+"ok"
+"ok"
+  bản mới: "co 21.03 · van tay false · hien standalone · push true" "thong bao granted"  · đơn do com.tuquyduong.app báo
+  ✓ vị trí lấy được (đối chứng)
+  ✓ vị trí, vân tay, thông báo, cách hiện: y như 1.0.1
+  ✓ thông báo đơn vẫn hiện, đứng tên y như 1.0.1
+  ✓ mở lại App, có nối
+  ✓ đặt việc 3 phút nữa: sang máy (đối chứng)
+  ✓ đóng App: máy có báo
+  ✓ đóng App: không sớm, trễ dưới 10 giây
+  ĐỘ TRỄ đóng App: 6 ms
+  ✓ đóng App: đúng việc của khách
+  ✓ báo bằng nhóm chuông của khách
+  ✓ chạm lời nhắc: mở đúng ngày, hiện bảng việc
+  ✓ chạm lời nhắc: khách nhìn thấy đúng bảng đó
+  ✓ chạm lời nhắc: màn vẽ xong
+  ✓ mở lại App
+"2026-12-29"
+Now forced in to deep idle mode
+  ✓ máy đang ngủ sâu (đối chứng)
+  ✓ máy ngủ sâu: máy có báo
+  ✓ máy ngủ sâu: không sớm, trễ dưới 560 giây
+  ĐỘ TRỄ máy ngủ sâu: 4 ms
+  ✓ máy ngủ sâu: đúng việc của khách
+Light state: OVERRIDE, deep state: IDLE
+  ✓ nho: mở được
+"ok"
+  ✓ nho: đã qua màn mở (đối chứng)
+  ✓ nho: Trang chủ không tràn
+Error: Unknown operation string: SCHEDULE_EXACT_ALARM
+"ok"
+undefined
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Warning: Activity not started, its current task has been brought to the front
+Status: ok
+LaunchState: HOT
+Activity: org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity
+TotalTime: 98
+WaitTime: 171
+Complete
+  ✓ nho: dải "Bật lại" hiện ở Kế hoạch
+  ✓ nho: Kế hoạch không tràn, dải không bị cắt
+  nho: " · rộng 360 · chữ dải cao 15"
+  ✓ nho_chu_to: mở được
+"ok"
+  ✓ nho_chu_to: đã qua màn mở (đối chứng)
+  ✓ nho_chu_to: Trang chủ không tràn
+Error: Unknown operation string: SCHEDULE_EXACT_ALARM
+"ok"
+undefined
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Warning: Activity not started, its current task has been brought to the front
+Status: ok
+LaunchState: HOT
+Activity: org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity
+TotalTime: 28
+WaitTime: 115
+Complete
+  ✓ nho_chu_to: dải "Bật lại" hiện ở Kế hoạch
+  ✓ nho_chu_to: Kế hoạch không tràn, dải không bị cắt
+  nho_chu_to: " · rộng 360 · chữ dải cao 15"
+  ✓ chu_rat_to: mở được
+"ok"
+  ✓ chu_rat_to: đã qua màn mở (đối chứng)
+  ✓ chu_rat_to: Trang chủ không tràn
+Error: Unknown operation string: SCHEDULE_EXACT_ALARM
+"ok"
+undefined
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Warning: Activity not started, its current task has been brought to the front
+Status: ok
+LaunchState: HOT
+Activity: org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity
+TotalTime: 5
+WaitTime: 14
+Complete
+  ✓ chu_rat_to: dải "Bật lại" hiện ở Kế hoạch
+  ✓ chu_rat_to: Kế hoạch không tràn, dải không bị cắt
+  chu_rat_to: " · rộng 411 · chữ dải cao 15"
+  ✓ may_tinh_bang: mở được
+"ok"
+  ✓ may_tinh_bang: đã qua màn mở (đối chứng)
+  ✓ may_tinh_bang: Trang chủ không tràn
+Error: Unknown operation string: SCHEDULE_EXACT_ALARM
+"ok"
+undefined
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Warning: Activity not started, its current task has been brought to the front
+Status: ok
+LaunchState: HOT
+Activity: org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity
+TotalTime: 77
+WaitTime: 87
+Complete
+  ✓ may_tinh_bang: dải "Bật lại" hiện ở Kế hoạch
+  ✓ may_tinh_bang: Kế hoạch không tràn, dải không bị cắt
+  may_tinh_bang: " · rộng 800 · chữ dải cao 15"
+  ✓ phép đo tràn bắt được khối rộng quá màn (đối chứng)
+Error: Unknown operation string: SCHEDULE_EXACT_ALARM
+  ✓ mở lại App trước khi khởi động lại máy
+"2026-12-29"
+  ✓ việc đã sang máy trước khi khởi động lại (đối chứng)
+Flushed stats to disk
+  ✓ máy lên lại
+  ✓ đã khởi động lại thật (đối chứng)
+  ✓ sau khi khởi động lại, không mở App: máy có báo
+  ✗ sau khi khởi động lại, không mở App: không sớm, trễ dưới 10 giây
+  ĐỘ TRỄ sau khi khởi động lại, không mở App: 317138 ms
+  ✓ sau khi khởi động lại, không mở App: đúng việc của khách
+  nhóm hay mở của App sau khi khởi động lại: 10
+9222
+  ✓ mở App sau khi khởi động lại: còn đăng nhập
+  ✓ nhắc và chuông còn trong máy (đối chứng)
+"ok"
+  ✓ bấm Đăng xuất
+  ✓ đăng xuất: máy sạch cả nhắc lẫn chuông
+  ✓ App không chết, không treo lần nào
+  ✓ sau khi khởi động lại App không chết
+  ✓ nhật ký máy không có tên việc
+Success
+Performing Streamed Install
+Success
+Success
+/tmp/chrome-command-line: 1 file pushed, 0 skipped. 3.1 MB/s (276 bytes in 0.000s)
+cmd: Can't find service: locale
+
+Exception occurred while executing:
+java.lang.IllegalArgumentException: Unknown permission: android.permission.POST_NOTIFICATIONS
+	at com.android.server.pm.permission.PermissionManagerService.grantRuntimePermission(PermissionManagerService.java:2090)
+	at com.android.server.pm.permission.PermissionManagerService.access$900(PermissionManagerService.java:120)
+	at com.android.server.pm.permission.PermissionManagerService$PermissionManagerServiceInternalImpl.grantRuntimePermission(PermissionManagerService.java:2999)
+	at com.android.server.pm.PackageManagerService.grantRuntimePermission(PackageManagerService.java:5734)
+	at com.android.server.pm.PackageManagerShellCommand.runGrantRevokePermission(PackageManagerShellCommand.java:1955)
+	at com.android.server.pm.PackageManagerShellCommand.onCommand(PackageManagerShellCommand.java:230)
+	at android.os.ShellCommand.exec(ShellCommand.java:104)
+	at com.android.server.pm.PackageManagerService.onShellCommand(PackageManagerService.java:21729)
+	at android.os.Binder.shellCommand(Binder.java:881)
+	at android.os.Binder.onTransact(Binder.java:765)
+	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:4860)
+	at com.android.server.pm.PackageManagerService.onTransact(PackageManagerService.java:4014)
+	at android.os.Binder.execTransactInternal(Binder.java:1021)
+	at android.os.Binder.execTransact(Binder.java:994)
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.tuquyduong.app/.LauncherActivity
+TotalTime: 808
+WaitTime: 814
+Complete
+"ok"
+"2026-12-30"
+Performing Streamed Install
+Success
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Warning: Activity not started, its current task has been brought to the front
+Status: ok
+LaunchState: HOT
+Activity: org.chromium.chrome/.browser.customtabs.CustomTabActivity
+TotalTime: 2
+WaitTime: 36
+Complete
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.tuquyduong.app/.LauncherActivity
+TotalTime: 754
+WaitTime: 769
+Complete
+  ✓ ĐỘT BIẾN mở lại trong ô cũ: vẫn nâng được (đối chứng)
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Status: ok
+LaunchState: WARM
+Activity: com.tuquyduong.app/.LauncherActivity
+TotalTime: 463
+WaitTime: 483
+Complete
+"ok"
+  ô cũ, bấm Lùi: ngay
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.tuquyduong.app/.LauncherActivity
+TotalTime: 715
+WaitTime: 717
+Complete
+"ok"
+0
+  tiến trình vẽ trang bị dọn: 1
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Warning: Activity not started, its current task has been brought to the front
+Status: ok
+LaunchState: HOT
+Activity: org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity
+TotalTime: 543
+WaitTime: 551
+Complete
+  ô cũ, máy dọn trang: mất nối, chạm Bật lại là được
+  ✗ ĐỘT BIẾN mở lại trong ô cũ: có cảnh chạm Bật lại cũng không cứu được, bài thử bắt được
+Performing Streamed Install
+Success
+Package com.android.chrome new state: enabled
+Package org.chromium.chrome new state: disabled-user
+  trình duyệt quá cũ: Chrome 74
+Success
+/tmp/chrome-command-line: 1 file pushed, 0 skipped. 3.2 MB/s (276 bytes in 0.000s)
+cmd: Can't find service: locale
+
+Exception occurred while executing:
+java.lang.IllegalArgumentException: Unknown permission: android.permission.POST_NOTIFICATIONS
+	at com.android.server.pm.permission.PermissionManagerService.grantRuntimePermission(PermissionManagerService.java:2090)
+	at com.android.server.pm.permission.PermissionManagerService.access$900(PermissionManagerService.java:120)
+	at com.android.server.pm.permission.PermissionManagerService$PermissionManagerServiceInternalImpl.grantRuntimePermission(PermissionManagerService.java:2999)
+	at com.android.server.pm.PackageManagerService.grantRuntimePermission(PackageManagerService.java:5734)
+	at com.android.server.pm.PackageManagerShellCommand.runGrantRevokePermission(PackageManagerShellCommand.java:1955)
+	at com.android.server.pm.PackageManagerShellCommand.onCommand(PackageManagerShellCommand.java:230)
+	at android.os.ShellCommand.exec(ShellCommand.java:104)
+	at com.android.server.pm.PackageManagerService.onShellCommand(PackageManagerService.java:21729)
+	at android.os.Binder.shellCommand(Binder.java:881)
+	at android.os.Binder.onTransact(Binder.java:765)
+	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:4860)
+	at com.android.server.pm.PackageManagerService.onTransact(PackageManagerService.java:4014)
+	at android.os.Binder.execTransactInternal(Binder.java:1021)
+	at android.os.Binder.execTransact(Binder.java:994)
+Performing Streamed Install
+Success
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.tuquyduong.app/.LauncherActivity
+TotalTime: 715
+WaitTime: 719
+Complete
