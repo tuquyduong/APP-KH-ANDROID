@@ -70,13 +70,16 @@ mo_app; sleep 3; dat_duoc nhac_tieng.tiet_kiem.83x25x2x 1; ve_nha; adb shell dum
 tiet_kiem() { adb shell dumpsys power > "$KQ/b5_pin.txt"; grep -qiE 'battery ?saver is currently: ON|mBatterySaverEnabled=true|mIsPowerSaveMode=true|mLowPowerModeEnabled=true|mFullEnabled=true' "$KQ/b5_pin.txt"; }
 kiem "máy đang Tiết kiệm pin (đối chứng)" tiet_kiem; cho_toi 120 da_bao 83; sleep 70; kiem "Tiết kiệm pin, chưa có giờ chính xác: báo và chỉ kêu một lần" [ "$(so_bao 83)" = 1 -a "$(keu_lai 83)" = 0 ]
 adb shell settings put global low_power 0; adb shell dumpsys battery reset
+# Tiết kiệm pin bật nền tối, trình duyệt dựng lại màn mà trang vẫn sống: cửa cũ im luôn (đo ở lượt 06d6500, cả hai trình duyệt). Đúng hợp đồng mục 1 là web biết chưa đặt được, khách chạm Nối lại là xong.
+mo_app; sleep 3; dat_duoc nhac.nen_toi.85x900 1; kiem "máy vừa đổi nền tối: đặt được, hoặc web biết là CHƯA đặt được" eval 'tra_loi nhac.nen_toi.85x900 ".tra.ket.da_dat==1" || tra_loi nhac.nen_toi.85x900 ".tra.loi==\"HET_GIO\""'
+kiem "máy vừa đổi nền tối: khách chạm Nối lại thì có cửa mới" cua_moi cham_chu 'Nối lại máy'; sleep 3; kiem "nối lại rồi: đặt được nhắc" dat_duoc nhac.nen_toi_2.86x900 1
 
-mo_app; sleep 3; dat_duoc nhac_tieng.sau.69x40x2xmot 1; ve_nha
+mo_app; sleep 3; kiem "trước khi ngủ sâu: đặt được (đối chứng)" dat_duoc nhac_tieng.sau.69x40x2xmot 1; ve_nha
 adb shell dumpsys battery unplug; adb shell input keyevent KEYCODE_SLEEP; adb shell dumpsys deviceidle force-idle deep
 cho_toi 110 da_bao 69; kiem "ngủ sâu, chưa có giờ chính xác: vẫn báo" da_bao 69; sleep 70; kiem "ngủ sâu, chưa có giờ chính xác: không kêu lại, để dành suất gọi dậy" [ "$(keu_lai 69)" = 0 ]
 adb shell dumpsys deviceidle unforce; adb shell dumpsys battery reset; adb shell input keyevent KEYCODE_WAKEUP; adb shell wm dismiss-keyguard
 
-adb shell appops set $GOI SCHEDULE_EXACT_ALARM allow; mo_app; sleep 3; dat_duoc nhac_tieng.sau_dung.73x40x2xmot 1; ve_nha
+adb shell appops set $GOI SCHEDULE_EXACT_ALARM allow; mo_app; sleep 3; kiem "trước khi ngủ sâu, có giờ chính xác: đặt được (đối chứng)" dat_duoc nhac_tieng.sau_dung.73x40x2xmot 1; ve_nha
 adb shell dumpsys battery unplug; adb shell input keyevent KEYCODE_SLEEP; adb shell dumpsys deviceidle force-idle deep
 kiem "ngủ sâu, có giờ chính xác: kêu đủ hai lần" cho_toi 130 da_keu_lai 73; adb shell dumpsys deviceidle get deep
 adb shell dumpsys deviceidle unforce; adb shell dumpsys battery reset; adb shell input keyevent KEYCODE_WAKEUP; adb shell wm dismiss-keyguard; adb shell appops set $GOI SCHEDULE_EXACT_ALARM deny; sleep 3

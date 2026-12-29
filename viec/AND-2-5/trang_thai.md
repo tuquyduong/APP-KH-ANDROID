@@ -3,6 +3,8 @@ Bài thử viết trước, chạy trên mã Bước 4 để thấy đỏ. Viế
 ## Ảnh hưởng
 ĐỔI: thêm hai hàm cầu nối; nhắc có thêm hai trường không bắt buộc; mỗi tiếng tự ghi có một nhóm thông báo riêng.
 PHẢI GIỮ NGUYÊN: nhắc không có tiếng riêng chạy y như Bước 3, 4 (cùng nhóm "Nhắc việc", báo một lần); cửa, hợp đồng tin, quyền, thông báo đơn của web, màn chờ, trang mở, số bản. App web chưa gọi nên khách không thấy khác.
+## Phát hiện
+- Máy đổi nền sáng / tối lúc App đang mở thì cửa im, khách phải chạm Bật lại ở màn Kế hoạch (nhắc đã đặt vẫn kêu). Tự xin lại cửa thì phải đo thêm (Bước 1 đo được: xin hai lần cho một trang làm hỏng lần tải sau). Để Bước 7 xem có đáng làm không.
 ## Chưa kiểm
 - Điện thoại thật (tai nghe thấy); Android khác bản 15 (Bước 7), nhất là Android 5 đến 7 chưa có nhóm thông báo.
 - Khách tắt riêng một nhóm chuông trong Cài đặt: chỉ đọc mã, máy ảo không có lệnh làm việc này.
