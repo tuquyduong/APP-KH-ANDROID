@@ -59,6 +59,7 @@ adb shell input keyevent KEYCODE_HOME; sleep 5
 p1=$(adb shell pidof $GOI | tr -d '\r'); adb shell am kill $GOI; sleep 5; p2=$(adb shell pidof $GOI | tr -d '\r')
 echo "  phần riêng: pid trước=$p1 sau=$p2"; kiem "phần riêng bị tắt thật (đối chứng)" [ "$p1" != "$p2" ]
 mo_app; sleep 8; dat_lenh rieng_chet; ca rieng_chet "phần riêng bị tắt ở nền"; chup b1_rieng_chet
+dat_lenh tai_lai; sleep 5; dat_lenh rieng_chet_tai_lai; ca rieng_chet_tai_lai "phần riêng sống lại rồi tải lại trang"
 
 adb shell input keyevent KEYCODE_HOME; sleep 5; adb shell am kill com.android.chrome; adb shell am kill $GOI; sleep 5
 echo "  cả hai sau khi tắt: Chrome=$(adb shell pidof com.android.chrome | tr -d '\r') phần riêng=$(adb shell pidof $GOI | tr -d '\r')"

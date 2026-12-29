@@ -16,6 +16,8 @@ import androidx.browser.customtabs.CustomTabsSession;
 import com.google.androidbrowserhelper.trusted.QualityEnforcer;
 import com.google.androidbrowserhelper.trusted.TwaLauncher;
 
+import java.util.Arrays;
+
 /**
  * Cửa nói chuyện hai chiều giữa App web (chạy trong Chrome) và phần riêng trong máy.
  * Lớp này chỉ giữ cửa và chuyển chữ; hiểu nội dung tin là việc của {@link NguoiNhan}.
@@ -40,17 +42,20 @@ final class CauNoiWeb extends QualityEnforcer {
     private final Context app;
     private final Uri trang;
     private final Handler luongChinh = new Handler(Looper.getMainLooper());
+    private String trinhDuyet;
     private CustomTabsSession phien;
     private boolean daNoi;
+    private boolean trangDaMoSan;
 
     private final CustomTabsServiceConnection ketNoi = new CustomTabsServiceConnection() {
-        /** Chạy lúc nối lần đầu VÀ mỗi lần Chrome bị tắt rồi sống lại. Trang có thể đã mở sẵn nên xin cửa luôn. */
+        /** Chạy lúc nối lần đầu VÀ mỗi lần Chrome bị tắt rồi sống lại. */
         @Override
         public void onCustomTabsServiceConnected(ComponentName ten, CustomTabsClient chrome) {
             chrome.warmup(0);
             phien = chrome.newSession(CauNoiWeb.this, MA_PHIEN);
             Log.i(NHAT_KY, "noi Chrome, phien=" + (phien != null));
-            xinCua(SO_LAN_XIN);
+            if (trangDaMoSan) xinCua(SO_LAN_XIN);
+            trangDaMoSan = false;
         }
 
         @Override
@@ -70,10 +75,27 @@ final class CauNoiWeb extends QualityEnforcer {
         return chung;
     }
 
-    void noi() {
-        String trinhDuyet = new TwaLauncher(app).getProviderPackage(); // đúng trình duyệt khung sẽ chọn
+    /**
+     * @param trangDaMoSan true: trang đang mở từ trước nên sẽ không có tin "tải xong", phải xin cửa ngay khi nối được.
+     *                     false: đợi trang tải xong mới xin. Xin hai lần cho một trang là Chrome hỏng cửa ở lần tải sau (đã đo).
+     */
+    void noi(boolean trangDaMoSan) {
+        String trinhDuyet = trinhDuyet();
         if (daNoi || trinhDuyet == null) return;
+        this.trangDaMoSan = trangDaMoSan;
         daNoi = CustomTabsClient.bindCustomTabsService(app, trinhDuyet, ketNoi);
+    }
+
+    boolean laTrinhDuyet(int uid) {
+        String trinhDuyet = trinhDuyet();
+        String[] goi = app.getPackageManager().getPackagesForUid(uid);
+        return trinhDuyet != null && goi != null && Arrays.asList(goi).contains(trinhDuyet);
+    }
+
+    /** Đúng trình duyệt khung sẽ chọn để mở trang. */
+    private String trinhDuyet() {
+        if (trinhDuyet == null) trinhDuyet = new TwaLauncher(app).getProviderPackage();
+        return trinhDuyet;
     }
 
     void ngat() {

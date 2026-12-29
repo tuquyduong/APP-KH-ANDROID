@@ -7,7 +7,13 @@ let cua = null, soCua = 0, dangChay = null;
 
 // Mất mạng thì giữ lại, có mạng gửi tiếp: kết quả không bao giờ rơi.
 function bao(o) { choGui.push({ lanTai, ...o }); manSo.textContent = JSON.stringify(o) + '\n' + manSo.textContent.slice(0, 1500); }
+let dangXa = false;
 async function xaBao() {
+  if (dangXa) return;
+  dangXa = true;
+  try { await xaHet(); } finally { dangXa = false; }
+}
+async function xaHet() {
   while (choGui.length) {
     try { await fetch('/ket', { method: 'POST', body: JSON.stringify(choGui[0]) }); choGui.shift(); } catch { return; }
   }
@@ -36,6 +42,11 @@ addEventListener('pagehide', () => { cua = null; });
 
 // Một ca: 100 tin web → máy → web, rồi 100 tin máy → web.
 async function chayCa(ca) {
+  // Lâu không có cửa: hỏi quyền thông báo để Chrome gọi phần riêng dậy (ca cả hai cùng bị tắt).
+  if (!await choToi(() => cua, 6000)) {
+    bao({ su: 'goi_day', ca });
+    try { Notification.requestPermission().then((q) => bao({ su: 'quyen', q })); } catch (e) { bao({ su: 'quyen', loi: String(e) }); }
+  }
   const coCua = await choToi(() => cua, HAN_MS);
   const c = { ca, vong: [], may: [] };
   if (coCua) {
