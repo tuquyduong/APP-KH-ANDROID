@@ -1,5 +1,6 @@
 # AND-2-4 — trạng thái
-Bài thử viết trước, chạy trên mã Bước 3 để thấy đỏ. Viết sớm trong lúc đợi kết quả Bước 3, chưa tính là đã sang bước.
+ĐẠT 29.12.2026 ở `a233e3b`, trên Android 15 ảo, chạy đủ mọi bước: Chrome 124 BUOC_4 44·0, Chromium 162 BUOC_4 43·0, BUOC_0 9·0, BUOC_1 51·0, BUOC_2 17·0, BUOC_3 81·0, đã xem ảnh. https://github.com/tuquyduong/APP-KH-ANDROID/actions/runs/52479414644
+Có giờ chính xác thì trễ 8, 9 phần nghìn giây kể cả ngủ sâu. Bài thử viết trước, đỏ trên mã Bước 3.
 ## Ảnh hưởng
 ĐỔI: App khai thêm quyền giờ chính xác; thêm hai hàm cầu nối; có thể có hai lần hẹn thay vì một.
 PHẢI GIỮ NGUYÊN: cửa, hợp đồng tin, nhắc việc của Bước 3, thông báo đơn của web (chung quyền thông báo), màn chờ, trang mở, số bản. App web chưa gọi nên khách không thấy khác.
