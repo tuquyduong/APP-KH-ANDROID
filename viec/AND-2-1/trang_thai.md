@@ -1,4 +1,6 @@
 # AND-2-1 — trạng thái
+**ĐẠT 29.12.2026, commit `510261c`** (https://github.com/tuquyduong/APP-KH-ANDROID/actions/runs/52461161901): LUAT 9·0, TINH 21·0, BUOC_0 9·0, BUOC_1 51·0 trên cả Chrome 124 và Chromium 162, đã xem 28 ảnh.
+**KẾT LUẬN: CHỌN CÁCH 1** (giữ khung đang có, web và phần riêng nói chuyện bằng tin). Tin đủ và đúng thứ tự trong mọi cảnh đã thử; cảnh duy nhất cửa không tự mở lại (cả hai cùng bị máy tắt) thì web biết và một cái chạm của khách là nối lại; nhắc đã đặt trong máy không phụ thuộc cửa. Còn phải thử ở Bước 7: điện thoại thật, Android khác bản 15.
 ## Đo được (Android 15 ảo, Chrome 124 và Chromium 162)
 - Web và phần riêng nói chuyện được hai chiều, 100 tin mỗi chiều đủ và đúng thứ tự: mở App, ra vào, xoay, mất mạng, tải lại, Chrome bị tắt.
 - Web thấy người gửi do Chrome xác nhận, dùng để web chỉ tin đúng App mình: Chrome 124 ghi `android-app://tuquyduong.com/com.tuquyduong.app`, Chromium 162 ghi `android-app://tuquyduong.com`. Web phải nhận đúng hai tên này, không hơn.
