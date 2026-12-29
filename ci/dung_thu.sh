@@ -33,8 +33,8 @@ dot_bien() {
 if [ "${BUOC:-*}" != 7 ] && ! git log -1 --format=%s | grep -qF '[chi 7]'; then . thu/dot_bien.sh; fi
 J=app/src/main/java/com/tuquyduong/app
 if [ "${BUOC:-*}" = 7 ]; then
-  dot_bien phien "$J/CauNoiWeb.java" 's/^    static final int MA_PHIEN = .*$/    static final int MA_PHIEN = 96375;/'   # Android 8: App chạy lại vẫn dùng mã phiên cũ
-  dot_bien xin_mot "$J/CauNoiWeb.java" 's/^        if (nhanLoi) luongChinh.postDelayed(this::xinLaiNeuIm.*$//'   # cửa rơi mà không xin lại
+  dot_bien phien "$J/CauNoiWeb.java" 's/^        return new Random().nextInt(Integer.MAX_VALUE);$/        return 96375;/'   # mở lại App vẫn dùng mã phiên cũ
+  dot_bien quen_phien "$J/CauNoiWeb.java" 's/ ? soNho().getInt(MA_DANG_DUNG, maMoi()) : maMoi();/ ? maMoi() : maMoi();/'   # phần riêng sống lại mà quên mã của trang đang mở
   dot_bien xem_man "$J/CauNoiWeb.java" 's/ -> t.getTaskInfo().baseActivity != null)/ -> true)/'   # khách bấm Lùi thoát vẫn coi là còn trang
 fi
 git diff --exit-code --stat -- '*.java' '*/AndroidManifest.xml'  # mã App phải về nguyên như cũ (shortcuts.xml thì lần dựng nào cũng tự sinh)

@@ -5,7 +5,7 @@ Từ Bước 0 tới 6 chỉ thử trên Android 15. Bước này xem khách đa
 ## Phạm vi
 - `.github/workflows/may_ao.yml`: thêm máy ảo các đời khác, chỉ chạy bài Bước 7. Hai máy Android 15 vẫn chạy đủ mọi bước.
 - `thu/buoc_7.sh`, `thu/web_ham.js` (thêm hàm hỏi web), `thu/chromium_moi.sh` (bản trình duyệt theo đời máy), `thu/chay_het.sh`, `thu/do_may.sh`, `thu/web.sh`, `thu/sap_trang.js`, `thu/gia/may_chu.js`, `ci/dung_thu.sh` (dựng thêm bản 1.0.1 từ main để thử nâng cấp), `viec/AND-2-7/`. Bài thử chung `thu/chung.sh`, `thu/tinh.sh`: siết phép "đã vào App" (không nhận trang mất kiểu trình bày), có mẫu phải từ chối.
-- Mã App: chỉ sửa khi máy hoặc người soát chỉ ra lỗi thật, ghi rõ vào trạng thái. Đã sửa: `CauNoiWeb.java` (mã phiên trên Android 8 trở xuống; cửa im thì xin lại; `coManTrongMay`), `HenGio.java` (Android 9 đến 11, App ít mở thì hẹn kiểu báo thức), chú thích ở `XuongDung.java`; hợp đồng mục 1 thêm một ý.
+- Mã App: chỉ sửa khi máy hoặc người soát chỉ ra lỗi thật, ghi rõ vào trạng thái. Đã sửa: `CauNoiWeb.java`, `LauncherActivity.java` (App mở từ đầu là một mã phiên mới, nhớ xuống máy; `coManTrongMay`), `HenGio.java` (Android 9 đến 11, App ít mở thì hẹn kiểu báo thức), chú thích ở `XuongDung.java`; hợp đồng mục 1 thêm một ý.
 Không thêm thư viện.
 ## Cấm
 main, Release, tag, `dung_goi.yml`, số bản. Không gọi web thật hay POS thật, khách giả. Không sửa kho App khách ở đây.
@@ -16,4 +16,5 @@ G3. Thông báo đơn, vị trí, vân tay: bản mới trả lời y như 1.0.1
 G4. Mỗi đời Android: nhắc báo khi đã đóng App, đúng chuông của khách (máy phát thật), sau khi khởi động lại vẫn báo; đăng xuất thì sạch, kể cả khi khách vừa vuốt bỏ App rồi mở lại lúc trình duyệt còn sống.
 G5. Trình duyệt quá cũ để nói chuyện với phần riêng: App vẫn mở như 1.0.1, không vỡ.
 G6. Màn nhỏ, màn to, chữ to: không tràn ngang, dải nhắc đọc được, đã xem ảnh.
-G7. Bài thử đỏ khi giữ bản 1.0.1 (không nâng), và đỏ khi trả lại mã phiên cố định trên Android 8 (đột biến `phien`), khi bỏ việc xin cửa lại trên Chrome đời cũ (đột biến `xin_mot`). Bước 0 đến 6 còn xanh.
+G7. Bài thử đỏ khi giữ bản 1.0.1 (không nâng), đỏ khi trả lại mã phiên cố định trên Chrome đời cũ (đột biến `phien`), và đỏ khi không nhớ mã phiên xuống máy (đột biến `quen_phien`, Android 9 trở lên).
+G8 (chủ quán chọn A, 30.12 04:20: sửa thêm ĐÚNG MỘT LẦN). Khách bấm Lùi hay vuốt bỏ App rồi mở lại, sang trang thứ hai: việc mới sang máy NGAY, không phải chạm "Bật lại"; đăng xuất thì máy sạch. Trên mọi đời Android và cả Chrome 124, 138. Chạm lời nhắc lúc App đang mở thì trang không chồng thêm lớp. Còn đỏ vì lỗi này thì dừng hẳn. Bước 0 đến 6 còn xanh.
