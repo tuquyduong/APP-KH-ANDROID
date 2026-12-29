@@ -35,24 +35,38 @@ final class HenGio {
         return moc.getTime();
     }
 
-    /** Hẹn đúng một lần gọi dậy, thay lần hẹn cũ. `moc` null là bỏ hẹn. */
+    /** Android 12, 13 cho sẵn; từ 14 khách phải tự bật; đời cũ không cần quyền. */
+    static boolean duocDungGio(Context app) {
+        return Build.VERSION.SDK_INT < Build.VERSION_CODES.S || may(app).canScheduleExactAlarms();
+    }
+
+    /**
+     * Hẹn lần gọi dậy kế tiếp, thay lần cũ. `moc` null là bỏ hẹn. Được phép giờ chính xác thì hẹn hai: một đúng giờ, một kiểu thường làm lưới
+     * đỡ, vì khách tắt quyền là Android xoá lần hẹn đúng giờ mà không báo cho App. Gọi dậy thừa thì {@link NhacViec#chay} không làm gì.
+     */
     static void hen(Context app, long nay, Long moc) {
-        AlarmManager may = (AlarmManager) app.getSystemService(Context.ALARM_SERVICE);
-        PendingIntent goi = PendingIntent.getBroadcast(app, 0, new Intent(app, ChuongHen.class),
-                PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M ? PendingIntent.FLAG_IMMUTABLE : 0));
+        PendingIntent thuong = goiDay(app, 0), dungGio = goiDay(app, 1);
+        may(app).cancel(dungGio);
         if (moc == null) {
-            may.cancel(goi);
+            may(app).cancel(thuong);
             return;
         }
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || may.canScheduleExactAlarms()) {
-            try {
-                AlarmManagerCompat.setExactAndAllowWhileIdle(may, AlarmManager.RTC_WAKEUP, moc, goi);
-                return;
-            } catch (SecurityException e) {
-                // khách vừa tắt quyền đúng lúc này: hẹn kiểu thường ở dưới
-            }
+        AlarmManagerCompat.setAndAllowWhileIdle(may(app), AlarmManager.RTC_WAKEUP, duocDungGio(app) ? moc : lucGoiDay(app, nay, moc), thuong);
+        if (!duocDungGio(app)) return;
+        try {
+            AlarmManagerCompat.setExactAndAllowWhileIdle(may(app), AlarmManager.RTC_WAKEUP, moc, dungGio);
+        } catch (SecurityException e) {
+            // khách vừa tắt quyền đúng lúc này: đã có lần hẹn thường
         }
-        AlarmManagerCompat.setAndAllowWhileIdle(may, AlarmManager.RTC_WAKEUP, lucGoiDay(app, nay, moc), goi);
+    }
+
+    private static PendingIntent goiDay(Context app, int so) {
+        return PendingIntent.getBroadcast(app, so, new Intent(app, ChuongHen.class),
+                PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M ? PendingIntent.FLAG_IMMUTABLE : 0));
+    }
+
+    private static AlarmManager may(Context app) {
+        return (AlarmManager) app.getSystemService(Context.ALARM_SERVICE);
     }
 
     /**

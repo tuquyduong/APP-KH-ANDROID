@@ -42,6 +42,8 @@ final class HopThu implements CauNoiWeb.NguoiNhan {
         this.app = app;
         viec.put("thongTinKhung", this::thongTinKhung);
         viec.put("dongBoNhacMay", NhacViec::dongBo);
+        viec.put("quyenNhacMay", Quyen::xem);
+        viec.put("moCaiDatApp", Quyen::moCaiDat);
     }
 
     @Override

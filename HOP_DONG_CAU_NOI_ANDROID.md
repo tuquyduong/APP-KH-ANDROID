@@ -33,8 +33,8 @@ NGUON: `thiet_ke/HOP_DONG_CAU_NOI_IOS.md` (kho App khách). Tên hàm, tham số
 |---|---|---|
 | `thongTinKhung` | `{}` → `{ cau_noi: 1, he: "android", phien_ban_app: "1.1.0", ham: ["thongTinKhung", …] }` · `ham` là các hàm bản này làm được | Bước 2 |
 | `dongBoNhacMay` | `{ ds: [{ id, tieu_de, noi_dung, luc, duong_dan, am_thanh? }] }`, tối đa 60 → `{ da_dat: n }`. Thay TOÀN BỘ nhắc cũ; `ds` rỗng là xoá hết (đăng xuất, đổi khách). Xem 3.1 | Bước 3 |
-| `quyenNhacMay`, `xinQuyenNhacMay` | `{}` → `{ quyen: "cho_phep" \| "tu_choi" \| "chua_hoi" }` | Bước 4 |
-| `moCaiDatApp` | `{}` → `{ da_mo }` | Bước 4 |
+| `quyenNhacMay` | `{}` → `{ quyen: "cho_phep" \| "chua_cho", dung_gio: bool, bi_han_che: bool }`. Xem 3.2 | Bước 4 |
+| `moCaiDatApp` | `{ muc: "thong_bao" \| "dung_gio" \| "app" }` → `{ da_mo }`; `muc` khác → `LOI` | Bước 4 |
 | `luuTiengNhac` | `{ id, phan, tong_phan, du_lieu }` → `{ am_thanh, giay }` ở phần cuối, `{ nhan: phan }` ở các phần trước. Phải chia phần vì một tin tối đa 100.000 chữ | Bước 5 |
 | `xoaTiengNhac` | `{ id? }` → `{ da_xoa: n }` | Bước 5 |
 Mã lỗi: `KHONG_CO_PLUGIN` · `TU_CHOI` · `HET_GIO` · `KHONG_HO_TRO` · `LOI`, nghĩa như hợp đồng iPhone mục 3.
@@ -49,3 +49,9 @@ Mã lỗi: `KHONG_CO_PLUGIN` · `TU_CHOI` · `HET_GIO` · `KHONG_HO_TRO` · `LOI
 - Khách chạm thông báo: App mở thẳng `duong_dan` như mở một liên kết, KHÔNG có hàm `khiChamNhac` như iPhone.
 - Độ trễ do Android quyết định khi chưa có quyền giờ chính xác: khách hay mở App thì nhiều nhất khoảng 10 phút; App vài ngày không mở thì có thể tới 1 giờ, tệ hơn nếu Android xếp App vào nhóm bị hạn chế mà trong ngày có nhiều nhắc.
   Có quyền giờ chính xác (Bước 4) thì đúng giờ. Máy tắt lúc tới giờ thì báo sau khi mở máy và mở khoá lần đầu; lỡ quá 24 giờ thì thôi.
+
+### 3.2 Quyền
+- KHÔNG có hàm `xinQuyenNhacMay` như iPhone. Khách bấm "Nhắc tôi" thì web gọi `Notification.requestPermission()`: Chrome hiện hộp hỏi của chính App, một quyền dùng chung cho thông báo đơn và nhắc việc. Xong thì gọi lại `quyenNhacMay`.
+- `chua_cho` gồm cả "chưa hỏi" lẫn "đã từ chối" lẫn "khách tắt riêng nhóm Nhắc việc": phần riêng không phân biệt được. Web xem thêm `Notification.permission`: còn `default` thì hỏi, `denied` hay đã `granted` mà vẫn `chua_cho` thì chỉ khách mở `moCaiDatApp` mục `thong_bao`.
+- `dung_gio: false`: vẫn nhắc, nhưng có thể trễ như mục 3.1. Đây là tuỳ chọn, web chỉ mời, không bắt; mở bằng mục `dung_gio`.
+- `bi_han_che: true`: khách (hoặc máy) đã cấm App chạy nền, nhắc bị giữ tới khi mở App. Web phải nói rõ và chỉ khách mở mục `app`.

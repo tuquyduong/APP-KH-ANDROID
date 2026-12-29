@@ -10,7 +10,8 @@ dot_bien con_hien "$J/NhacViec.java" 's/if (moi.isEmpty()) BaoNhac.xoaHet(app);/
 dot_bien bao_doi "$J/SoNhac.java" 's/if (n.optLong(MOC) > nay || !daBao.contains(khoa(n))) //'   # web gửi lại nhắc vừa báo thì báo lần nữa
 dot_bien hen_tho "$J/HenGio.java" 's/^        long con = moc - nay;$/        if (nay > 0) return moc; long con = moc - nay;/'   # hẹn thẳng giờ nhắc, mặc Android gọi trễ
 dot_bien con_so "$J/SoNhac.java" 's/^            tep.delete();$//'   # đổi khách mà sổ của người trước còn trên máy
-dot_bien con_hen "$J/HenGio.java" 's/^            may.cancel(goi);$//'   # hết nhắc mà vẫn còn hẹn gọi dậy
+dot_bien con_hen "$J/HenGio.java" 's/^            may(app).cancel(thuong);$//'   # hết nhắc mà vẫn còn hẹn gọi dậy
 dot_bien mat_nhac "$J/NhacViec.java" 's/if (!moi.isEmpty()) chay(app);//'   # nhắc tới giờ chưa kịp báo bị danh sách mới xoá
 dot_bien chinh_gio "$J/SoNhac.java" 's/n.optLong(MOC) > nay || //'   # đồng hồ chỉnh tới rồi chỉnh lại thì nhắc gửi lại không được nhận
 dot_bien moi_bac "$J/HenGio.java" 's/ || itSuatGoiDay(app)//'   # App ít suất gọi dậy vẫn dậy sớm nhiều lần
+dot_bien bo_luoi "$J/HenGio.java" 's/^        AlarmManagerCompat.setAndAllowWhileIdle.*$/        if (!duocDungGio(app)) &/'   # có giờ chính xác thì không hẹn thêm lần thường
