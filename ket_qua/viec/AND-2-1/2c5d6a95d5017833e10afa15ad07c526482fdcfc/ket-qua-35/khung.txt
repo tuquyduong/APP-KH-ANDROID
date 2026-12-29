@@ -1,0 +1,936 @@
+Compiled from "LauncherActivity.java"
+public class com.google.androidbrowserhelper.trusted.LauncherActivity extends android.app.Activity {
+  private static final java.lang.String TAG;
+
+  private static final java.lang.String BROWSER_WAS_LAUNCHED_KEY;
+
+  private static final java.lang.String FALLBACK_TYPE_WEBVIEW;
+
+  private static boolean sChromeVersionChecked;
+
+  private static int sLauncherActivitiesAlive;
+
+  private com.google.androidbrowserhelper.trusted.LauncherActivityMetadata mMetadata;
+
+  private boolean mBrowserWasLaunched;
+
+  private com.google.androidbrowserhelper.trusted.splashscreens.PwaWrapperSplashScreenStrategy mSplashScreenStrategy;
+
+  private com.google.androidbrowserhelper.trusted.TwaLauncher mTwaLauncher;
+
+  private long mStartupUptimeMillis;
+
+  public com.google.androidbrowserhelper.trusted.LauncherActivity();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method android/app/Activity."<init>":()V
+       4: return
+
+  protected void onCreate(android.os.Bundle);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokespecial #7                  // Method android/app/Activity.onCreate:(Landroid/os/Bundle;)V
+       5: aload_0
+       6: invokestatic  #11                 // Method android/os/SystemClock.uptimeMillis:()J
+       9: putfield      #17                 // Field mStartupUptimeMillis:J
+      12: getstatic     #23                 // Field sLauncherActivitiesAlive:I
+      15: iconst_1
+      16: iadd
+      17: putstatic     #23                 // Field sLauncherActivitiesAlive:I
+      20: getstatic     #23                 // Field sLauncherActivitiesAlive:I
+      23: iconst_1
+      24: if_icmple     31
+      27: iconst_1
+      28: goto          32
+      31: iconst_0
+      32: istore_2
+      33: aload_0
+      34: invokevirtual #27                 // Method getIntent:()Landroid/content/Intent;
+      37: invokevirtual #31                 // Method android/content/Intent.getData:()Landroid/net/Uri;
+      40: ifnull        47
+      43: iconst_1
+      44: goto          48
+      47: iconst_0
+      48: istore_3
+      49: aload_0
+      50: invokevirtual #27                 // Method getIntent:()Landroid/content/Intent;
+      53: invokestatic  #37                 // Method com/google/androidbrowserhelper/trusted/SharingUtils.isShareIntent:(Landroid/content/Intent;)Z
+      56: istore        4
+      58: iload_2
+      59: ifeq          76
+      62: iload_3
+      63: ifne          76
+      66: iload         4
+      68: ifne          76
+      71: aload_0
+      72: invokevirtual #43                 // Method finish:()V
+      75: return
+      76: aload_0
+      77: invokespecial #46                 // Method restartInNewTask:()Z
+      80: ifeq          88
+      83: aload_0
+      84: invokevirtual #43                 // Method finish:()V
+      87: return
+      88: aload_1
+      89: ifnull        106
+      92: aload_1
+      93: ldc           #50                 // String android.support.customtabs.trusted.BROWSER_WAS_LAUNCHED_KEY
+      95: invokevirtual #52                 // Method android/os/Bundle.getBoolean:(Ljava/lang/String;)Z
+      98: ifeq          106
+     101: aload_0
+     102: invokevirtual #43                 // Method finish:()V
+     105: return
+     106: aload_0
+     107: aload_0
+     108: invokestatic  #58                 // Method com/google/androidbrowserhelper/trusted/LauncherActivityMetadata.parse:(Landroid/content/Context;)Lcom/google/androidbrowserhelper/trusted/LauncherActivityMetadata;
+     111: putfield      #64                 // Field mMetadata:Lcom/google/androidbrowserhelper/trusted/LauncherActivityMetadata;
+     114: aload_0
+     115: invokespecial #68                 // Method splashScreenNeeded:()Z
+     118: ifeq          180
+     121: aload_0
+     122: new           #71                 // class com/google/androidbrowserhelper/trusted/splashscreens/PwaWrapperSplashScreenStrategy
+     125: dup
+     126: aload_0
+     127: aload_0
+     128: getfield      #64                 // Field mMetadata:Lcom/google/androidbrowserhelper/trusted/LauncherActivityMetadata;
+     131: getfield      #73                 // Field com/google/androidbrowserhelper/trusted/LauncherActivityMetadata.splashImageDrawableId:I
+     134: aload_0
+     135: aload_0
+     136: getfield      #64                 // Field mMetadata:Lcom/google/androidbrowserhelper/trusted/LauncherActivityMetadata;
+     139: getfield      #76                 // Field com/google/androidbrowserhelper/trusted/LauncherActivityMetadata.splashScreenBackgroundColorId:I
+     142: invokespecial #79                 // Method getColorCompat:(I)I
+     145: aload_0
+     146: invokevirtual #83                 // Method getSplashImageScaleType:()Landroid/widget/ImageView$ScaleType;
+     149: aload_0
+     150: invokevirtual #87                 // Method getSplashImageTransformationMatrix:()Landroid/graphics/Matrix;
+     153: aload_0
+     154: getfield      #64                 // Field mMetadata:Lcom/google/androidbrowserhelper/trusted/LauncherActivityMetadata;
+     157: getfield      #91                 // Field com/google/androidbrowserhelper/trusted/LauncherActivityMetadata.splashScreenFadeOutDurationMillis:I
+     160: aload_0
+     161: getfield      #64                 // Field mMetadata:Lcom/google/androidbrowserhelper/trusted/LauncherActivityMetadata;
+     164: getfield      #94                 // Field com/google/androidbrowserhelper/trusted/LauncherActivityMetadata.fileProviderAuthority:Ljava/lang/String;
+     167: aload_0
+     168: getfield      #64                 // Field mMetadata:Lcom/google/androidbrowserhelper/trusted/LauncherActivityMetadata;
+     171: getfield      #98                 // Field com/google/androidbrowserhelper/trusted/LauncherActivityMetadata.startChromeBeforeAnimationComplete:Z
+     174: invokespecial #102                // Method com/google/androidbrowserhelper/trusted/splashscreens/PwaWrapperSplashScreenStrategy."<init>":(Landroid/app/Activity;IILandroid/widget/ImageView$ScaleType;Landroid/graphics/Matrix;ILjava/lang/String;Z)V
+     177: putfield      #105                // Field mSplashScreenStrategy:Lcom/google/androidbrowserhelper/trusted/splashscreens/PwaWrapperSplashScreenStrategy;
+     180: aload_0
+     181: invokevirtual #109                // Method shouldLaunchImmediately:()Z
+     184: ifeq          191
+     187: aload_0
+     188: invokevirtual #112                // Method launchTwa:()V
+     191: return
+
+  protected boolean shouldLaunchImmediately();
+    Code:
+       0: iconst_1
+       1: ireturn
+
+  protected void launchTwa();
+    Code:
+       0: aload_0
+       1: invokevirtual #115                // Method isFinishing:()Z
+       4: ifeq          16
+       7: ldc           #118                // String TWALauncherActivity
+       9: ldc           #120                // String Aborting launchTwa() as Activity is finishing
+      11: invokestatic  #122                // Method android/util/Log.d:(Ljava/lang/String;Ljava/lang/String;)I
+      14: pop
+      15: return
+      16: new           #128                // class androidx/browser/customtabs/CustomTabColorSchemeParams$Builder
+      19: dup
+      20: invokespecial #130                // Method androidx/browser/customtabs/CustomTabColorSchemeParams$Builder."<init>":()V
+      23: aload_0
+      24: aload_0
+      25: getfield      #64                 // Field mMetadata:Lcom/google/androidbrowserhelper/trusted/LauncherActivityMetadata;
+      28: getfield      #131                // Field com/google/androidbrowserhelper/trusted/LauncherActivityMetadata.statusBarColorDarkId:I
+      31: invokespecial #79                 // Method getColorCompat:(I)I
+      34: invokevirtual #134                // Method androidx/browser/customtabs/CustomTabColorSchemeParams$Builder.setToolbarColor:(I)Landroidx/browser/customtabs/CustomTabColorSchemeParams$Builder;
+      37: aload_0
+      38: aload_0
+      39: getfield      #64                 // Field mMetadata:Lcom/google/androidbrowserhelper/trusted/LauncherActivityMetadata;
+      42: getfield      #138                // Field com/google/androidbrowserhelper/trusted/LauncherActivityMetadata.navigationBarColorDarkId:I
+      45: invokespecial #79                 // Method getColorCompat:(I)I
+      48: invokevirtual #141                // Method androidx/browser/customtabs/CustomTabColorSchemeParams$Builder.setNavigationBarColor:(I)Landroidx/browser/customtabs/CustomTabColorSchemeParams$Builder;
+      51: aload_0
+      52: aload_0
+      53: getfield      #64                 // Field mMetadata:Lcom/google/androidbrowserhelper/trusted/LauncherActivityMetadata;
+      56: getfield      #144                // Field com/google/androidbrowserhelper/trusted/LauncherActivityMetadata.navigationBarDividerColorDarkId:I
+      59: invokespecial #79                 // Method getColorCompat:(I)I
+      62: invokevirtual #147                // Method androidx/browser/customtabs/CustomTabColorSchemeParams$Builder.setNavigationBarDividerColor:(I)Landroidx/browser/customtabs/CustomTabColorSchemeParams$Builder;
+      65: invokevirtual #150                // Method androidx/browser/customtabs/CustomTabColorSchemeParams$Builder.build:()Landroidx/browser/customtabs/CustomTabColorSchemeParams;
+      68: astore_1
+      69: aload_0
+      70: invokevirtual #154                // Method getLaunchingUrl:()Landroid/net/Uri;
+      73: astore_2
+      74: new           #157                // class androidx/browser/trusted/TrustedWebActivityIntentBuilder
+      77: dup
+      78: aload_2
+      79: invokespecial #159                // Method androidx/browser/trusted/TrustedWebActivityIntentBuilder."<init>":(Landroid/net/Uri;)V
+      82: aload_0
+      83: aload_0
+      84: getfield      #64                 // Field mMetadata:Lcom/google/androidbrowserhelper/trusted/LauncherActivityMetadata;
+      87: getfield      #162                // Field com/google/androidbrowserhelper/trusted/LauncherActivityMetadata.statusBarColorId:I
+      90: invokespecial #79                 // Method getColorCompat:(I)I
+      93: invokevirtual #165                // Method androidx/browser/trusted/TrustedWebActivityIntentBuilder.setToolbarColor:(I)Landroidx/browser/trusted/TrustedWebActivityIntentBuilder;
+      96: aload_0
+      97: aload_0
+      98: getfield      #64                 // Field mMetadata:Lcom/google/androidbrowserhelper/trusted/LauncherActivityMetadata;
+     101: getfield      #168                // Field com/google/androidbrowserhelper/trusted/LauncherActivityMetadata.navigationBarColorId:I
+     104: invokespecial #79                 // Method getColorCompat:(I)I
+     107: invokevirtual #171                // Method androidx/browser/trusted/TrustedWebActivityIntentBuilder.setNavigationBarColor:(I)Landroidx/browser/trusted/TrustedWebActivityIntentBuilder;
+     110: aload_0
+     111: aload_0
+     112: getfield      #64                 // Field mMetadata:Lcom/google/androidbrowserhelper/trusted/LauncherActivityMetadata;
+     115: getfield      #173                // Field com/google/androidbrowserhelper/trusted/LauncherActivityMetadata.navigationBarDividerColorId:I
+     118: invokespecial #79                 // Method getColorCompat:(I)I
+     121: invokevirtual #176                // Method androidx/browser/trusted/TrustedWebActivityIntentBuilder.setNavigationBarDividerColor:(I)Landroidx/browser/trusted/TrustedWebActivityIntentBuilder;
+     124: iconst_0
+     125: invokevirtual #180                // Method androidx/browser/trusted/TrustedWebActivityIntentBuilder.setColorScheme:(I)Landroidx/browser/trusted/TrustedWebActivityIntentBuilder;
+     128: iconst_2
+     129: aload_1
+     130: invokevirtual #183                // Method androidx/browser/trusted/TrustedWebActivityIntentBuilder.setColorSchemeParams:(ILandroidx/browser/customtabs/CustomTabColorSchemeParams;)Landroidx/browser/trusted/TrustedWebActivityIntentBuilder;
+     133: aload_0
+     134: invokevirtual #187                // Method getDisplayMode:()Landroidx/browser/trusted/TrustedWebActivityDisplayMode;
+     137: invokevirtual #191                // Method androidx/browser/trusted/TrustedWebActivityIntentBuilder.setDisplayMode:(Landroidx/browser/trusted/TrustedWebActivityDisplayMode;)Landroidx/browser/trusted/TrustedWebActivityIntentBuilder;
+     140: aload_0
+     141: getfield      #64                 // Field mMetadata:Lcom/google/androidbrowserhelper/trusted/LauncherActivityMetadata;
+     144: getfield      #195                // Field com/google/androidbrowserhelper/trusted/LauncherActivityMetadata.screenOrientation:I
+     147: invokevirtual #198                // Method androidx/browser/trusted/TrustedWebActivityIntentBuilder.setScreenOrientation:(I)Landroidx/browser/trusted/TrustedWebActivityIntentBuilder;
+     150: aload_0
+     151: getfield      #64                 // Field mMetadata:Lcom/google/androidbrowserhelper/trusted/LauncherActivityMetadata;
+     154: getfield      #201                // Field com/google/androidbrowserhelper/trusted/LauncherActivityMetadata.launchHandlerClientMode:I
+     157: invokevirtual #204                // Method androidx/browser/trusted/TrustedWebActivityIntentBuilder.setLaunchHandlerClientMode:(I)Landroidx/browser/trusted/TrustedWebActivityIntentBuilder;
+     160: astore_3
+     161: aload_0
+     162: invokevirtual #27                 // Method getIntent:()Landroid/content/Intent;
+     165: invokevirtual #31                 // Method android/content/Intent.getData:()Landroid/net/Uri;
+     168: astore        4
+     170: aload_2
+     171: aload         4
+     173: invokevirtual #207                // Method android/net/Uri.equals:(Ljava/lang/Object;)Z
+     176: ifne          186
+     179: aload_3
+     180: aload         4
+     182: invokevirtual #213                // Method androidx/browser/trusted/TrustedWebActivityIntentBuilder.setOriginalLaunchUrl:(Landroid/net/Uri;)Landroidx/browser/trusted/TrustedWebActivityIntentBuilder;
+     185: pop
+     186: aload_0
+     187: getfield      #64                 // Field mMetadata:Lcom/google/androidbrowserhelper/trusted/LauncherActivityMetadata;
+     190: getfield      #217                // Field com/google/androidbrowserhelper/trusted/LauncherActivityMetadata.additionalTrustedOrigins:Ljava/util/List;
+     193: ifnull        208
+     196: aload_3
+     197: aload_0
+     198: getfield      #64                 // Field mMetadata:Lcom/google/androidbrowserhelper/trusted/LauncherActivityMetadata;
+     201: getfield      #217                // Field com/google/androidbrowserhelper/trusted/LauncherActivityMetadata.additionalTrustedOrigins:Ljava/util/List;
+     204: invokevirtual #221                // Method androidx/browser/trusted/TrustedWebActivityIntentBuilder.setAdditionalTrustedOrigins:(Ljava/util/List;)Landroidx/browser/trusted/TrustedWebActivityIntentBuilder;
+     207: pop
+     208: aload_0
+     209: aload_3
+     210: invokespecial #225                // Method addShareDataIfPresent:(Landroidx/browser/trusted/TrustedWebActivityIntentBuilder;)V
+     213: aload_0
+     214: aload_3
+     215: invokespecial #229                // Method addFileDataIfPresent:(Landroidx/browser/trusted/TrustedWebActivityIntentBuilder;)V
+     218: aload_0
+     219: aload_0
+     220: invokevirtual #232                // Method createTwaLauncher:()Lcom/google/androidbrowserhelper/trusted/TwaLauncher;
+     223: putfield      #236                // Field mTwaLauncher:Lcom/google/androidbrowserhelper/trusted/TwaLauncher;
+     226: aload_0
+     227: getfield      #236                // Field mTwaLauncher:Lcom/google/androidbrowserhelper/trusted/TwaLauncher;
+     230: aload_0
+     231: getfield      #17                 // Field mStartupUptimeMillis:J
+     234: invokevirtual #240                // Method com/google/androidbrowserhelper/trusted/TwaLauncher.setStartupUptimeMillis:(J)V
+     237: aload_0
+     238: getfield      #236                // Field mTwaLauncher:Lcom/google/androidbrowserhelper/trusted/TwaLauncher;
+     241: aload_3
+     242: aload_0
+     243: invokevirtual #246                // Method getCustomTabsCallback:()Landroidx/browser/customtabs/CustomTabsCallback;
+     246: aload_0
+     247: getfield      #105                // Field mSplashScreenStrategy:Lcom/google/androidbrowserhelper/trusted/splashscreens/PwaWrapperSplashScreenStrategy;
+     250: aload_0
+     251: invokedynamic #250,  0            // InvokeDynamic #0:run:(Lcom/google/androidbrowserhelper/trusted/LauncherActivity;)Ljava/lang/Runnable;
+     256: aload_0
+     257: invokevirtual #254                // Method getFallbackStrategy:()Lcom/google/androidbrowserhelper/trusted/TwaLauncher$FallbackStrategy;
+     260: invokevirtual #258                // Method com/google/androidbrowserhelper/trusted/TwaLauncher.launch:(Landroidx/browser/trusted/TrustedWebActivityIntentBuilder;Landroidx/browser/customtabs/CustomTabsCallback;Lcom/google/androidbrowserhelper/trusted/splashscreens/SplashScreenStrategy;Ljava/lang/Runnable;Lcom/google/androidbrowserhelper/trusted/TwaLauncher$FallbackStrategy;)V
+     263: getstatic     #262                // Field sChromeVersionChecked:Z
+     266: ifne          284
+     269: aload_0
+     270: aload_0
+     271: getfield      #236                // Field mTwaLauncher:Lcom/google/androidbrowserhelper/trusted/TwaLauncher;
+     274: invokevirtual #265                // Method com/google/androidbrowserhelper/trusted/TwaLauncher.getProviderPackage:()Ljava/lang/String;
+     277: invokestatic  #269                // Method com/google/androidbrowserhelper/trusted/ChromeUpdatePrompt.promptIfNeeded:(Landroid/content/Context;Ljava/lang/String;)V
+     280: iconst_1
+     281: putstatic     #262                // Field sChromeVersionChecked:Z
+     284: aload_0
+     285: invokevirtual #275                // Method getApplicationContext:()Landroid/content/Context;
+     288: invokevirtual #279                // Method android/content/Context.getPackageManager:()Landroid/content/pm/PackageManager;
+     291: invokestatic  #285                // Method com/google/androidbrowserhelper/trusted/ChromeOsSupport.isRunningOnArc:(Landroid/content/pm/PackageManager;)Z
+     294: ifeq          314
+     297: new           #291                // class com/google/androidbrowserhelper/trusted/TwaSharedPreferencesManager
+     300: dup
+     301: aload_0
+     302: invokespecial #293                // Method com/google/androidbrowserhelper/trusted/TwaSharedPreferencesManager."<init>":(Landroid/content/Context;)V
+     305: ldc_w         #296                // String org.chromium.arc.payment_app
+     308: invokevirtual #298                // Method com/google/androidbrowserhelper/trusted/TwaSharedPreferencesManager.writeLastLaunchedProviderPackageName:(Ljava/lang/String;)V
+     311: goto          332
+     314: new           #291                // class com/google/androidbrowserhelper/trusted/TwaSharedPreferencesManager
+     317: dup
+     318: aload_0
+     319: invokespecial #293                // Method com/google/androidbrowserhelper/trusted/TwaSharedPreferencesManager."<init>":(Landroid/content/Context;)V
+     322: aload_0
+     323: getfield      #236                // Field mTwaLauncher:Lcom/google/androidbrowserhelper/trusted/TwaLauncher;
+     326: invokevirtual #265                // Method com/google/androidbrowserhelper/trusted/TwaLauncher.getProviderPackage:()Ljava/lang/String;
+     329: invokevirtual #298                // Method com/google/androidbrowserhelper/trusted/TwaSharedPreferencesManager.writeLastLaunchedProviderPackageName:(Ljava/lang/String;)V
+     332: aload_0
+     333: aload_0
+     334: getfield      #236                // Field mTwaLauncher:Lcom/google/androidbrowserhelper/trusted/TwaLauncher;
+     337: invokevirtual #265                // Method com/google/androidbrowserhelper/trusted/TwaLauncher.getProviderPackage:()Ljava/lang/String;
+     340: invokestatic  #302                // Method com/google/androidbrowserhelper/trusted/ManageDataLauncherActivity.addSiteSettingsShortcut:(Landroid/content/Context;Ljava/lang/String;)V
+     343: return
+
+  protected androidx.browser.customtabs.CustomTabsCallback getCustomTabsCallback();
+    Code:
+       0: new           #307                // class com/google/androidbrowserhelper/trusted/QualityEnforcer
+       3: dup
+       4: invokespecial #309                // Method com/google/androidbrowserhelper/trusted/QualityEnforcer."<init>":()V
+       7: areturn
+
+  protected com.google.androidbrowserhelper.trusted.TwaLauncher createTwaLauncher();
+    Code:
+       0: new           #241                // class com/google/androidbrowserhelper/trusted/TwaLauncher
+       3: dup
+       4: aload_0
+       5: aconst_null
+       6: aload_0
+       7: invokevirtual #310                // Method getTaskId:()I
+      10: invokestatic  #314                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      13: invokestatic  #320                // Method com/google/androidbrowserhelper/trusted/SessionStore.makeSessionId:(Ljava/lang/Integer;)Ljava/lang/Integer;
+      16: new           #326                // class com/google/androidbrowserhelper/trusted/SharedPreferencesTokenStore
+      19: dup
+      20: aload_0
+      21: invokespecial #328                // Method com/google/androidbrowserhelper/trusted/SharedPreferencesTokenStore."<init>":(Landroid/content/Context;)V
+      24: invokespecial #329                // Method com/google/androidbrowserhelper/trusted/TwaLauncher."<init>":(Landroid/content/Context;Ljava/lang/String;Ljava/lang/Integer;Landroidx/browser/trusted/TokenStore;)V
+      27: areturn
+
+  private boolean splashScreenNeeded();
+    Code:
+       0: aload_0
+       1: getfield      #64                 // Field mMetadata:Lcom/google/androidbrowserhelper/trusted/LauncherActivityMetadata;
+       4: getfield      #73                 // Field com/google/androidbrowserhelper/trusted/LauncherActivityMetadata.splashImageDrawableId:I
+       7: ifne          12
+      10: iconst_0
+      11: ireturn
+      12: aload_0
+      13: invokevirtual #332                // Method isTaskRoot:()Z
+      16: ireturn
+
+  private void addShareDataIfPresent(androidx.browser.trusted.TrustedWebActivityIntentBuilder);
+    Code:
+       0: aload_0
+       1: invokevirtual #27                 // Method getIntent:()Landroid/content/Intent;
+       4: invokestatic  #335                // Method com/google/androidbrowserhelper/trusted/SharingUtils.retrieveShareDataFromIntent:(Landroid/content/Intent;)Landroidx/browser/trusted/sharing/ShareData;
+       7: astore_2
+       8: aload_2
+       9: ifnonnull     13
+      12: return
+      13: aload_0
+      14: getfield      #64                 // Field mMetadata:Lcom/google/androidbrowserhelper/trusted/LauncherActivityMetadata;
+      17: getfield      #339                // Field com/google/androidbrowserhelper/trusted/LauncherActivityMetadata.shareTarget:Ljava/lang/String;
+      20: ifnonnull     33
+      23: ldc           #118                // String TWALauncherActivity
+      25: ldc_w         #342                // String Failed to share: share target not defined in the AndroidManifest
+      28: invokestatic  #122                // Method android/util/Log.d:(Ljava/lang/String;Ljava/lang/String;)I
+      31: pop
+      32: return
+      33: aload_0
+      34: getfield      #64                 // Field mMetadata:Lcom/google/androidbrowserhelper/trusted/LauncherActivityMetadata;
+      37: getfield      #339                // Field com/google/androidbrowserhelper/trusted/LauncherActivityMetadata.shareTarget:Ljava/lang/String;
+      40: invokestatic  #344                // Method com/google/androidbrowserhelper/trusted/SharingUtils.parseShareTargetJson:(Ljava/lang/String;)Landroidx/browser/trusted/sharing/ShareTarget;
+      43: astore_3
+      44: aload_1
+      45: aload_3
+      46: aload_2
+      47: invokevirtual #348                // Method androidx/browser/trusted/TrustedWebActivityIntentBuilder.setShareParams:(Landroidx/browser/trusted/sharing/ShareTarget;Landroidx/browser/trusted/sharing/ShareData;)Landroidx/browser/trusted/TrustedWebActivityIntentBuilder;
+      50: pop
+      51: goto          84
+      54: astore_3
+      55: ldc           #118                // String TWALauncherActivity
+      57: new           #354                // class java/lang/StringBuilder
+      60: dup
+      61: invokespecial #356                // Method java/lang/StringBuilder."<init>":()V
+      64: ldc_w         #357                // String Failed to parse share target json:
+      67: invokevirtual #359                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      70: aload_3
+      71: invokevirtual #363                // Method org/json/JSONException.toString:()Ljava/lang/String;
+      74: invokevirtual #359                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      77: invokevirtual #366                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      80: invokestatic  #122                // Method android/util/Log.d:(Ljava/lang/String;Ljava/lang/String;)I
+      83: pop
+      84: return
+    Exception table:
+       from    to  target type
+          33    51    54   Class org/json/JSONException
+
+  private void addFileDataIfPresent(androidx.browser.trusted.TrustedWebActivityIntentBuilder);
+    Code:
+       0: aload_0
+       1: invokevirtual #27                 // Method getIntent:()Landroid/content/Intent;
+       4: ldc_w         #367                // String androidx.browser.trusted.extra.FILE_HANDLING_DATA
+       7: invokevirtual #369                // Method android/content/Intent.hasExtra:(Ljava/lang/String;)Z
+      10: ifeq          40
+      13: aload_0
+      14: invokevirtual #27                 // Method getIntent:()Landroid/content/Intent;
+      17: ldc_w         #367                // String androidx.browser.trusted.extra.FILE_HANDLING_DATA
+      20: invokevirtual #372                // Method android/content/Intent.getBundleExtra:(Ljava/lang/String;)Landroid/os/Bundle;
+      23: astore_3
+      24: aload_3
+      25: ifnonnull     29
+      28: return
+      29: aload_3
+      30: invokestatic  #376                // Method androidx/browser/trusted/FileHandlingData.fromBundle:(Landroid/os/Bundle;)Landroidx/browser/trusted/FileHandlingData;
+      33: getfield      #382                // Field androidx/browser/trusted/FileHandlingData.uris:Ljava/util/List;
+      36: astore_2
+      37: goto          58
+      40: iconst_1
+      41: anewarray     #208                // class android/net/Uri
+      44: dup
+      45: iconst_0
+      46: aload_0
+      47: invokevirtual #27                 // Method getIntent:()Landroid/content/Intent;
+      50: invokevirtual #31                 // Method android/content/Intent.getData:()Landroid/net/Uri;
+      53: aastore
+      54: invokestatic  #385                // Method java/util/Arrays.asList:([Ljava/lang/Object;)Ljava/util/List;
+      57: astore_2
+      58: aload_2
+      59: invokeinterface #391,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      64: astore_3
+      65: aload_3
+      66: invokeinterface #397,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      71: ifeq          150
+      74: aload_3
+      75: invokeinterface #402,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      80: checkcast     #208                // class android/net/Uri
+      83: astore        4
+      85: aload         4
+      87: ifnull        104
+      90: ldc_w         #406                // String content
+      93: aload         4
+      95: invokevirtual #408                // Method android/net/Uri.getScheme:()Ljava/lang/String;
+      98: invokevirtual #411                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     101: ifne          105
+     104: return
+     105: aload_0
+     106: aload         4
+     108: iconst_3
+     109: invokevirtual #414                // Method checkCallingOrSelfUriPermission:(Landroid/net/Uri;I)I
+     112: istore        5
+     114: iload         5
+     116: ifeq          147
+     119: ldc           #118                // String TWALauncherActivity
+     121: new           #354                // class java/lang/StringBuilder
+     124: dup
+     125: invokespecial #356                // Method java/lang/StringBuilder."<init>":()V
+     128: ldc_w         #418                // String Failed to open a file - no read / write permissions:
+     131: invokevirtual #359                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     134: aload         4
+     136: invokevirtual #420                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+     139: invokevirtual #366                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     142: invokestatic  #122                // Method android/util/Log.d:(Ljava/lang/String;Ljava/lang/String;)I
+     145: pop
+     146: return
+     147: goto          65
+     150: aload_1
+     151: new           #377                // class androidx/browser/trusted/FileHandlingData
+     154: dup
+     155: aload_2
+     156: invokespecial #423                // Method androidx/browser/trusted/FileHandlingData."<init>":(Ljava/util/List;)V
+     159: invokevirtual #426                // Method androidx/browser/trusted/TrustedWebActivityIntentBuilder.setFileHandlingData:(Landroidx/browser/trusted/FileHandlingData;)Landroidx/browser/trusted/TrustedWebActivityIntentBuilder;
+     162: pop
+     163: return
+
+  protected android.widget.ImageView$ScaleType getSplashImageScaleType();
+    Code:
+       0: getstatic     #430                // Field android/widget/ImageView$ScaleType.CENTER:Landroid/widget/ImageView$ScaleType;
+       3: areturn
+
+  protected android.graphics.Matrix getSplashImageTransformationMatrix();
+    Code:
+       0: aconst_null
+       1: areturn
+
+  private int getColorCompat(int);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: invokestatic  #436                // Method androidx/core/content/ContextCompat.getColor:(Landroid/content/Context;I)I
+       5: ireturn
+
+  protected void onRestart();
+    Code:
+       0: aload_0
+       1: invokespecial #442                // Method android/app/Activity.onRestart:()V
+       4: aload_0
+       5: getfield      #445                // Field mBrowserWasLaunched:Z
+       8: ifeq          15
+      11: aload_0
+      12: invokevirtual #43                 // Method finish:()V
+      15: return
+
+  protected void onDestroy();
+    Code:
+       0: aload_0
+       1: invokespecial #448                // Method android/app/Activity.onDestroy:()V
+       4: getstatic     #23                 // Field sLauncherActivitiesAlive:I
+       7: iconst_1
+       8: isub
+       9: putstatic     #23                 // Field sLauncherActivitiesAlive:I
+      12: aload_0
+      13: getfield      #236                // Field mTwaLauncher:Lcom/google/androidbrowserhelper/trusted/TwaLauncher;
+      16: ifnull        26
+      19: aload_0
+      20: getfield      #236                // Field mTwaLauncher:Lcom/google/androidbrowserhelper/trusted/TwaLauncher;
+      23: invokevirtual #451                // Method com/google/androidbrowserhelper/trusted/TwaLauncher.destroy:()V
+      26: aload_0
+      27: getfield      #105                // Field mSplashScreenStrategy:Lcom/google/androidbrowserhelper/trusted/splashscreens/PwaWrapperSplashScreenStrategy;
+      30: ifnull        40
+      33: aload_0
+      34: getfield      #105                // Field mSplashScreenStrategy:Lcom/google/androidbrowserhelper/trusted/splashscreens/PwaWrapperSplashScreenStrategy;
+      37: invokevirtual #454                // Method com/google/androidbrowserhelper/trusted/splashscreens/PwaWrapperSplashScreenStrategy.destroy:()V
+      40: return
+
+  protected void onSaveInstanceState(android.os.Bundle);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokespecial #455                // Method android/app/Activity.onSaveInstanceState:(Landroid/os/Bundle;)V
+       5: aload_1
+       6: ldc           #50                 // String android.support.customtabs.trusted.BROWSER_WAS_LAUNCHED_KEY
+       8: aload_0
+       9: getfield      #445                // Field mBrowserWasLaunched:Z
+      12: invokevirtual #458                // Method android/os/Bundle.putBoolean:(Ljava/lang/String;Z)V
+      15: return
+
+  protected java.util.Map<java.lang.String, android.net.Uri> getProtocolHandlers();
+    Code:
+       0: invokestatic  #462                // Method java/util/Collections.emptyMap:()Ljava/util/Map;
+       3: areturn
+
+  public void onEnterAnimationComplete();
+    Code:
+       0: aload_0
+       1: invokespecial #468                // Method android/app/Activity.onEnterAnimationComplete:()V
+       4: aload_0
+       5: getfield      #105                // Field mSplashScreenStrategy:Lcom/google/androidbrowserhelper/trusted/splashscreens/PwaWrapperSplashScreenStrategy;
+       8: ifnull        18
+      11: aload_0
+      12: getfield      #105                // Field mSplashScreenStrategy:Lcom/google/androidbrowserhelper/trusted/splashscreens/PwaWrapperSplashScreenStrategy;
+      15: invokevirtual #471                // Method com/google/androidbrowserhelper/trusted/splashscreens/PwaWrapperSplashScreenStrategy.onActivityEnterAnimationComplete:()V
+      18: return
+
+  protected android.net.Uri getLaunchingUrl();
+    Code:
+       0: aload_0
+       1: getfield      #64                 // Field mMetadata:Lcom/google/androidbrowserhelper/trusted/LauncherActivityMetadata;
+       4: getfield      #474                // Field com/google/androidbrowserhelper/trusted/LauncherActivityMetadata.defaultUrl:Ljava/lang/String;
+       7: invokestatic  #477                // Method android/net/Uri.parse:(Ljava/lang/String;)Landroid/net/Uri;
+      10: astore_1
+      11: aload_0
+      12: invokevirtual #27                 // Method getIntent:()Landroid/content/Intent;
+      15: invokevirtual #31                 // Method android/content/Intent.getData:()Landroid/net/Uri;
+      18: astore_2
+      19: aload_2
+      20: ifnull        219
+      23: aload_0
+      24: invokevirtual #480                // Method getProtocolHandlers:()Ljava/util/Map;
+      27: astore_3
+      28: aload_2
+      29: invokevirtual #408                // Method android/net/Uri.getScheme:()Ljava/lang/String;
+      32: astore        4
+      34: ldc_w         #483                // String https
+      37: aload         4
+      39: invokevirtual #411                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      42: ifeq          73
+      45: ldc           #118                // String TWALauncherActivity
+      47: new           #354                // class java/lang/StringBuilder
+      50: dup
+      51: invokespecial #356                // Method java/lang/StringBuilder."<init>":()V
+      54: ldc_w         #485                // String Using url from Intent:
+      57: invokevirtual #359                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      60: aload_2
+      61: invokevirtual #420                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+      64: invokevirtual #366                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      67: invokestatic  #122                // Method android/util/Log.d:(Ljava/lang/String;Ljava/lang/String;)I
+      70: pop
+      71: aload_2
+      72: areturn
+      73: ldc_w         #406                // String content
+      76: aload         4
+      78: invokevirtual #411                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      81: ifeq          107
+      84: aload_0
+      85: getfield      #64                 // Field mMetadata:Lcom/google/androidbrowserhelper/trusted/LauncherActivityMetadata;
+      88: getfield      #487                // Field com/google/androidbrowserhelper/trusted/LauncherActivityMetadata.fileHandlingActionUrl:Ljava/lang/String;
+      91: ifnonnull     96
+      94: aload_1
+      95: areturn
+      96: aload_0
+      97: getfield      #64                 // Field mMetadata:Lcom/google/androidbrowserhelper/trusted/LauncherActivityMetadata;
+     100: getfield      #487                // Field com/google/androidbrowserhelper/trusted/LauncherActivityMetadata.fileHandlingActionUrl:Ljava/lang/String;
+     103: invokestatic  #477                // Method android/net/Uri.parse:(Ljava/lang/String;)Landroid/net/Uri;
+     106: areturn
+     107: aload_3
+     108: aload         4
+     110: invokeinterface #490,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+     115: checkcast     #208                // class android/net/Uri
+     118: astore        5
+     120: aload         5
+     122: ifnull        186
+     125: aload_2
+     126: invokevirtual #496                // Method android/net/Uri.toString:()Ljava/lang/String;
+     129: invokestatic  #497                // Method android/net/Uri.encode:(Ljava/lang/String;)Ljava/lang/String;
+     132: astore        6
+     134: aload         5
+     136: invokevirtual #496                // Method android/net/Uri.toString:()Ljava/lang/String;
+     139: iconst_1
+     140: anewarray     #501                // class java/lang/Object
+     143: dup
+     144: iconst_0
+     145: aload         6
+     147: aastore
+     148: invokestatic  #503                // Method java/lang/String.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+     151: invokestatic  #477                // Method android/net/Uri.parse:(Ljava/lang/String;)Landroid/net/Uri;
+     154: astore        7
+     156: ldc           #118                // String TWALauncherActivity
+     158: new           #354                // class java/lang/StringBuilder
+     161: dup
+     162: invokespecial #356                // Method java/lang/StringBuilder."<init>":()V
+     165: ldc_w         #507                // String Using protocol handler url:
+     168: invokevirtual #359                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     171: aload         7
+     173: invokevirtual #420                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+     176: invokevirtual #366                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     179: invokestatic  #122                // Method android/util/Log.d:(Ljava/lang/String;Ljava/lang/String;)I
+     182: pop
+     183: aload         7
+     185: areturn
+     186: ldc           #118                // String TWALauncherActivity
+     188: new           #354                // class java/lang/StringBuilder
+     191: dup
+     192: invokespecial #356                // Method java/lang/StringBuilder."<init>":()V
+     195: ldc_w         #509                // String Scheme
+     198: invokevirtual #359                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     201: aload         4
+     203: invokevirtual #359                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     206: ldc_w         #511                // String  was registered in the manifest but not in getProtocolHandlers()! Ignoring it and falling back to the default url.
+     209: invokevirtual #359                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     212: invokevirtual #366                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     215: invokestatic  #513                // Method android/util/Log.w:(Ljava/lang/String;Ljava/lang/String;)I
+     218: pop
+     219: ldc           #118                // String TWALauncherActivity
+     221: new           #354                // class java/lang/StringBuilder
+     224: dup
+     225: invokespecial #356                // Method java/lang/StringBuilder."<init>":()V
+     228: ldc_w         #516                // String Using url from Manifest:
+     231: invokevirtual #359                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     234: aload_1
+     235: invokevirtual #420                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+     238: invokevirtual #366                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     241: invokestatic  #122                // Method android/util/Log.d:(Ljava/lang/String;Ljava/lang/String;)I
+     244: pop
+     245: aload_1
+     246: areturn
+
+  protected com.google.androidbrowserhelper.trusted.TwaLauncher$FallbackStrategy getFallbackStrategy();
+    Code:
+       0: ldc_w         #518                // String webview
+       3: aload_0
+       4: getfield      #64                 // Field mMetadata:Lcom/google/androidbrowserhelper/trusted/LauncherActivityMetadata;
+       7: getfield      #520                // Field com/google/androidbrowserhelper/trusted/LauncherActivityMetadata.fallbackStrategyType:Ljava/lang/String;
+      10: invokevirtual #523                // Method java/lang/String.equalsIgnoreCase:(Ljava/lang/String;)Z
+      13: ifeq          20
+      16: getstatic     #526                // Field com/google/androidbrowserhelper/trusted/TwaLauncher.WEBVIEW_FALLBACK_STRATEGY:Lcom/google/androidbrowserhelper/trusted/TwaLauncher$FallbackStrategy;
+      19: areturn
+      20: getstatic     #530                // Field com/google/androidbrowserhelper/trusted/TwaLauncher.CCT_FALLBACK_STRATEGY:Lcom/google/androidbrowserhelper/trusted/TwaLauncher$FallbackStrategy;
+      23: areturn
+
+  protected androidx.browser.trusted.TrustedWebActivityDisplayMode getDisplayMode();
+    Code:
+       0: aload_0
+       1: getfield      #64                 // Field mMetadata:Lcom/google/androidbrowserhelper/trusted/LauncherActivityMetadata;
+       4: getfield      #533                // Field com/google/androidbrowserhelper/trusted/LauncherActivityMetadata.displayMode:Landroidx/browser/trusted/TrustedWebActivityDisplayMode;
+       7: areturn
+
+  private boolean restartInNewTask();
+    Code:
+       0: aload_0
+       1: invokevirtual #27                 // Method getIntent:()Landroid/content/Intent;
+       4: invokevirtual #537                // Method android/content/Intent.getFlags:()I
+       7: ldc_w         #540                // int 268435456
+      10: iand
+      11: ifeq          18
+      14: iconst_1
+      15: goto          19
+      18: iconst_0
+      19: istore_1
+      20: aload_0
+      21: invokevirtual #27                 // Method getIntent:()Landroid/content/Intent;
+      24: invokevirtual #537                // Method android/content/Intent.getFlags:()I
+      27: ldc_w         #541                // int 524288
+      30: iand
+      31: ifeq          38
+      34: iconst_1
+      35: goto          39
+      38: iconst_0
+      39: istore_2
+      40: iload_1
+      41: ifeq          50
+      44: iload_2
+      45: ifne          50
+      48: iconst_0
+      49: ireturn
+      50: new           #32                 // class android/content/Intent
+      53: dup
+      54: aload_0
+      55: invokevirtual #27                 // Method getIntent:()Landroid/content/Intent;
+      58: invokespecial #542                // Method android/content/Intent."<init>":(Landroid/content/Intent;)V
+      61: astore_3
+      62: aload_0
+      63: invokevirtual #27                 // Method getIntent:()Landroid/content/Intent;
+      66: invokevirtual #537                // Method android/content/Intent.getFlags:()I
+      69: istore        4
+      71: iload         4
+      73: ldc_w         #540                // int 268435456
+      76: ior
+      77: istore        4
+      79: iload         4
+      81: ldc_w         #545                // int -524289
+      84: iand
+      85: istore        4
+      87: aload_3
+      88: iload         4
+      90: invokevirtual #546                // Method android/content/Intent.setFlags:(I)Landroid/content/Intent;
+      93: pop
+      94: aload_0
+      95: aload_3
+      96: invokevirtual #550                // Method startActivity:(Landroid/content/Intent;)V
+      99: iconst_1
+     100: ireturn
+
+  private void lambda$launchTwa$0();
+    Code:
+       0: aload_0
+       1: iconst_1
+       2: putfield      #445                // Field mBrowserWasLaunched:Z
+       5: return
+}
+Compiled from "TwaLauncher.java"
+public class com.google.androidbrowserhelper.trusted.TwaLauncher {
+  private static final java.lang.String TAG;
+  private static final int DEFAULT_SESSION_ID;
+  private static final java.lang.String EXTRA_STARTUP_UPTIME_MILLIS;
+  private static final java.lang.String EXTRA_ANDROID_BROWSER_HELPER_VERSION;
+  public static final com.google.androidbrowserhelper.trusted.TwaLauncher$FallbackStrategy CCT_FALLBACK_STRATEGY;
+  public static final com.google.androidbrowserhelper.trusted.TwaLauncher$FallbackStrategy WEBVIEW_FALLBACK_STRATEGY;
+  private android.content.Context mContext;
+  private final java.lang.String mProviderPackage;
+  private final int mLaunchMode;
+  private final int mSessionId;
+  private com.google.androidbrowserhelper.trusted.TwaLauncher$TwaCustomTabsServiceConnection mServiceConnection;
+  private androidx.browser.customtabs.CustomTabsSession mSession;
+  private androidx.browser.trusted.TokenStore mTokenStore;
+  private boolean mDestroyed;
+  private long mStartupUptimeMillis;
+  public com.google.androidbrowserhelper.trusted.TwaLauncher(android.content.Context);
+  public com.google.androidbrowserhelper.trusted.TwaLauncher(android.content.Context, java.lang.String);
+  public com.google.androidbrowserhelper.trusted.TwaLauncher(android.content.Context, java.lang.Integer);
+  public com.google.androidbrowserhelper.trusted.TwaLauncher(android.content.Context, java.lang.String, java.lang.Integer);
+  public com.google.androidbrowserhelper.trusted.TwaLauncher(android.content.Context, java.lang.String, java.lang.Integer, androidx.browser.trusted.TokenStore);
+  public void launch(android.net.Uri);
+  public void launch(androidx.browser.trusted.TrustedWebActivityIntentBuilder, androidx.browser.customtabs.CustomTabsCallback, com.google.androidbrowserhelper.trusted.splashscreens.SplashScreenStrategy, java.lang.Runnable, com.google.androidbrowserhelper.trusted.TwaLauncher$FallbackStrategy);
+  public void launch(androidx.browser.trusted.TrustedWebActivityIntentBuilder, androidx.browser.customtabs.CustomTabsCallback, com.google.androidbrowserhelper.trusted.splashscreens.SplashScreenStrategy, java.lang.Runnable);
+  private void launchTwa(androidx.browser.trusted.TrustedWebActivityIntentBuilder, androidx.browser.customtabs.CustomTabsCallback, com.google.androidbrowserhelper.trusted.splashscreens.SplashScreenStrategy, java.lang.Runnable, com.google.androidbrowserhelper.trusted.TwaLauncher$FallbackStrategy);
+  private void launchWhenSessionEstablished(androidx.browser.trusted.TrustedWebActivityIntentBuilder, com.google.androidbrowserhelper.trusted.splashscreens.SplashScreenStrategy, java.lang.Runnable);
+  private void launchWhenSplashScreenReady(androidx.browser.trusted.TrustedWebActivityIntentBuilder, java.lang.Runnable);
+  public void destroy();
+  public java.lang.String getProviderPackage();
+  public void setStartupUptimeMillis(long);
+  private void lambda$launchWhenSessionEstablished$4(androidx.browser.trusted.TrustedWebActivityIntentBuilder, java.lang.Runnable);
+  private void lambda$launchTwa$3(com.google.androidbrowserhelper.trusted.TwaLauncher$FallbackStrategy, androidx.browser.trusted.TrustedWebActivityIntentBuilder, java.lang.Runnable);
+  private void lambda$launchTwa$2(androidx.browser.trusted.TrustedWebActivityIntentBuilder, com.google.androidbrowserhelper.trusted.splashscreens.SplashScreenStrategy, java.lang.Runnable);
+  private static void lambda$static$1(android.content.Context, androidx.browser.trusted.TrustedWebActivityIntentBuilder, java.lang.String, java.lang.Runnable);
+  private static void lambda$static$0(android.content.Context, androidx.browser.trusted.TrustedWebActivityIntentBuilder, java.lang.String, java.lang.Runnable);
+  static android.content.Context access$100(com.google.androidbrowserhelper.trusted.TwaLauncher);
+  static java.lang.String access$200(com.google.androidbrowserhelper.trusted.TwaLauncher);
+  static androidx.browser.customtabs.CustomTabsSession access$302(com.google.androidbrowserhelper.trusted.TwaLauncher, androidx.browser.customtabs.CustomTabsSession);
+  static int access$400(com.google.androidbrowserhelper.trusted.TwaLauncher);
+  static androidx.browser.customtabs.CustomTabsSession access$300(com.google.androidbrowserhelper.trusted.TwaLauncher);
+  static {};
+}
+Compiled from "QualityEnforcer.java"
+public class com.google.androidbrowserhelper.trusted.QualityEnforcer extends androidx.browser.customtabs.CustomTabsCallback {
+  private static final java.lang.String TAG;
+  static final java.lang.String CRASH;
+  static final java.lang.String KEY_CRASH_REASON;
+  static final java.lang.String KEY_SUCCESS;
+  private final com.google.androidbrowserhelper.trusted.QualityEnforcer$Delegate mDelegate;
+  public com.google.androidbrowserhelper.trusted.QualityEnforcer();
+  com.google.androidbrowserhelper.trusted.QualityEnforcer(com.google.androidbrowserhelper.trusted.QualityEnforcer$Delegate);
+  public android.os.Bundle extraCallbackWithResult(java.lang.String, android.os.Bundle);
+  private static void lambda$new$1(java.lang.String);
+  private static void lambda$new$0(java.lang.String);
+}
+Compiled from "SharedPreferencesTokenStore.java"
+public class com.google.androidbrowserhelper.trusted.SharedPreferencesTokenStore implements androidx.browser.trusted.TokenStore {
+  private static final java.lang.String KEY_TOKEN;
+  private final android.content.Context mContext;
+  public com.google.androidbrowserhelper.trusted.SharedPreferencesTokenStore(android.content.Context);
+  public void store(androidx.browser.trusted.Token);
+  public androidx.browser.trusted.Token load();
+  public void setVerifiedProvider(java.lang.String, android.content.pm.PackageManager);
+}
+Compiled from "SessionStore.java"
+public class com.google.androidbrowserhelper.trusted.SessionStore {
+  private static final java.util.Map<java.lang.Integer, java.lang.Integer> mTaskIdToSessionId;
+  public com.google.androidbrowserhelper.trusted.SessionStore();
+  public static java.lang.Integer makeSessionId(java.lang.Integer);
+  static {};
+}
+Compiled from "CustomTabsSession.java"
+public final class androidx.browser.customtabs.CustomTabsSession {
+  private static final java.lang.String TAG;
+  static final java.lang.String TARGET_ORIGIN_KEY;
+  private final java.lang.Object mLock;
+  private final android.support.customtabs.ICustomTabsService mService;
+  private final android.support.customtabs.ICustomTabsCallback mCallback;
+  private final android.content.ComponentName mComponentName;
+  private final android.app.PendingIntent mId;
+  public static androidx.browser.customtabs.CustomTabsSession createMockSessionForTesting(android.content.ComponentName);
+  androidx.browser.customtabs.CustomTabsSession(android.support.customtabs.ICustomTabsService, android.support.customtabs.ICustomTabsCallback, android.content.ComponentName, android.app.PendingIntent);
+  public boolean mayLaunchUrl(android.net.Uri, android.os.Bundle, java.util.List<android.os.Bundle>);
+  public void prefetch(android.net.Uri, androidx.browser.customtabs.PrefetchOptions);
+  public void prefetch(java.util.List<android.net.Uri>, androidx.browser.customtabs.PrefetchOptions);
+  public boolean setActionButton(android.graphics.Bitmap, java.lang.String);
+  public boolean setSecondaryToolbarViews(android.widget.RemoteViews, int[], android.app.PendingIntent);
+  public boolean setSecondaryToolbarSwipeUpGesture(android.app.PendingIntent);
+  public boolean setToolbarItem(int, android.graphics.Bitmap, java.lang.String);
+  public boolean requestPostMessageChannel(android.net.Uri);
+  public boolean requestPostMessageChannel(android.net.Uri, android.net.Uri, android.os.Bundle);
+  public int postMessage(java.lang.String, android.os.Bundle);
+  public boolean validateRelationship(int, android.net.Uri, android.os.Bundle);
+  public boolean receiveFile(android.net.Uri, int, android.os.Bundle);
+  public boolean isEngagementSignalsApiAvailable(android.os.Bundle) throws android.os.RemoteException;
+  public boolean setEngagementSignalsCallback(androidx.browser.customtabs.EngagementSignalsCallback, android.os.Bundle) throws android.os.RemoteException;
+  private android.support.customtabs.IEngagementSignalsCallback$Stub createEngagementSignalsCallbackWrapper(androidx.browser.customtabs.EngagementSignalsCallback);
+  public boolean setEngagementSignalsCallback(java.util.concurrent.Executor, androidx.browser.customtabs.EngagementSignalsCallback, android.os.Bundle) throws android.os.RemoteException;
+  private android.support.customtabs.IEngagementSignalsCallback$Stub createEngagementSignalsCallbackWrapper(androidx.browser.customtabs.EngagementSignalsCallback, java.util.concurrent.Executor);
+  private android.os.Bundle createPostMessageExtraBundle(android.net.Uri);
+  private android.os.Bundle createBundleWithId(android.os.Bundle);
+  private void addIdToBundle(android.os.Bundle);
+  android.os.IBinder getBinder();
+  android.content.ComponentName getComponentName();
+  android.app.PendingIntent getId();
+}
+Compiled from "CustomTabsClient.java"
+public class androidx.browser.customtabs.CustomTabsClient {
+  private static final java.lang.String TAG;
+  private final android.support.customtabs.ICustomTabsService mService;
+  private final android.content.ComponentName mServiceComponentName;
+  private final android.content.Context mApplicationContext;
+  androidx.browser.customtabs.CustomTabsClient(android.support.customtabs.ICustomTabsService, android.content.ComponentName, android.content.Context);
+  public static boolean bindCustomTabsService(android.content.Context, java.lang.String, androidx.browser.customtabs.CustomTabsServiceConnection);
+  public static boolean bindCustomTabsServicePreservePriority(android.content.Context, java.lang.String, androidx.browser.customtabs.CustomTabsServiceConnection);
+  public static java.lang.String getPackageName(android.content.Context, java.util.List<java.lang.String>);
+  public static java.lang.String getPackageName(android.content.Context, java.util.List<java.lang.String>, boolean);
+  public static boolean connectAndInitialize(android.content.Context, java.lang.String);
+  public boolean warmup(long);
+  private static android.app.PendingIntent createSessionId(android.content.Context, int);
+  public androidx.browser.customtabs.CustomTabsSession newSession(androidx.browser.customtabs.CustomTabsCallback);
+  public androidx.browser.customtabs.CustomTabsSession newSession(androidx.browser.customtabs.CustomTabsCallback, int);
+  public static androidx.browser.customtabs.CustomTabsSession$PendingSession newPendingSession(android.content.Context, androidx.browser.customtabs.CustomTabsCallback, int);
+  public static androidx.browser.auth.AuthTabSession$PendingSession createPendingAuthTabSession(android.content.Context, int, java.util.concurrent.Executor, androidx.browser.auth.AuthTabCallback);
+  public static androidx.browser.auth.AuthTabSession$PendingSession createPendingAuthTabSession(android.content.Context, int);
+  public androidx.browser.auth.AuthTabSession newAuthTabSession(androidx.browser.auth.AuthTabCallback, java.util.concurrent.Executor);
+  public androidx.browser.auth.AuthTabSession newAuthTabSession(androidx.browser.auth.AuthTabCallback, java.util.concurrent.Executor, int);
+  private androidx.browser.auth.AuthTabSession newAuthTabSessionInternal(androidx.browser.auth.AuthTabCallback, java.util.concurrent.Executor, android.app.PendingIntent);
+  private android.support.customtabs.IAuthTabCallback$Stub createAuthTabCallbackWrapper(androidx.browser.auth.AuthTabCallback, java.util.concurrent.Executor);
+  public androidx.browser.auth.AuthTabSession attachAuthTabSession(androidx.browser.auth.AuthTabSession$PendingSession);
+  private androidx.browser.customtabs.CustomTabsSession newSessionInternal(androidx.browser.customtabs.CustomTabsCallback, android.app.PendingIntent);
+  public android.os.Bundle extraCommand(java.lang.String, android.os.Bundle);
+  private android.support.customtabs.ICustomTabsCallback$Stub createCallbackWrapper(androidx.browser.customtabs.CustomTabsCallback);
+  public androidx.browser.customtabs.CustomTabsSession attachSession(androidx.browser.customtabs.CustomTabsSession$PendingSession);
+  public static boolean isSetNetworkSupported(android.content.Context, java.lang.String);
+  public static boolean isAuthTabSupported(android.content.Context, java.lang.String);
+  public static boolean isEphemeralBrowsingSupported(android.content.Context, java.lang.String);
+  private static boolean packageHasCategory(android.content.Context, java.lang.String, java.lang.String);
+}
+Compiled from "PostMessageService.java"
+public class androidx.browser.customtabs.PostMessageService extends android.app.Service {
+  private android.support.customtabs.IPostMessageService$Stub mBinder;
+  public androidx.browser.customtabs.PostMessageService();
+  public android.os.IBinder onBind(android.content.Intent);
+}
+Compiled from "CustomTabsCallback.java"
+public class androidx.browser.customtabs.CustomTabsCallback {
+  public static final int NAVIGATION_STARTED;
+  public static final int NAVIGATION_FINISHED;
+  public static final int NAVIGATION_FAILED;
+  public static final int NAVIGATION_ABORTED;
+  public static final int TAB_SHOWN;
+  public static final int TAB_HIDDEN;
+  public static final java.lang.String ONLINE_EXTRAS_KEY;
+  public static final int ACTIVITY_LAYOUT_STATE_UNKNOWN;
+  public static final int ACTIVITY_LAYOUT_STATE_BOTTOM_SHEET;
+  public static final int ACTIVITY_LAYOUT_STATE_BOTTOM_SHEET_MAXIMIZED;
+  public static final int ACTIVITY_LAYOUT_STATE_SIDE_SHEET;
+  public static final int ACTIVITY_LAYOUT_STATE_SIDE_SHEET_MAXIMIZED;
+  public static final int ACTIVITY_LAYOUT_STATE_FULL_SCREEN;
+  public androidx.browser.customtabs.CustomTabsCallback();
+  public void onNavigationEvent(int, android.os.Bundle);
+  public void extraCallback(java.lang.String, android.os.Bundle);
+  public android.os.Bundle extraCallbackWithResult(java.lang.String, android.os.Bundle);
+  public void onMessageChannelReady(android.os.Bundle);
+  public void onPostMessage(java.lang.String, android.os.Bundle);
+  public void onRelationshipValidationResult(int, android.net.Uri, boolean, android.os.Bundle);
+  public void onActivityResized(int, int, android.os.Bundle);
+  public void onWarmupCompleted(android.os.Bundle);
+  public void onActivityLayout(int, int, int, int, int, android.os.Bundle);
+  public void onMinimized(android.os.Bundle);
+  public void onUnminimized(android.os.Bundle);
+}
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2019 Google LLC
+
+    Licensed under the Apache License, Version 2.0 (the "License");
+    you may not use this file except in compliance with the License.
+    You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+    Unless required by applicable law or agreed to in writing, software
+    distributed under the License is distributed on an "AS IS" BASIS,
+    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+    See the License for the specific language governing permissions and
+    limitations under the License.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.google.androidbrowserhelper" >
+
+    <uses-sdk android:minSdkVersion="21" />
+
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+
+            <category android:name="android.intent.category.BROWSABLE" />
+
+            <data android:scheme="https" />
+        </intent>
+    </queries>
+
+</manifest><?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="androidx.browser" >
+
+    <uses-sdk android:minSdkVersion="21" />
+
+</manifest>

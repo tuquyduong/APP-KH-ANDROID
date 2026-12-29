@@ -1,0 +1,86 @@
+Android 15 · API 35
+Chrome versionName=124.0.6367.219
+Success
+/tmp/chrome-command-line: 1 file pushed, 0 skipped. 2.1 MB/s (134 bytes in 0.000s)
+== thu/buoc_0.sh
+  ✓ cài được gói
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.tuquyduong.app/.LauncherActivity
+TotalTime: 2122
+WaitTime: 2129
+Complete
+  ✓ Chrome mở trang trong App (tối đa 90 giây)
+  màn đang mở:     topResumedActivity=ActivityRecord{bbb923e u0 com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity t8}
+  ✓ qua màn mở, vào tới Trang chủ
+  ✓ không có thanh địa chỉ
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Warning: Activity not started, its current task has been brought to the front
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity
+WaitTime: 39
+Complete
+  ✓ ra màn chính rồi mở lại vẫn vào App
+  ✓ App không chết lần nào
+BUOC_0: 6 đạt · 0 hỏng
+== thu/buoc_1.sh
+  ✓ máy chủ giả đang chạy
+Success
+/tmp/chrome-command-line: 1 file pushed, 0 skipped. 3.4 MB/s (251 bytes in 0.000s)
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.tuquyduong.app/.LauncherActivity
+TotalTime: 1247
+WaitTime: 1317
+Complete
+  ✓ trang giả mở được trong App
+  ✗ web nhận được cửa
+  ✗ tin tới web mang đúng địa chỉ trang mình
+  ✗ mở App: đủ 100 tin mỗi chiều, đúng thứ tự
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Warning: Activity not started, its current task has been brought to the front
+Status: timeout
+LaunchState: UNKNOWN (-1)
+Activity: com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity
+WaitTime: 6
+Complete
+ok  ✗ ra màn chính rồi vào lại: đủ 100 tin mỗi chiều, đúng thứ tự
+ok  ✗ xoay máy: đủ 100 tin mỗi chiều, đúng thứ tự
+ok  ✗ mất mạng: đủ 100 tin mỗi chiều, đúng thứ tự
+  ✓ ca mất mạng chạy đúng lúc không có mạng
+ok  ✓ trang tải lại
+ok  ✗ tải lại trang: đủ 100 tin mỗi chiều, đúng thứ tự
+ok  ✓ đã sang trang lạ
+  ✓ trang lạ chạy hết các cách gửi
+  ✓ trang lạ KHÔNG nhận được cửa
+  ✗ phần dội tin của gói thử có chạy (đối chứng cho ca dưới)
+  ✗ tin của trang lạ KHÔNG tới máy
+  ✗ về trang mình: web nhận cửa mới
+ok  ✗ từ trang lạ về: đủ 100 tin mỗi chiều, đúng thứ tự
+  Chrome: pid trước=7616 sau=
+  ✓ Chrome bị tắt thật (đối chứng)
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Status: ok
+LaunchState: WARM
+Activity: com.tuquyduong.app/.LauncherActivity
+TotalTime: 493
+WaitTime: 498
+Complete
+ok  ✗ Chrome bị tắt ở nền: đủ 100 tin mỗi chiều, đúng thứ tự
+  phần riêng: pid trước=5279 sau=
+  ✓ phần riêng bị tắt thật (đối chứng)
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Warning: Activity not started, its current task has been brought to the front
+Status: ok
+LaunchState: HOT
+Activity: com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity
+TotalTime: 418
+WaitTime: 421
+Complete
+ok  ✗ phần riêng bị tắt ở nền: đủ 100 tin mỗi chiều, đúng thứ tự
+  ✓ App không chết lần nào
+BUOC_1: 10 đạt · 13 hỏng
+TỔNG: CÓ BÀI HỎNG
