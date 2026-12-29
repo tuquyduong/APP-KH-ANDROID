@@ -102,18 +102,17 @@ kiem "vị trí, vân tay, thông báo, cách hiện: y như 1.0.1" [ -n "$LUC_C
 kiem "thông báo đơn vẫn hiện, đứng tên y như 1.0.1" [ "$DON_CU" != khong -a "$DON_MOI" = "$DON_CU" ]
 
 kiem "mở lại App, có nối" eval "mo_moi && sang_may 95"; n=$(so_lan_bao); kiem "đặt việc 3 phút nữa: sang máy (đối chứng)" sang_may 3; vuot_bo; nghe_phat 1; bao_viec "$n" 400 "đóng App"; adb shell dumpsys audio > "$KQ/b7_audio.txt"; sleep 9
-# Máy ảo Android 8 ở lần bật ĐẦU TIÊN tắt tiếng thông báo của mọi App, cả Chrome (nhật ký "disable_effects … booleanState", lượt 891f43c). Gặp vậy thì chỉ xét tiếng sau khi khởi động lại, ca đó bắt buộc với mọi đời.
-if [ "$SDK" -lt 30 ] && [ "$(adb logcat -d | grep -c "disable_effects: 0|$TD|.*booleanState")" -gt 0 ]; then phat_dai; echo "  máy ảo đang tắt tiếng của mọi App: tiếng xét sau khi khởi động lại"; else kiem "đóng App: máy phát đúng tiếng dài của khách" phat_dai; fi; echo "  máy phát: $(awk '{print $1}' "$TEP_PHAT" | sort -u | tr '\n' ' ')"
+kiem "đóng App: máy phát đúng tiếng dài của khách" phat_dai; echo "  máy phát: $(awk '{print $1}' "$TEP_PHAT" | sort -u | tr '\n' ' ')"
 [ "$SDK" -ge 26 ] && kiem "báo bằng nhóm chuông của khách" tb_viec 'channel=tqd_tieng_tthu'
 adb shell cmd statusbar expand-notifications; sleep 3; chup b7_thong_bao; cham_chu 'Viec that 1'
 kiem "chạm lời nhắc: mở đúng ngày, hiện bảng việc" cho_toi 90 la 'location.pathname + document.querySelectorAll(".nv-luu").length' '"/kehoach1"'; kiem "chạm lời nhắc: khách nhìn thấy đúng bảng đó" cho_toi 40 co_chu 'Đặt việc nhắc'; kiem "chạm lời nhắc: màn vẽ xong" cho_toi 40 da_ve; chup b7_cham_mo
 kiem "đóng App rồi mở bằng lời nhắc: việc mới sang máy" noi_ngay 80
 kiem "mở lại App lần nữa" mo_moi; vuot_bo; mo_app; sleep 10; kiem "vuốt bỏ App: phần riêng đã tắt, trình duyệt còn sống (đối chứng)" eval 'app_da_tat && con_td'
 sang /kehoach; kiem "vuốt bỏ App rồi mở lại: việc mới sang máy" noi_ngay 83
-canh_lui_tat() { sang /kehoach; thoat_lui; sleep 3; p_goi=$(pid $GOI); adb shell run-as $GOI kill -9 "$p_goi"; sleep 8; echo "  Lùi rồi máy tắt phần riêng: $p_goi → $(pid $GOI)"; mo_app; sleep 10; sang /kehoach; sleep 5; }
+canh_lui_tat() { sang /kehoach; thoat_lui; sleep 3; p_goi=$(pid $GOI); adb shell am broadcast -n $GOI/.TatThu; sleep 8; echo "  Lùi rồi máy tắt phần riêng: $p_goi → $(pid $GOI)"; mo_app; sleep 10; sang /kehoach; sleep 5; }
 canh_lui_tat; kiem "bấm Lùi thoát: phần riêng đã bị tắt (đối chứng)" app_da_tat; kiem "bấm Lùi thoát, máy tắt phần riêng, mở lại: việc mới sang máy" noi_ngay 86
 # Máy tắt phần riêng lúc trang đang mở: Android 9 trở lên thì Chrome gọi nó dậy, phải dùng lại đúng mã phiên của trang
-tat_rieng() { p_goi=$(pid $GOI); adb shell run-as $GOI kill -9 "$p_goi"; sleep 10; echo "  máy tắt phần riêng lúc trang đang mở: $p_goi → $(pid $GOI)"; }
+tat_rieng() { p_goi=$(pid $GOI); adb shell am broadcast -n $GOI/.TatThu; sleep 10; echo "  máy tắt phần riêng lúc trang đang mở: $p_goi → $(pid $GOI)"; }
 if [ "$SDK" -ge 28 ]; then tat_rieng; kiem "máy tắt phần riêng lúc trang đang mở: đã tắt thật (đối chứng)" app_da_tat; kiem "máy tắt phần riêng lúc trang đang mở: việc mới sang máy" noi_ngay 88; fi
 vuot_bo; mo_app; sleep 10; sang /taikhoan; kiem "vuốt bỏ App rồi mở lại: bấm Đăng xuất" cho_toi 30 la 'bamChu("Đăng xuất")' '"ok"'; kiem "vuốt bỏ App rồi mở lại, đăng xuất: máy sạch cả nhắc lẫn chuông" cho_toi 60 may_sach
 kiem "đăng nhập lại" vao
