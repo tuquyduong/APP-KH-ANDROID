@@ -28,6 +28,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+          cache: gradle  # hai máy cùng tải thư viện thì kho Maven chặn (429, lượt a3a5e34)
       - name: Dựng gói thử + bài thử tĩnh
         run: |
           mkdir -p ket_qua

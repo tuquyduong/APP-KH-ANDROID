@@ -34,6 +34,7 @@ addEventListener('message', (e) => {
   cua.onmessage = (t) => {
     let tin; try { tin = JSON.parse(t.data); } catch { return; }
     if (!dangChay || tin.ca !== dangChay.ca) return;
+    if (tin.loai === 'chao') dangChay.chao = true;
     if (tin.loai === 'vong') dangChay.vong.push(tin.so);
     if (tin.loai === 'may') dangChay.may.push(tin.so);
   };
@@ -43,6 +44,16 @@ addEventListener('message', (e) => {
 // Rời trang thì cửa cũ chết; quay lại phải chờ cửa mới.
 addEventListener('pagehide', () => { cua = null; });
 
+// Cửa vừa mở thì Chrome có thể CHƯA nối xong sang phần riêng: tin gửi ngay lúc đó mất im lặng (lượt a3a5e34, mất cả 100 tin). Nên web chào, chưa có trả lời thì chào lại;
+// có trả lời rồi mới gửi việc. Đây là luật của hợp đồng cầu nối, web thật cũng phải làm vậy.
+async function chaoMay(c) {
+  for (c.soLanChao = 1; c.soLanChao <= 20; c.soLanChao += 1) {
+    cua.postMessage(JSON.stringify({ loai: 'chao', ca: c.ca, so: c.soLanChao }));
+    if (await choToi(() => c.chao, 500)) return true;
+  }
+  return false;
+}
+
 // Một ca: 100 tin web → máy → web, rồi 100 tin máy → web.
 async function chayCa(ca) {
   const coCua = await choToi(() => cua, HAN_MS);
@@ -50,7 +61,7 @@ async function chayCa(ca) {
   if (coCua) {
     dangChay = c;
     const dau = performance.now();
-    for (let so = 1; so <= SO_TIN; so += 1) cua.postMessage(JSON.stringify({ loai: 'thu', ca, so }));
+    if (await chaoMay(c)) for (let so = 1; so <= SO_TIN; so += 1) cua.postMessage(JSON.stringify({ loai: 'thu', ca, so }));
     await choToi(() => c.vong.length >= SO_TIN, HAN_MS);
     cua.postMessage(JSON.stringify({ loai: 'thu_gui', ca, so: SO_TIN }));
     await choToi(() => c.may.length >= SO_TIN, HAN_MS);
@@ -59,7 +70,7 @@ async function chayCa(ca) {
     dangChay = null;
   }
   const du = dungThuTu(c.vong) && dungThuTu(c.may);
-  bao({ su: 'xong', ca, du, coCua, vong: c.vong.length, may: c.may.length, ms: c.ms, coMang: navigator.onLine });
+  bao({ su: 'xong', ca, du, coCua, vong: c.vong.length, may: c.may.length, soLanChao: c.soLanChao, ms: c.ms, coMang: navigator.onLine });
 }
 
 async function lamLenh(ca) {

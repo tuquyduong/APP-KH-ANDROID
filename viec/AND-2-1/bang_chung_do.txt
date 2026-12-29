@@ -12,6 +12,9 @@ Lượt 326d2cf: Chrome 124 48 · 0; Chromium 162 47 · 1, đỏ ở tên ngư�
 Cũng ở lượt đó, Chromium 162 từ chối lần xin cửa đầu sau khi Chrome sống lại rồi nhận ở lần đăng ký lại (04:47:43 → 04:47:44): đúng lỗi nặng người soát nêu, mã cũ sẽ mất cửa.
 Ca "ảnh màn chờ gửi được sang Chrome" chạy trên nhật ký 326d2cf: Chromium 162 ĐỎ (có "Failed to transfer splash image"), Chrome 124 xanh.
 Lượt 4a3246a: Chrome 124 và Chromium 162 đều BUOC_0 8 · 0, BUOC_1 48 · 0.
+Lượt a3a5e34 trên Chrome 124: 50 · 1. Lần mở đầu, web gửi 100 tin NGAY khi có cửa thì mất cả 100, dù cửa báo đã mở và chiều máy → web đủ; các ca sau đều đủ. Gặp 1 trong khoảng 9 lượt.
+Không phải bài thử sai: Chrome đưa cửa cho web trước khi nối xong sang phần riêng. Thêm luật "web chào, có trả lời rồi mới gửi việc"; trang giả ghi số lần phải chào (`soLanChao`).
+Chromium 162 ở lượt đó chưa chạy: kho Maven chặn vì tải dồn (429) → thêm bộ nhớ đệm và thử lại.
 SỐ CA tinh: 19
 SỐ CA buoc_0: 9
 SỐ CA buoc_1: 51
