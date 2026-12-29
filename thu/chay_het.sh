@@ -16,7 +16,8 @@ may_san_sang() { adb wait-for-device && [ "$(adb shell getprop sys.boot_complete
   for l in 1 2 3; do cho_toi 60 co_mang && break; echo "máy ảo chưa có mạng, bật lại lần $l"; adb shell cmd connectivity airplane-mode enable; sleep 5; adb shell cmd connectivity airplane-mode disable; done
   co_mang >/dev/null 2>&1 || { echo "MÁY ẢO KHÔNG CÓ MẠNG: chưa thử được gì, không phải lỗi App"; echo 1 > "$KQ/ma_thoat.txt"; exit 1; }
   LOI=0
-  for b in thu/buoc_*.sh; do echo "== $b"; bash "$b" "$KQ" || LOI=1; done
+  CHI=$(git log -1 --format=%s | grep -oP '\[chi \K\d+'); [ -z "$CHI" ] || { LOI=1; echo "CHỈ CHẠY BƯỚC $CHI để lấy bằng chứng đỏ, KHÔNG tính là đạt"; }
+  for b in thu/buoc_${CHI:-*}.sh; do echo "== $b"; bash "$b" "$KQ" || LOI=1; done
   echo "TỔNG: $([ $LOI -eq 0 ] && echo ĐẠT || echo 'CÓ BÀI HỎNG')"
   echo $LOI > "$KQ/ma_thoat.txt"
 } 2>&1 | tee "$KQ/may_ao.txt"

@@ -1,0 +1,67 @@
+#!/usr/bin/env bash
+# Bước 4 — quyền: hỏi đúng lúc khách bấm, từ chối thì App không vỡ và có đường bật lại, giờ chính xác là tuỳ chọn.
+set -uo pipefail
+cd "$(dirname "$0")/.."; KQ="${1:?}"; . thu/chung.sh; TEN=BUOC_4
+. thu/gia.sh; . thu/nhac.sh
+goi_ham() { dat_lenh "$1"; cho_toi 60 co ".su==\"goi\" and .ca==\"$1\""; }
+tra_goi() { [ "$(jq -s "map(select(.su==\"goi\" and .ca==\"$1\")) | last | $2" "$KET")" = true ]; }
+hoi() { goi_ham "$1" && tra_goi "$1" "$2"; }
+tren_cung() { adb shell dumpsys activity activities | grep -E 'topResumedActivity|mResumedActivity' | grep -q "$1"; }
+cai_moi() { adb uninstall $GOI; adb install app-thu.apk; chrome_gia; cua_moi mo_app; }   # KHÔNG có -g: như khách vừa cài
+
+adb logcat -c; nghe
+kiem "máy mới cài: web nhận được cửa" cai_moi
+kiem "chưa hỏi quyền: máy nói chưa được phép" hoi goi.moi.quyenNhacMay '.tra.ket.quyen=="chua_cho"'
+if ! tra_goi goi.moi.quyenNhacMay '.tra.ket.quyen=="chua_cho"'; then echo "  DỪNG SỚM: chưa có hàm hỏi quyền thì các ca sau chắc chắn hỏng, chưa chạy"; kill "$NGHE"; ket; exit 1; fi
+kiem "Android 14 trở lên: chưa có giờ chính xác" tra_goi goi.moi.quyenNhacMay '.tra.ket.dung_gio==false and .tra.ket.bi_han_che==false'
+kiem "mở App KHÔNG tự hỏi quyền" bash -c "! adb shell dumpsys activity activities | grep -E 'topResumedActivity|mResumedActivity' | grep -qi 'permission'"
+goi_nhac nhac.chua_phep.51x120
+kiem "chưa được phép: gửi nhắc trả TU_CHOI" tra_loi nhac.chua_phep.51x120 '.tra.loi=="TU_CHOI"'
+kiem "chưa được phép: nhắc vẫn được giữ" so_co 'Viec thu 51\.'
+kiem "khách bấm nút trên trang" cham_chu 'Xin quyền'
+kiem "hộp hỏi quyền của Android hiện ra" cho_toi 20 tren_cung 'ermission'; chup b4_hop_hoi
+kiem "khách đồng ý" cham_chu 'Cho phép|Allow'
+kiem "web nhận kết quả đồng ý" cho_toi 20 co '.su=="xin_quyen" and .web=="granted"'
+kiem "máy nói đã được phép" hoi goi.da_phep.quyenNhacMay '.tra.ket.quyen=="cho_phep"'
+bao_kip 51 120 "nhắc đặt lúc chưa có quyền"; kiem "nhắc đặt lúc chưa có quyền: hiện thật" dang_hien 51
+
+kiem "mở trang giờ chính xác trong Cài đặt" hoi goi.mo_gio.moCaiDatApp.dung_gio '.tra.ket.da_mo'
+kiem "đúng trang Báo thức và lời nhắc" cho_toi 20 tren_cung 'settings'; sleep 3; chup b4_cai_dat_gio; mo_app; sleep 3
+dat_duoc nhac.xa.52x3000 1; echo "  chưa có giờ chính xác: $(hen)"
+adb shell appops set $GOI SCHEDULE_EXACT_ALARM allow; sleep 5; h=$(hen); echo "  vừa bật giờ chính xác: $h"
+dung_gio_hen() { adb shell dumpsys alarm | grep -A8 "Alarm{.* $GOI}" | grep -q 'window=0'; }
+kiem "khách vừa bật giờ chính xác: máy hẹn lại đúng giờ, không phải mở App" dung_gio_hen
+kiem "máy nói đã có giờ chính xác" hoi goi.co_gio.quyenNhacMay '.tra.ket.dung_gio==true'
+dat_duoc nhac.dung_gio.53x150 1; ve_nha
+adb shell dumpsys battery unplug; adb shell input keyevent KEYCODE_SLEEP; adb shell dumpsys deviceidle force-idle deep
+kiem "có giờ chính xác, máy ngủ sâu: có báo" cho_toi 240 da_bao 53
+rat_dung() { local t; t=$(tre 53) && [ "$t" -ge 0 ] && [ "$t" -le 10000 ]; }
+kiem "có giờ chính xác, máy ngủ sâu: trễ dưới 10 giây" rat_dung; echo "  ĐỘ TRỄ khi có giờ chính xác: $(tre 53) ms"
+adb shell dumpsys deviceidle unforce; adb shell dumpsys battery reset; adb shell input keyevent KEYCODE_WAKEUP; adb shell wm dismiss-keyguard
+mo_app; sleep 3; dat_duoc nhac.tat_gio.54x100 1; adb shell appops set $GOI SCHEDULE_EXACT_ALARM deny; sleep 3; ve_nha; echo "  vừa tắt giờ chính xác: $(hen)"
+kiem "khách tắt giờ chính xác: Android xoá lần hẹn đúng giờ (đối chứng)" bash -c "! adb shell dumpsys alarm | grep -A8 'Alarm{.* $GOI}' | grep -q 'window=0'"
+bao_kip 54 100 "khách tắt giờ chính xác"
+
+cua_moi cai_roi_mo app-thu.apk
+adb shell appops set $GOI RUN_ANY_IN_BACKGROUND ignore
+kiem "khách hạn chế App chạy nền: máy nói rõ" hoi goi.han_che.quyenNhacMay '.tra.ket.bi_han_che==true'; adb shell appops set $GOI RUN_ANY_IN_BACKGROUND allow
+
+kiem "cài lại từ đầu: web nhận được cửa" cai_moi
+cham_chu 'Xin quyền'; cho_toi 20 tren_cung 'ermission'
+kiem "khách từ chối" cham_chu 'Không cho phép|Don.t allow|Từ chối'
+kiem "web nhận kết quả từ chối" cho_toi 20 co '.su=="xin_quyen" and .web!="granted"'
+kiem "từ chối: máy nói chưa được phép" hoi goi.tu_choi.quyenNhacMay '.tra.ket.quyen=="chua_cho"'
+kiem "từ chối: mở trang thông báo của App trong Cài đặt" hoi goi.mo_tb.moCaiDatApp.thong_bao '.tra.ket.da_mo'
+kiem "đúng trang Cài đặt" cho_toi 20 tren_cung 'settings'; sleep 3; chup b4_cai_dat_tb
+adb shell pm grant $GOI android.permission.POST_NOTIFICATIONS; mo_app; sleep 3
+kiem "bật lại trong Cài đặt: máy nói được phép" hoi goi.bat_lai.quyenNhacMay '.tra.ket.quyen=="cho_phep"'
+kiem "bật lại rồi thì nhận nhắc" dat_duoc nhac.bat_lai.55x20 1; bao_kip 55 20 "bật lại quyền"
+kiem "mục lạ: LOI" hoi goi.la.moCaiDatApp.linh_tinh '.tra.loi=="LOI"'
+adb logcat -d > "$KQ/b4_logcat.txt"
+kiem "App không chết, không treo lần nào" khong_chet "$KQ/b4_logcat.txt"
+
+cua_moi cai_roi_mo app-db-bo_luoi.apk; adb shell appops set $GOI SCHEDULE_EXACT_ALARM allow; sleep 3; dat_duoc nhac.db_luoi.56x3000 1
+adb shell appops set $GOI SCHEDULE_EXACT_ALARM deny; sleep 3
+kiem "ĐỘT BIẾN bỏ lưới đỡ: tắt giờ chính xác là mất hẹn, bài thử bắt được" so_hen 0
+adb install -r -g app-thu.apk; kill "$NGHE"
+ket

@@ -132,7 +132,17 @@ async function chayNhac(ca) {
   bao({ su: 'nhac', ca, tra, daGui });
 }
 
+// Quyền (Bước 4). `goi.<tên ca>.<hàm>[.<mục>]`: gọi một hàm của phần riêng rồi báo trả lời.
+async function chayGoi(ca) {
+  const [, , ham, muc] = ca.split('.');
+  if (!await choToi(() => cua, HAN_MS)) { bao({ su: 'goi', ca, coCua: false }); return; }
+  for (let i = 0; i < 20 && !(await goi('thongTinKhung', {})).ket; i += 1); // chào
+  bao({ su: 'goi', ca, tra: await goi(ham, muc ? { muc } : {}), web: window.Notification && Notification.permission });
+}
+document.getElementById('xin').addEventListener('click', async (e) => { e.preventDefault(); bao({ su: 'xin_quyen', web: await Notification.requestPermission() }); });
+
 async function lamLenh(ca) {
+  if (ca.startsWith('goi.')) { await chayGoi(ca); return; }
   if (ca.startsWith('nhac')) { await chayNhac(ca); return; }
   if (ca.startsWith('hop_dong')) { await chayHopDong(ca); return; }
   if (ca === 'tai_lai') { bao({ su: 'sap_tai_lai' }); await cho(1200); location.reload(); return; }

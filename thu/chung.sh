@@ -15,6 +15,15 @@ da_vao_app() { [ -s "$1" ] && ! grep -q 'text="Bỏ qua' "$1" && grep -q 'text="
 # Sáng mà trống trơn cũng chưa phải vẽ xong (ảnh b0_mo_lan_3 lượt 58e9071): Trang chủ có mấy chục màu, màn trống một hai màu.
 # Ảnh màn chờ cũng sáng và nhiều màu ở giữa, nên chỉ đếm màu phần trên hình tròn (lượt 44efa23: nhận nhầm màn chờ, chụp ra màn trống).
 man_sang() { [ "$(python3 thu/do_sang.py "$1")" -ge 150 ] && [ "$(python3 thu/do_sang.py "$1" mau)" -ge 15 ]; }
+# cham_chu <nguyên chữ, nhiều cách thì ngăn bằng |> [giây]: đợi chữ hiện trên màn rồi chạm vào giữa nó
+cham_chu() {
+  local d h=$((SECONDS+${2:-20}))
+  while [ $SECONDS -lt $h ]; do
+    adb shell uiautomator dump /sdcard/cham.xml >/dev/null 2>&1; adb shell cat /sdcard/cham.xml > /tmp/cham.xml
+    d=$(python3 -c 'import re,sys; m=re.search("(?:text|content-desc)=\"(?:"+sys.argv[1]+")\"[^>]*bounds=\"\\[(\\d+),(\\d+)\\]\\[(\\d+),(\\d+)\\]", open("/tmp/cham.xml").read()); a=[int(x) for x in m.groups()]; print((a[0]+a[2])//2,(a[1]+a[3])//2)' "$1" 2>/dev/null) && { adb shell input tap $d; return 0; }
+    sleep 1
+  done; return 1
+}
 man_dang_mo() { adb shell dumpsys activity activities | grep -m1 -E 'topResumedActivity|mResumedActivity' | tr -d '\r'; }
 # co_mang: máy ảo ra được Internet (có lượt máy ảo dựng lên mà không có mạng: 8539fc9)
 co_mang() { [ "$(adb shell dumpsys connectivity | grep -c "&VALIDATED")" -gt 0 ]; }

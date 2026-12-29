@@ -2,33 +2,7 @@
 # Bước 3 — nhắc việc nằm trong máy: báo đúng giờ khi đã đóng App, mất mạng, ngủ sâu, khởi động lại; không báo hai lần; đổi khách thì sạch.
 set -uo pipefail
 cd "$(dirname "$0")/.."; KQ="${1:?}"; . thu/chung.sh; TEN=BUOC_3
-. thu/gia.sh
-NK="$KQ/b3_nhac.txt"; : > "$NK"; NGHE=
-nghe() { [ -n "$NGHE" ] && kill "$NGHE" 2>/dev/null; adb logcat -v epoch -s TQD_NHAC:V >> "$NK" 2>/dev/null & NGHE=$!; }
-# goi_nhac <lệnh>: nhờ trang giả gửi danh sách, đợi máy trả lời
-goi_nhac() { dat_lenh "$1"; cho_toi 90 co ".su==\"nhac\" and .ca==\"$1\""; }
-tra_loi() { [ "$(jq -s "map(select(.su==\"nhac\" and .ca==\"$1\")) | last | $2" "$KET")" = true ]; }
-dat_duoc() { goi_nhac "$1" && tra_loi "$1" ".tra.ket.da_dat==$2"; }
-so_bao() { grep -c " bao id=$1 " "$NK"; }
-da_bao() { [ "$(so_bao "$1")" -ge 1 ]; }
-mot_lan() { [ "$(so_bao "$1")" -eq 1 ]; }
-chua_bao() { [ "$(so_bao "$1")" -eq 0 ]; }
-tre() { python3 thu/do_tre.py "$NK" "$KET" "$1"; }
-# dung_gio <id> <giây hẹn trước>: không sớm, và trễ không quá mức Android được phép khi hẹn thẳng (75% khoảng chờ) + 5 giây máy ảo chậm
-dung_gio() { local t; t=$(tre "$1") && [ "$t" -ge 0 ] && [ "$t" -le $(($2 * 750 + 5000)) ]; }
-dang_hien() { adb shell dumpsys notification --noredact > "$KQ/b3_tb.txt"; grep -q "Viec thu $1\." "$KQ/b3_tb.txt"; }
-khong_hien() { ! dang_hien "$1" && [ -s "$KQ/b3_tb.txt" ]; }
-hen() { adb shell dumpsys alarm > "$KQ/b3_hen.txt"; python3 thu/hen_toi_da.py < "$KQ/b3_hen.txt"; }
-so_hen() { [ "$(hen | cut -d' ' -f1)" = "$1" ]; }
-so_co() { adb shell run-as $GOI cat no_backup/nhac_viec.json 2>/dev/null | grep -q "$1"; }
-doc_so() { adb shell "run-as $GOI cat no_backup/nhac_viec.json && echo DOC_DUOC"; }
-het_so() { local m; m=$(adb shell "run-as $GOI ls no_backup && echo DOC_DUOC"); [[ "$m" == *DOC_DUOC* && "$m" != *nhac_viec* ]]; }
-so_khong_co() { local m; m=$(doc_so); [[ "$m" == *DOC_DUOC* && "$m" != *"$1"* ]]; }
-ghi_so() { printf '%s' "$1" > "$TAM/so"; adb push "$TAM/so" /data/local/tmp/b3_so; adb shell "cat /data/local/tmp/b3_so | run-as $GOI sh -c 'mkdir -p no_backup; cat > no_backup/nhac_viec.json'"; }
-# bao_kip <id> <giây hẹn trước> <lời>
-bao_kip() { kiem "$3: có báo" cho_toi $(($2 * 7 / 4 + 40)) da_bao "$1"; kiem "$3: không sớm, trễ trong mức cho phép" dung_gio "$1" "$2"; echo "  ĐỘ TRỄ $3 (hẹn trước $2 giây): $(tre "$1") ms"; }
-dong_app() { ve_nha; for t in $(adb shell dumpsys activity activities | grep -oE 'Task\{[^}]*A=[0-9]+:'$GOI | grep -oE '#[0-9]+' | tr -d '#' | sort -u); do adb shell am stack remove "$t"; done; adb shell am kill $GOI; adb shell am kill $TD; sleep 3; }
-cua_moi() { local t; t=$(dem '.su=="co_cua"'); "$@"; cho_toi 90 hon '.su=="co_cua"' "$t"; }
+. thu/gia.sh; . thu/nhac.sh
 cham_thong_bao() {
   adb shell cmd statusbar expand-notifications; sleep 3; chup "$2"
   adb shell uiautomator dump /sdcard/b3.xml && adb pull /sdcard/b3.xml "$KQ/$2.xml"
