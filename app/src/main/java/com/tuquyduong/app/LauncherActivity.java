@@ -70,10 +70,10 @@ public class LauncherActivity
         return uri;
     }
 
-    /** Như bản gốc của thư viện, chỉ khác mã phiên do {@link CauNoiWeb} giữ để cửa nói chuyện dùng chung phiên với trang đang mở. */
+    /** Như bản gốc của thư viện, chỉ khác mã phiên cố định để cửa nói chuyện dùng chung phiên với trang đang mở. */
     @Override
     protected TwaLauncher createTwaLauncher() {
-        TwaLauncher khung = new TwaLauncher(this, null, CauNoiWeb.maPhienDeMoTrang(), new SharedPreferencesTokenStore(this));
+        TwaLauncher khung = new TwaLauncher(this, null, CauNoiWeb.MA_PHIEN, new SharedPreferencesTokenStore(this));
         if (khung.getProviderPackage() != null) CauNoiWeb.lay(this).noiDeMoTrang(khung.getProviderPackage());
         choChromeDocAnhManCho();
         return khung;

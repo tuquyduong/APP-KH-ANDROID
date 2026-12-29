@@ -25,7 +25,7 @@ bao_viec() { # bao_viec <lần báo trước> <đợi giây> <lời>
 # Việc khách vừa đặt có sang tới máy không: đặt việc ở giờ khác, giờ trong sổ của máy phải đổi theo.
 moc_so() { doc_so | grep -oP '"moc":\K\d+' | sort | tr '\n' ' '; }
 moc_doi() { local m; m=$(moc_so); [ -n "$m" ] && [ "$m" != "$1" ]; }
-sang_may() { local c l; for l in 1 2 3; do c=$(moc_so); [ -n "$c" ] && break; sleep 2; done; web "gieo($1)" >/dev/null; cho_toi 25 moc_doi "$c"; }
+sang_may() { local c l; for l in 1 2 3; do c=$(moc_so); [ -n "$c" ] && break; sleep 2; done; [ -n "$c" ] || ! so_co Viec || return 1; web "gieo($1)" >/dev/null; cho_toi 25 moc_doi "$c"; }
 # noi_duoc <phút>: đặt việc là sang máy; không thì màn Kế hoạch phải mời "Bật lại" và khách chạm MỘT lần là được
 noi_duoc() {
   sang_may "$1" && { echo "ngay" > "$TAM/noi"; return 0; }
@@ -40,7 +40,7 @@ con_td() { [ -n "$p_td" ] && [ "$(pid $TD)" = "$p_td" ]; }
 app_da_tat() { [ "$(pid $GOI)" != "$p_goi" ]; }
 # Nghe máy phát của Android trong lúc đợi báo: mỗi nửa giây ghi các máy phát tiếng thông báo đang chạy. Tiếng của khách dài 6 giây, chuông thường ngắn hơn nhiều.
 nghe_phat() { adb shell 'while :; do dumpsys audio | grep -E "state:started.*usage=(USAGE_NOTIFICATION|5) " | sed "s/^/$(date +%s) /"; sleep 0.5; done' > "$KQ/b7_phat.txt" 2>/dev/null & PHAT=$!; }
-phat_dai() { kill "$PHAT" 2>/dev/null; [ "$(awk 'NR==1{a=$1} {b=$1} END{print b-a+0}' "$KQ/b7_phat.txt")" -ge 4 ]; }
+phat_dai() { kill "$PHAT" 2>/dev/null; [ "$(awk '{print $1}' "$KQ/b7_phat.txt" | sort -u | wc -l)" -ge 5 ]; }   # có tiếng ở ít nhất 5 giây khác nhau
 thoat_lui() { local i; for i in 1 2 3 4 5 6; do adb shell input keyevent KEYCODE_BACK; sleep 2; tren_cung "$TD" || return 0; done; return 1; }
 # Hai cảnh khách gặp hằng ngày mà bài trước không thấy vì luôn tắt trình duyệt trước khi mở lại. KHÔNG tắt trình duyệt ở đây.
 # Lần đầu ra nền sau khi đặt tiếng Việt, Android tắt trình duyệt một lần: gặp vậy thì làm lại cảnh
@@ -102,8 +102,8 @@ kiem "chạm lời nhắc: mở đúng ngày, hiện bảng việc" cho_toi 90 l
 kiem "đóng App rồi mở bằng lời nhắc: việc mới sang máy" noi_duoc 80; echo "  nối: $(cat "$TAM/noi")"
 kiem "mở lại App lần nữa" mo_moi; vuot_bo; mo_app; sleep 10; kiem "vuốt bỏ App: phần riêng đã tắt, trình duyệt còn sống (đối chứng)" eval 'app_da_tat && con_td'
 sang /kehoach; kiem "vuốt bỏ App rồi mở lại: việc mới sang máy" noi_duoc 83; echo "  nối: $(cat "$TAM/noi")"
-canh_lui_tat() { sang /kehoach; thoat_lui; sleep 3; adb shell am kill $GOI; sleep 8; echo "  phần riêng sau khi Lùi và bị tắt: $(pid $GOI)"; mo_app; sleep 10; sang /kehoach; sleep 5; }
-canh_lui_tat; kiem "bấm Lùi thoát, máy tắt phần riêng, mở lại: việc mới sang máy" noi_duoc 86; echo "  nối: $(cat "$TAM/noi")"
+canh_lui_tat() { sang /kehoach; thoat_lui; sleep 3; p_goi=$(pid $GOI); adb shell run-as $GOI kill -9 "$p_goi"; sleep 8; echo "  Lùi rồi máy tắt phần riêng: $p_goi → $(pid $GOI)"; mo_app; sleep 10; sang /kehoach; sleep 5; }
+canh_lui_tat; kiem "bấm Lùi thoát: phần riêng đã bị tắt (đối chứng)" app_da_tat; kiem "bấm Lùi thoát, máy tắt phần riêng, mở lại: việc mới sang máy" noi_duoc 86; echo "  nối: $(cat "$TAM/noi")"
 vuot_bo; mo_app; sleep 10; sang /taikhoan; kiem "vuốt bỏ App rồi mở lại: bấm Đăng xuất" cho_toi 30 la 'bamChu("Đăng xuất")' '"ok"'; kiem "vuốt bỏ App rồi mở lại, đăng xuất: máy sạch cả nhắc lẫn chuông" cho_toi 60 may_sach
 kiem "đăng nhập lại" vao
 
@@ -130,11 +130,13 @@ adb shell appops set $GOI SCHEDULE_EXACT_ALARM default; adb shell wm size reset;
 # Khởi động lại máy, không mở App.
 kiem "mở lại App trước khi khởi động lại máy" mo_moi; sleep 5; n=$(so_lan_bao); kiem "việc đã sang máy trước khi khởi động lại (đối chứng)" sang_may 6; dong_app; adb logcat -d > "$KQ/b7_logcat.txt"
 # Khởi động lại như khách làm (svc power reboot; đời cũ chỉ cho lệnh đó khi có quyền gốc, máy ảo google_apis có). `adb reboot` là tắt ngang như rút điện: Android 10 quên mất khách vừa dùng App nên giữ nhắc lại tới 10 phút (lượt 41a53bf)
+# Android xếp App vào nhóm hay mở nào quanh lúc khởi động lại, và hẹn kiểu gì (Android 10 hay quên)
+so_nhom() { adb shell dumpsys usagestats > "$KQ/b7_dung_$1.txt"; adb shell dumpsys alarm > "$KQ/b7_hen_$1.txt"; echo "  nhóm hay mở $1 khi khởi động lại: $(adb shell am get-standby-bucket $GOI 2>&1 | tail -1 | tr -d '\r') · $(grep "package=$GOI " "$KQ/b7_dung_$1.txt" | grep bucket | tail -1 | tr -d '\r' | sed 's/^ *//')"; }
 boot_id() { adb shell cat /proc/sys/kernel/random/boot_id | tr -d '\r'; }; B1=$(boot_id)
-kill "$NGHE"; NGHE=; if [ "$SDK" -ge 30 ]; then adb shell svc power reboot; else adb root; sleep 3; adb wait-for-device; adb shell svc power reboot; fi; sleep 20; timeout 240 adb wait-for-device; nghe
+so_nhom truoc; kill "$NGHE"; NGHE=; if [ "$SDK" -ge 30 ]; then adb shell svc power reboot; else adb root; sleep 3; adb wait-for-device; adb shell svc power reboot; fi; sleep 20; timeout 240 adb wait-for-device; nghe
 da_len() { [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ]; }
 kiem "máy lên lại" cho_toi 240 da_len; kiem "đã khởi động lại thật (đối chứng)" [ -n "$B1" -a "$(boot_id)" != "$B1" ]; kill "$NGHE" 2>/dev/null; adb logcat -G 8M; nghe
-[ "$SDK" -ge 34 ] && TRE_CHO=320000
+so_nhom sau; [ "$SDK" -ge 34 ] && TRE_CHO=320000
 bao_viec "$n" 700 "sau khi khởi động lại, không mở App"; echo "  nhóm hay mở của App sau khi khởi động lại: $(adb shell am get-standby-bucket $GOI | tr -d '\r')"
 
 noi_lai_web; adb shell input keyevent KEYCODE_WAKEUP; adb shell wm dismiss-keyguard
@@ -142,7 +144,7 @@ kiem "mở App sau khi khởi động lại: còn đăng nhập" eval 'mo_moi &&
 kiem "nhắc và chuông còn trong máy (đối chứng)" cho_toi 60 co_tieng
 sang /taikhoan; kiem "bấm Đăng xuất" cho_toi 30 la 'bamChu("Đăng xuất")' '"ok"'; kiem "đăng xuất: máy sạch cả nhắc lẫn chuông" cho_toi 60 may_sach
 adb logcat -d -b main,system,crash > "$KQ/b7_logcat_2.txt"
-echo "  bộ vẽ của trình duyệt sập: $(cat "$KQ/b7_logcat.txt" "$KQ/b7_logcat_2.txt" | grep -c "GPU process has crashed") lần"
+echo "  cửa im phải xin lại: $(cat "$KQ/b7_logcat.txt" "$KQ/b7_logcat_2.txt" | grep -c "cua im, xin lai") lần"; echo "  bộ vẽ của trình duyệt sập: $(cat "$KQ/b7_logcat.txt" "$KQ/b7_logcat_2.txt" | grep -c "GPU process has crashed") lần"
 kiem "App không chết, không treo lần nào" khong_chet "$KQ/b7_logcat.txt"; kiem "sau khi khởi động lại App không chết" khong_chet "$KQ/b7_logcat_2.txt"
 kiem "nhật ký máy không có tên việc" bash -c "[ -s '$KQ/b7_logcat.txt' ] && ! grep -E 'TQD_' '$KQ/b7_logcat.txt' '$KQ/b7_logcat_2.txt' | grep -q 'Viec that'"
 
@@ -152,6 +154,11 @@ if [ "$SDK" -lt 28 ]; then
   vuot_bo; mo_app; sleep 10; sang /kehoach; mat_noi() { con_td && ! sang_may 124; }; kiem "ĐỘT BIẾN mã phiên cố định: vuốt bỏ App rồi mở lại là mất nối, bài thử bắt được" mat_noi; noi_duoc 130; echo "  mã cũ, sau đó: $(cat "$TAM/noi")"
 elif [ "$SDK" -ge 28 ]; then
   adb install -r app-db-xem_man.apk; mo_moi; vao; canh_lui_tat; noi_duoc 120; echo "  DÒ mã cũ của coManTrongMay, bấm Lùi thoát rồi máy tắt phần riêng: $(cat "$TAM/noi")"
+fi
+# Chrome đời cũ làm rơi cửa từ trang thứ hai sau khi mở lại App. Từ bản 150 không bị nên không đối chứng được ở đó.
+if [ "$(adb shell dumpsys package $TD | grep -m1 -oP 'versionName=\K\d+')" -lt 150 ]; then
+  adb install -r app-db-xin_mot.apk; kiem "ĐỘT BIẾN cửa rơi mà không xin lại: vẫn chạy khi trình duyệt mới mở (đối chứng)" eval 'mo_moi && vao && sang_may 140'
+  canh_lui; roi_cua() { ! sang_may 144; }; kiem "ĐỘT BIẾN cửa rơi mà không xin lại: bấm Lùi, mở lại, tải trang lần hai là mất nối, bài thử bắt được" roi_cua
 fi
 
 # Chrome có sẵn của đời máy cũ: quá cũ để nói chuyện với phần riêng (cần bản 115). App phải mở như 1.0.1, không vỡ, web không hiện dải nào.

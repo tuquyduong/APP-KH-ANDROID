@@ -1,8 +1,10 @@
 # AND-2-7 — trạng thái
 Viết trước trong lúc máy chạy lượt cuối của Bước 5 (`b766c99`) và Bước 6 (`d21b444`), chưa tính là đã sang bước.
 ## Ảnh hưởng
-ĐỔI trong mã App, hai chỗ do soát độc lập chỉ ra:
-- `CauNoiWeb.maPhienDeMoTrang`: Android 8 trở xuống lấy mã phiên mới cho mỗi lần mở trang; từ Android 9 giữ nguyên 96375.
+ĐỔI trong mã App, do soát độc lập và máy đo chỉ ra:
+- `CauNoiWeb.MA_PHIEN`: Android 8 trở xuống lấy mã phiên mới cho mỗi lần App chạy lại; từ Android 9 giữ nguyên 96375.
+- `CauNoiWeb.xinLaiNeuIm`: trang tải xong 2 giây mà web chưa chào thì xin cửa lại, tối đa 3 lần.
+- `HenGio.hen`: Android 9 đến 11, khi Android xếp App vào nhóm ít mở thì hẹn kiểu báo thức (thanh trạng thái có biểu tượng báo thức).
 - `CauNoiWeb.coManTrongMay`: khách đã bấm Lùi thoát thì không coi là còn trang.
 PHẢI GIỮ NGUYÊN: hợp đồng tin (dạng tin, tên hàm), phần nhắc, chuông, quyền, thông báo đơn, màn chờ, mở App từ biểu tượng, số bản, main, gói 1.0.1 (chỉ dựng lại để thử). Bài thử Bước 0 đến 6 không bớt ca nào; hàm lái web của Bước 6 chuyển nguyên sang `thu/web.sh` để dùng chung.
 ## Máy thử
@@ -13,16 +15,20 @@ Nặng: khách bấm Lùi thoát rồi mở lại (Chrome 149 trở xuống), ho
 Vừa: nâng từ 1.0.1 lúc trang cũ còn nằm nền thì phần nhắc không chạy mà không ai biết (bài thử che mất vì tự tắt trình duyệt) → đã thử đóng màn cũ khi cập nhật nhưng BỎ: máy gọi chậm tới 6 giây, khách vừa mở App thì App tự đóng, trông như sập (lượt 7d5867d, Android 13). Không có khách nào đang dùng 1.0.1; đóng App mở lại là chạy. Bài thử nay in rõ cảnh này · phép đo "không tràn" luôn đạt → đo khung cuộn bên trong, có đối chứng · hai chỗ đỏ oan ở Android 8, 10, 13.
 Nhẹ: đã sửa trong bài thử (quyền thông báo hỏi ở lần nối riêng, đối chứng khởi động lại thật, trang web được tải thật…) và ở `coManTrongMay`.
 Vòng 2 (f966f2c, đọc mã + ghép nhật ký ba lượt máy): CHƯA ĐẠT, 1 nặng, 5 vừa, 7 nhẹ.
-Nặng: Android 8, khách vuốt bỏ App rồi mở lại lúc trình duyệt còn sống thì mất nối hẳn: 13 lần App chạy lại, 0 lần cửa mở; việc mới không sang máy, đăng xuất không xoá được nhắc cũ. Mình đọc lại nhật ký eeab3e5 thấy đúng. Do trình duyệt nhớ địa chỉ nhận tin của tiến trình đã chết theo mã phiên → đổi mã phiên, có đột biến `phien`. Lần sửa 1 (đổi mỗi lần App chạy lại, `b59525d`): hết lỗi này (vuốt bỏ rồi mở lại là nối ngay; mã cũ thì chạm "Bật lại" cũng không cứu được), nhưng bấm Lùi rồi mở lại, hay chạm "Bật lại", thì từ trang kế tiếp vẫn mất nối. Lần sửa 2: đổi mã mỗi lần mở trang.
+Nặng: Android 8, khách vuốt bỏ App rồi mở lại lúc trình duyệt còn sống thì mất nối hẳn: 13 lần App chạy lại, 0 lần cửa mở; việc mới không sang máy, đăng xuất không xoá được nhắc cũ. Mình đọc lại nhật ký eeab3e5 thấy đúng. Do trình duyệt nhớ địa chỉ nhận tin của tiến trình đã chết theo mã phiên → đổi mã phiên, có đột biến `phien`. Lần sửa 1 (mã mới mỗi lần App chạy lại, `b59525d`): hết lỗi này trên Android 8; mã cũ thì chạm "Bật lại" cũng không cứu được (đột biến). Còn một lỗi KHÁC, xem vòng 3.
 Vừa, đã sửa trong bài thử: ca "nối được ngay" chỉ đọc dấu cũ nên luôn xanh → nay đặt việc thật; mọi ca đều tắt cả trình duyệt trước khi mở lại → thêm cảnh vuốt bỏ App (đặt việc, đăng xuất) và cảnh Lùi thoát rồi máy tắt phần riêng; ca chạm lời nhắc lúc App đang mở đứng sẵn ở Kế hoạch nên luôn xanh → nay đứng ở Trang chủ, chạm thông báo thật; chuông chỉ xem tên nhóm → nay nghe máy phát của Android; thiếu lượt giữ bản 1.0.1 → sẽ chạy.
 Nhẹ, đã sửa: `coManTrongMay` bọc từng mục; `sang_may` đọc lại khi sổ trượt một nhịp; ảnh phải vẽ xong mới tính.
+Vòng 3 (lượt b59525d + mã sau đó): CHƯA ĐẠT, 1 nặng, 3 vừa, 6 nhẹ.
+Nặng: Chrome đời cũ (124 trên Android 15, 138 trên Android 8 và 10), khách bấm Lùi hay vuốt bỏ rồi mở lại App lúc Chrome còn sống: trang đầu có cửa, trang tải sau thì mất; đăng xuất lúc đó để lại nhắc và chuông. Chromium 162 không bị. Đã thử đổi mã phiên mỗi lần mở trang (nhánh dò `891f43c`, chỉ Android 8), rồi bỏ: phải kèm lưu mã xuống máy và làm chồng trang. Lần sửa 3: phần riêng không nghe web chào trong 2 giây thì tự xin cửa lại, đúng cho mọi đời Chrome; có đột biến `xin_mot`.
+Vừa: chuông ở Android 8, 10 chưa đo được bằng máy phát (nhật ký cũ có máy phát chạy khoảng 6 giây) → lưu cả sổ máy phát để đọc · Android 10 khởi động lại xong xếp App vào nhóm 50, nhắc bị giữ tới khi cắm sạc đủ 10 phút → hẹn kiểu báo thức · trang chồng: không còn vì đã bỏ cách đó.
+Nhẹ, đã sửa trong bài thử: sổ rỗng cả ba nhịp là hỏng; đếm số giây có tiếng; tắt phần riêng thật và có đối chứng. `coManTrongMay`: vô hại, chưa có ca nào chứng minh có ích.
 ## Phát hiện
 - Android 10 ảo + Chromium 162: bộ vẽ của trình duyệt sập 25 lần một lượt (các đời khác 0 lần), màn đen kể cả với bản 1.0.1, trang đứng cả chục giây. Lỗi của máy ảo, không phải App → Android 10 chuyển sang Chromium 138.
 - Chrome 69 và 74 (có sẵn trên máy ảo Android 8, 10, không cập nhật): App web hiện màn trắng, ở bản 1.0.1 cũng y như vậy. Điện thoại thật tự cập nhật Chrome nên hiếm gặp. Báo App KH.
 - Lượt d21b444, Chrome 124, 29.12 20:51 giờ Việt Nam: Trang chủ web thật mất hết kiểu trình bày một lần (1 trong 36 ảnh từ trước tới nay), vài phút sau khi App KH lên web bản mới. Bài Bước 0 đã báo xanh oan, nay siết lại. Nguyên nhân chưa biết. Báo App KH.
-## Còn đỏ, chưa rõ
-- Android 10: sau khi khởi động lại, nhắc trễ 317 giây (hai lượt đều vậy, 288 giây lượt trước). NGHI: Android 10 giữ nhắc tới khi máy cắm sạc ổn định 10 phút vì coi App là chưa từng dùng. Đọc `b7_logcat_2.txt`, xem điện thoại thật tắt máy bình thường có bị không.
-- Android 10, lượt eeab3e5: chạm lời nhắc lúc App đang mở thì mất nối mà không thấy dải "Bật lại". Có thể do chính chỗ sửa vừa bỏ; xem lại ở lượt sau.
+## Android 10 khởi động lại
+Nhánh dò `8e4ec12` (runs/52572300893): đặt nhắc rồi khởi động lại bằng ba cách, kể cả bấm nút nguồn như khách, đều đúng giờ (7 đến 114 ms, nhóm 10). Trong bài Bước 7 thì năm lượt liền trễ 288 đến 317 giây, nhóm 50 (b59525d, đã tắt máy đúng cách). Chưa rõ vì sao Android quên; đã đổi cách hẹn để không phụ thuộc vào nhóm, và in thêm sổ của Android trước, sau khi khởi động lại.
+Hai ca chạm lời nhắc lúc App đang mở trên Android 10: 3/3 lần đạt ở nhánh dò; ca đỏ ở eeab3e5 là do bộ vẽ của Chromium 162 sập trên máy ảo.
 ## Chưa kiểm
 - Đủ mọi bước với các chỗ sửa trên.
 - Vân tay thật, đơn đẩy thật từ máy chủ quầy: máy ảo không có tài khoản Google, chỉ so câu trả lời của trình duyệt giữa 1.0.1 và bản mới.
