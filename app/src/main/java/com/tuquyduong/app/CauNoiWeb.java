@@ -1,5 +1,6 @@
 package com.tuquyduong.app;
 
+import android.annotation.TargetApi;
 import android.app.ActivityManager;
 import android.content.ComponentName;
 import android.content.Context;
@@ -19,6 +20,7 @@ import com.google.androidbrowserhelper.trusted.QualityEnforcer;
 import com.google.androidbrowserhelper.trusted.TwaSharedPreferencesManager;
 
 import java.util.Arrays;
+import java.util.Random;
 
 /**
  * Cửa nói chuyện hai chiều giữa App web (chạy trong Chrome) và phần riêng trong máy.
@@ -33,8 +35,11 @@ final class CauNoiWeb extends QualityEnforcer {
 
     /** Chỉ ghi trạng thái cửa, KHÔNG BAO GIỜ ghi nội dung tin. */
     private static final String NHAT_KY = "TQD_CUA";
-    /** Khung mở trang và cửa này phải dùng CHUNG mã phiên thì Chrome mới coi là một. */
-    static final int MA_PHIEN = 96375;
+    /**
+     * Khung mở trang và cửa này phải dùng CHUNG mã phiên thì Chrome mới coi là một. Android 8 trở xuống không thay được dịch vụ nhận tin (xem {@link XuongDung}):
+     * App bị tắt rồi mở lại mà mã phiên như cũ thì Chrome còn sống vẫn giao tin vào tiến trình đã chết, nên mỗi lần App chạy lại phải là một mã mới.
+     */
+    static final int MA_PHIEN = Build.VERSION.SDK_INT >= Build.VERSION_CODES.P ? 96375 : new Random().nextInt(Integer.MAX_VALUE);
     private static final int SO_LAN_XIN = 10;
     private static final long NGHI_GIUA_HAI_LAN_XIN_MS = 500;
 
@@ -116,16 +121,15 @@ final class CauNoiWeb extends QualityEnforcer {
 
     /**
      * App còn màn trong máy (đang mở hay nằm nền). Màn trang của Chrome nằm chung với màn của App nên còn màn là còn trang. Khách bấm Lùi thoát thì App vẫn nằm trong
-     * danh sách gần đây nhưng không còn màn nào: `baseActivity` rỗng.
+     * danh sách gần đây nhưng không còn màn nào: `baseActivity` rỗng. Chỉ {@link CuaTin} gọi tới, mà lớp đó có từ Android 9.
      */
+    @TargetApi(Build.VERSION_CODES.P)
     private boolean coManTrongMay() {
         ActivityManager may = (ActivityManager) app.getSystemService(Context.ACTIVITY_SERVICE);
-        return thu("xem man", () -> {
-            for (ActivityManager.AppTask t : may.getAppTasks()) {
-                if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M || t.getTaskInfo().baseActivity != null) return true;
-            }
-            return false;
-        });
+        for (ActivityManager.AppTask t : may.getAppTasks()) {
+            if (thu("xem man", () -> t.getTaskInfo().baseActivity != null)) return true;
+        }
+        return false;
     }
 
     /** Xin cửa hai lần cho một trang là Chrome hỏng cửa ở lần tải sau (đã đo), nên chỉ xin ngay khi chắc trang đã tải xong từ trước. */

@@ -30,6 +30,11 @@ dot_bien() {
   printf '%s\n' "$goc" > "$2"
 }
 # Máy chỉ chạy bài Bước 7 thì không cần các bản đột biến của Bước 1 đến 5
-if [ "${BUOC:-*}" = '*' ] && ! git log -1 --format=%s | grep -qF '[chi 7]'; then . thu/dot_bien.sh; fi
+if [ "${BUOC:-*}" != 7 ] && ! git log -1 --format=%s | grep -qF '[chi 7]'; then . thu/dot_bien.sh; fi
+J=app/src/main/java/com/tuquyduong/app
+if [ "${BUOC:-*}" = 7 ]; then
+  dot_bien phien "$J/CauNoiWeb.java" 's/^    static final int MA_PHIEN = .*$/    static final int MA_PHIEN = 96375;/'   # Android 8: App chạy lại vẫn dùng mã phiên cũ
+  dot_bien xem_man "$J/CauNoiWeb.java" 's/ -> t.getTaskInfo().baseActivity != null)/ -> true)/'   # khách bấm Lùi thoát vẫn coi là còn trang
+fi
 git diff --exit-code --stat -- '*.java' '*/AndroidManifest.xml'  # mã App phải về nguyên như cũ (shortcuts.xml thì lần dựng nào cũng tự sinh)
 ls -l ./*.apk

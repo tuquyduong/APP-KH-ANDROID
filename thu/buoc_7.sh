@@ -9,7 +9,7 @@ NANG=app-thu.apk; if git log -1 --format=%s | grep -qF '[giu 1.0.1]'; then NANG=
 noi_lai_web() { adb forward tcp:9222 localabstract:chrome_devtools_remote; }
 # Lệnh in dài thì đếm chứ đừng `grep -q` sau ống: ống đứt giữa chừng là báo hỏng oan (soát Bước 7)
 co_phan_rieng() { [ "$(adb shell dumpsys package $GOI | grep -c ChuongHen)" -gt 0 ]; }
-da_ve() { adb exec-out screencap > "$TAM/ve.raw" && man_sang "$TAM/ve.raw"; }   # máy ảo vẽ chậm: chữ đã có mà màn còn trắng hoặc đen
+da_ve() { adb exec-out screencap > "$TAM/ve.raw" && [ "$(python3 thu/do_sang.py "$TAM/ve.raw")" -ge 150 ] && [ "$(python3 thu/do_sang.py "$TAM/ve.raw" mau)" -ge 8 ]; }   # máy ảo vẽ chậm: chữ đã có mà màn còn trắng hoặc đen (đo 60 ảnh lượt eeab3e5: màn trống 1 màu, Kế hoạch ít nhất 15)
 co_chu() { adb shell uiautomator dump /sdcard/co.xml && adb shell cat /sdcard/co.xml > "$TAM/co.xml" && grep -q "$1" "$TAM/co.xml"; }
 ban_cu() { [ -n "$(adb shell pm path $GOI)" ] && ! co_phan_rieng; }
 so_lan_bao() { grep -c ' bao id=' "$NK"; }
@@ -25,7 +25,7 @@ bao_viec() { # bao_viec <lần báo trước> <đợi giây> <lời>
 # Việc khách vừa đặt có sang tới máy không: đặt việc ở giờ khác, giờ trong sổ của máy phải đổi theo.
 moc_so() { doc_so | grep -oP '"moc":\K\d+' | sort | tr '\n' ' '; }
 moc_doi() { local m; m=$(moc_so); [ -n "$m" ] && [ "$m" != "$1" ]; }
-sang_may() { local c; c=$(moc_so); web "gieo($1)" >/dev/null; cho_toi 25 moc_doi "$c"; }
+sang_may() { local c l; for l in 1 2 3; do c=$(moc_so); [ -n "$c" ] && break; sleep 2; done; web "gieo($1)" >/dev/null; cho_toi 25 moc_doi "$c"; }
 # noi_duoc <phút>: đặt việc là sang máy; không thì màn Kế hoạch phải mời "Bật lại" và khách chạm MỘT lần là được
 noi_duoc() {
   sang_may "$1" && { echo "ngay" > "$TAM/noi"; return 0; }
@@ -34,6 +34,13 @@ noi_duoc() {
   echo "mất nối, chạm Bật lại là được" > "$TAM/noi"
 }
 tren_cung() { adb shell dumpsys activity activities | grep -E 'topResumedActivity|mResumedActivity' > "$TAM/tren"; grep -q "$1" "$TAM/tren"; }
+# Khách vuốt bỏ App khỏi danh sách gần đây, trình duyệt còn sống (nó đang giữ trang khác). `mo_moi` luôn tắt cả trình duyệt nên không thấy cảnh này (soát vòng 2: Android 8 mất nối hẳn).
+vuot_bo() { p_td=$(pid $TD); p_goi=$(pid $GOI); GIU_TD=1 dong_app; echo "  vuốt bỏ App: phần riêng $p_goi → $(pid $GOI), trình duyệt $p_td → $(pid $TD)"; }
+con_td() { [ -n "$p_td" ] && [ "$(pid $TD)" = "$p_td" ]; }
+app_da_tat() { [ "$(pid $GOI)" != "$p_goi" ]; }
+# Nghe máy phát của Android trong lúc đợi báo: mỗi nửa giây ghi các máy phát tiếng thông báo đang chạy. Tiếng của khách dài 6 giây, chuông thường ngắn hơn nhiều.
+nghe_phat() { adb shell 'while :; do dumpsys audio | grep -E "state:started.*USAGE_NOTIFICATION " | sed "s/^/$(date +%s) /"; sleep 0.5; done' > "$KQ/b7_phat.txt" 2>/dev/null & PHAT=$!; }
+phat_dai() { kill "$PHAT" 2>/dev/null; [ "$(awk 'NR==1{a=$1} {b=$1} END{print b-a+0}' "$KQ/b7_phat.txt")" -ge 4 ]; }
 thoat_lui() { local i; for i in 1 2 3 4 5 6; do adb shell input keyevent KEYCODE_BACK; sleep 2; tren_cung "$TD" || return 0; done; return 1; }
 # Hai cảnh khách gặp hằng ngày mà bài trước không thấy vì luôn tắt trình duyệt trước khi mở lại. KHÔNG tắt trình duyệt ở đây.
 # Lần đầu ra nền sau khi đặt tiếng Việt, Android tắt trình duyệt một lần: gặp vậy thì làm lại cảnh
@@ -59,7 +66,7 @@ xin_tb; LUC_CU=$(nang_luc); web 'baoDon("Don thu cu")'; sleep 4; DON_CU=$(ai_bao
 doi_web moi
 kiem "web lên bản mới, App vẫn 1.0.1: mở được" mo_moi; sleep 6; kiem "đúng là web mới (đối chứng)" eval '[ -n "$WEB_CU" ] && [ "$(web "banWeb()")" != "$WEB_CU" ]'
 kiem "App 1.0.1 + web mới: còn đăng nhập, còn việc" la 'viecLuu()' "$VIEC"
-sang /kehoach; sleep 7; kiem "App 1.0.1 + web mới: không hiện gì mới" la '[location.pathname, dau(), dai()]' '["/kehoach",null,""]'; chup b7_cu_web_moi; ve_nha
+sang /kehoach; sleep 7; kiem "App 1.0.1 + web mới: không hiện gì mới" la '[location.pathname, dau(), dai()]' '["/kehoach",null,""]'; cho_toi 40 da_ve; chup b7_cu_web_moi; ve_nha
 
 kiem "nâng lên bản mới (cài đè, không xoá)" adb install -r $NANG
 kiem "bản mới có phần nhắc việc" co_phan_rieng
@@ -74,10 +81,13 @@ if ! la 'dau()' '"1"'; then echo "  DỪNG SỚM: không nối được thì cá
 # Ngôn ngữ riêng của trình duyệt (bài thử đặt) làm Android 13 đến 15 tắt trình duyệt mỗi lần ra nền: bỏ đi mới giữ được nó sống
 adb shell cmd locale set-app-locales $TD --locales "" 2>/dev/null; mo_moi; sleep 5
 canh_lui; kiem "bấm Lùi rồi mở lại: trình duyệt không bị tắt (đối chứng)" [ -n "$p_lui" -a "$(pid $TD)" = "$p_lui" ]
-kiem "bấm Lùi, mở lại, tải trang lần hai: việc mới sang máy" noi_duoc 70; echo "  nối: $(cat "$TAM/noi")"; chup b7_sau_lui
-canh_het_bo_nho; kiem "máy dọn trang đang nằm nền (đối chứng)" [ "$(cat "$TAM/sap")" -ge 1 ]; chup b7_sau_don
+kiem "bấm Lùi, mở lại, tải trang lần hai: việc mới sang máy" noi_duoc 70; echo "  nối: $(cat "$TAM/noi")"; cho_toi 40 da_ve; chup b7_sau_lui
+canh_het_bo_nho; kiem "máy dọn trang đang nằm nền (đối chứng)" [ "$(cat "$TAM/sap")" -ge 1 ]; cho_toi 40 da_ve; chup b7_sau_don
 kiem "máy dọn trang rồi quay lại: việc mới sang máy" noi_duoc 73; echo "  nối: $(cat "$TAM/noi")"
-kiem "chạm lời nhắc lúc App đang mở: vào đúng màn" eval 'adb shell am start -W -a android.intent.action.VIEW -d "https://tuquyduong.com/kehoach?thu=1" -n $GOI/.LauncherActivity && cho_toi 60 la "location.pathname" "\"/kehoach\""'; sleep 8
+# Chạm lời nhắc THẬT, xuất phát từ màn khác: bài cũ đứng sẵn ở Kế hoạch rồi hỏi "có ở Kế hoạch không" nên lúc nào cũng xanh
+sang /trangchu; sleep 5; n=$(so_lan_bao); web 'gieo(2)'; kiem "App đang mở ở Trang chủ: tới giờ máy vẫn báo" cho_toi 330 bao_moi "$n"; kiem "vẫn đang ở Trang chủ (đối chứng)" la 'location.pathname' '"/trangchu"'
+adb shell cmd statusbar expand-notifications; sleep 3; cham_chu 'Viec that 1'
+kiem "chạm lời nhắc lúc App đang mở: vào đúng màn, hiện bảng việc" cho_toi 60 la 'location.pathname + document.querySelectorAll(".nv-luu").length' '"/kehoach1"'; chup b7_cham_luc_mo; sleep 8
 kiem "chạm lời nhắc lúc App đang mở: việc mới sang máy" noi_duoc 76; echo "  nối: $(cat "$TAM/noi")"
 
 sang /trangchu; sleep 3; LUC_MOI=$(nang_luc); web 'baoDon("Don thu moi")'; sleep 4; DON_MOI=$(ai_bao_don 'Don thu moi'); echo "  bản mới: $LUC_MOI · đơn do $DON_MOI báo"
@@ -85,10 +95,17 @@ kiem "vị trí lấy được (đối chứng)" bash -c "[[ '$LUC_CU' == *'co 2
 kiem "vị trí, vân tay, thông báo, cách hiện: y như 1.0.1" [ -n "$LUC_CU" -a "$LUC_MOI" = "$LUC_CU" ]
 kiem "thông báo đơn vẫn hiện, đứng tên y như 1.0.1" [ "$DON_CU" != khong -a "$DON_MOI" = "$DON_CU" ]
 
-kiem "mở lại App, có nối" eval "mo_moi && sang_may 95"; n=$(so_lan_bao); kiem "đặt việc 3 phút nữa: sang máy (đối chứng)" sang_may 3; dong_app; bao_viec "$n" 400 "đóng App"
+kiem "mở lại App, có nối" eval "mo_moi && sang_may 95"; n=$(so_lan_bao); kiem "đặt việc 3 phút nữa: sang máy (đối chứng)" sang_may 3; vuot_bo; nghe_phat; bao_viec "$n" 400 "đóng App"; sleep 9; kiem "đóng App: máy phát đúng tiếng dài của khách" phat_dai; echo "  máy phát: $(awk '{print $1}' "$KQ/b7_phat.txt" | sort -u | tr '\n' ' ')"
 [ "$SDK" -ge 26 ] && kiem "báo bằng nhóm chuông của khách" tb_viec 'channel=tqd_tieng_tthu'
 adb shell cmd statusbar expand-notifications; sleep 3; chup b7_thong_bao; cham_chu 'Viec that 1'
 kiem "chạm lời nhắc: mở đúng ngày, hiện bảng việc" cho_toi 90 la 'location.pathname + document.querySelectorAll(".nv-luu").length' '"/kehoach1"'; kiem "chạm lời nhắc: khách nhìn thấy đúng bảng đó" cho_toi 40 co_chu 'Đặt việc nhắc'; kiem "chạm lời nhắc: màn vẽ xong" cho_toi 40 da_ve; chup b7_cham_mo
+kiem "đóng App rồi mở bằng lời nhắc: việc mới sang máy" noi_duoc 80; echo "  nối: $(cat "$TAM/noi")"
+kiem "mở lại App lần nữa" mo_moi; vuot_bo; mo_app; sleep 10; kiem "vuốt bỏ App: phần riêng đã tắt, trình duyệt còn sống (đối chứng)" eval 'app_da_tat && con_td'
+sang /kehoach; kiem "vuốt bỏ App rồi mở lại: việc mới sang máy" noi_duoc 83; echo "  nối: $(cat "$TAM/noi")"
+canh_lui_tat() { sang /kehoach; thoat_lui; sleep 3; adb shell am kill $GOI; sleep 8; echo "  phần riêng sau khi Lùi và bị tắt: $(pid $GOI)"; mo_app; sleep 10; sang /kehoach; sleep 5; }
+canh_lui_tat; kiem "bấm Lùi thoát, máy tắt phần riêng, mở lại: việc mới sang máy" noi_duoc 86; echo "  nối: $(cat "$TAM/noi")"
+vuot_bo; mo_app; sleep 10; sang /taikhoan; kiem "vuốt bỏ App rồi mở lại: bấm Đăng xuất" cho_toi 30 la 'bamChu("Đăng xuất")' '"ok"'; kiem "vuốt bỏ App rồi mở lại, đăng xuất: máy sạch cả nhắc lẫn chuông" cho_toi 60 may_sach
+kiem "đăng nhập lại" vao
 
 kiem "mở lại App" mo_moi; n=$(so_lan_bao); web 'gieo(4)'; sleep 6; ve_nha
 adb shell dumpsys battery unplug; adb shell input keyevent KEYCODE_SLEEP; sleep 2; adb shell dumpsys deviceidle force-idle deep
@@ -101,20 +118,20 @@ adb shell dumpsys deviceidle unforce; adb shell dumpsys battery reset; adb shell
 khong_tran() { la 'tran()' '""'; }
 co_man() { # co_man <rộngxcao> <độ nét> <cỡ chữ> <tên>
   adb shell wm size "$1"; adb shell wm density "$2"; adb shell settings put system font_scale "$3"; sleep 4
-  kiem "$4: mở được" mo_moi; sang /trangchu; sleep 10; kiem "$4: đã qua màn mở (đối chứng)" cho_toi 30 co_chu 'Tài khoản'; kiem "$4: Trang chủ không tràn" khong_tran; cho_toi 40 da_ve; chup "b7_$4_trang_chu"
+  kiem "$4: mở được" mo_moi; sang /trangchu; sleep 10; kiem "$4: đã qua màn mở (đối chứng)" cho_toi 30 co_chu 'Tài khoản'; kiem "$4: Trang chủ không tràn" khong_tran; kiem "$4: Trang chủ vẽ xong" cho_toi 40 da_ve; chup "b7_$4_trang_chu"
   adb shell appops set $GOI SCHEDULE_EXACT_ALARM deny; sang /kehoach; web 'localStorage.removeItem("kh_an_dai_dung_gio")'; ve_nha; adb shell am force-stop $GOI; mo_app; sleep 3
   # Android 8: buộc dừng App là màn cũng mất, mở lại là có cửa mới ngay nên không có dải nào
-  if [ "$SDK" -ge 29 ]; then kiem "$4: dải \"Bật lại\" hiện ở Kế hoạch" cho_toi 60 la 'dai()' '"matNoi"'; else sang /kehoach; kiem "$4: buộc dừng App rồi mở lại là nối được ngay" cho_toi 60 la 'dau()' '"1"'; fi; kiem "$4: Kế hoạch không tràn, dải không bị cắt" khong_tran; cho_toi 40 da_ve; chup "b7_$4_ke_hoach"; echo "  $4: $(web 'tran() + " · rộng " + innerWidth + " · chữ dải cao " + coChu()')"
+  if [ "$SDK" -ge 29 ]; then kiem "$4: dải \"Bật lại\" hiện ở Kế hoạch" cho_toi 60 la 'dai()' '"matNoi"'; kiem "$4: nút \"Bật lại\" nằm trên màn" cho_toi 40 co_chu 'Bật lại'; sleep 5; else sang /kehoach; kiem "$4: buộc dừng App rồi mở lại là nối được ngay" sang_may $((100 + RANDOM % 60)); fi; kiem "$4: Kế hoạch không tràn, dải không bị cắt" khong_tran; kiem "$4: Kế hoạch vẽ xong" cho_toi 40 da_ve; chup "b7_$4_ke_hoach"; echo "  $4: $(web 'tran() + " · rộng " + innerWidth + " · chữ dải cao " + coChu()')"
 }
 co_man 720x1280 320 1.0 nho; co_man 720x1280 320 1.3 nho_chu_to; co_man 1080x2400 420 2.0 chu_rat_to; co_man 1600x2560 320 1.0 may_tinh_bang
 kiem "phép đo tràn bắt được khối rộng quá màn (đối chứng)" eval '[[ "$(web "epTran()")" == *rộng* ]]'
 adb shell appops set $GOI SCHEDULE_EXACT_ALARM default; adb shell wm size reset; adb shell wm density reset; adb shell settings put system font_scale 1.0; sleep 4
 
 # Khởi động lại máy, không mở App.
-kiem "mở lại App trước khi khởi động lại máy" mo_moi; cho_toi 60 la 'dau()' '"1"'; n=$(so_lan_bao); web 'gieo(6)'; kiem "việc đã sang máy trước khi khởi động lại (đối chứng)" cho_toi 40 so_co 'Viec that 1'; dong_app; adb logcat -d > "$KQ/b7_logcat.txt"
-# Khởi động lại như khách làm (svc power reboot; đời cũ không có lệnh đó thì ghi sổ hay dùng xuống máy trước). `adb reboot` là tắt ngang như rút điện: Android 10 quên mất khách vừa dùng App nên giữ nhắc lại tới 10 phút (lượt 41a53bf)
+kiem "mở lại App trước khi khởi động lại máy" mo_moi; sleep 5; n=$(so_lan_bao); kiem "việc đã sang máy trước khi khởi động lại (đối chứng)" sang_may 6; dong_app; adb logcat -d > "$KQ/b7_logcat.txt"
+# Khởi động lại như khách làm (svc power reboot; đời cũ chỉ cho lệnh đó khi có quyền gốc, máy ảo google_apis có). `adb reboot` là tắt ngang như rút điện: Android 10 quên mất khách vừa dùng App nên giữ nhắc lại tới 10 phút (lượt 41a53bf)
 boot_id() { adb shell cat /proc/sys/kernel/random/boot_id | tr -d '\r'; }; B1=$(boot_id)
-kill "$NGHE"; NGHE=; if [ "$SDK" -ge 30 ]; then adb shell svc power reboot; else adb shell dumpsys usagestats flush; adb reboot; fi; sleep 20; timeout 240 adb wait-for-device; nghe
+kill "$NGHE"; NGHE=; if [ "$SDK" -ge 30 ]; then adb shell svc power reboot; else adb root; sleep 3; adb wait-for-device; adb shell svc power reboot; fi; sleep 20; timeout 240 adb wait-for-device; nghe
 da_len() { [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ]; }
 kiem "máy lên lại" cho_toi 240 da_len; kiem "đã khởi động lại thật (đối chứng)" [ -n "$B1" -a "$(boot_id)" != "$B1" ]; kill "$NGHE" 2>/dev/null; adb logcat -G 8M; nghe
 [ "$SDK" -ge 34 ] && TRE_CHO=320000
@@ -125,8 +142,17 @@ kiem "mở App sau khi khởi động lại: còn đăng nhập" eval 'mo_moi &&
 kiem "nhắc và chuông còn trong máy (đối chứng)" cho_toi 60 co_tieng
 sang /taikhoan; kiem "bấm Đăng xuất" cho_toi 30 la 'bamChu("Đăng xuất")' '"ok"'; kiem "đăng xuất: máy sạch cả nhắc lẫn chuông" cho_toi 60 may_sach
 adb logcat -d -b main,system,crash > "$KQ/b7_logcat_2.txt"
+echo "  bộ vẽ của trình duyệt sập: $(cat "$KQ/b7_logcat.txt" "$KQ/b7_logcat_2.txt" | grep -c "GPU process has crashed") lần"
 kiem "App không chết, không treo lần nào" khong_chet "$KQ/b7_logcat.txt"; kiem "sau khi khởi động lại App không chết" khong_chet "$KQ/b7_logcat_2.txt"
 kiem "nhật ký máy không có tên việc" bash -c "[ -s '$KQ/b7_logcat.txt' ] && ! grep -E 'TQD_' '$KQ/b7_logcat.txt' '$KQ/b7_logcat_2.txt' | grep -q 'Viec that'"
+
+# Hai bản đột biến: mỗi bản phá đúng một chỗ sửa của Bước 7, dựng lại đúng cảnh đã hỏng
+if [ "$SDK" -lt 28 ]; then
+  adb install -r app-db-phien.apk; kiem "ĐỘT BIẾN mã phiên cố định: vẫn chạy khi trình duyệt mới mở (đối chứng)" eval 'mo_moi && vao && sang_may 120'
+  vuot_bo; mo_app; sleep 10; sang /kehoach; mat_noi() { con_td && ! sang_may 124; }; kiem "ĐỘT BIẾN mã phiên cố định: vuốt bỏ App rồi mở lại là mất nối, bài thử bắt được" mat_noi; noi_duoc 130; echo "  mã cũ, sau đó: $(cat "$TAM/noi")"
+elif [ "$SDK" -ge 28 ]; then
+  adb install -r app-db-xem_man.apk; mo_moi; vao; canh_lui_tat; noi_duoc 120; echo "  DÒ mã cũ của coManTrongMay, bấm Lùi thoát rồi máy tắt phần riêng: $(cat "$TAM/noi")"
+fi
 
 # Chrome có sẵn của đời máy cũ: quá cũ để nói chuyện với phần riêng (cần bản 115). App phải mở như 1.0.1, không vỡ, web không hiện dải nào.
 ban_chrome() { adb shell dumpsys package com.android.chrome | grep -m1 -oP 'versionName=\K\d+'; }

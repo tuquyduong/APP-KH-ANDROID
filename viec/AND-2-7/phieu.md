@@ -5,7 +5,7 @@ Từ Bước 0 tới 6 chỉ thử trên Android 15. Bước này xem khách đa
 ## Phạm vi
 - `.github/workflows/may_ao.yml`: thêm máy ảo các đời khác, chỉ chạy bài Bước 7. Hai máy Android 15 vẫn chạy đủ mọi bước.
 - `thu/buoc_7.sh`, `thu/web_ham.js` (thêm hàm hỏi web), `thu/chromium_moi.sh` (bản trình duyệt theo đời máy), `thu/chay_het.sh`, `thu/do_may.sh`, `thu/web.sh`, `thu/sap_trang.js`, `thu/gia/may_chu.js`, `ci/dung_thu.sh` (dựng thêm bản 1.0.1 từ main để thử nâng cấp), `viec/AND-2-7/`. Bài thử chung `thu/chung.sh`, `thu/tinh.sh`: siết phép "đã vào App" (không nhận trang mất kiểu trình bày), có mẫu phải từ chối.
-- Mã App: chỉ sửa khi máy hoặc người soát chỉ ra lỗi thật, ghi rõ vào trạng thái. Đã sửa: `CauNoiWeb.java`; hợp đồng mục 1 thêm một ý.
+- Mã App: chỉ sửa khi máy hoặc người soát chỉ ra lỗi thật, ghi rõ vào trạng thái. Đã sửa: `CauNoiWeb.java` (mã phiên trên Android 8 trở xuống; `coManTrongMay`), chú thích ở `XuongDung.java`; hợp đồng mục 1 thêm một ý.
 Không thêm thư viện.
 ## Cấm
 main, Release, tag, `dung_goi.yml`, số bản. Không gọi web thật hay POS thật, khách giả. Không sửa kho App khách ở đây.
@@ -13,7 +13,7 @@ main, Release, tag, `dung_goi.yml`, số bản. Không gọi web thật hay POS 
 G1. Nâng 1.0.1 lên bản mới: còn đăng nhập, còn việc đã lưu; đóng App mở lại là nhắc tự sang máy, khách không phải làm gì.
 G2. App 1.0.1 với web mới: không vỡ, không hiện gì mới.
 G3. Thông báo đơn, vị trí, vân tay: bản mới trả lời y như 1.0.1 trên cùng máy. Thanh toán là mã QR do web vẽ, phần riêng không can dự.
-G4. Mỗi đời Android: nhắc báo khi đã đóng App, đúng chuông của khách, sau khi khởi động lại vẫn báo; đăng xuất thì sạch.
+G4. Mỗi đời Android: nhắc báo khi đã đóng App, đúng chuông của khách (máy phát thật), sau khi khởi động lại vẫn báo; đăng xuất thì sạch, kể cả khi khách vừa vuốt bỏ App rồi mở lại lúc trình duyệt còn sống.
 G5. Trình duyệt quá cũ để nói chuyện với phần riêng: App vẫn mở như 1.0.1, không vỡ.
 G6. Màn nhỏ, màn to, chữ to: không tràn ngang, dải nhắc đọc được, đã xem ảnh.
-G7. Bài thử đỏ khi giữ bản 1.0.1 (không nâng). Bước 0 đến 6 còn xanh.
+G7. Bài thử đỏ khi giữ bản 1.0.1 (không nâng), và đỏ khi trả lại mã phiên cố định trên Android 8 (đột biến `phien`). Bước 0 đến 6 còn xanh.
