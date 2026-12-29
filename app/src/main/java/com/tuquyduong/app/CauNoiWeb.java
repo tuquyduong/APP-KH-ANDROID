@@ -97,7 +97,7 @@ final class CauNoiWeb extends QualityEnforcer {
     void noiDeMoTrang(String trinhDuyetSeMo) {
         if (daNoi && !trinhDuyetSeMo.equals(trinhDuyet)) ngat();
         phien = null; // khung sắp đăng ký đè lên phiên cũ
-        noiLaDangKy = false; // Chrome đang sống lại thì nhường khung đăng ký trước, khung còn phải gửi ảnh màn chờ
+        if (chrome == null) noiLaDangKy = false; // Chrome đang sống lại thì nhường khung đăng ký trước, khung còn phải gửi ảnh màn chờ
         noi(trinhDuyetSeMo, false, false);
     }
 

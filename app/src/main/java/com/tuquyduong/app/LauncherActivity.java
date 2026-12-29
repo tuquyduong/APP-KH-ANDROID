@@ -33,12 +33,15 @@ public class LauncherActivity
         extends com.google.androidbrowserhelper.trusted.LauncherActivity {
     /** Mở App bằng liên kết khi App đang chạy sẽ có hai màn này cùng lúc; chỉ ngắt cửa khi màn cuối cùng đóng. */
     private static int soManDangSong;
+    /** Màn dưới cùng của App. Khách chạm liên kết tuquyduong.com ở App khác thì có thêm một màn tạm nằm trên, đóng ngay, KHÔNG phải khách đóng App. */
+    private boolean laManGoc;
     
 
     
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        laManGoc = isTaskRoot();
         soManDangSong++; // trước super: super mở trang ngay trong onCreate
         super.onCreate(savedInstanceState);
         // Setting an orientation crashes the app due to the transparent background on Android 8.0
@@ -95,6 +98,6 @@ public class LauncherActivity
     protected void onDestroy() {
         super.onDestroy();
         soManDangSong--;
-        if (soManDangSong == 0 && isFinishing()) CauNoiWeb.lay(this).ngat();
+        if (soManDangSong == 0 && laManGoc && isFinishing()) CauNoiWeb.lay(this).ngat();
     }
 }

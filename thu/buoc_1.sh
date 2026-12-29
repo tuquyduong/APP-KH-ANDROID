@@ -53,6 +53,9 @@ ve_nha
 p1=$(pid $GOI); adb shell am kill $GOI; sleep 5; p2=$(pid $GOI)
 echo "  phần riêng: pid trước=$p1 sau=$p2"; kiem "phần riêng bị tắt thật (đối chứng)" [ "$p1" != "$p2" ]
 mo_app; sleep 8; dat_lenh rieng_chet; ca rieng_chet "phần riêng bị tắt ở nền"; chup b1_rieng_chet
+# Lúc này màn gốc của App chưa được dựng lại. Khách chạm liên kết tuquyduong.com ở App khác: có một màn tạm hiện lên rồi đóng, cửa phải còn.
+cham_lien_ket() { adb shell am start -W -a android.intent.action.VIEW -d "https://tuquyduong.com/?lien_ket=1" -p $GOI; sleep 10; }
+cham_lien_ket; dat_lenh lien_ket; ca lien_ket "phần riêng bị tắt, rồi khách chạm liên kết ở App khác"
 dat_lenh tai_lai; sleep 5; dat_lenh rieng_chet_tai_lai; ca rieng_chet_tai_lai "phần riêng sống lại rồi tải lại trang"
 
 # Cả hai cùng bị tắt: Android chỉ dựng lại màn của Chrome, không ai gọi phần riêng dậy. Web phải BIẾT là không có cửa, và một cái chạm của khách phải nối lại được.
@@ -94,6 +97,9 @@ kiem "App lạ gọi mà App không chết" khong_chet "$KQ/b1_la_that.txt"
 adb install -r -g app-db-nguoi_goi.apk
 kiem "ĐỘT BIẾN bỏ phép kiểm người gọi: App lạ gọi được" app_la b1_la_db.txt
 kiem "ĐỘT BIẾN bỏ phép kiểm người gọi: tin LỌT, bài thử bắt được" tin_lot b1_la_db.txt
+truoc=$(dem '.su=="mo"'); cai_roi_mo app-db-man_goc.apk; cho_toi 60 hon '.su=="mo"' "$truoc"; sleep 5
+ve_nha; adb shell am kill $GOI; sleep 5; mo_app; sleep 8; cham_lien_ket; dat_lenh db_man_goc
+kiem "ĐỘT BIẾN màn tạm đóng cũng ngắt cửa: mất tin, bài thử bắt được" cho_toi 90 co '.su=="xong" and .ca=="db_man_goc" and (.du|not)'
 truoc=$(dem '.su=="mo"'); cai_roi_mo app-db-trang_dich.apk; cho_toi 60 hon '.su=="mo"' "$truoc"; sleep 5
 truoc=$(dem '.su=="la_mo"'); adb shell input tap 540 2100; cho_toi 40 hon '.su=="la_mo"' "$truoc"
 kiem "ĐỘT BIẾN mở cửa cho trang khác: trang lạ NHẬN cửa, bài thử bắt được" cho_toi 30 co '.su=="la_nhan" and .coCua'
