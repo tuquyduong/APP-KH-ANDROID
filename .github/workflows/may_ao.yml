@@ -1,0 +1,81 @@
+# may_ao.yml — AND-2: dựng gói THỬ (debug) + chạy điện thoại Android ảo. Chỉ nhánh viec/AND-2-*, khi dòng đầu commit có "[may]".
+# KHÔNG chạy trên main, KHÔNG tạo Release, KHÔNG ký gói phát hành. Gói phát hành vẫn do dung_goi.yml (main).
+# Job 1 chạy code của nhánh: không bí mật, quyền chỉ đọc. Job 2 không chạy code nhánh, chỉ chép kết quả vào nhánh ket-qua-may.
+name: May Android ao
+on:
+  push:
+    branches: ['viec/AND-2-*']
+permissions:
+  contents: read
+concurrency:
+  group: may-ao-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  thu:
+    if: contains(github.event.head_commit.message, '[may]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [35]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Dựng gói thử + bài thử tĩnh
+        run: |
+          mkdir -p ket_qua
+          set -o pipefail
+          bash ci/dung_thu.sh ket_qua 2>&1 | tee ket_qua/dung.txt
+      - name: Bật KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Chạy trên máy ảo (thu/chay_het.sh)
+        uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis_playstore
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -no-snapshot
+          script: bash thu/chay_het.sh ket_qua
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ket-qua-${{ matrix.api }}
+          path: ket_qua
+          retention-days: 7
+  ghi:
+    needs: thu
+    if: always() && needs.thu.result != 'skipped'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: kq
+      - name: Ghi vào nhánh ket-qua-may
+        env:
+          NHANH: ${{ github.ref_name }}
+          SHA: ${{ github.sha }}
+          KHO: ${{ github.repository }}
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          KET: ${{ needs.thu.result }}
+          LUOT: ${{ github.run_id }}
+        run: |
+          git init -q o && cd o
+          git config user.email "may-ao@users.noreply.github.com"; git config user.name "may-ao"
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${KHO}.git"
+          if git fetch -q --depth 1 origin ket-qua-may; then git checkout -q -b ket-qua-may FETCH_HEAD; else git checkout -q --orphan ket-qua-may; fi
+          D="ket_qua/${NHANH}/${SHA}"; mkdir -p "$D"; cp -r ../kq/. "$D/"
+          echo "$KET · https://github.com/${KHO}/actions/runs/${LUOT}" > "$D/ket_qua_job.txt"
+          git add -A ket_qua && git commit -q -m "ket qua may ${NHANH} ${SHA} (${KET})" && git push -q origin ket-qua-may

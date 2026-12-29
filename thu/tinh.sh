@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Bài thử tĩnh: những điều KHÔNG được đổi khi dựng lại App (chạy mọi bước).
+set -uo pipefail
+cd "$(dirname "$0")/.."; . thu/chung.sh; TEN=TINH; KQ=/tmp
+G=app/build.gradle; M=app/src/main/AndroidManifest.xml
+kiem "mã gói vẫn là com.tuquyduong.app" grep -q 'applicationId "com.tuquyduong.app"' $G
+kiem "trang mở vẫn là tuquyduong.com" grep -q "hostName: 'tuquyduong.com'" $G
+kiem "nhắm Android 36" grep -q 'targetSdkVersion 36' $G
+kiem "còn quyền thông báo" grep -q 'android.permission.POST_NOTIFICATIONS' $M
+kiem "còn DelegationService (thông báo đơn từ web)" grep -q '".DelegationService"' $M
+kiem "không xin USE_EXACT_ALARM (chỉ dành cho App lịch, báo thức)" bash -c "! grep -q 'permission.USE_EXACT_ALARM' $M"
+kiem "không có địa chỉ máy thử trong mã phát hành" bash -c "! grep -rn 'localhost\|10\.0\.2\.2' twa-manifest.json $G app/src/main"
+kiem "không có tệp khoá ký trong kho" bash -c "! git ls-files | grep -Ei '\.(jks|keystore|p12|pem)$'"
+kiem "gói phát hành vẫn chỉ dựng từ main" bash -c "grep -A2 '^  push:' .github/workflows/dung_goi.yml | grep -q 'branches: \[main\]'"
+ket
