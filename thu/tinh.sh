@@ -19,4 +19,10 @@ kiem "phép 'đã vào App' nhận Trang chủ" da_vao_app /tmp/man_da_vao.xml
 man_toi() { ! man_sang "$1"; }
 kiem "phép 'màn đã sáng' KHÔNG nhận màn tối (xanh oan lượt 34f0c5c)" man_toi thu/mau/man_toi.raw.gz
 kiem "phép 'màn đã sáng' nhận Trang chủ" man_sang thu/mau/man_trang_chu.raw.gz
+G2=$(mktemp -d); echo 'binh thuong' > "$G2/tot"; printf 'E FATAL EXCEPTION: main\nE Process: com.tuquyduong.app, PID: 1\n' > "$G2/sap"; echo 'E ActivityManager: ANR in com.tuquyduong.app' > "$G2/treo"; echo 'E ANR in com.google.android.apps.nexuslauncher' > "$G2/khac"; : > "$G2/rong"
+co_chet() { ! khong_chet "$1"; }
+kiem "phép 'không chết' nhận nhật ký bình thường, và khi App KHÁC treo" bash -c ". thu/chung.sh; khong_chet '$G2/tot' && khong_chet '$G2/khac'"
+kiem "phép 'không chết' bắt App sập" co_chet "$G2/sap"
+kiem "phép 'không chết' bắt App treo" co_chet "$G2/treo"
+kiem "phép 'không chết' không nhận nhật ký rỗng" co_chet "$G2/rong"
 ket

@@ -24,4 +24,10 @@ dat_chrome() {
   adb shell pm grant com.android.chrome android.permission.POST_NOTIFICATIONS
   adb shell am force-stop com.android.chrome
 }
+# khong_chet <tệp nhật ký máy>: App không sập và không treo lần nào
+khong_chet() {
+  [ -s "$1" ] || return 1
+  local sap; sap=$(grep -A3 'FATAL EXCEPTION' "$1" | grep -c "Process: $GOI")   # đếm, không dùng grep -q sau ống: ống đứt giữa chừng thì xanh oan
+  [ "$sap" -eq 0 ] && ! grep -q "ANR in $GOI" "$1"
+}
 ket() { echo "$TEN: $DAT đạt · $HONG hỏng"; [ "$HONG" -eq 0 ] && [ "$DAT" -gt 0 ]; }

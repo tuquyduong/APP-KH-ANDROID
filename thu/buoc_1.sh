@@ -51,10 +51,48 @@ echo "  phần riêng: pid trước=$p1 sau=$p2"; kiem "phần riêng bị tắt
 mo_app; sleep 8; dat_lenh rieng_chet; ca rieng_chet "phần riêng bị tắt ở nền"; chup b1_rieng_chet
 dat_lenh tai_lai; sleep 5; dat_lenh rieng_chet_tai_lai; ca rieng_chet_tai_lai "phần riêng sống lại rồi tải lại trang"
 
-ve_nha; adb shell am kill com.android.chrome; adb shell am kill $GOI; sleep 5
-echo "  cả hai sau khi tắt: Chrome=$(pid com.android.chrome) phần riêng=$(pid $GOI)"
-mo_app; sleep 8; dat_lenh ca_hai_chet; ca ca_hai_chet "cả hai bị tắt ở nền"; chup b1_ca_hai_chet
+# Cả hai cùng bị tắt: Android chỉ dựng lại màn của Chrome, không ai gọi phần riêng dậy. Web phải BIẾT là không có cửa, và một cái chạm của khách phải nối lại được.
+tat_ca_hai() { ve_nha; adb shell am kill com.android.chrome; adb shell am kill $GOI; sleep 5; echo "  cả hai sau khi tắt: Chrome=[$(pid com.android.chrome)] phần riêng=[$(pid $GOI)]"; [ -z "$(pid com.android.chrome)$(pid $GOI)" ]; }
+cham_noi_lai() { adb shell input tap 540 1210; }
+for l in 1 2; do
+  kiem "cả hai bị tắt thật, lần $l (đối chứng)" tat_ca_hai
+  mo_app; sleep 8; dat_lenh "ca_hai_chet_$l"
+  kiem "cả hai bị tắt, lần $l: web biết là chưa có cửa" cho_toi 90 co ".su==\"xong\" and .ca==\"ca_hai_chet_$l\" and .coCua==false"
+  truoc=$(dem '.su=="co_cua"'); cham_noi_lai
+  kiem "chạm Nối lại máy, lần $l: có cửa mới" cho_toi 40 hon '.su=="co_cua"' "$truoc"
+  dat_lenh "noi_lai_$l"; ca "noi_lai_$l" "chạm Nối lại máy, lần $l"; chup "b1_noi_lai_$l"
+done
+dat_lenh tai_lai; sleep 5; dat_lenh noi_lai_tai_lai; ca noi_lai_tai_lai "nối lại rồi tải lại trang"
+cham_noi_lai; sleep 8; dat_lenh cham_thua; ca cham_thua "chạm Nối lại máy khi cửa vẫn đang mở"
 
+# Khách đóng App thì hai bên buông nhau (đỡ tốn pin, bộ nhớ); mở lại vẫn có cửa.
+con_noi() {
+  local m; m=$(adb shell dumpsys activity services $GOI; adb shell dumpsys activity services com.android.chrome)
+  [[ "$m" == *"ServiceRecord"*"PostMessageService"* || "$m" == *"CustomTabsConnectionService c:$GOI"* ]]
+}
+da_buong() { [ -n "$(adb shell getprop sys.boot_completed)" ] && ! con_noi; }
+kiem "đang mở App thì hai bên có nối (đối chứng)" con_noi
+adb shell input keyevent KEYCODE_BACK; kiem "đóng bằng phím Lùi: hai bên buông nhau" cho_toi 30 da_buong
+mo_app; sleep 8; dat_lenh sau_lui; ca sau_lui "đóng bằng phím Lùi rồi mở lại"
+ve_nha; so_man=$(adb shell dumpsys activity activities | grep -oE 'Task\{[^}]*A=[0-9]+:'$GOI | grep -oE '#[0-9]+' | head -1 | tr -d '#')
+adb shell am stack remove "$so_man"; kiem "vuốt bỏ App: hai bên buông nhau" cho_toi 30 da_buong
+mo_app; sleep 8; dat_lenh sau_vuot; ca sau_vuot "vuốt bỏ rồi mở lại"
+
+# App lạ trên cùng máy giả làm Chrome. Đối chứng: bản App bị gỡ phép kiểm (thu/dot_bien.sh) thì tin lọt.
+app_la() { adb logcat -c; adb shell am force-stop com.tuquyduong.thula; adb shell am start -W -n com.tuquyduong.thula/.GoiThu >/dev/null; sleep 6; adb logcat -d > "$KQ/$1"; grep -q 'TQD_LA *: da goi xong' "$KQ/$1"; }
+tin_lot() { grep -q 'TQD_THU *: ca=APP_LA' "$KQ/$1"; }
+khong_lot() { [ -s "$KQ/$1" ] && ! tin_lot "$1"; }
 adb logcat -d > "$KQ/b1_logcat.txt"
-kiem "App không chết lần nào" bash -c "! grep -A3 'FATAL EXCEPTION' '$KQ/b1_logcat.txt' | grep -q 'Process: $GOI'"
+adb install -r app-la.apk
+kiem "App lạ gọi được tới dịch vụ (đối chứng)" app_la b1_la_that.txt
+kiem "tin của App lạ bị bỏ qua" khong_lot b1_la_that.txt
+adb install -r -g app-db-nguoi_goi.apk
+kiem "ĐỘT BIẾN bỏ phép kiểm người gọi: App lạ gọi được" app_la b1_la_db.txt
+kiem "ĐỘT BIẾN bỏ phép kiểm người gọi: tin LỌT, bài thử bắt được" tin_lot b1_la_db.txt
+adb install -r -g app-db-trang_dich.apk; mo_app; sleep 10
+truoc=$(dem '.su=="la_mo"'); adb shell input tap 540 2100; cho_toi 40 hon '.su=="la_mo"' "$truoc"
+kiem "ĐỘT BIẾN không khoá trang đích: trang lạ NHẬN cửa, bài thử bắt được" cho_toi 30 co '.su=="la_nhan" and .coCua'
+adb install -r -g app-thu.apk
+
+kiem "App không chết, không treo lần nào" khong_chet "$KQ/b1_logcat.txt"
 ket

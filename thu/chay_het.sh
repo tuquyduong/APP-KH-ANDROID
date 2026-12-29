@@ -6,6 +6,7 @@ cd "$(dirname "$0")/.."; KQ="${1:?thieu thu muc ket qua}"; mkdir -p "$KQ"; . thu
   echo "Android $(adb shell getprop ro.build.version.release | tr -d '\r') · API $(adb shell getprop ro.build.version.sdk | tr -d '\r')"
   echo "Chrome $(adb shell dumpsys package com.android.chrome | grep -m1 versionName | tr -d '\r ')"
   adb shell pm disable-user --user 0 com.android.vending  # Google Play tự cập nhật giữa chừng sẽ giết Chrome (đã gặp ở lượt 15e9843)
+  adb shell settings put global hide_error_dialogs 1  # hộp "Pixel Launcher isn't responding" của máy ảo che mất App (lượt 38af854); App mình treo thì khong_chet bắt
   dat_chrome
   LOI=0
   for b in thu/buoc_*.sh; do echo "== $b"; bash "$b" "$KQ" || LOI=1; done

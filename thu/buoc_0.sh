@@ -17,5 +17,5 @@ adb shell am start -W -n $GOI/.LauncherActivity
 kiem "ra màn chính rồi mở lại vẫn vào App" cho_toi 60 vao_app
 chup b0_mo_lai
 adb logcat -d > "$KQ/b0_logcat.txt"
-kiem "App không chết lần nào" bash -c "! grep -A3 'FATAL EXCEPTION' '$KQ/b0_logcat.txt' | grep -q 'Process: $GOI'"
+kiem "App không chết, không treo lần nào" khong_chet "$KQ/b0_logcat.txt"
 ket

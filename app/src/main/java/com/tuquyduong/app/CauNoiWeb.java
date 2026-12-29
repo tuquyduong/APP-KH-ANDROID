@@ -32,7 +32,7 @@ final class CauNoiWeb extends QualityEnforcer {
     /** Chỉ ghi trạng thái cửa, KHÔNG BAO GIỜ ghi nội dung tin. */
     private static final String NHAT_KY = "TQD_CUA";
     /** Khung mở trang và cửa này phải dùng CHUNG một phiên thì Chrome mới coi là một. */
-    static int maPhien = 96375;
+    static final int MA_PHIEN = 96375;
     private static final int SO_LAN_XIN = 10;
     private static final long NGHI_GIUA_HAI_LAN_XIN_MS = 500;
 
@@ -52,7 +52,7 @@ final class CauNoiWeb extends QualityEnforcer {
         @Override
         public void onCustomTabsServiceConnected(ComponentName ten, CustomTabsClient chrome) {
             chrome.warmup(0);
-            phien = chrome.newSession(CauNoiWeb.this, maPhien);
+            phien = chrome.newSession(CauNoiWeb.this, MA_PHIEN);
             Log.i(NHAT_KY, "noi Chrome, phien=" + (phien != null));
             if (trangDaMoSan) xinCua(SO_LAN_XIN);
             trangDaMoSan = false;
