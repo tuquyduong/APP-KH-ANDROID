@@ -55,6 +55,12 @@ final class HenGio {
         }
         AlarmManagerCompat.setAndAllowWhileIdle(may(app), AlarmManager.RTC_WAKEUP, duocDungGio(app) ? moc : lucGoiDay(app, nay, moc), thuong);
         if (!duocDungGio(app)) return;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P && Build.VERSION.SDK_INT < Build.VERSION_CODES.S && itSuatGoiDay(app)) {
+            // Android 9 đến 11 giữ cả lần hẹn đúng giờ của App ít mở, tới một ngày; Android 10 khởi động lại xong có khi quên là khách vừa dùng App (đo: trễ 5 phút,
+            // chỉ nhờ máy đang cắm sạc). Hẹn kiểu báo thức thì không bị giữ, đổi lại máy hiện biểu tượng báo thức.
+            may(app).setAlarmClock(new AlarmManager.AlarmClockInfo(moc, null), dungGio);
+            return;
+        }
         try {
             AlarmManagerCompat.setExactAndAllowWhileIdle(may(app), AlarmManager.RTC_WAKEUP, moc, dungGio);
         } catch (SecurityException e) {
@@ -101,7 +107,7 @@ final class HenGio {
         return moc - Math.min(con * 3 / 7, MOT_GIO_MS);
     }
 
-    /** Chỉ Android 12 trở lên mới tới đây (đời cũ luôn hẹn đúng giờ được), nên không cần kiểm phiên bản. */
+    /** Chỉ gọi từ Android 9 trở lên. */
     private static boolean itSuatGoiDay(Context app) {
         return nhomHayMo(app) > UsageStatsManager.STANDBY_BUCKET_WORKING_SET;
     }

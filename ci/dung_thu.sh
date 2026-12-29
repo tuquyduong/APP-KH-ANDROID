@@ -34,6 +34,7 @@ if [ "${BUOC:-*}" != "[78]" ] && ! git log -1 --format=%s | grep -qF '[chi 7]'; 
 J=app/src/main/java/com/tuquyduong/app
 if [ "${BUOC:-*}" = "[78]" ]; then
   dot_bien phien "$J/CauNoiWeb.java" 's/^    static final int MA_PHIEN = .*$/    static final int MA_PHIEN = 96375;/'   # Android 8: App chạy lại vẫn dùng mã phiên cũ
+  dot_bien xin_mot "$J/CauNoiWeb.java" 's/^        if (nhanLoi) luongChinh.postDelayed(this::xinLaiNeuIm.*$//'   # cửa rơi mà không xin lại
   dot_bien xem_man "$J/CauNoiWeb.java" 's/ -> t.getTaskInfo().baseActivity != null)/ -> true)/'   # khách bấm Lùi thoát vẫn coi là còn trang
 fi
 bash ci/kiem_goi.sh "$KQ" | tee "$KQ/kiem_goi.txt"

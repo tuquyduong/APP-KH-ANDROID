@@ -42,6 +42,12 @@ final class CauNoiWeb extends QualityEnforcer {
     static final int MA_PHIEN = Build.VERSION.SDK_INT >= Build.VERSION_CODES.P ? 96375 : new Random().nextInt(Integer.MAX_VALUE);
     private static final int SO_LAN_XIN = 10;
     private static final long NGHI_GIUA_HAI_LAN_XIN_MS = 500;
+    /**
+     * App web có cửa là chào ngay. Trang tải xong ngần này mà chưa nghe gì thì cửa đã rơi: khách mở lại App lúc Chrome còn sống thì Chrome đời cũ (đo ở bản 124, 138)
+     * nhận lời xin mà làm rơi cửa từ trang thứ hai. Xin lại; web luôn dùng cửa tới sau cùng nên xin thừa không sao. Phải ngắn hơn 5 giây web đợi trước khi mời "Nối lại".
+     */
+    private static final long DOI_WEB_CHAO_MS = 2_000;
+    private static final int SO_LAN_XIN_LAI = 3;
 
     private static CauNoiWeb chung;
     /** Bản thử (debug) đặt người nhận khác để đếm tin. */
@@ -55,6 +61,8 @@ final class CauNoiWeb extends QualityEnforcer {
     private CustomTabsClient chrome;
     private CustomTabsSession phien;
     private boolean daNoi;
+    private boolean daNgheTrangNay;
+    private int conXinLai = SO_LAN_XIN_LAI;
     /** Hai việc phải làm ngay khi nối được Chrome. Bình thường không việc nào: đợi trang tải xong. */
     private boolean noiLaDangKy;
     private boolean noiLaXinCua;
@@ -169,6 +177,8 @@ final class CauNoiWeb extends QualityEnforcer {
     public void onNavigationEvent(int suKien, Bundle them) {
         super.onNavigationEvent(suKien, them);
         if (suKien != NAVIGATION_FINISHED) return;
+        daNgheTrangNay = false;
+        conXinLai = SO_LAN_XIN_LAI;
         if (chrome == null) noiLaXinCua = true; // trang tải xong trước khi nối được
         xinCua(SO_LAN_XIN);
     }
@@ -180,6 +190,7 @@ final class CauNoiWeb extends QualityEnforcer {
 
     @Override
     public void onPostMessage(String tin, Bundle them) {
+        daNgheTrangNay = true;
         nguoiNhan.nhan(tin, this);
     }
 
@@ -189,12 +200,20 @@ final class CauNoiWeb extends QualityEnforcer {
         if (chrome == null) return;
         boolean nhanLoi = (phien != null || dangKy()) && thu("xin", () -> phien.requestPostMessageChannel(trang, trang, new Bundle()));
         Log.i(NHAT_KY, "xin cua: " + nhanLoi);
+        if (nhanLoi) luongChinh.postDelayed(this::xinLaiNeuIm, DOI_WEB_CHAO_MS);
         if (nhanLoi || conLai <= 1) return;
         luongChinh.postDelayed(() -> {
             lamNong();
             phien = null;
             xinCua(conLai - 1);
         }, NGHI_GIUA_HAI_LAN_XIN_MS);
+    }
+
+    private void xinLaiNeuIm() {
+        if (daNgheTrangNay || conXinLai <= 0) return;
+        conXinLai--;
+        Log.i(NHAT_KY, "cua im, xin lai");
+        xinCua(1);
     }
 
     private boolean dangKy() {

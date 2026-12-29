@@ -3,4 +3,7 @@ Lượt 41a53bf (mã App chưa sửa, https://github.com/tuquyduong/APP-KH-ANDRO
 tắt ngang trình duyệt trước khi nó ghi kho; Android 10 trễ 288 giây sau khi khởi động lại là do `adb reboot` tắt ngang như rút điện. Máy Android 16 treo giữa chừng, chưa có kết quả.
 Lượt eeab3e5 (https://github.com/tuquyduong/APP-KH-ANDROID/actions/runs/52556680336): Android 8 78·1, 13 77·2, 14 77·2, 15 74·2 (hai trình duyệt), 16 75·1; Android 10 bị dừng khi chưa xong, 3 đỏ. Ca đỏ chung là đột biến "ô cũ" không bị bắt, tức mã cũ không hỏng ở cảnh đó.
 Đối chứng ngay trong bài: App 1.0.1 + web mới thì máy không có phần nhắc việc, web không nối (dấu nối null).
+Lượt 10318be, nhánh dò, giữ bản 1.0.1 không nâng (https://github.com/tuquyduong/APP-KH-ANDROID/actions/runs/52577994926), Android 13: 12·4, đỏ đúng ở "bản mới có phần nhắc việc", "web nối được", "nhắc tự sang máy", "chuông tự sang máy".
+Lượt b59525d (https://github.com/tuquyduong/APP-KH-ANDROID/actions/runs/52577251905): Android 13 100·0, 14 100·0, 15 Chromium 162 97·0, 16 97·0; Android 8 94·4, Android 10 94·6, Android 15 Chrome 124 93·4 (mất nối ở trang thứ hai sau khi mở lại App, Chrome đời cũ). Đột biến `phien` bị bắt trên Android 8.
+Lượt 891f43c, nhánh dò, Android 8, đổi mã phiên mỗi lần mở trang (cách đã bỏ): 97·1, đỏ còn lại là tiếng (https://github.com/tuquyduong/APP-KH-ANDROID/actions/runs/52586866740).
 SỐ CA buoc_7: ghi sau lượt đủ.
