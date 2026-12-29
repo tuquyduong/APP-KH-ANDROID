@@ -1,0 +1,17 @@
+# AND-2-8 — Đóng gói 1.1.0 CHƯA ký, hướng dẫn thử trên điện thoại thật
+Chủ quán giao 29.12.2026 07:54. Kế hoạch: `claude/KE_HOACH_ANDROID_29122026.md`, Bước 8. Dựng trên `viec/AND-2-7`.
+## Mục tiêu
+Có một gói đúng như sẽ nộp Google (rút gọn mã, số bản 1.1.0), đã thử trên máy ảo, chỉ còn thiếu chữ ký của chủ quán. Có trang hướng dẫn thử 10 phút trên điện thoại thật.
+## Phạm vi
+- `app/build.gradle`, `twa-manifest.json`: số bản 1.1.0 (versionCode 3). Không đổi gì khác.
+- `ci/dung_thu.sh`: dựng thêm gói nộp (AAB) chưa ký, kiểm gói; `.github/workflows/may_ao.yml`: chạy thêm bài Bước 8.
+- `thu/buoc_8.sh`, `README.md` (một đoạn về phần nhắc việc), `viec/AND-2-8/`.
+Không thêm thư viện. Mã App chỉ sửa khi người soát chỉ ra lỗi.
+## Cấm
+main, Release, tag. KHÔNG ký bằng khoá thật, KHÔNG nộp Google. Không gọi web thật hay POS thật.
+## Nghiệm thu
+H1. Gói nộp: đúng mã gói, versionCode 3 (lớn hơn 2), 1.1.0, không chữ ký, chỉ ba quyền đã duyệt, không còn địa chỉ máy thử, biểu tượng thông báo trong suốt.
+H2. Bản rút gọn mã như phát hành, cài đè lên 1.0.1: còn đăng nhập, còn việc, tới giờ máy báo khi App đã đóng, chạm vào mở đúng ngày.
+H3. Bước 0 đến 7 còn xanh trên đúng bản này.
+H4. Hướng dẫn thử: chủ quán đọc là làm được, mỗi ca ghi rõ thấy gì là đúng.
+H5. Soát độc lập không còn lỗi nặng, vừa.

@@ -22,14 +22,14 @@ jobs:
         # Bước 7 tách ra máy riêng cho kịp hạn giờ (lượt f966f2c gộp chung mất gần 3 tiếng). Đời khác: chỉ bài Bước 7. Máy ảo 37.2 trên GitHub tự sập, không dùng.
         include:
           - { api: 35, may: google_apis_playstore, trinh_duyet: com.android.chrome, buoc: '[0-6]' }
-          - { api: 35, may: google_apis_playstore, trinh_duyet: com.android.chrome, buoc: '7' }
+          - { api: 35, may: google_apis_playstore, trinh_duyet: com.android.chrome, buoc: '[78]' }
           - { api: 35, may: google_apis_playstore, trinh_duyet: org.chromium.chrome, buoc: '[0-6]' }
-          - { api: 35, may: google_apis_playstore, trinh_duyet: org.chromium.chrome, buoc: '7' }
-          - { api: 26, may: google_apis, trinh_duyet: org.chromium.chrome, buoc: '7' }
-          - { api: 29, may: google_apis, trinh_duyet: org.chromium.chrome, buoc: '7' }
-          - { api: 33, may: google_apis_playstore, trinh_duyet: org.chromium.chrome, buoc: '7' }
-          - { api: 34, may: google_apis_playstore, trinh_duyet: org.chromium.chrome, buoc: '7' }
-          - { api: 36, may: google_apis, trinh_duyet: org.chromium.chrome, buoc: '7' }  # bản có Google Play tự tắt giữa chừng hai lượt liền (41a53bf, 7d5867d)
+          - { api: 35, may: google_apis_playstore, trinh_duyet: org.chromium.chrome, buoc: '[78]' }
+          - { api: 26, may: google_apis, trinh_duyet: org.chromium.chrome, buoc: '[78]' }
+          - { api: 29, may: google_apis, trinh_duyet: org.chromium.chrome, buoc: '[78]' }
+          - { api: 33, may: google_apis_playstore, trinh_duyet: org.chromium.chrome, buoc: '[78]' }
+          - { api: 34, may: google_apis_playstore, trinh_duyet: org.chromium.chrome, buoc: '[78]' }
+          - { api: 36, may: google_apis, trinh_duyet: org.chromium.chrome, buoc: '[78]' }  # bản có Google Play tự tắt giữa chừng hai lượt liền (41a53bf, 7d5867d)
     steps:
       - uses: actions/checkout@v4
         with:
@@ -69,7 +69,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ket-qua-${{ matrix.api }}-${{ matrix.trinh_duyet }}${{ matrix.buoc == '7' && '-b7' || '' }}
+          name: ket-qua-${{ matrix.api }}-${{ matrix.trinh_duyet }}${{ matrix.buoc == '[78]' && '-b7' || '' }}
           path: ket_qua
           retention-days: 7
   ghi:
