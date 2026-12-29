@@ -1,5 +1,6 @@
 package com.tuquyduong.app;
 
+import android.app.ActivityManager;
 import android.content.ComponentName;
 import android.content.Context;
 import android.net.Uri;
@@ -51,11 +52,6 @@ final class CauNoiWeb extends QualityEnforcer {
     /** Hai việc phải làm ngay khi nối được Chrome. Bình thường không việc nào: đợi trang tải xong. */
     private boolean noiLaDangKy;
     private boolean noiLaXinCua;
-    /** Đã xin cửa lúc chưa biết có trang nào không (Chrome vừa sống lại, chưa mở trang): cửa đó sẽ mở cho trang đầu tiên tải sau này. */
-    private boolean xinTruoc;
-    private boolean trangDangTai;
-    /** Trang đang tải đã có cửa nhờ lần xin trước, tải xong thì không được xin nữa. */
-    private boolean trangCoCuaSan;
 
     private final CustomTabsServiceConnection ketNoi = new CustomTabsServiceConnection() {
         /**
@@ -68,10 +64,7 @@ final class CauNoiWeb extends QualityEnforcer {
             lamNong();
             Log.i(NHAT_KY, "noi Chrome, dang ky=" + noiLaDangKy + " xin=" + noiLaXinCua);
             if (noiLaDangKy) dangKy();
-            if (noiLaXinCua) {
-                xinTruoc = true;
-                xinCua(SO_LAN_XIN);
-            }
+            if (noiLaXinCua) xinCua(SO_LAN_XIN);
             // Từ đây mà nối lại thì là Chrome vừa sống lại: đăng ký ngay để màn được dựng lại tìm thấy phiên, còn xin cửa thì đợi trang tải xong.
             noiLaDangKy = true;
             noiLaXinCua = false;
@@ -111,9 +104,19 @@ final class CauNoiWeb extends QualityEnforcer {
         noi(trinhDuyetSeMo, false, false);
     }
 
-    /** Phần riêng vừa bị tắt rồi được gọi dậy trong khi trang vẫn mở. Cửa đang nối thì không làm gì. */
+    /**
+     * Phần riêng vừa bị tắt rồi được Chrome gọi dậy. Cửa đang nối thì không làm gì. Khách đã đóng App thì Chrome vẫn gọi dậy (nó còn giữ dịch vụ), nhưng lúc đó
+     * không có trang nào: xin cửa trước như vậy làm trang mở sau (khách chạm lời nhắc) mất cửa từ lần tải thứ hai (đo trên Chrome 124, lượt e899724).
+     */
     void noiLaiTrangDangMo() {
+        if (!coManTrongMay()) return;
         noi(new TwaSharedPreferencesManager(app).readLastLaunchedProviderPackageName(), true, true);
+    }
+
+    /** App còn màn trong máy (đang mở hay nằm nền). Màn trang của Chrome nằm chung với màn của App nên còn màn là còn trang. */
+    private boolean coManTrongMay() {
+        ActivityManager may = (ActivityManager) app.getSystemService(Context.ACTIVITY_SERVICE);
+        return !may.getAppTasks().isEmpty();
     }
 
     /** Xin cửa hai lần cho một trang là Chrome hỏng cửa ở lần tải sau (đã đo), nên chỉ xin ngay khi chắc trang đã tải xong từ trước. */
@@ -152,17 +155,7 @@ final class CauNoiWeb extends QualityEnforcer {
     @Override
     public void onNavigationEvent(int suKien, Bundle them) {
         super.onNavigationEvent(suKien, them);
-        if (suKien == NAVIGATION_STARTED) {
-            trangDangTai = true;
-            trangCoCuaSan = false;
-        }
         if (suKien != NAVIGATION_FINISHED) return;
-        trangDangTai = false;
-        if (trangCoCuaSan) {
-            Log.i(NHAT_KY, "trang da co cua, khong xin them");
-            return;
-        }
-        xinTruoc = false;
         if (chrome == null) noiLaXinCua = true; // trang tải xong trước khi nối được
         xinCua(SO_LAN_XIN);
     }
@@ -170,8 +163,6 @@ final class CauNoiWeb extends QualityEnforcer {
     @Override
     public void onMessageChannelReady(Bundle them) {
         Log.i(NHAT_KY, "cua mo");
-        trangCoCuaSan = xinTruoc && trangDangTai;
-        xinTruoc = false;
     }
 
     @Override

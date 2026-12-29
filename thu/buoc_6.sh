@@ -33,7 +33,7 @@ adb shell cmd statusbar expand-notifications; sleep 3; chup b6_thong_bao; cham_c
 kiem "chạm lời nhắc: mở đúng ngày, hiện bảng việc" cho_toi 90 la 'location.pathname + document.querySelectorAll(".nv-luu").length' '"/kehoach1"'; sleep 2; chup b6_cham_mo
 
 sang /kehoach; kiem "chưa có giờ chính xác: Kế hoạch mời cho phép" cho_toi 40 la 'dai()' '"dungGio"'; chup b6_dung_gio
-kiem "mở lại App từ biểu tượng" mo_moi; sang /kehoach; adb shell am force-stop $GOI; mo_app; sleep 3
+kiem "mở lại App từ biểu tượng" mo_moi; sang /kehoach; ve_nha; adb shell am force-stop $GOI; mo_app; sleep 3   # khách vào Cài đặt buộc dừng App: trang phải ẩn rồi mới hiện lại
 kiem "phần riêng bị tắt: Kế hoạch hiện Bật lại" cho_toi 60 la 'dai()' '"matNoi"'; chup b6_mat_noi
 kiem "khách chạm Bật lại" cham_chu 'Bật lại'; kiem "chạm xong là nối lại, nhắc còn trong máy" cho_toi 60 la 'dai() + dau()' '"dungGio1"'; kiem "sổ nhắc còn việc của khách" so_co 'Viec that 2'; chup b6_noi_lai
 
@@ -41,9 +41,9 @@ sang /taikhoan; kiem "bấm Đăng xuất" la 'bamChu("Đăng xuất")' '"ok"'
 kiem "đăng xuất: máy sạch cả nhắc lẫn chuông" cho_toi 40 may_sach; kiem "đăng xuất: không còn lệnh xoá dở" cho_toi 20 la 'dau()' '"1"'
 
 kiem "đăng nhập lại" vao; web 'gieo(60)'; kiem "nhắc và chuông sang máy lần nữa (đối chứng)" cho_toi 60 co_tieng
-kiem "mở lại App lần nữa" mo_moi; sang /taikhoan; adb shell am force-stop $GOI; mo_app; sleep 15; web 'bamChu("Đăng xuất")'
+kiem "mở lại App lần nữa" mo_moi; kiem "mở lại xong máy có đủ chuông" cho_toi 60 co_tieng; sang /taikhoan; ve_nha; adb shell am force-stop $GOI; mo_app; sleep 15; kiem "bấm Đăng xuất khi phần riêng đã bị tắt" cho_toi 30 la 'bamChu("Đăng xuất")' '"ok"'; echo "  dấu trên máy: $(web 'dau()')"
 kiem "đăng xuất lúc phần riêng đã bị tắt: App nhớ là chưa xoá" cho_toi 40 la 'dau()' '"xoa_het"'; kiem "lúc đó máy còn giữ chuông (đối chứng)" co_tieng
-kiem "mở lại App" mo_moi; kiem "mở lại App là máy tự sạch" cho_toi 60 may_sach; kiem "xoá xong thì thôi nhớ" cho_toi 20 la 'dau()' '"1"'
+kiem "mở lại App" mo_moi; kiem "vẫn chưa đăng nhập (đối chứng)" la 'localStorage.getItem("kh_token")' null; kiem "mở lại App là máy tự sạch" cho_toi 60 may_sach; kiem "xoá xong thì thôi nhớ" cho_toi 20 la 'dau()' '"1"'
 
 adb logcat -d > "$KQ/b6_logcat.txt"; kiem "App không sập, không treo" khong_chet "$KQ/b6_logcat.txt"
 kill "$NGHE"; adb forward --remove tcp:9222; ket
