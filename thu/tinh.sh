@@ -36,4 +36,8 @@ kiem "phép 'không chết' bắt App treo" co_chet "$G2/treo"
 kiem "phép 'không chết' không nhận nhật ký rỗng" co_chet "$G2/rong"
 mot_lan_phat() { [ "$(python3 thu/phat_tieng.py < "$1" | tr '\n' ' ')" = "111 6.5 " ] && [ -z "$(python3 thu/phat_tieng.py <(echo 111 0) < "$1")" ]; }
 kiem "phép 'máy phát tiếng thông báo' đọc đúng sổ thật của Android (xanh oan lượt 771c7ff)" mot_lan_phat thu/mau/phat_tieng.txt
+nut() { python3 thu/thay_nut.py thu/mau/nut_dat_viec.xml "$1" "$2"; }; khong_nut() { ! nut "$@"; }
+kiem "phép 'nhìn thấy nút' nhận màn có bảng việc" nut thu/mau/man_bang_viec.raw.gz 'Gõ tên việc cần nhắc'
+kiem "phép 'nhìn thấy nút' KHÔNG nhận màn chưa đổi, dù chữ trong trang đã có (xanh oan lượt f53f104)" khong_nut thu/mau/man_chua_doi.raw.gz 'Gõ tên việc cần nhắc'
+kiem "phép 'nhìn thấy nút' KHÔNG nhận khi không có chữ đó" khong_nut thu/mau/man_bang_viec.raw.gz 'Bật lại'
 ket

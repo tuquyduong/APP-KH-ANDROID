@@ -37,6 +37,11 @@ Các ca đỏ khác của lượt này:
 - Tiếng ở Android 8, 10 lần chạy đầu: chưa kết luận; bản đo lại sau khi khởi động lại (`e2179e1`) CHƯA chạy. Android 10 "phần riêng đã bị tắt" là đối chứng hỏng của lệnh tắt cũ, `e2179e1` đã đổi lệnh, chưa chạy.
 - ĐẠT trên máy: Android 10 khởi động lại báo trễ 8 ms dù vẫn bị xếp nhóm 50 (trước đó khoảng 5 phút) → chỗ sửa `HenGio` có tác dụng, mới một lượt.
 Bước 6 ở `b59525d`: chữ xanh hết cả hai trình duyệt, nhưng ảnh Chrome 124 `b6_cham_mo`, `b6_dung_gio` trắng, `b6_mat_noi` không có dải "Bật lại". Ảnh Chromium 162 đủ. Chưa ghi đạt.
+## Kết quả lần sửa 4
+Lượt `9a8aba7` (runs/52616906738), bài Bước 7: Android 8 100·0, 14 107·0, 15 Chrome 124 106·0, 15 Chromium 162 104·0, 16 104·0; Android 10 105·4, 13 104·3. Lỗi mất nối khi mở lại App hết trên cả bảy máy, đăng xuất sạch, trang không chồng lớp.
+Ca đỏ ở Android 10, 13 là của bài thử: `run-as … kill` không tắt được phần riêng khi trang còn mở (số tiến trình không đổi) → tắt bằng `TatThu`, chỉ có trong gói thử; máy ảo Android 10 ở lần bật đầu không phát tiếng, như Android 8 → máy ảo Android 8, 10 khởi động lại một lần trước khi thử, và BỎ ngoại lệ về tiếng. Lượt dò `f53f104` (runs/52627608557, `[chi 7]`): Android 8 101·0, 10 109·0, 13 107·0; hai đột biến bị bắt.
+Xem ảnh lượt đó bắt thêm một xanh oan: `b7_cham_luc_mo` ở Android 10, 13 còn là Trang chủ. Chưa rõ là chụp sớm hay màn không đổi → thêm phép `thay_nut` (nút phải có trên ẢNH), dùng cho cả Bước 6, 7, có mẫu phải từ chối ở `thu/tinh.sh`.
+Dò: đổi nền tối lúc App đang mở thì trang đang đứng mất nối (đã ghi ở hợp đồng), sang trang khác là nối lại ngay ở Android 13 đến 16; Android 8 có lần phải chạm "Bật lại". Bỏ phép `baseActivity` ở `coManTrongMay` không làm hỏng gì ở mọi đời: chưa chứng minh được phép đó có ích.
 ## Phát hiện
 - Android 10 ảo + Chromium 162: bộ vẽ của trình duyệt sập 25 lần một lượt (các đời khác 0 lần), màn đen kể cả với bản 1.0.1, trang đứng cả chục giây. Lỗi của máy ảo, không phải App → Android 10 chuyển sang Chromium 138.
 - Chrome 69 và 74 (có sẵn trên máy ảo Android 8, 10, không cập nhật): App web hiện màn trắng, ở bản 1.0.1 cũng y như vậy. Điện thoại thật tự cập nhật Chrome nên hiếm gặp. Báo App KH.

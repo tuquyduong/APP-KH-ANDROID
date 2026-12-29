@@ -9,8 +9,6 @@ NANG=app-thu.apk; if git log -1 --format=%s | grep -qF '[giu 1.0.1]'; then NANG=
 noi_lai_web() { adb forward tcp:9222 localabstract:chrome_devtools_remote; }
 # Lệnh in dài thì đếm chứ đừng `grep -q` sau ống: ống đứt giữa chừng là báo hỏng oan (soát Bước 7)
 co_phan_rieng() { [ "$(adb shell dumpsys package $GOI | grep -c ChuongHen)" -gt 0 ]; }
-da_ve() { adb exec-out screencap > "$TAM/ve.raw" && [ "$(python3 thu/do_sang.py "$TAM/ve.raw")" -ge 150 ] && [ "$(python3 thu/do_sang.py "$TAM/ve.raw" mau)" -ge 8 ]; }   # máy ảo vẽ chậm: chữ đã có mà màn còn trắng hoặc đen (đo 60 ảnh lượt eeab3e5: màn trống 1 màu, Kế hoạch ít nhất 15)
-co_chu() { adb shell uiautomator dump /sdcard/co.xml && adb shell cat /sdcard/co.xml > "$TAM/co.xml" && grep -q "$1" "$TAM/co.xml"; }
 ban_cu() { [ -n "$(adb shell pm path $GOI)" ] && ! co_phan_rieng; }
 # Tệp nghe trực tiếp có lúc sót dòng (Android 8, lượt 37dd5fc: máy báo đúng giờ mà tệp không có): lấy thêm từ nhật ký máy, bỏ dòng trùng
 ds_bao() { adb logcat -d -v epoch -s TQD_NHAC:V > "$TAM/nk" 2>/dev/null; cat "$NK" "$TAM/nk" | tr -d '\r' | grep ' bao id=' | sort -u | sort -n | tee "$TAM/bao"; }
@@ -92,7 +90,7 @@ kiem "máy dọn trang rồi quay lại: việc mới sang máy" noi_duoc 73; ec
 # Chạm lời nhắc THẬT, xuất phát từ màn khác: bài cũ đứng sẵn ở Kế hoạch rồi hỏi "có ở Kế hoạch không" nên lúc nào cũng xanh
 sang /trangchu; sleep 5; n=$(so_lan_bao); web 'gieo(2)'; kiem "App đang mở ở Trang chủ: tới giờ máy vẫn báo" cho_toi 330 bao_moi "$n"; kiem "vẫn đang ở Trang chủ (đối chứng)" la 'location.pathname' '"/trangchu"'
 LOP=$(so_lop); adb shell cmd statusbar expand-notifications; sleep 3; cham_chu 'Viec that 1'
-kiem "chạm lời nhắc lúc App đang mở: vào đúng màn, hiện bảng việc" cho_toi 60 la 'location.pathname + document.querySelectorAll(".nv-luu").length' '"/kehoach1"'; chup b7_cham_luc_mo; sleep 8
+kiem "chạm lời nhắc lúc App đang mở: vào đúng màn, hiện bảng việc" cho_toi 60 la 'location.pathname + document.querySelectorAll(".nv-luu").length' '"/kehoach1"'; kiem "chạm lời nhắc lúc App đang mở: khách nhìn thấy đúng bảng đó" cho_toi 60 thay_nut 'Gõ tên việc cần nhắc'; chup b7_cham_luc_mo
 kiem "chạm lời nhắc lúc App đang mở: trang không chồng thêm lớp" [ "$LOP" -ge 1 -a "$(so_lop)" -eq "$LOP" ]; echo "  số lớp trang: $LOP → $(so_lop)"
 kiem "chạm lời nhắc lúc App đang mở: việc mới sang máy" noi_ngay 76
 
@@ -105,7 +103,7 @@ kiem "mở lại App, có nối" eval "mo_moi && sang_may 95"; n=$(so_lan_bao); 
 kiem "đóng App: máy phát đúng tiếng dài của khách" phat_dai; echo "  máy phát: $(awk '{print $1}' "$TEP_PHAT" | sort -u | tr '\n' ' ')"
 [ "$SDK" -ge 26 ] && kiem "báo bằng nhóm chuông của khách" tb_viec 'channel=tqd_tieng_tthu'
 adb shell cmd statusbar expand-notifications; sleep 3; chup b7_thong_bao; cham_chu 'Viec that 1'
-kiem "chạm lời nhắc: mở đúng ngày, hiện bảng việc" cho_toi 90 la 'location.pathname + document.querySelectorAll(".nv-luu").length' '"/kehoach1"'; kiem "chạm lời nhắc: khách nhìn thấy đúng bảng đó" cho_toi 40 co_chu 'Đặt việc nhắc'; kiem "chạm lời nhắc: màn vẽ xong" cho_toi 40 da_ve; chup b7_cham_mo
+kiem "chạm lời nhắc: mở đúng ngày, hiện bảng việc" cho_toi 90 la 'location.pathname + document.querySelectorAll(".nv-luu").length' '"/kehoach1"'; kiem "chạm lời nhắc: khách nhìn thấy đúng bảng đó" cho_toi 60 thay_nut 'Gõ tên việc cần nhắc'; kiem "chạm lời nhắc: màn vẽ xong" cho_toi 40 da_ve; chup b7_cham_mo
 kiem "đóng App rồi mở bằng lời nhắc: việc mới sang máy" noi_ngay 80
 kiem "mở lại App lần nữa" mo_moi; vuot_bo; mo_app; sleep 10; kiem "vuốt bỏ App: phần riêng đã tắt, trình duyệt còn sống (đối chứng)" eval 'app_da_tat && con_td'
 sang /kehoach; kiem "vuốt bỏ App rồi mở lại: việc mới sang máy" noi_ngay 83
@@ -126,12 +124,13 @@ adb shell dumpsys deviceidle unforce; adb shell dumpsys battery reset; adb shell
 
 # Màn nhỏ, màn to, chữ to: không tràn ngang, dải nhắc không bị cắt. Rồi trả máy về như cũ.
 khong_tran() { la 'tran()' '""'; }
+# Màn thu nhỏ thì ảnh chụp và toạ độ chữ lệch nhau ở vài đời: chỉ xét chữ; cỡ màn thật xét cả ảnh
 co_man() { # co_man <rộngxcao> <độ nét> <cỡ chữ> <tên>
-  adb shell wm size "$1"; adb shell wm density "$2"; adb shell settings put system font_scale "$3"; sleep 4
+  adb shell wm size "$1"; adb shell wm density "$2"; adb shell settings put system font_scale "$3"; sleep 4; NUT=co_chu; [ "$1" = 1080x2400 ] && NUT=thay_nut
   kiem "$4: mở được" mo_moi; sang /trangchu; sleep 10; kiem "$4: đã qua màn mở (đối chứng)" cho_toi 30 co_chu 'Tài khoản'; kiem "$4: Trang chủ không tràn" khong_tran; kiem "$4: Trang chủ vẽ xong" cho_toi 40 da_ve; chup "b7_$4_trang_chu"
   adb shell appops set $GOI SCHEDULE_EXACT_ALARM deny; sang /kehoach; web 'localStorage.removeItem("kh_an_dai_dung_gio")'; ve_nha; adb shell am force-stop $GOI; mo_app; sleep 3
   # Android 8: buộc dừng App là màn cũng mất, mở lại là có cửa mới ngay nên không có dải nào
-  if [ "$SDK" -ge 29 ]; then kiem "$4: dải \"Bật lại\" hiện ở Kế hoạch" cho_toi 60 la 'dai()' '"matNoi"'; kiem "$4: nút \"Bật lại\" nằm trên màn" cho_toi 40 co_chu 'Bật lại'; sleep 5; else sang /kehoach; kiem "$4: buộc dừng App rồi mở lại là nối được ngay" sang_may $((100 + RANDOM % 60)); fi; kiem "$4: Kế hoạch không tràn, dải không bị cắt" khong_tran; kiem "$4: Kế hoạch vẽ xong" cho_toi 40 da_ve; chup "b7_$4_ke_hoach"; echo "  $4: $(web 'tran() + " · rộng " + innerWidth + " · chữ dải cao " + coChu()')"
+  if [ "$SDK" -ge 29 ]; then kiem "$4: dải \"Bật lại\" hiện ở Kế hoạch" cho_toi 60 la 'dai()' '"matNoi"'; kiem "$4: nút \"Bật lại\" nằm trên màn" cho_toi 40 $NUT 'Bật lại'; sleep 5; else sang /kehoach; kiem "$4: buộc dừng App rồi mở lại là nối được ngay" sang_may $((100 + RANDOM % 60)); fi; kiem "$4: Kế hoạch không tràn, dải không bị cắt" khong_tran; kiem "$4: Kế hoạch vẽ xong" cho_toi 40 da_ve; chup "b7_$4_ke_hoach"; echo "  $4: $(web 'tran() + " · rộng " + innerWidth + " · chữ dải cao " + coChu()')"
 }
 co_man 720x1280 320 1.0 nho; co_man 720x1280 320 1.3 nho_chu_to; co_man 1080x2400 420 2.0 chu_rat_to; co_man 1600x2560 320 1.0 may_tinh_bang
 kiem "phép đo tràn bắt được khối rộng quá màn (đối chứng)" eval '[[ "$(web "epTran()")" == *rộng* ]]'
