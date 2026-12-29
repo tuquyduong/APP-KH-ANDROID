@@ -14,6 +14,7 @@ import androidx.browser.customtabs.CustomTabsServiceConnection;
 import androidx.browser.customtabs.CustomTabsSession;
 
 import com.google.androidbrowserhelper.trusted.QualityEnforcer;
+import com.google.androidbrowserhelper.trusted.TwaLauncher;
 
 /**
  * Cửa nói chuyện hai chiều giữa App web (chạy trong Chrome) và phần riêng trong máy.
@@ -41,16 +42,15 @@ final class CauNoiWeb extends QualityEnforcer {
     private final Handler luongChinh = new Handler(Looper.getMainLooper());
     private CustomTabsSession phien;
     private boolean daNoi;
-    private boolean trangDaMo;
 
     private final CustomTabsServiceConnection ketNoi = new CustomTabsServiceConnection() {
-        /** Chạy lúc nối lần đầu VÀ mỗi lần Chrome bị tắt rồi sống lại. */
+        /** Chạy lúc nối lần đầu VÀ mỗi lần Chrome bị tắt rồi sống lại. Trang có thể đã mở sẵn nên xin cửa luôn. */
         @Override
         public void onCustomTabsServiceConnected(ComponentName ten, CustomTabsClient chrome) {
             chrome.warmup(0);
             phien = chrome.newSession(CauNoiWeb.this, MA_PHIEN);
-            Log.i(NHAT_KY, "noi Chrome, phien=" + (phien != null) + " trangDaMo=" + trangDaMo);
-            if (trangDaMo) xinCua(SO_LAN_XIN);
+            Log.i(NHAT_KY, "noi Chrome, phien=" + (phien != null));
+            xinCua(SO_LAN_XIN);
         }
 
         @Override
@@ -70,7 +70,8 @@ final class CauNoiWeb extends QualityEnforcer {
         return chung;
     }
 
-    void noi(String trinhDuyet) {
+    void noi() {
+        String trinhDuyet = new TwaLauncher(app).getProviderPackage(); // đúng trình duyệt khung sẽ chọn
         if (daNoi || trinhDuyet == null) return;
         daNoi = CustomTabsClient.bindCustomTabsService(app, trinhDuyet, ketNoi);
     }
@@ -79,7 +80,6 @@ final class CauNoiWeb extends QualityEnforcer {
         if (!daNoi) return;
         app.unbindService(ketNoi);
         daNoi = false;
-        trangDaMo = false;
         phien = null;
     }
 
@@ -91,9 +91,7 @@ final class CauNoiWeb extends QualityEnforcer {
     @Override
     public void onNavigationEvent(int suKien, Bundle them) {
         super.onNavigationEvent(suKien, them);
-        if (suKien != NAVIGATION_FINISHED) return;
-        trangDaMo = true;
-        xinCua(SO_LAN_XIN);
+        if (suKien == NAVIGATION_FINISHED) xinCua(SO_LAN_XIN);
     }
 
     @Override

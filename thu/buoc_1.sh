@@ -20,7 +20,7 @@ adb shell am force-stop $GOI; adb logcat -c || true
 mo_app
 kiem "trang giả mở được trong App" cho_toi 90 co '.su=="mo" and .chu=="tuquyduong.com"'
 kiem "web nhận được cửa" cho_toi 40 co '.su=="co_cua"'
-kiem "tin tới web mang đúng địa chỉ trang mình" co '.su=="co_cua" and .goc=="https://tuquyduong.com"'
+kiem "web thấy đúng tên người gửi là App của mình" co ".su==\"co_cua\" and .goc==\"android-app://tuquyduong.com/$GOI\""
 ca mo_trang "mở App"; chup b1_mo
 
 adb shell input keyevent KEYCODE_HOME; sleep 10; mo_app; dat_lenh ra_vao; ca ra_vao "ra màn chính rồi vào lại"
@@ -38,7 +38,7 @@ dat_lenh tai_lai; kiem "trang tải lại" cho_toi 30 bash -c "[ \$(jq -s 'map(s
 dat_lenh sau_tai_lai; ca sau_tai_lai "tải lại trang"
 
 truoc=$(dem '.su=="co_cua"')
-adb shell input tap 540 1800; kiem "đã sang trang lạ" cho_toi 40 co '.su=="la_mo" and .chu=="trang-la.test"'
+adb shell input tap 540 2100; kiem "đã sang trang lạ" cho_toi 40 co '.su=="la_mo" and .chu=="trang-la.test"'
 kiem "trang lạ chạy hết các cách gửi" cho_toi 40 co '.su=="la_xong"'; chup b1_trang_la
 kiem "trang lạ KHÔNG nhận được cửa" bash -c "! jq -se 'any(.[]; .su==\"la_nhan\" and .coCua)' '$KET'"
 adb logcat -d > "$KQ/b1_log_la.txt"
@@ -58,6 +58,10 @@ adb shell input keyevent KEYCODE_HOME; sleep 5
 p1=$(adb shell pidof $GOI | tr -d '\r'); adb shell am kill $GOI; sleep 5; p2=$(adb shell pidof $GOI | tr -d '\r')
 echo "  phần riêng: pid trước=$p1 sau=$p2"; kiem "phần riêng bị tắt thật (đối chứng)" [ "$p1" != "$p2" ]
 mo_app; sleep 8; dat_lenh rieng_chet; ca rieng_chet "phần riêng bị tắt ở nền"; chup b1_rieng_chet
+
+adb shell input keyevent KEYCODE_HOME; sleep 5; adb shell am kill com.android.chrome; adb shell am kill $GOI; sleep 5
+echo "  cả hai sau khi tắt: Chrome=$(adb shell pidof com.android.chrome | tr -d '\r') phần riêng=$(adb shell pidof $GOI | tr -d '\r')"
+mo_app; sleep 8; dat_lenh ca_hai_chet; ca ca_hai_chet "cả hai bị tắt ở nền"; chup b1_ca_hai_chet
 
 adb logcat -d > "$KQ/b1_logcat.txt"
 kiem "App không chết lần nào" bash -c "! grep -A3 'FATAL EXCEPTION' '$KQ/b1_logcat.txt' | grep -q 'Process: $GOI'"

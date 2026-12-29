@@ -63,9 +63,8 @@ public class LauncherActivity
     /** Như bản gốc của thư viện, chỉ khác mã phiên cố định để cửa nói chuyện dùng chung phiên với trang đang mở. */
     @Override
     protected TwaLauncher createTwaLauncher() {
-        TwaLauncher khung = new TwaLauncher(this, null, CauNoiWeb.MA_PHIEN, new SharedPreferencesTokenStore(this));
-        CauNoiWeb.lay(this).noi(khung.getProviderPackage());
-        return khung;
+        CauNoiWeb.lay(this).noi();
+        return new TwaLauncher(this, null, CauNoiWeb.MA_PHIEN, new SharedPreferencesTokenStore(this));
     }
 
     @Override

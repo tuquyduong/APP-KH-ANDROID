@@ -194,8 +194,7 @@
         
             <activity android:name="com.google.androidbrowserhelper.trusted.NotificationPermissionRequestActivity" />
 
-        <!-- Chrome giao tin của trang mình qua dịch vụ này (có sẵn trong androidx.browser). Phải mở cho Chrome gọi;
-             nó chỉ chuyển tin vào phiên App đang giữ, không tự làm gì. -->
-        <service android:name="androidx.browser.customtabs.PostMessageService" android:exported="true" />
+        <!-- Chrome giao tin của trang mình qua dịch vụ này. Phải mở cho Chrome gọi; nó chỉ chuyển tin vào phiên App đang giữ. -->
+        <service android:name=".CuaTin" android:exported="true" />
     </application>
 </manifest>
