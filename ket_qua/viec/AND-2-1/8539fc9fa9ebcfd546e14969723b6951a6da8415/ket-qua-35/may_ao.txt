@@ -1,0 +1,45 @@
+Android 15 · API 35
+Chrome versionName=124.0.6367.219
+Package com.android.vending new state: disabled-user
+Success
+/tmp/chrome-command-line: 1 file pushed, 0 skipped. 1.9 MB/s (134 bytes in 0.000s)
+== thu/buoc_0.sh
+  ✓ cài được gói
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.tuquyduong.app/.LauncherActivity
+TotalTime: 2293
+WaitTime: 2520
+Complete
+  ✓ Chrome mở trang trong App (tối đa 90 giây)
+  màn đang mở:     topResumedActivity=ActivityRecord{225c00f u0 com.android.chrome/com.google.android.apps.chrome.IntentDispatcher t8}
+  ✗ qua màn mở, vào tới Trang chủ
+  ✓ không có thanh địa chỉ
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Warning: Activity not started, its current task has been brought to the front
+Status: ok
+LaunchState: HOT
+Activity: com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity
+TotalTime: 560
+WaitTime: 562
+Complete
+  ✗ ra màn chính rồi mở lại vẫn vào App
+  ✓ App không chết, không treo lần nào
+BUOC_0: 4 đạt · 2 hỏng
+== thu/buoc_1.sh
+  ✓ máy chủ giả đang chạy
+Success
+/tmp/chrome-command-line: 1 file pushed, 0 skipped. 3.1 MB/s (251 bytes in 0.000s)
+Starting: Intent { cmp=com.tuquyduong.app/.LauncherActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.tuquyduong.app/.LauncherActivity
+TotalTime: 693
+WaitTime: 701
+Complete
+  ✗ trang giả mở được trong App
+  ✗ web nhận được cửa
+  DỪNG SỚM: không có cửa thì các ca sau chắc chắn hỏng, chưa chạy
+BUOC_1: 1 đạt · 2 hỏng
+TỔNG: CÓ BÀI HỎNG
