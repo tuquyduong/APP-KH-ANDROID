@@ -152,7 +152,10 @@ async function ghiTieng(giay) {
   const may = new MediaRecorder(ra.stream, { mimeType: 'audio/webm;codecs=opus' }), manh = [];
   may.ondataavailable = (e) => manh.push(e.data);
   const xong = new Promise((x) => { may.onstop = x; });
-  may.start(); await cho(giay * 1000); may.stop(); await xong; am.close();
+  const daGhi = new Promise((x) => { may.onstart = x; });
+  may.start(); await daGhi; // máy ảo mở tiếng lần đầu mất cả giây (lượt bc55402: đợi 6 giây mà ghi được 4,5): đếm theo đồng hồ của chính bộ phát, không theo đồng hồ treo tường
+  const tu = am.currentTime; await choToi(() => am.currentTime - tu >= giay, giay * 1000 + 20000);
+  may.stop(); await xong; am.close();
   return new Uint8Array(await new Blob(manh).arrayBuffer());
 }
 const DOAN = 72000; // byte mỗi phần, thành 96.000 chữ
