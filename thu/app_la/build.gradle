@@ -1,0 +1,23 @@
+// App LẠ, chỉ để thử: đóng vai một ứng dụng khác trên máy gọi trộm vào App Tứ Quý Đường. Dự án riêng, gói phát hành không biết tới nó.
+buildscript {
+    repositories { google(); mavenCentral() }
+    dependencies { classpath 'com.android.tools.build:gradle:8.9.1' }
+}
+apply plugin: 'com.android.application'
+repositories { google(); mavenCentral() }
+android {
+    namespace 'com.tuquyduong.thula'
+    compileSdkVersion 36
+    defaultConfig {
+        applicationId 'com.tuquyduong.thula'
+        minSdkVersion 21
+        targetSdkVersion 36
+        versionCode 1
+        versionName '1'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+dependencies { implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.6.2' } // cùng bản với App: lấy đúng khuôn gọi của Chrome

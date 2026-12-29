@@ -67,8 +67,9 @@ async function lamLenh(ca) {
   }
   await chayCa(ca);
 }
+addEventListener('click', (e) => { if (e.target.closest('a')) bao({ su: 'cham', nut: e.target.closest('a').textContent }); });
 (async () => {
-  bao({ su: 'mo' });
+  bao({ su: 'mo', timKiem: location.search });
   await chayCa('mo_trang');
   for (;;) {
     try { for (const l of await (await fetch('/lenh')).json()) await lamLenh(l); } catch { /* đang mất mạng */ }

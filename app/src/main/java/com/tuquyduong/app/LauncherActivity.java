@@ -64,7 +64,7 @@ public class LauncherActivity
     @Override
     protected TwaLauncher createTwaLauncher() {
         CauNoiWeb.lay(this).noi(false);
-        return new TwaLauncher(this, null, CauNoiWeb.MA_PHIEN, new SharedPreferencesTokenStore(this));
+        return new TwaLauncher(this, null, CauNoiWeb.maPhien, new SharedPreferencesTokenStore(this));
     }
 
     @Override
