@@ -14,4 +14,5 @@ Vòng 1 (a60a411): KHÔNG ĐẠT, 2 nặng, 4 vừa, 8 nhẹ. Đã sửa: App l�
 nhắc vừa tới giờ bị danh sách mới xoá im lặng → báo nốt trước khi thay · đồng hồ chỉnh tới rồi chỉnh lại thì nhắc gửi lại bị bỏ → chỉ lọc nhắc đã qua giờ · lỗi phần nhắc không làm App chết lúc mở · không reo lại, không sang đồng hồ đeo tay · độ trễ đo theo giờ web gửi · các ca "không còn" đòi đọc được máy trước · thêm năm đột biến.
 Để lại: tên việc hiện trên màn khoá theo cài đặt của máy, giống App iPhone.
 Vòng 2 (fcfb7f9): KHÔNG ĐẠT, 0 nặng, 2 vừa, 3 nhẹ. Đã sửa: App đang bị Android hạn chế mà nhắc còn xa thì vẫn dậy xem lại, mất suất của ngày → hỏi nhóm trước, thêm ca nhóm "bị hạn chế" · ca "buộc dừng App" chưa hề chạy lệnh buộc dừng → tách lệnh, thêm đối chứng.
+Lượt 117b33f lộ thêm: khách buộc dừng App mà trang còn mở thì mở lại chưa có hẹn, phải chạm Nối lại → ghi vào hợp đồng mục 1, thêm ca thử.
 Người soát ghi: có một lượt xanh cả hai trình duyệt thì ĐẠT, không cần soát lại toàn bộ.
