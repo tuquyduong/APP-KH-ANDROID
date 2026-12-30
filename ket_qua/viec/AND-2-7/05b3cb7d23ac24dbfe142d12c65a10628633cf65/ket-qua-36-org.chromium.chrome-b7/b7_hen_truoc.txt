@@ -1,0 +1,724 @@
+Current Alarm Manager state:
+  Settings:
+    version=4 
+    min_futurity=+5s0ms
+    min_interval=+1m0s0ms
+    max_interval=+365d0h0m0s0ms
+    min_window=+10m0s0ms
+    listener_timeout=+5s0ms
+    allow_while_idle_quota=72 
+    allow_while_idle_window=+1h0m0s0ms
+    allow_while_idle_compat_quota=7 
+    allow_while_idle_compat_window=+1h0m0s0ms
+    allow_while_idle_whitelist_duration=+10s0ms
+    max_alarms_per_uid=500 
+    app_standby_window=+1h0m0s0ms
+    standby_quota_active=720 
+    standby_quota_working=10 
+    standby_quota_frequent=2 
+    standby_quota_rare=1 
+    standby_quota_never=0 
+    standby_quota_restricted=1 
+    app_standby_restricted_window=+1d0h0m0s0ms
+    time_tick_allowed_while_idle=true 
+    priority_alarm_delay=+1m0s0ms
+    min_device_idle_fuzz=+2m0s0ms
+    max_device_idle_fuzz=+15m0s0ms
+    temporary_quota_bump=0 
+    delay_nonwakeup_alarms_while_screen_off=true 
+    cached_listener_removal_delay=+10s0ms
+  
+  Feature Flags:
+    com.android.server.alarm.start_user_before_scheduled_alarms=true 
+    com.android.server.alarm.acquire_wakelock_before_send=false 
+  
+  App Standby Parole: true
+  
+  Current AppStateTracker State:
+    Force all apps standby: false
+    Small Battery Device: false
+    Force all apps standby for small battery device: false
+    Plugged In: true
+    Active uids: [u0a96 u0a118 u0a140 u0a144 u0a145 u0a146 u0a147 u0a154 u0a179 u0a184 u0a186 u0a204 u0a211 u0a216 u0ai54 u0ai55]
+    Except-idle + user exemption list appids: [2000, 10096, 10098, 10099, 10105, 10111, 10131, 10137, 10145, 10163, 10188, 10193, 10197, 10205]
+    User exemption list appids: []
+    Temp exemption list appids: []
+    Exempted bucket packages:
+      User 0
+        com.google.android.networkstack.tethering
+        com.android.providers.telephony
+        com.android.dynsystem
+        com.google.android.cellbroadcastservice
+        com.android.providers.calendar
+        com.android.mms.service
+        com.android.providers.downloads
+        com.google.android.apps.safetyhub
+        com.android.vending
+        android
+        com.android.nfc
+        com.android.ons
+        com.android.stk
+        com.google.android.bluetooth
+        com.android.providers.settings
+        com.android.se
+        com.android.inputdevices
+        com.android.cellbroadcastreceiver
+        com.google.android.networkstack
+        com.google.android.rkpdapp
+        com.android.server.telecom
+        com.android.keychain
+        com.google.android.gms
+        com.google.android.nfc
+        com.android.localtransport
+        com.android.DeviceAsWebcam
+        com.android.proxyhandler
+        com.android.emulator.multidisplay
+        com.android.imsserviceentitlement
+        com.android.settings
+        com.android.phone
+        com.android.shell
+        com.android.emergency
+        com.android.location.fused
+        com.google.android.cellbroadcastreceiver
+        com.android.bluetooth
+        com.android.providers.contacts
+        com.android.devicelockcontroller
+    
+    Restricted packages:
+    Stats:
+      UID_FG_STATE_CHANGED: count=0, total=0.0ms, avg=0.000ms, max calls/s=0 max dur/s=0.0ms max time=0.0ms
+      UID_ACTIVE_STATE_CHANGED: count=332, total=176.0ms, avg=0.530ms, max calls/s=13 max dur/s=78.6ms max time=78.6ms
+      RUN_ANY_CHANGED: count=0, total=0.0ms, avg=0.000ms, max calls/s=0 max dur/s=0.0ms max time=0.0ms
+      ALL_UNEXEMPTED: count=0, total=0.0ms, avg=0.000ms, max calls/s=0 max dur/s=0.0ms max time=0.0ms
+      ALL_EXEMPTION_LIST_CHANGED: count=0, total=0.0ms, avg=0.000ms, max calls/s=0 max dur/s=0.0ms max time=0.0ms
+      TEMP_EXEMPTION_LIST_CHANGED: count=113, total=178.5ms, avg=1.579ms, max calls/s=5 max dur/s=68.1ms max time=63.2ms
+      EXEMPTED_BUCKET_CHANGED: count=3, total=0.1ms, avg=0.046ms, max calls/s=1 max dur/s=0.1ms max time=0.1ms
+      FORCE_ALL_CHANGED: count=0, total=0.0ms, avg=0.000ms, max calls/s=0 max dur/s=0.0ms max time=0.0ms
+      IS_UID_ACTIVE_CACHED: count=0, total=0.0ms, avg=0.000ms, max calls/s=0 max dur/s=0.0ms max time=0.0ms
+      IS_UID_ACTIVE_RAW: count=21, total=25.5ms, avg=1.213ms, max calls/s=9 max dur/s=9.3ms max time=9.2ms
+  
+  nowRTC=1798589062356=2026-12-30 00:04:22.356 nowELAPSED=2059744
+  mLastTimeChangeClockTime=1798587045017=2026-12-29 23:30:45.017
+  mLastTimeChangeRealtime=42405
+  mLastTickReceived=2026-12-30 00:04:00.000
+  mLastTickSet=2026-12-30 00:04:00.000
+  
+  Recent TIME_TICK history:
+    2026-12-30 00:04:00.000
+    2026-12-30 00:03:59.999
+    2026-12-30 00:03:00.000
+    2026-12-30 00:02:00.000
+    2026-12-30 00:01:00.000
+    2026-12-30 00:00:00.002
+    2026-12-29 23:59:00.000
+    2026-12-29 23:58:00.003
+    2026-12-29 23:57:00.000
+    2026-12-29 23:56:38.062
+  
+  RuntimeStarted=2026-12-29 23:30:32.960
+  Runtime uptime (elapsed): +33m49s396ms
+  Runtime uptime (uptime): +33m49s396ms
+  
+  Max wakeup delay: +15m0s0ms
+  Time since last dispatch: +22s356ms
+  Next non-wakeup delivery time: -6m22s356ms
+  Next non-wakeup alarm: +37s644ms = 2097388 = 2026-12-30 00:05:00.000
+    set at -9s492ms
+  Next wakeup alarm: +1m1s56ms = 2120800 = 2026-12-30 00:05:23.412
+    set at -9s492ms
+  Next kernel non-wakeup alarm: +37s642ms
+  Next kernel wakeup alarm: +1m1s54ms
+  Last wakeup: -22s356ms = 2037388
+  Last trigger: -22s356ms = 2037388
+  Num time change events: 0
+  
+  App ids requesting SCHEDULE_EXACT_ALARM: {1000, 2000, 10134, 10136, 10137, 10140, 10146, 10147, 10159, 10188, 10217}
+  
+  Last OP_SCHEDULE_EXACT_ALARM: [1000:allow, 2000:default, u0a134:default, u0a136:default, u0a137:default, u0a140:allow, u0a146:default, u0a147:default, u0a159:default, u0a188:default, u0a217:default]
+  
+  Next alarm clock information: 
+  
+  46 pending alarms: 
+    ELAPSED #1: Alarm{1061a90 type 3 origWhen 2058237 whenElapsed 2058237 android}
+      tag=*alarm*:*job.delay*
+      type=ELAPSED origWhen=-1s507ms window=+1m2s563ms repeatInterval=0 count=0 flags=0x0
+      policyWhenElapsed: requester=-1s507ms app_standby=-1m24s925ms device_idle=-- battery_saver=--
+      whenElapsed=-1s507ms maxWhenElapsed=+1m1s56ms
+      listener=android.app.AlarmManager$ListenerWrapper@7115f89
+    ELAPSED_WAKEUP #2: Alarm{a779b8e type 2 origWhen 2058237 whenElapsed 2058237 android}
+      tag=*walarm*:*job.deadline*
+      type=ELAPSED_WAKEUP origWhen=-1s507ms window=+1m2s563ms repeatInterval=0 count=0 flags=0x0
+      policyWhenElapsed: requester=-1s507ms app_standby=-1m24s921ms device_idle=-- battery_saver=--
+      whenElapsed=-1s507ms maxWhenElapsed=+1m1s56ms
+      listener=android.app.AlarmManager$ListenerWrapper@426afaf
+    ELAPSED_WAKEUP #3: Alarm{e5a4fbc type 2 origWhen 2086654 whenElapsed 2086654 com.google.android.gms}
+      tag=*walarm*:com.google.android.location.ALARM_WAKEUP_ACTIVITY_DETECTION
+      type=ELAPSED_WAKEUP origWhen=+26s910ms window=+1m20s0ms repeatInterval=0 count=0 flags=0x0
+      policyWhenElapsed: requester=+26s910ms app_standby=-46s498ms device_idle=-- battery_saver=-3m31s160ms
+      whenElapsed=+26s910ms maxWhenElapsed=+1m46s910ms
+      operation=PendingIntent{8276b45: PendingIntentRecord{7d5e29a com.google.android.gms/com.google.android.gms.location_base broadcastIntent}}
+    ELAPSED #4: Alarm{e3897cb type 3 origWhen 2097388 whenElapsed 2097388 android}
+      tag=*alarm*:TIME_TICK
+      type=ELAPSED origWhen=+37s644ms window=0 exactAllowReason=allow-listed repeatInterval=0 count=0 flags=0x9
+      policyWhenElapsed: requester=+37s644ms app_standby=-22s356ms device_idle=-- battery_saver=--
+      whenElapsed=+37s644ms maxWhenElapsed=+37s644ms
+      listener=com.android.server.alarm.AlarmManagerService$2@e5aaba8
+    RTC_WAKEUP #5: Alarm{8d876c1 type 0 origWhen 1798589400000 whenElapsed 2397388 com.tuquyduong.app}
+      tag=*walarm*:com.tuquyduong.app/.ChuongHen
+      type=RTC_WAKEUP origWhen=2026-12-30 00:10:00.000 window=+4m20s352ms repeatInterval=0 count=0 flags=0x20
+      policyWhenElapsed: requester=+5m37s644ms app_standby=-9s492ms device_idle=-- battery_saver=-3s15ms
+      whenElapsed=+5m37s644ms maxWhenElapsed=+9m57s996ms
+      operation=PendingIntent{29f8e66: PendingIntentRecord{436e5a7 com.tuquyduong.app broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=2, android:broadcast.temporaryAppAllowlistReasonCode=-1, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=1, android:broadcast.flags=8}]
+    ELAPSED #6: Alarm{b82da54 type 3 origWhen 2453706 whenElapsed 2453706 com.google.android.gms}
+      tag=*alarm*:FusedLocation:throttling_delivery
+      type=ELAPSED origWhen=+6m33s962ms window=0 exactAllowReason=listener repeatInterval=0 count=0 flags=0x1
+      policyWhenElapsed: requester=+6m33s962ms app_standby=-46s498ms device_idle=-- battery_saver=-3m26s23ms
+      whenElapsed=+6m33s962ms maxWhenElapsed=+6m33s962ms
+      listener=android.os.BinderProxy@634bdfd
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=2, android:broadcast.temporaryAppAllowlistReasonCode=302, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+    ELAPSED_WAKEUP #7: Alarm{5062af2 type 2 origWhen 2456059 whenElapsed 2456059 com.google.android.gms}
+      tag=*walarm*:com.google.android.gms.gcm.HEARTBEAT_ALARM
+      type=ELAPSED_WAKEUP origWhen=+6m36s315ms window=0 exactAllowReason=allow-listed repeatInterval=0 count=0 flags=0x21
+      policyWhenElapsed: requester=+6m36s315ms app_standby=-46s498ms device_idle=-- battery_saver=-3m23s684ms
+      whenElapsed=+6m36s315ms maxWhenElapsed=+6m36s315ms
+      operation=PendingIntent{de23543: PendingIntentRecord{a5d47c0 com.google.android.gms/com.google.android.gms.gcm broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=2, android:broadcast.temporaryAppAllowlistReasonCode=-1, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=1, android:broadcast.flags=8}]
+    ELAPSED #8: Alarm{4143cf9 type 3 origWhen 2558060 whenElapsed 2558060 com.google.android.gms}
+      tag=*alarm*:com.google.android.gms.gcm.ACTION_CHECK_QUEUE
+      type=ELAPSED origWhen=+8m18s316ms window=+6m47s82ms repeatInterval=0 count=0 flags=0x0
+      policyWhenElapsed: requester=+8m18s316ms app_standby=-44s460ms device_idle=-- battery_saver=-44s460ms
+      whenElapsed=+8m18s316ms maxWhenElapsed=+15m5s398ms
+      operation=PendingIntent{8c8043e: PendingIntentRecord{468e29f com.google.android.gms/com.google.android.gms.scheduler broadcastIntent}}
+    ELAPSED #9: Alarm{baf1fec type 3 origWhen 2877056 whenElapsed 2877056 com.google.android.gms}
+      tag=*alarm*:com.google.android.gms.vision.DEPENDENCY
+      type=ELAPSED origWhen=+13m37s312ms window=+15m59s998ms repeatInterval=0 count=0 flags=0x0
+      policyWhenElapsed: requester=+13m37s312ms app_standby=-46s498ms device_idle=-- battery_saver=-7m42s657ms
+      whenElapsed=+13m37s312ms maxWhenElapsed=+29m37s310ms
+      operation=PendingIntent{1d2afb5: PendingIntentRecord{33c264a com.google.android.gms/com.google.android.gms.vision broadcastIntent}}
+    ELAPSED #10: Alarm{b8309bb type 3 origWhen 3649086 whenElapsed 3649086 android}
+      tag=*alarm*:com.android.server.action.NETWORK_STATS_POLL
+      type=ELAPSED origWhen=+26m29s342ms window=+22m30s0ms repeatInterval=1800000 count=0 flags=0x8
+      policyWhenElapsed: requester=+26m29s342ms app_standby=-3m7s229ms device_idle=-- battery_saver=--
+      whenElapsed=+26m29s342ms maxWhenElapsed=+48m59s342ms
+      operation=PendingIntent{5644ed8: PendingIntentRecord{ecb9231 android broadcastIntent}}
+    RTC_WAKEUP #11: Alarm{61e5d16 type 0 origWhen 1798592400000 whenElapsed 5397388 com.android.settings}
+      tag=*walarm*:com.android.settings.battery.action.PERIODIC_JOB_UPDATE
+      type=RTC_WAKEUP origWhen=2026-12-30 01:00:00.000 window=0 exactAllowReason=policy_permission repeatInterval=0 count=0 flags=0x9
+      policyWhenElapsed: requester=+55m37s644ms app_standby=-4m22s263ms device_idle=-- battery_saver=--
+      whenElapsed=+55m37s644ms maxWhenElapsed=+55m37s644ms
+      operation=PendingIntent{4e8697: PendingIntentRecord{e3b8084 com.android.settings broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=2, android:broadcast.temporaryAppAllowlistReasonCode=302, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+    ELAPSED #12: Alarm{a96206d type 3 origWhen 5603935 whenElapsed 5603935 com.google.android.gms}
+      tag=*alarm*:com.google.android.gms.common.operation.LOG_CORE_ANALYTICS
+      type=ELAPSED origWhen=+59m4s191ms window=+1h0m0s0ms repeatInterval=0 count=0 flags=0x0
+      policyWhenElapsed: requester=+59m4s191ms app_standby=-46s498ms device_idle=-7m43s425ms battery_saver=-30m55s806ms
+      whenElapsed=+59m4s191ms maxWhenElapsed=+1h59m4s191ms
+      operation=PendingIntent{11b34a2: PendingIntentRecord{9eaf533 com.google.android.gms/com.google.android.gms.core startService}}
+    ELAPSED #13: Alarm{83220f0 type 3 origWhen 14449377 whenElapsed 14449377 android}
+      tag=*alarm*:PowerStats
+      type=ELAPSED origWhen=+3h26m29s633ms window=+1h0m0s0ms repeatInterval=0 count=0 flags=0x8
+      policyWhenElapsed: requester=+3h26m29s633ms app_standby=-7m43s146ms device_idle=-7m43s425ms battery_saver=--
+      whenElapsed=+3h26m29s633ms maxWhenElapsed=+4h26m29s633ms
+      listener=android.app.AlarmManager$ListenerWrapper@d015669
+    ELAPSED #14: Alarm{1bf8ee type 3 origWhen 14465825 whenElapsed 14465825 com.google.android.gms}
+      tag=*alarm*:CMAlarm
+      type=ELAPSED origWhen=+3h26m46s81ms window=+1h0m0s0ms repeatInterval=0 count=0 flags=0x0
+      policyWhenElapsed: requester=+3h26m46s81ms app_standby=-46s498ms device_idle=-7m43s425ms battery_saver=-33m13s918ms
+      whenElapsed=+3h26m46s81ms maxWhenElapsed=+4h26m46s81ms
+      listener=android.os.BinderProxy@7d5b18f
+    ELAPSED #15: Alarm{5b05c1c type 3 origWhen 14548925 whenElapsed 14548925 com.google.android.gms}
+      tag=*alarm*:com.google.android.gms.westworld.action.METADATA_ALARM
+      type=ELAPSED origWhen=+3h28m9s181ms window=+3h0m0s0ms repeatInterval=14400000 count=0 flags=0x0
+      policyWhenElapsed: requester=+3h28m9s181ms app_standby=-46s498ms device_idle=-7m43s425ms battery_saver=-31m50s819ms
+      whenElapsed=+3h28m9s181ms maxWhenElapsed=+6h28m9s181ms
+      operation=PendingIntent{1cff025: PendingIntentRecord{252b5fa com.google.android.gms/com.google.android.gms.westworld startService}}
+    ELAPSED_WAKEUP #16: Alarm{a05d7ab type 2 origWhen 21600000 whenElapsed 21600000 com.android.providers.calendar}
+      tag=*walarm*:com.android.providers.calendar.intent.CalendarProvider2
+      type=ELAPSED_WAKEUP origWhen=+5h25m40s256ms window=+4h30m0s0ms repeatInterval=21600000 count=0 flags=0x0
+      policyWhenElapsed: requester=+5h25m40s256ms app_standby=-7m43s146ms device_idle=-7m43s425ms battery_saver=-31m34s37ms
+      whenElapsed=+5h25m40s256ms maxWhenElapsed=+9h55m40s256ms
+      operation=PendingIntent{5751e08: PendingIntentRecord{43469a1 com.android.providers.calendar broadcastIntent}}
+    ELAPSED #17: Alarm{60637c6 type 3 origWhen 21649023 whenElapsed 21649023 android}
+      tag=*alarm*:*job.flexibility_check*
+      type=ELAPSED origWhen=+5h26m29s279ms window=0 exactAllowReason=listener repeatInterval=0 count=0 flags=0x9
+      policyWhenElapsed: requester=+5h26m29s279ms app_standby=-7m43s146ms device_idle=-7m43s425ms battery_saver=--
+      whenElapsed=+5h26m29s279ms maxWhenElapsed=+5h26m29s279ms
+      listener=android.app.AlarmManager$ListenerWrapper@ec84387
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=2, android:broadcast.temporaryAppAllowlistReasonCode=302, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+    ELAPSED_WAKEUP #18: Alarm{14212b4 type 2 origWhen 21650425 whenElapsed 21650425 com.google.android.bluetooth}
+      tag=*walarm*:BluetoothMetricsLogger
+      type=ELAPSED_WAKEUP origWhen=+5h26m30s681ms window=+1h0m0s0ms repeatInterval=0 count=0 flags=0x8
+      policyWhenElapsed: requester=+5h26m30s681ms app_standby=-7m43s146ms device_idle=-7m43s425ms battery_saver=--
+      whenElapsed=+5h26m30s681ms maxWhenElapsed=+6h26m30s681ms
+      listener=android.os.BinderProxy@60cfedd
+    RTC_WAKEUP #19: Alarm{51e0a52 type 0 origWhen 1798631482548 whenElapsed 44479936 com.google.android.apps.messaging}
+      tag=*walarm*:android.intent.action.VIEW
+      type=RTC_WAKEUP origWhen=2026-12-30 11:51:22.548 window=+18h0m0s0ms repeatInterval=86400000 count=0 flags=0x0
+      policyWhenElapsed: requester=+11h47m0s192ms app_standby=-7m43s146ms device_idle=-7m43s425ms battery_saver=-32m32s582ms
+      whenElapsed=+11h47m0s192ms maxWhenElapsed=+1d5h47m0s192ms
+      operation=PendingIntent{25b9123: PendingIntentRecord{b47a620 com.google.android.apps.messaging broadcastIntent}}
+    ELAPSED_WAKEUP #20: Alarm{edfabd9 type 2 origWhen 45054912 whenElapsed 45054912 com.google.android.networkstack}
+      tag=*walarm*:DhcpClient.wlan0.RENEW
+      type=ELAPSED_WAKEUP origWhen=+11h56m35s168ms window=0 exactAllowReason=listener repeatInterval=0 count=0 flags=0x9
+      policyWhenElapsed: requester=+11h56m35s168ms app_standby=-3m24s813ms device_idle=-- battery_saver=--
+      whenElapsed=+11h56m35s168ms maxWhenElapsed=+11h56m35s168ms
+      listener=android.os.BinderProxy@e6e799e
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=2, android:broadcast.temporaryAppAllowlistReasonCode=302, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+    ELAPSED #21: Alarm{c4c1c7f type 3 origWhen 64866550 whenElapsed 64866550 android}
+      tag=*alarm*:NetworkTimeUpdateService.POLL
+      type=ELAPSED origWhen=+17h26m46s806ms window=+1h0m0s0ms repeatInterval=0 count=0 flags=0x8
+      policyWhenElapsed: requester=+17h26m46s806ms app_standby=-3m24s193ms device_idle=-- battery_saver=--
+      whenElapsed=+17h26m46s806ms maxWhenElapsed=+18h26m46s806ms
+      listener=android.app.AlarmManager$ListenerWrapper@651044c
+    ELAPSED_WAKEUP #22: Alarm{e962c95 type 2 origWhen 77454906 whenElapsed 77454906 com.google.android.networkstack}
+      tag=*walarm*:DhcpClient.wlan0.REBIND
+      type=ELAPSED_WAKEUP origWhen=+20h56m35s162ms window=0 exactAllowReason=listener repeatInterval=0 count=0 flags=0x9
+      policyWhenElapsed: requester=+20h56m35s162ms app_standby=-3m24s812ms device_idle=-- battery_saver=--
+      whenElapsed=+20h56m35s162ms maxWhenElapsed=+20h56m35s162ms
+      listener=android.os.BinderProxy@7c491aa
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=2, android:broadcast.temporaryAppAllowlistReasonCode=302, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+    ELAPSED #23: Alarm{690019b type 3 origWhen 84654080 whenElapsed 84654080 android}
+      tag=*alarm*:WifiHealthMonitor Schedule Daily Detection Timer
+      type=ELAPSED origWhen=+22h56m34s336ms window=+1h0m0s0ms repeatInterval=0 count=0 flags=0x8
+      policyWhenElapsed: requester=+22h56m34s336ms app_standby=-7m43s146ms device_idle=-7m43s425ms battery_saver=--
+      whenElapsed=+22h56m34s336ms maxWhenElapsed=+23h56m34s336ms
+      listener=android.app.AlarmManager$ListenerWrapper@4b01938
+    ELAPSED #24: Alarm{ff9fd11 type 3 origWhen 86400000 whenElapsed 86400000 com.google.android.gms}
+      tag=*alarm*:com.google.android.gms/.analytics.internal.PlayLogReportingService
+      type=ELAPSED origWhen=+23h25m40s256ms window=+18h0m0s0ms repeatInterval=86400000 count=0 flags=0x0
+      policyWhenElapsed: requester=+23h25m40s256ms app_standby=-46s498ms device_idle=-7m43s425ms battery_saver=-32m13s330ms
+      whenElapsed=+23h25m40s256ms maxWhenElapsed=+1d17h25m40s256ms
+      operation=PendingIntent{4b21e76: PendingIntentRecord{a631c77 com.google.android.gms/com.google.android.gms.analytics startService}}
+    ELAPSED_WAKEUP #25: Alarm{9e990e4 type 2 origWhen 86447643 whenElapsed 86447643 android}
+      tag=*walarm*:AutomaticOnOffKeepaliveTracker
+      type=ELAPSED_WAKEUP origWhen=+23h26m27s899ms window=+1h0m0s0ms repeatInterval=0 count=0 flags=0x8
+      policyWhenElapsed: requester=+23h26m27s899ms app_standby=-7m43s146ms device_idle=-7m43s425ms battery_saver=--
+      whenElapsed=+23h26m27s899ms maxWhenElapsed=+1d0h26m27s899ms
+      listener=android.app.AlarmManager$ListenerWrapper@6f0594d
+    ELAPSED #26: Alarm{e19ac02 type 3 origWhen 86454083 whenElapsed 86454083 android}
+      tag=*alarm*:android.intent.action.UPDATE_CT_LOGS
+      type=ELAPSED origWhen=+23h26m34s339ms window=+18h0m0s0ms repeatInterval=86400000 count=0 flags=0x8
+      policyWhenElapsed: requester=+23h26m34s339ms app_standby=-7m43s146ms device_idle=-7m43s425ms battery_saver=--
+      whenElapsed=+23h26m34s339ms maxWhenElapsed=+1d17h26m34s339ms
+      operation=PendingIntent{ee30913: PendingIntentRecord{b20d750 android broadcastIntent}}
+    ELAPSED #27: Alarm{6763d49 type 3 origWhen 86456652 whenElapsed 86456652 android}
+      tag=*alarm*:*usage.launchTime*
+      type=ELAPSED origWhen=+23h26m36s908ms window=0 exactAllowReason=listener repeatInterval=0 count=0 flags=0x9
+      policyWhenElapsed: requester=+23h26m36s908ms app_standby=-7m43s146ms device_idle=-7m43s425ms battery_saver=--
+      whenElapsed=+23h26m36s908ms maxWhenElapsed=+23h26m36s908ms
+      listener=android.app.AlarmManager$ListenerWrapper@67a864e
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=2, android:broadcast.temporaryAppAllowlistReasonCode=302, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+    ELAPSED #28: Alarm{56b236f type 3 origWhen 86465831 whenElapsed 86465831 com.google.android.gms}
+      tag=*alarm*:CMAlarm
+      type=ELAPSED origWhen=+23h26m46s87ms window=+1h0m0s0ms repeatInterval=0 count=0 flags=0x0
+      policyWhenElapsed: requester=+23h26m46s87ms app_standby=-46s498ms device_idle=-7m43s425ms battery_saver=-33m13s893ms
+      whenElapsed=+23h26m46s87ms maxWhenElapsed=+1d0h26m46s87ms
+      listener=android.os.BinderProxy@a44187c
+    ELAPSED_WAKEUP #29: Alarm{a5c6505 type 2 origWhen 86529243 whenElapsed 86529243 android}
+      tag=*walarm*:com.android.server.notification.TimeToLiveHelper
+      type=ELAPSED_WAKEUP origWhen=+23h27m49s499ms window=0 exactAllowReason=policy_permission repeatInterval=0 count=0 flags=0x9
+      policyWhenElapsed: requester=+23h27m49s499ms app_standby=-7m43s146ms device_idle=-7m43s425ms battery_saver=--
+      whenElapsed=+23h27m49s499ms maxWhenElapsed=+23h27m49s499ms
+      operation=PendingIntent{6fcb95a: PendingIntentRecord{fb0878b android broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=2, android:broadcast.temporaryAppAllowlistReasonCode=302, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+    ELAPSED #30: Alarm{7f84068 type 3 origWhen 86532140 whenElapsed 86532140 com.google.android.gms}
+      tag=*alarm*:com.google.android.gms.stats.eastworld.action.EASTWORLD_ALARM
+      type=ELAPSED origWhen=+23h27m52s396ms window=+1h30m0s0ms repeatInterval=7200000 count=0 flags=0x0
+      policyWhenElapsed: requester=+23h27m52s396ms app_standby=-46s498ms device_idle=-7m43s425ms battery_saver=-32m7s588ms
+      whenElapsed=+23h27m52s396ms maxWhenElapsed=+1d0h57m52s396ms
+      operation=PendingIntent{c34c81: PendingIntentRecord{13d1126 com.google.android.gms/com.google.android.gms.stats startService}}
+    RTC #31: Alarm{b9e1167 type 1 origWhen 1798673550412 whenElapsed 86547799 com.google.android.apps.wallpaper}
+      tag=*alarm*:com.google.android.apps.wallpaper/com.android.wallpaper.module.DailyLoggingAlarmReceiver
+      type=RTC origWhen=2026-12-30 23:32:30.412 window=+18h0m0s0ms repeatInterval=86400000 count=0 flags=0x0
+      policyWhenElapsed: requester=+23h28m8s55ms app_standby=-7m43s146ms device_idle=-7m43s425ms battery_saver=-49s32ms
+      whenElapsed=+23h28m8s55ms maxWhenElapsed=+1d17h28m8s55ms
+      operation=PendingIntent{844fb14: PendingIntentRecord{f572fbd com.google.android.apps.wallpaper broadcastIntent}}
+    RTC #32: Alarm{1d919b2 type 1 origWhen 1798675200000 whenElapsed 88197388 android}
+      tag=*alarm*:android.intent.action.DATE_CHANGED
+      type=RTC origWhen=2026-12-31 00:00:00.000 window=0 exactAllowReason=allow-listed repeatInterval=0 count=0 flags=0x1
+      policyWhenElapsed: requester=+23h55m37s644ms app_standby=-4m22s263ms device_idle=-- battery_saver=--
+      whenElapsed=+23h55m37s644ms maxWhenElapsed=+23h55m37s644ms
+      operation=PendingIntent{f05d03: PendingIntentRecord{600b480 android broadcastIntent}}
+    RTC #33: Alarm{4c0ab9 type 1 origWhen 1798675200000 whenElapsed 88197388 android}
+      tag=*alarm*:GraphicsStatsService
+      type=RTC origWhen=2026-12-31 00:00:00.000 window=0 exactAllowReason=listener repeatInterval=0 count=0 flags=0x9
+      policyWhenElapsed: requester=+23h55m37s644ms app_standby=-4m22s250ms device_idle=-- battery_saver=--
+      whenElapsed=+23h55m37s644ms maxWhenElapsed=+23h55m37s644ms
+      listener=android.app.AlarmManager$ListenerWrapper@fbb1efe
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=2, android:broadcast.temporaryAppAllowlistReasonCode=302, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+    RTC_WAKEUP #34: Alarm{c91c65f type 0 origWhen 1798675200000 whenElapsed 88197388 com.google.android.gms}
+      tag=*walarm*:com.google.android.gms.reminders.notification.ACTION_REFRESH_TIME_REMINDERS
+      type=RTC_WAKEUP origWhen=2026-12-31 00:00:00.000 window=0 exactAllowReason=allow-listed repeatInterval=0 count=0 flags=0x21
+      policyWhenElapsed: requester=+23h55m37s644ms app_standby=-46s498ms device_idle=-- battery_saver=-4m22s129ms
+      whenElapsed=+23h55m37s644ms maxWhenElapsed=+23h55m37s644ms
+      operation=PendingIntent{fc98ac: PendingIntentRecord{3199975 com.google.android.gms/com.google.android.gms.reminders startService}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=2, android:broadcast.temporaryAppAllowlistReasonCode=-1, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=1, android:broadcast.flags=8}]
+    ELAPSED_WAKEUP #35: Alarm{4262d0a type 2 origWhen 88254904 whenElapsed 88254904 com.google.android.networkstack}
+      tag=*walarm*:DhcpClient.wlan0.EXPIRY
+      type=ELAPSED_WAKEUP origWhen=+23h56m35s160ms window=0 exactAllowReason=listener repeatInterval=0 count=0 flags=0x9
+      policyWhenElapsed: requester=+23h56m35s160ms app_standby=-3m24s812ms device_idle=-- battery_saver=--
+      whenElapsed=+23h56m35s160ms maxWhenElapsed=+23h56m35s160ms
+      listener=android.os.BinderProxy@5b6697b
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=2, android:broadcast.temporaryAppAllowlistReasonCode=302, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+    ELAPSED #36: Alarm{2f09398 type 3 origWhen 88413712 whenElapsed 88413712 com.google.android.gms}
+      tag=*alarm*:com.google.android.gms.common.operation.LOG_CORE_ANALYTICS
+      type=ELAPSED origWhen=+23h59m13s968ms window=+1h0m0s0ms repeatInterval=0 count=0 flags=0x0
+      policyWhenElapsed: requester=+23h59m13s968ms app_standby=-46s31ms device_idle=-- battery_saver=-46s31ms
+      whenElapsed=+23h59m13s968ms maxWhenElapsed=+1d0h59m13s968ms
+      operation=PendingIntent{cf757f1: PendingIntentRecord{7820fd6 com.google.android.gms/com.google.android.gms.core startService}}
+    ELAPSED #37: Alarm{8b82257 type 3 origWhen 94524143 whenElapsed 94524143 com.google.android.gms}
+      tag=*alarm*:com.google.android.gms.auth.authzen.CHECK_REGISTRATION
+      type=ELAPSED origWhen=+1d1h41m4s399ms window=+1h0m0s0ms repeatInterval=0 count=0 flags=0x0
+      policyWhenElapsed: requester=+1d1h41m4s399ms app_standby=-46s498ms device_idle=-7m43s425ms battery_saver=-32m12s846ms
+      whenElapsed=+1d1h41m4s399ms maxWhenElapsed=+1d2h41m4s399ms
+      operation=PendingIntent{7275144: PendingIntentRecord{518822d com.google.android.gms/com.google.android.gms.auth_authzen__phone startService}}
+    RTC #38: Alarm{ee75362 type 1 origWhen 1798768800000 whenElapsed 181797388 android}
+      tag=*alarm*:BatteryStatsImpl
+      type=RTC origWhen=2027-01-01 02:00:00.000 window=+1h0m0s0ms repeatInterval=0 count=0 flags=0x8
+      policyWhenElapsed: requester=+2d1h55m37s644ms app_standby=-7m43s146ms device_idle=-- battery_saver=--
+      whenElapsed=+2d1h55m37s644ms maxWhenElapsed=+2d2h55m37s644ms
+      listener=android.app.AlarmManager$ListenerWrapper@3b28cf3
+    RTC #39: Alarm{ea3db0 type 1 origWhen 1798974000000 whenElapsed 386997388 com.google.android.apps.wellbeing}
+      tag=*alarm*:com.google.android.apps.wellbeing.focusmode.growth.SCHEDULED_GROWTH_NOTIFICATION
+      type=RTC origWhen=2027-01-03 11:00:00.000 window=+1h0m0s0ms repeatInterval=0 count=0 flags=0x0
+      policyWhenElapsed: requester=+4d10h55m37s644ms app_standby=-7m43s146ms device_idle=-7m43s425ms battery_saver=-32m50s736ms
+      whenElapsed=+4d10h55m37s644ms maxWhenElapsed=+4d11h55m37s644ms
+      operation=PendingIntent{8a81429: PendingIntentRecord{66b43ae com.google.android.apps.wellbeing broadcastIntent}}
+    ELAPSED_WAKEUP #40: Alarm{df054f type 2 origWhen 315360063666 whenElapsed 315360063666 com.google.android.gms}
+      tag=*walarm*:com.google.android.gms/com.google.android.location.internal.GoogleLocationManagerService
+      type=ELAPSED_WAKEUP origWhen=+3649d23h26m43s922ms window=+1h0m0s0ms repeatInterval=0 count=0 flags=0x0
+      policyWhenElapsed: requester=+3649d23h26m43s922ms app_standby=-46s498ms device_idle=-7m43s425ms battery_saver=-33m15s898ms
+      whenElapsed=+3649d23h26m43s922ms maxWhenElapsed=+3650d0h26m43s922ms
+      operation=PendingIntent{cad84dc: PendingIntentRecord{284c9e5 com.google.android.gms/geofencer_provider startService}}
+    ELAPSED_WAKEUP #41: Alarm{42becba type 2 origWhen 315360063921 whenElapsed 315360063921 com.google.android.gms}
+      tag=*walarm*:com.google.android.gms/com.google.android.contextmanager.service.ContextManagerService
+      type=ELAPSED_WAKEUP origWhen=+3649d23h26m44s177ms window=+1h0m0s0ms repeatInterval=0 count=0 flags=0x0
+      policyWhenElapsed: requester=+3649d23h26m44s177ms app_standby=-46s498ms device_idle=-7m43s425ms battery_saver=-33m15s802ms
+      whenElapsed=+3649d23h26m44s177ms maxWhenElapsed=+3650d0h26m44s177ms
+      operation=PendingIntent{ab0a76b: PendingIntentRecord{7fc12c8 com.google.android.gms/com.google.android.gms.contextmanager startService}}
+    ELAPSED_WAKEUP #42: Alarm{2bd1f61 type 2 origWhen 315360074619 whenElapsed 315360074619 com.google.android.gms}
+      tag=*walarm*:com.google.android.gms/.semanticlocation.service.SemanticLocationService
+      type=ELAPSED_WAKEUP origWhen=+3649d23h26m54s875ms window=+1h0m0s0ms repeatInterval=0 count=0 flags=0x0
+      policyWhenElapsed: requester=+3649d23h26m54s875ms app_standby=-46s498ms device_idle=-7m43s425ms battery_saver=-33m5s124ms
+      whenElapsed=+3649d23h26m54s875ms maxWhenElapsed=+3650d0h26m54s875ms
+      operation=PendingIntent{1c1a86: PendingIntentRecord{5b04f47 com.google.android.gms/com.google.android.gms.semanticlocation startService}}
+    ELAPSED_WAKEUP #43: Alarm{c239374 type 2 origWhen 315360081486 whenElapsed 315360081486 com.google.android.gms}
+      tag=*walarm*:com.google.android.gms/.auth.proximity.firstparty.SystemMemoryCacheService
+      type=ELAPSED_WAKEUP origWhen=+3649d23h27m1s742ms window=+1h0m0s0ms repeatInterval=0 count=0 flags=0x0
+      policyWhenElapsed: requester=+3649d23h27m1s742ms app_standby=-46s498ms device_idle=-7m43s425ms battery_saver=-32m58s239ms
+      whenElapsed=+3649d23h27m1s742ms maxWhenElapsed=+3650d0h27m1s742ms
+      operation=PendingIntent{1cb509d: PendingIntentRecord{c8f5912 com.google.android.gms/com.google.android.gms.auth_proximity startService}}
+    ELAPSED_WAKEUP #44: Alarm{c1898e3 type 2 origWhen 315360104539 whenElapsed 315360104539 com.google.android.gms}
+      tag=*walarm*:com.google.android.gms/.tapandpay.security.StorageKeyCacheService
+      type=ELAPSED_WAKEUP origWhen=+3649d23h27m24s795ms window=+1h0m0s0ms repeatInterval=0 count=0 flags=0x0
+      policyWhenElapsed: requester=+3649d23h27m24s795ms app_standby=-46s498ms device_idle=-7m43s425ms battery_saver=-32m35s203ms
+      whenElapsed=+3649d23h27m24s795ms maxWhenElapsed=+3650d0h27m24s795ms
+      operation=PendingIntent{7a072e0: PendingIntentRecord{b915999 com.google.android.gms/com.google.android.gms.tapandpay startService}}
+    ELAPSED_WAKEUP #45: Alarm{b85f45e type 2 origWhen 315360157757 whenElapsed 315360157757 com.google.android.gms}
+      tag=*walarm*:com.google.android.gms/.pay.security.storagekey.service.StorageKeyCacheService
+      type=ELAPSED_WAKEUP origWhen=+3649d23h28m18s13ms window=+1h0m0s0ms repeatInterval=0 count=0 flags=0x0
+      policyWhenElapsed: requester=+3649d23h28m18s13ms app_standby=-46s498ms device_idle=-7m43s425ms battery_saver=-31m41s986ms
+      whenElapsed=+3649d23h28m18s13ms maxWhenElapsed=+3650d0h28m18s13ms
+      operation=PendingIntent{731e03f: PendingIntentRecord{249dd0c com.google.android.gms/com.google.android.gms.pay startService}}
+    RTC #46: Alarm{e14f655 type 1 origWhen 9223372036854775807 whenElapsed 9223370238267773195 com.google.android.googlequicksearchbox}
+      tag=*alarm*:com.google.android.googlequicksearchbox/com.google.android.apps.search.assistant.platform.pcp.validity.ValidityController_Receiver
+      type=RTC origWhen=292278994-08-17 07:12:55.807 window=0 exactAllowReason=permission repeatInterval=0 count=0 flags=0x5
+      policyWhenElapsed: requester=+24855d3h14m7s451ms app_standby=-7m43s146ms device_idle=-7m43s425ms battery_saver=-32m40s181ms
+      whenElapsed=+24855d3h14m7s451ms maxWhenElapsed=+24855d3h14m7s451ms
+      operation=PendingIntent{cb8f86a: PendingIntentRecord{26e415b com.google.android.googlequicksearchbox broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=2, android:broadcast.temporaryAppAllowlistReasonCode=302, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+  LazyAlarmStore stats:
+    GET_NEXT_DELIVERY_TIME: count=1185, total=0.3ms, avg=0.000ms, max calls/s=0 max dur/s=0.0ms max time=0.1ms
+    GET_NEXT_WAKEUP_DELIVERY_TIME: count=1185, total=0.9ms, avg=0.001ms, max calls/s=20 max dur/s=0.0ms max time=0.0ms
+    GET_COUNT: count=0, total=0.0ms, avg=0.000ms, max calls/s=0 max dur/s=0.0ms max time=0.0ms
+  
+  Pending user blocked background alarms: 
+    none
+  
+  Pending alarms per uid: [1000:16, 1002:1, 1073:3, u0a99:1, u0a140:1, u0a145:20, u0a146:1, u0a147:1, u0a186:1, u0a217:1]
+  
+  Scheduled user wakeups:
+    User wakeup store file path: /data/system/alarms/usersWithAlarmClocks.xml
+    0 user wakeups scheduled: 
+  
+  App Alarm history:
+    com.android.providers.calendar, u0: -32m49s52ms, 
+    com.google.android.configupdater, u0: -16m24s32ms, 
+    com.google.android.gms, u0: -46s502ms, -2m41s451ms, -3m26s40ms, -3m31s821ms, -4m22s354ms, -7m16s834ms, -7m43s424ms, -18m33s920ms, -23m6s241ms, -23m37s424ms, -24m20s824ms, -27m35s149ms, -27m50s791ms, -29m10s471ms, -30m20s800ms, -30m55s839ms, -31m9s910ms, -31m29s994ms, -31m34s695ms, -31m50s27ms, -31m55s935ms, -32m3s789ms, -32m4s320ms, -32m13s140ms, -32m28s910ms, -32m35s934ms, -32m40s936ms, -32m49s606ms, -32m58s724ms, -33m7s657ms, 
+    com.google.android.apps.wallpaper, u0: -31m50s27ms, 
+  
+  Temporary Quota Reserves:
+  
+  Past-due non-wakeup alarms: (none)
+    Number of delayed alarms: 2, total delay time: +4m38s62ms
+    Max delay time: +3m0s0ms, max non-interactive time: +5m57s311ms
+  
+  Broadcast ref count: 0
+  PendingIntent send count: 49
+  PendingIntent finish count: 49
+  Listener send count: 86
+  Listener finish count: 86
+  
+  Allow while idle history:
+  
+  Allow while idle compat history:
+  
+  Removal history:
+    1000:
+      #1: Reason=alarm_cancelled elapsed=-49s188ms rtc=2026-12-30 00:03:33.168
+        Snapshot:
+          type=ELAPSED_WAKEUP tag=*walarm*:WificondScannerImpl Scan Timeout 
+          policyWhenElapsed: requester=-34s286ms app_standby=-49s286ms device_idle=-- battery_saver=--
+      #2: Reason=alarm_cancelled elapsed=-2m9s225ms rtc=2026-12-30 00:02:13.131
+        Snapshot:
+          type=ELAPSED_WAKEUP tag=*walarm*:WificondScannerImpl Scan Timeout 
+          policyWhenElapsed: requester=-1m54s286ms app_standby=-2m9s286ms device_idle=-- battery_saver=--
+      #3: Reason=alarm_cancelled elapsed=-2m49s229ms rtc=2026-12-30 00:01:33.128
+        Snapshot:
+          type=ELAPSED_WAKEUP tag=*walarm*:WificondScannerImpl Scan Timeout 
+          policyWhenElapsed: requester=-2m34s288ms app_standby=-2m49s288ms device_idle=-- battery_saver=--
+      #4: Reason=alarm_cancelled elapsed=-3m9s206ms rtc=2026-12-30 00:01:13.151
+        Snapshot:
+          type=ELAPSED_WAKEUP tag=*walarm*:WificondScannerImpl Scan Timeout 
+          policyWhenElapsed: requester=-2m54s277ms app_standby=-3m9s277ms device_idle=-- battery_saver=--
+      #5: Reason=alarm_cancelled elapsed=-3m24s184ms rtc=2026-12-30 00:00:58.172
+        Snapshot:
+          type=ELAPSED_WAKEUP tag=*walarm*:NETWORK_LINGER_COMPLETE.104 
+          policyWhenElapsed: requester=-3m19s705ms app_standby=-3m24s696ms device_idle=-- battery_saver=--
+      #6: Reason=alarm_cancelled elapsed=-3m24s193ms rtc=2026-12-30 00:00:58.163
+        Snapshot:
+          type=ELAPSED tag=*alarm*:NetworkTimeUpdateService.POLL 
+          policyWhenElapsed: requester=+17h26m46s806ms app_standby=-3m49s132ms device_idle=-- battery_saver=--
+      #7: Reason=alarm_cancelled elapsed=-3m25s419ms rtc=2026-12-30 00:00:56.937
+        Snapshot:
+          type=ELAPSED_WAKEUP tag=*walarm*:WificondScannerImpl Scan Timeout 
+          policyWhenElapsed: requester=-3m14s297ms app_standby=-3m29s296ms device_idle=-- battery_saver=--
+      #8: Reason=alarm_cancelled elapsed=-3m45s483ms rtc=2026-12-30 00:00:36.874
+        Snapshot:
+          type=ELAPSED_WAKEUP tag=*walarm*:WificondScannerImpl Scan Timeout 
+          policyWhenElapsed: requester=-3m34s299ms app_standby=-3m49s299ms device_idle=-- battery_saver=--
+      #9: Reason=alarm_cancelled elapsed=-3m49s132ms rtc=2026-12-30 00:00:33.224
+        Snapshot:
+          type=ELAPSED tag=*alarm*:NetworkTimeUpdateService.POLL 
+          policyWhenElapsed: requester=+17h26m46s806ms app_standby=-7m43s146ms device_idle=-7m43s425ms battery_saver=--
+      #10: Reason=alarm_cancelled elapsed=-5m23s59ms rtc=2026-12-29 23:58:59.297
+        Snapshot:
+          type=ELAPSED_WAKEUP tag=*walarm*:WificondScannerImpl Scan Timeout 
+          policyWhenElapsed: requester=-5m8s123ms app_standby=-5m23s123ms device_idle=-- battery_saver=--
+    1073:
+      #1: Reason=alarm_cancelled elapsed=-3m24s742ms rtc=2026-12-30 00:00:57.614
+        Snapshot:
+          type=ELAPSED_WAKEUP tag=*walarm*:IpClient.wlan0.EVENT_PROVISIONING_TIMEOUT 
+          policyWhenElapsed: requester=-3m7s133ms app_standby=-3m25s132ms device_idle=-- battery_saver=--
+      #2: Reason=alarm_cancelled elapsed=-3m24s840ms rtc=2026-12-30 00:00:57.516
+        Snapshot:
+          type=ELAPSED_WAKEUP tag=*walarm*:IpClient.wlan0.EVENT_DHCPACTION_TIMEOUT 
+          policyWhenElapsed: requester=-3m6s943ms app_standby=-3m24s943ms device_idle=-- battery_saver=--
+      #3: Reason=alarm_cancelled elapsed=-3m49s136ms rtc=2026-12-30 00:00:33.220
+        Snapshot:
+          type=ELAPSED_WAKEUP tag=*walarm*:DhcpClient.wlan0.EXPIRY 
+          policyWhenElapsed: requester=+23h44m1s665ms app_standby=-7m43s146ms device_idle=-7m43s425ms battery_saver=--
+      #4: Reason=alarm_cancelled elapsed=-3m49s136ms rtc=2026-12-30 00:00:33.220
+        Snapshot:
+          type=ELAPSED_WAKEUP tag=*walarm*:DhcpClient.wlan0.REBIND 
+          policyWhenElapsed: requester=+20h44m1s666ms app_standby=-7m43s146ms device_idle=-7m43s425ms battery_saver=--
+      #5: Reason=alarm_cancelled elapsed=-3m49s147ms rtc=2026-12-30 00:00:33.209
+        Snapshot:
+          type=ELAPSED_WAKEUP tag=*walarm*:DhcpClient.wlan0.RENEW 
+          policyWhenElapsed: requester=+11h44m1s669ms app_standby=-7m43s146ms device_idle=-7m43s425ms battery_saver=--
+      #6: Reason=alarm_cancelled elapsed=-15m58s321ms rtc=2026-12-29 23:48:24.035
+        Snapshot:
+          type=ELAPSED_WAKEUP tag=*walarm*:IpClient.wlan0.EVENT_PROVISIONING_TIMEOUT 
+          policyWhenElapsed: requester=-15m40s391ms app_standby=-15m58s391ms device_idle=-- battery_saver=--
+      #7: Reason=alarm_cancelled elapsed=-15m58s334ms rtc=2026-12-29 23:48:24.022
+        Snapshot:
+          type=ELAPSED_WAKEUP tag=*walarm*:IpClient.wlan0.EVENT_DHCPACTION_TIMEOUT 
+          policyWhenElapsed: requester=-15m40s341ms app_standby=-15m58s341ms device_idle=-- battery_saver=--
+      #8: Reason=alarm_cancelled elapsed=-16m2s161ms rtc=2026-12-29 23:48:20.195
+        Snapshot:
+          type=ELAPSED_WAKEUP tag=*walarm*:DhcpClient.wlan0.EXPIRY 
+          policyWhenElapsed: requester=+23h43m22s742ms app_standby=-16m37s220ms device_idle=-- battery_saver=--
+      #9: Reason=alarm_cancelled elapsed=-16m2s161ms rtc=2026-12-29 23:48:20.195
+        Snapshot:
+          type=ELAPSED_WAKEUP tag=*walarm*:DhcpClient.wlan0.REBIND 
+          policyWhenElapsed: requester=+20h43m22s746ms app_standby=-16m37s220ms device_idle=-- battery_saver=--
+      #10: Reason=alarm_cancelled elapsed=-16m2s161ms rtc=2026-12-29 23:48:20.195
+        Snapshot:
+          type=ELAPSED_WAKEUP tag=*walarm*:DhcpClient.wlan0.RENEW 
+          policyWhenElapsed: requester=+11h43m22s760ms app_standby=-16m37s221ms device_idle=-- battery_saver=--
+    u0a145:
+      #1: Reason=alarm_cancelled elapsed=-39s25ms rtc=2026-12-30 00:03:43.331
+        Snapshot:
+          type=ELAPSED tag=*alarm*:com.google.android.chimera.container.IntentOperationService.SAVED_INTENT 
+          policyWhenElapsed: requester=+3649d23h59m13s723ms app_standby=-46s274ms device_idle=-- battery_saver=-46s274ms
+      #2: Reason=alarm_cancelled elapsed=-44s461ms rtc=2026-12-30 00:03:37.895
+        Snapshot:
+          type=ELAPSED tag=*alarm*:com.google.android.gms.gcm.ACTION_CHECK_QUEUE 
+          policyWhenElapsed: requester=+8m18s316ms app_standby=-46s323ms device_idle=-- battery_saver=-46s323ms
+      #3: Reason=alarm_cancelled elapsed=-46s32ms rtc=2026-12-30 00:03:36.325
+        Snapshot:
+          type=ELAPSED tag=*alarm*:com.google.android.gms.common.operation.LOG_CORE_ANALYTICS 
+          policyWhenElapsed: requester=+23h28m4s688ms app_standby=-46s498ms device_idle=-7m43s425ms battery_saver=-31m55s306ms
+      #4: Reason=alarm_cancelled elapsed=-2m31s889ms rtc=2026-12-30 00:01:50.468
+        Snapshot:
+          type=ELAPSED tag=*alarm*:com.google.android.chimera.container.IntentOperationService.SAVED_INTENT 
+          policyWhenElapsed: requester=+3649d23h57m20s965ms app_standby=-2m39s35ms device_idle=-- battery_saver=-2m39s35ms
+      #5: Reason=alarm_cancelled elapsed=-2m31s969ms rtc=2026-12-30 00:01:50.387
+        Snapshot:
+          type=ELAPSED tag=*alarm*:com.google.android.chimera.container.IntentOperationService.SAVED_INTENT 
+          policyWhenElapsed: requester=+3649d23h57m20s931ms app_standby=-2m39s68ms device_idle=-- battery_saver=-2m39s68ms
+      #6: Reason=alarm_cancelled elapsed=-2m38s948ms rtc=2026-12-30 00:01:43.408
+        Snapshot:
+          type=ELAPSED tag=*alarm*:com.google.android.gms.gcm.ACTION_CHECK_QUEUE 
+          policyWhenElapsed: requester=+8m18s316ms app_standby=-2m41s226ms device_idle=-- battery_saver=-2m41s226ms
+      #7: Reason=alarm_cancelled elapsed=-3m20s759ms rtc=2026-12-30 00:01:01.597
+        Snapshot:
+          type=ELAPSED_WAKEUP tag=*walarm*:CMAlarm 
+          policyWhenElapsed: requester=-3m18s944ms app_standby=-3m23s944ms device_idle=-- battery_saver=-3m23s944ms
+      #8: Reason=alarm_cancelled elapsed=-3m23s685ms rtc=2026-12-30 00:00:58.671
+        Snapshot:
+          type=ELAPSED_WAKEUP tag=*walarm*:com.google.android.gms.gcm.HEARTBEAT_ALARM 
+          policyWhenElapsed: requester=+6m36s301ms app_standby=-3m23s698ms device_idle=-- battery_saver=-3m23s698ms
+      #9: Reason=alarm_cancelled elapsed=-3m23s699ms rtc=2026-12-30 00:00:58.657
+        Snapshot:
+          type=ELAPSED_WAKEUP tag=*walarm*:com.google.android.gms.gcm.HEARTBEAT_ALARM 
+          policyWhenElapsed: requester=+6m36s259ms app_standby=-3m23s741ms device_idle=-- battery_saver=-3m23s741ms
+      #10: Reason=alarm_cancelled elapsed=-3m23s742ms rtc=2026-12-30 00:00:58.614
+        Snapshot:
+          type=ELAPSED_WAKEUP tag=*walarm*:com.google.android.gms.gcm.HEARTBEAT_ALARM 
+          policyWhenElapsed: requester=+25m21s813ms app_standby=-3m26s39ms device_idle=-- battery_saver=-3m48s187ms
+    u0a147:
+      #1: Reason=pi_cancelled elapsed=-32m40s182ms rtc=2026-12-29 23:31:42.174
+        Snapshot:
+          type=RTC tag=*alarm*:com.google.android.googlequicksearchbox/com.google.android.apps.search.assistant.platform.pcp.validity.ValidityController_Receiver 
+          policyWhenElapsed: requester=+24855d3h14m7s451ms app_standby=-32m58s782ms device_idle=-- battery_saver=-32m58s782ms
+    u0a217:
+      #1: Reason=pi_cancelled elapsed=-1m20s239ms rtc=2026-12-30 00:03:02.117
+        Snapshot:
+          type=RTC_WAKEUP tag=*walarm*:com.tuquyduong.app/.ChuongHen 
+          policyWhenElapsed: requester=+1d0h55m37s643ms app_standby=-1m31s658ms device_idle=-- battery_saver=-1m20s245ms
+      #2: Reason=pi_cancelled elapsed=-3m16s809ms rtc=2026-12-30 00:01:05.548
+        Snapshot:
+          type=RTC_WAKEUP tag=*walarm*:com.tuquyduong.app/.ChuongHen 
+          policyWhenElapsed: requester=+1d0h55m37s644ms app_standby=-3m24s445ms device_idle=-- battery_saver=-3m16s813ms
+      #3: Reason=pi_cancelled elapsed=-4m54s446ms rtc=2026-12-29 23:59:27.910
+        Snapshot:
+          type=RTC_WAKEUP tag=*walarm*:com.tuquyduong.app/.ChuongHen 
+          policyWhenElapsed: requester=+55m37s644ms app_standby=-5m2s510ms device_idle=-- battery_saver=-4m54s452ms
+      #4: Reason=pi_cancelled elapsed=-6m28s624ms rtc=2026-12-29 23:57:53.732
+        Snapshot:
+          type=RTC_WAKEUP tag=*walarm*:com.tuquyduong.app/.ChuongHen 
+          policyWhenElapsed: requester=+55m37s643ms app_standby=-6m36s846ms device_idle=-- battery_saver=-6m28s631ms
+      #5: Reason=pi_cancelled elapsed=-7m11s600ms rtc=2026-12-29 23:57:10.756
+        Snapshot:
+          type=RTC_WAKEUP tag=*walarm*:com.tuquyduong.app/.ChuongHen 
+          policyWhenElapsed: requester=+55m37s644ms app_standby=-7m43s146ms device_idle=-7m43s425ms battery_saver=-7m11s603ms
+      #6: Reason=alarm_cancelled elapsed=-14m31s716ms rtc=2026-12-29 23:49:50.640
+        Snapshot:
+          type=RTC_WAKEUP tag=*walarm*:com.tuquyduong.app/.ChuongHen 
+          policyWhenElapsed: requester=+35m15s618ms app_standby=-14m33s750ms device_idle=-- battery_saver=-14m33s750ms
+      #7: Reason=pi_cancelled elapsed=-17m18s337ms rtc=2026-12-29 23:47:04.019
+        Snapshot:
+          type=RTC_WAKEUP tag=*walarm*:com.tuquyduong.app/.ChuongHen 
+          policyWhenElapsed: requester=+27m36s993ms app_standby=-17m43s875ms device_idle=-- battery_saver=-17m18s349ms
+      #8: Reason=pi_cancelled elapsed=-22m55s503ms rtc=2026-12-29 23:41:26.853
+        Snapshot:
+          type=RTC_WAKEUP tag=*walarm*:com.tuquyduong.app/.ChuongHen 
+          policyWhenElapsed: requester=+19m23s441ms app_standby=-23m35s496ms device_idle=-- battery_saver=-23m35s496ms
+      #9: Reason=pi_cancelled elapsed=-29m19s108ms rtc=2026-12-29 23:35:03.248
+        Snapshot:
+          type=RTC_WAKEUP tag=*walarm*:com.tuquyduong.app/.ChuongHen 
+          policyWhenElapsed: requester=+20m18s934ms app_standby=-29m25s983ms device_idle=-- battery_saver=-29m19s119ms
+  
+  Top Alarms:
+    +5s494ms running, 0 wakeups, 9 alarms: u0a145:com.google.android.gms
+      *alarm*:com.google.android.gms.gcm.ACTION_CHECK_QUEUE
+    +2s818ms running, 1 wakeups, 1 alarms: u0a179:com.android.systemui
+      *walarm*:ReverseChargingControl
+    +1s396ms running, 0 wakeups, 1 alarms: 1000:android
+      *alarm*:android.intent.action.UPDATE_CT_LOGS
+    +1s329ms running, 0 wakeups, 33 alarms: 1000:android
+      *alarm*:TIME_TICK
+    +1s289ms running, 4 wakeups, 4 alarms: u0a145:com.google.android.gms
+      *walarm*:com.google.android.intent.action.GCM_RECONNECT
+    +1s168ms running, 0 wakeups, 2 alarms: 1000:android
+      *alarm*:com.android.server.action.NETWORK_STATS_POLL
+    +693ms running, 0 wakeups, 1 alarms: 1000:android
+      *alarm*:android.intent.action.DATE_CHANGED
+    +683ms running, 18 wakeups, 18 alarms: 1000:android
+      *walarm*:*job.deadline*
+    +613ms running, 1 wakeups, 1 alarms: u0a99:com.android.providers.calendar
+      *walarm*:com.android.providers.calendar.intent.CalendarProvider2
+    +423ms running, 0 wakeups, 9 alarms: u0a145:com.google.android.gms
+      *alarm*:com.google.android.gms.vision.DEPENDENCY
+  
+  Alarm Stats:
+  1000:android +4s653ms running, 30 wakeups:
+    +1s396ms 0 wakes 1 alarms, last -33m13s899ms:
+      *alarm*:android.intent.action.UPDATE_CT_LOGS
+    +1s329ms 0 wakes 33 alarms, last -22s356ms:
+      *alarm*:TIME_TICK
+    +1s168ms 0 wakes 2 alarms, last -3m7s229ms:
+      *alarm*:com.android.server.action.NETWORK_STATS_POLL
+    +693ms 0 wakes 1 alarms, last -4m22s354ms:
+      *alarm*:android.intent.action.DATE_CHANGED
+    +683ms 18 wakes 18 alarms, last -15m44s796ms:
+      *walarm*:*job.deadline*
+    +334ms 8 wakes 8 alarms, last -3m7s229ms:
+      *walarm*:WriteBufferAlarm
+    +232ms 0 wakes 10 alarms, last -7m43s424ms:
+      *alarm*:*job.delay*
+    +165ms 0 wakes 1 alarms, last -32m58s724ms:
+      *alarm*:WifiHealthMonitor Schedule Post-Boot Detection Timer
+    +104ms 0 wakes 1 alarms, last -4m22s354ms:
+      *alarm*:GraphicsStatsService
+    +72ms 3 wakes 3 alarms, last -2m54s271ms:
+      *walarm*:NETWORK_LINGER_COMPLETE.101
+    +9ms 1 wakes 1 alarms, last -23m39s43ms:
+      *walarm*:com.android.server.audio.action.CHECK_MUSIC_ACTIVE
+  1000:com.android.settings +145ms running, 1 wakeups:
+    +145ms 1 wakes 1 alarms, last -4m22s354ms:
+      *walarm*:com.android.settings.battery.action.PERIODIC_JOB_UPDATE
+  1073:com.google.android.networkstack +65ms running, 10 wakeups:
+    +56ms 4 wakes 4 alarms, last -3m19s220ms:
+      *walarm*:IpClient.wlan0.EVENT_IPV6_AUTOCONF_TIMEOUT
+    +5ms 3 wakes 3 alarms, last -3m23s817ms:
+      *walarm*:DhcpClient.wlan0.KICK
+    +4ms 3 wakes 3 alarms, last -3m19s846ms:
+      *walarm*:DhcpClient.wlan0.TIMEOUT
+  u0a99:com.android.providers.calendar +613ms running, 1 wakeups:
+    +613ms 1 wakes 1 alarms, last -32m49s52ms:
+      *walarm*:com.android.providers.calendar.intent.CalendarProvider2
+  u0a141:com.google.android.configupdater +14ms running, 0 wakeups:
+    +14ms 0 wakes 1 alarms, last -16m24s32ms:
+      *alarm*:com.google.android.configupdater.DELAYED_FLAG_COMMIT
+  u0a145:com.google.android.gms +7s472ms running, 12 wakeups:
+    +5s494ms 0 wakes 9 alarms, last -46s502ms:
+      *alarm*:com.google.android.gms.gcm.ACTION_CHECK_QUEUE
+    +1s289ms 4 wakes 4 alarms, last -31m29s994ms:
+      *walarm*:com.google.android.intent.action.GCM_RECONNECT
+    +423ms 0 wakes 9 alarms, last -7m43s424ms:
+      *alarm*:com.google.android.gms.vision.DEPENDENCY
+    +208ms 7 wakes 7 alarms, last -3m31s821ms:
+      *walarm*:com.google.android.location.ALARM_WAKEUP_ACTIVITY_DETECTION
+    +123ms 1 wakes 1 alarms, last -4m22s354ms:
+      *walarm*:com.google.android.gms.reminders.notification.ACTION_REFRESH_TIME_REMINDERS
+    +33ms 0 wakes 4 alarms, last -46s502ms:
+      *alarm*:com.google.android.gms.common.operation.LOG_CORE_ANALYTICS
+    +22ms 0 wakes 2 alarms, last -7m16s834ms:
+      *alarm*:com.google.android.gms.auth.authzen.cryptauth.DEVICE_STATE_CHECK_DELAY_COMPLETE
+    +17ms 0 wakes 1 alarms, last -3m26s40ms:
+      *alarm*:FusedLocation:throttling_delivery
+    +4ms 0 wakes 1 alarms, last -29m10s471ms:
+      *alarm*:com.google.android.gms.platformconfigurator.POST_BOOT
+  u0a179:com.android.systemui +2s818ms running, 1 wakeups:
+    +2s818ms 1 wakes 1 alarms, last -33m9s568ms:
+      *walarm*:ReverseChargingControl
+  u0a186:com.google.android.apps.wallpaper +25ms running, 0 wakeups:
+    +25ms 0 wakes 1 alarms, last -31m50s27ms:
+      *alarm*:com.google.android.apps.wallpaper/com.android.wallpaper.module.DailyLoggingAlarmReceiver
+  
+  Alarm manager stats:
+    REORDER_ALARMS_FOR_STANDBY: count=336, total=22.1ms, avg=0.066ms, max calls/s=226 max dur/s=16.1ms max time=16.1ms
+    HAS_SCHEDULE_EXACT_ALARM: count=383, total=75.9ms, avg=0.198ms, max calls/s=12 max dur/s=21.4ms max time=21.0ms
