@@ -17,4 +17,10 @@ QUYEN=$(grep -oP "^uses-permission: name='\K[^']+" "$KQ/goi.txt" | sort | tr '\n
 kiem "chỉ các quyền đã duyệt" [ "$QUYEN" = "android.permission.POST_NOTIFICATIONS android.permission.RECEIVE_BOOT_COMPLETED android.permission.SCHEDULE_EXACT_ALARM com.tuquyduong.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION " ]
 kiem "không phải bản gỡ lỗi" bash -c "[ -s '$KQ/goi.txt' ] && ! grep -q application-debuggable '$KQ/goi.txt'"
 kiem "không còn địa chỉ máy thử" bash -c "! grep -rn localhost twa-manifest.json app/build.gradle app/src"
+kiem "biểu tượng thông báo và ảnh màn chờ trong suốt ở góc" python3 ci/goc_trong.py
+"$A" dump xmltree app-rut-gon.apk --file AndroidManifest.xml > "$KQ/goi_khai.txt" 2>/dev/null; co_lop() { [ "$(grep -c "com.tuquyduong.app.$1" "$KQ/goi_khai.txt")" -gt 0 ]; }
+kiem "bản khai đọc được, có nơi gọi dậy nhắc việc (đối chứng)" co_lop ChuongHen
+trong_goi_nop() { [ "$(unzip -p "$GOI_NOP" base/manifest/AndroidManifest.xml | grep -ac "$1")" -gt 0 ]; }
+kiem "bản khai trong gói nộp đọc được (đối chứng)" trong_goi_nop ChuongHen
+for l in DoiTinThu TatThu; do kiem "không lẫn phần chỉ để thử: $l" eval "! co_lop $l && ! trong_goi_nop $l"; done
 ls -l "$GOI_NOP"; sha256sum "$GOI_NOP"; ket

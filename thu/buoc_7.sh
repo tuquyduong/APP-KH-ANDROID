@@ -4,7 +4,7 @@ set -uo pipefail
 cd "$(dirname "$0")/.."; KQ="${1:?}"; . thu/chung.sh; TEN=BUOC_7
 export WEB_THAT=$PWD/web-dang-chay; doi_web() { ln -sfn "web-$1" "$WEB_THAT"; }; doi_web cu
 . thu/gia.sh; . thu/nhac.sh; . thu/web.sh
-SDK=$(adb shell getprop ro.build.version.sdk | tr -d '\r')
+rm -f "$KQ/b7_mang_rot.txt"; SDK=$(adb shell getprop ro.build.version.sdk | tr -d '\r')
 NANG=app-thu.apk; if git log -1 --format=%s | grep -qF '[giu 1.0.1]'; then NANG=app-cu.apk; echo "  GIỮ BẢN 1.0.1 để lấy bằng chứng đỏ"; fi
 noi_lai_web() { adb forward tcp:9222 localabstract:chrome_devtools_remote; }
 # Lệnh in dài thì đếm chứ đừng `grep -q` sau ống: ống đứt giữa chừng là báo hỏng oan (soát Bước 7)
@@ -30,7 +30,16 @@ noi_duoc() {
   echo "mất nối, chạm Bật lại là được" > "$TAM/noi"
 }
 # Các cảnh khách mở lại App: phải nối được NGAY, không tính đường khách chạm "Bật lại" (chủ quán chốt AD3)
-noi_ngay() { sang /kehoach; sleep 5; sang_may "$1"; }
+noi_mot_luot() { sang /kehoach; sleep 5; sang_may "$1"; }
+# Wi-Fi của máy ảo có lúc tự rớt vài giây (Android 16, lượt 05b3cb7): trang chưa hỏi xong máy chủ "khách là ai" thì App cố ý chưa đặt nhắc, không phải mất nối. CHỈ khi nhật ký máy ghi Wi-Fi
+# ngắt giữa ca này VÀ web không báo mất nối mới làm lại, đúng một lần, và in ra; còn lại vẫn là hỏng.
+mang_rot() { adb logcat -d -s wpa_supplicant:I 2>/dev/null | grep -c 'CTRL-EVENT-DISCONNECTED'; }
+noi_ngay() {
+  local r tt; r=$(mang_rot); noi_mot_luot "$1" && return 0
+  tt=$(web '[dau(), dai()]'); echo "  việc $1 phút không sang máy, web đang thấy: $tt" >> "$KQ/b7_mang_rot.txt"
+  [ "$(mang_rot)" -gt "$r" ] && [ -n "$tt" ] && [[ "$tt" != *matNoi* ]] || return 1
+  echo "  Wi-Fi máy ảo rớt giữa ca, làm lại một lần" >> "$KQ/b7_mang_rot.txt"; cho_toi 60 co_mang; noi_mot_luot $(($1 + 1))
+}
 so_lop() { adb shell dumpsys activity activities > "$TAM/lop"; grep -cE 'Hist +#.*CustomTab' "$TAM/lop"; }
 tren_cung() { adb shell dumpsys activity activities | grep -E 'topResumedActivity|mResumedActivity' > "$TAM/tren"; grep -q "$1" "$TAM/tren"; }
 # Khách vuốt bỏ App khỏi danh sách gần đây, trình duyệt còn sống (nó đang giữ trang khác). `mo_moi` luôn tắt cả trình duyệt nên không thấy cảnh này (soát vòng 2: Android 8 mất nối hẳn).
@@ -173,10 +182,11 @@ ban_chrome() { adb shell dumpsys package com.android.chrome | grep -m1 -oP 'vers
 if [ "$TD" != com.android.chrome ] && [ "$(ban_chrome)" -lt 115 ]; then
   adb shell pm enable com.android.chrome; adb shell cmd role add-role-holder android.app.role.BROWSER com.android.chrome; adb shell am force-stop $TD; adb shell pm disable-user --user 0 "$TD"
   TD=com.android.chrome; echo "  trình duyệt quá cũ: Chrome $(ban_chrome)"; mo_cu() { cai_roi_mo "$1"; sleep 25; }
-  chrome_gia "--remote-allow-origins=*"; adb logcat -c; mo_cu app-cu.apk; chup b7_chrome_cu_ban_1_0_1; adb logcat -d > "$KQ/b7_chrome_cu_101.txt"
+  chrome_gia "--remote-allow-origins=*"; adb logcat -c; adb uninstall $GOI; mo_cu app-cu.apk; chup b7_chrome_cu_ban_1_0_1; adb logcat -d > "$KQ/b7_chrome_cu_101.txt"
   chrome_gia "--remote-allow-origins=*"; adb logcat -c; so_tai=$(dem '.su=="tai"'); mo_cu $NANG; chup b7_chrome_cu_ban_moi
   kiem "trình duyệt quá cũ: trang web được tải thật" hon '.su=="tai"' "$so_tai"
   kiem "trình duyệt quá cũ: App mở ra trang trong trình duyệt" bash -c "adb shell dumpsys activity activities | grep -E 'topResumedActivity|mResumedActivity' | grep -q com.android.chrome"
   adb logcat -d > "$KQ/b7_chrome_cu.txt"; kiem "trình duyệt quá cũ: App không chết" khong_chet "$KQ/b7_chrome_cu.txt"
 fi
+[ ! -s "$KQ/b7_mang_rot.txt" ] || cat "$KQ/b7_mang_rot.txt"
 kill "$NGHE"; adb forward --remove tcp:9222; ket
