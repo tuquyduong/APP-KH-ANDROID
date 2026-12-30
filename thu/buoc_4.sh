@@ -101,8 +101,9 @@ adb logcat -c; cua_moi cai_roi_mo app-thu.apk; sleep 8; kiem "cửa mở rồi t
 adb logcat -c; cua_moi cai_roi_mo app-db-xin_thua.apk; sleep 8; kiem "ĐỘT BIẾN cửa mở rồi vẫn xin: bài thử bắt được" xin_thua
 kiem "trình duyệt bỏ quên lần xin đầu: App tự xin lại, có cửa" cua_moi cai_roi_mo app-db-nuot.apk
 t=$(dem '.su=="co_cua"'); dat_lenh tai_lai; kiem "tải lại trang cũng vậy" cho_toi 40 hon '.su=="co_cua"' "$t"
-t=$(dem '.su=="co_cua"'); m=$(dem '.su=="mo"'); adb logcat -c; cai_roi_mo app-db-nuot_khong_doi.apk; kiem "ĐỘT BIẾN không đợi cửa mở: trang có mở (đối chứng)" cho_toi 60 hon '.su=="mo"' "$m"
-sleep 20; adb logcat -d -s TQD_CUA:V > "$KQ/b4_nuot.txt"; khong_cua() { [ "$(dem '.su=="co_cua"')" -eq "$t" ] && grep -q 'xin cua: true' "$KQ/b4_nuot.txt" && ! grep -q 'cua mo' "$KQ/b4_nuot.txt"; }
+so_cua=$(dem '.su=="co_cua"'); m=$(dem '.su=="mo"'); adb logcat -c; cai_roi_mo app-db-nuot_khong_doi.apk; kiem "ĐỘT BIẾN không đợi cửa mở: trang có mở (đối chứng)" cho_toi 60 hon '.su=="mo"' "$m"
+sleep 20; adb logcat -d -s TQD_CUA:V > "$KQ/b4_nuot.txt"; khong_cua() {  # đừng đặt tên biến là t: kiem có biến t riêng, che mất (đỏ oan ở bd6be43)
+  [ "$(dem '.su=="co_cua"')" -eq "$so_cua" ] && grep -q 'xin cua: true' "$KQ/b4_nuot.txt" && ! grep -q 'cua mo' "$KQ/b4_nuot.txt"; }
 kiem "ĐỘT BIẾN không đợi cửa mở: Chrome nhận lời mà web KHÔNG có cửa, bài thử bắt được" khong_cua
 adb shell input keyevent KEYCODE_HOME
 
