@@ -11,11 +11,18 @@ Vòng 2 (2ffb292, 30.12.2026): ĐẠT phần đọc mã, 0 nặng, 0 vừa, 4 nh
 ## Kết quả máy
 Lượt `965c0aa` (runs/52649261574): bảy máy bài Bước 7 và 8 xanh hết. Bước 8: 22·0 trên Android 8, 10, 13, 14, 15 (hai trình duyệt), 16. Kiểm gói nộp 12·0. Hai máy chạy Bước 0 đến 6 cũng xanh hết (9, 51, 17, 81, 44 hoặc 43, 77, 38 · 0). Đã xem ảnh `b0_*`, `b6_*`, `b8_*`: Trang chủ đủ, lời báo đúng việc, chạm vào ra đúng bảng việc trên cả bảy máy.
 Câu chữ dải giờ chính xác (H6): thêm ca vào `thu/buoc_8.sh`, web `7066eaa6`: XANH trên Android 14, 15 (hai trình duyệt), 16 ở `81a3386` (runs/52660082369), đã xem ảnh, nút mở thẳng công tắc của App. Bảy máy bài Bước 7, 8 xanh lần nữa ở `92a619e` (runs/52666853331; hai máy Bước 0 đến 6 của lượt đó bị dừng giữa chừng vì web đổi).
-Web đổi sang `1d420808` (App KH soát, sửa ba chỗ nhẹ và một chỗ vừa: đăng xuất lúc phần riêng bị tắt mà không đóng App thì nhắc cũ nằm lại, không ai biết). Bài Bước 6 thêm cảnh đó: dải "Xoá nốt" ở Tài khoản, chạm một cái là máy sạch. Phải chạy lại đủ mọi bước.
+Web đổi sang `1d420808` (App KH soát, sửa ba chỗ nhẹ và một chỗ vừa: đăng xuất lúc phần riêng bị tắt mà không đóng App thì nhắc cũ nằm lại, không ai biết). Bài Bước 6 thêm cảnh đó: dải "Xoá nốt" ở Tài khoản, chạm một cái là máy sạch. Đã chạy lại đủ, xem dưới.
+Lượt `c231594` (runs/52678194043, web `1d420808`): Bước 7, 8 xanh trên cả bảy máy (BUOC_8 25·0 ở Android 14 đến 16, 22·0 ở đời cũ; kiểm gói 13·0). Bước 0 đến 6 trên Chrome 124 xanh hết; BUOC_6 49·0 trên cả hai trình duyệt, có cảnh "Xoá nốt", đã xem ảnh. ĐỎ: BUOC_4 40·3 trên Chromium 162, ba ca cùng một cảnh "phần riêng bị máy tắt, mở lại App, khách chạm Nối lại".
+## DỪNG, hỏi chủ quán (30.12.2026): chạm "Nối lại" có lúc không ăn trên Chromium mới
+Lặp đúng cảnh đó ở nhánh dò `f96468d` (runs/52694824957), mã App không đổi: Chromium 162 hỏng 11, 10, 7 trên 40 vòng ở ba máy (28/120); Chrome 124 không hỏng vòng nào. Chạm lần hai được 25/28, ba vòng còn lại chạm lần ba mới được. Các lượt trước xanh cảnh này là do may.
+Nguyên nhân, đo trên nhật ký: phần riêng xin cửa ngay khi trang báo tải xong. Trang tải quá nhanh thì lúc đó Chromium chưa gắn trang vào màn: nó trả `true` mà không bao giờ mở cửa, và mã App không xin lại. Xin TRƯỚC khi màn dựng xong (dòng `No manager!`) thì hỏng 31/31, xin SAU thì mở 56/56. Vì sao Chromium bỏ yêu cầu đó: suy từ mã `PostMessageHandler` bản main, chưa chứng minh.
+App web thật: 2.177 lần xin cửa trong nhật ký Bước 6, 7, 8 của sáu lượt gần nhất, trên cả bảy máy, 0 lần không mở. Trang thử nhỏ, tải gần như tức thì nên mới gặp. Điện thoại nhanh, trang đã lưu sẵn: chưa đo.
+KHÁC nguyên nhân mã phiên của AD3, nhưng cùng triệu chứng (không có dòng "cua mo") và cùng chỗ sửa. Chủ quán chỉ cho sửa thêm một lần họ lỗi này, nên KHÔNG sửa, chờ trả lời.
+Đường đề xuất nếu được phép: xin rồi mà quá 2 giây cửa chưa mở thì xin lại, có giới hạn số lần. Gần giống `xinLaiNeuIm` đã gỡ (vô tác dụng với lỗi mã phiên của Chrome 124). Phải đo lại ở nhánh dò, có đột biến, và chắc rằng Chrome 124 không mất cửa ở trang sau (xin hai lần khi cửa ĐÃ mở là hỏng, đo ở Bước 1).
 ## Phát hiện
 - NGHI, chưa đo: `allowBackup="true"` thì lúc Google đang sao lưu App (ban đêm, vài giây) lời gọi dậy có thể bị bỏ, nhắc im tới lần mở App sau. Có sẵn từ 1.0.1. Đo và cân nhắc tắt ở bản sau.
 - NGHI: gập / mở máy gập, chia màn hình, đổi cỡ chữ lúc App đang mở có thể mất nối như đổi nền tối (hợp đồng mục 1). Đóng App mở lại là hết.
 - Trên Android 8, phần riêng bị tắt lúc trang đang mở rồi khách chạm "Bật lại": trang có thể chồng một lớp. Chưa kiểm.
 - Gộp vào main là máy tự tạo Release v1.1.0: chỉ gộp khi chủ quán đã đồng ý.
 ## Chưa kiểm
-Web `1d420808` với phần riêng thật: chờ máy chạy. Điện thoại thật: chờ chủ quán.
+Điện thoại thật: chờ chủ quán. Chạm "Nối lại" với App web thật khi trang tải gần như tức thì.
