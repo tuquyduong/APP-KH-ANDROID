@@ -16,4 +16,5 @@ H2. Bản rút gọn mã như phát hành, cài đè lên 1.0.1: còn đăng nh�
 H3. Bước 0 đến 7 còn xanh trên đúng bản này.
 H4. Hướng dẫn thử: chủ quán đọc là làm được, mỗi ca ghi rõ thấy gì là đúng.
 H6 (chủ quán trả lời AD1 = B, 30.12 08:37). Web đi kèm lấy bản có câu đã chốt (`thu/web_that.txt`); trên Android 14, 15, 16: dải ghi đúng câu đó, nút mở thẳng công tắc của App này.
+H7 (App KH soát web 30.12). Khách đăng xuất lúc phần riêng bị tắt mà không đóng App: Tài khoản hiện "Xoá nốt", chạm là máy sạch nhắc và chuông (`thu/buoc_6.sh`).
 H5. Soát độc lập không còn lỗi nặng, vừa.

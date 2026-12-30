@@ -37,5 +37,11 @@ kiem "đăng xuất lúc phần riêng đã bị tắt: App nhớ là chưa xoá
 ve_nha; sleep 15   # trình duyệt ghi kho xuống máy sau vài giây; tắt ngang sớm hơn thì mất luôn lần đăng xuất (lượt ff54afc)
 kiem "mở lại App" mo_moi; kiem "vẫn chưa đăng nhập (đối chứng)" la 'localStorage.getItem("kh_token")' null; kiem "mở lại App là máy tự sạch" cho_toi 60 may_sach; kiem "xoá xong thì thôi nhớ" cho_toi 20 la 'dau()' '"1"'
 
+# Như trên nhưng khách (hoặc người mượn máy) không đóng App: Tài khoản phải mời xoá nốt, chạm một cái là máy sạch (App KH soát 30.12)
+kiem "đăng nhập lần ba" vao; web 'gieo(60)'; kiem "nhắc và chuông sang máy lần ba (đối chứng)" cho_toi 60 co_tieng
+kiem "mở lại App lần ba" mo_moi; kiem "mở lại xong máy còn chuông" cho_toi 60 co_tieng; sang /taikhoan; ve_nha; adb shell am force-stop $GOI; mo_app; sleep 15; kiem "bấm Đăng xuất, phần riêng đang bị tắt" cho_toi 30 la 'bamChu("Đăng xuất")' '"ok"'
+kiem "Tài khoản hiện dải Xoá nốt" cho_toi 60 la 'location.pathname + dai()' '"/taikhoanxoaNot"'; kiem "nút Xoá nốt vẽ thật trên màn" cho_toi 60 thay_nut 'Xoá nốt'; chup b6_xoa_not; kiem "chưa chạm thì máy còn giữ chuông (đối chứng)" co_tieng
+kiem "khách chạm Xoá nốt" cham_chu 'Xoá nốt'; kiem "chạm xong là máy sạch cả nhắc lẫn chuông" cho_toi 90 may_sach; kiem "về lại Tài khoản, hết dải, hết nhớ" cho_toi 40 la 'location.pathname + dai() + dau()' '"/taikhoan1"'; chup b6_xoa_xong
+
 adb logcat -d > "$KQ/b6_logcat.txt"; kiem "App không sập, không treo" khong_chet "$KQ/b6_logcat.txt"
 kill "$NGHE"; adb forward --remove tcp:9222; ket

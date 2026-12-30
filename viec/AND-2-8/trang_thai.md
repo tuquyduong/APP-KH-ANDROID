@@ -10,11 +10,12 @@ Nhẹ, đã sửa: hướng dẫn theo từng đời máy, tên việc "Thử 3"
 Vòng 2 (2ffb292, 30.12.2026): ĐẠT phần đọc mã, 0 nặng, 0 vừa, 4 nhẹ; lỗi vòng 1 đã hết. Bốn điều nhẹ đã sửa: `noi_ngay` không làm lại khi web báo mất nối · ghi đúng mức về ca đỏ Android 16 · kiểm gói thêm đối chứng cho bản khai trong gói nộp · hướng dẫn nhắc cả chuyện đăng nhập tài khoản khác.
 ## Kết quả máy
 Lượt `965c0aa` (runs/52649261574): bảy máy bài Bước 7 và 8 xanh hết. Bước 8: 22·0 trên Android 8, 10, 13, 14, 15 (hai trình duyệt), 16. Kiểm gói nộp 12·0. Hai máy chạy Bước 0 đến 6 cũng xanh hết (9, 51, 17, 81, 44 hoặc 43, 77, 38 · 0). Đã xem ảnh `b0_*`, `b6_*`, `b8_*`: Trang chủ đủ, lời báo đúng việc, chạm vào ra đúng bảng việc trên cả bảy máy.
-Câu chữ dải giờ chính xác (H6): thêm ca vào `thu/buoc_8.sh`, web `7066eaa6`. CHƯA chạy máy.
+Câu chữ dải giờ chính xác (H6): thêm ca vào `thu/buoc_8.sh`, web `7066eaa6`: XANH trên Android 14, 15 (hai trình duyệt), 16 ở `81a3386` (runs/52660082369), đã xem ảnh, nút mở thẳng công tắc của App. Bảy máy bài Bước 7, 8 xanh lần nữa ở `92a619e` (runs/52666853331; hai máy Bước 0 đến 6 của lượt đó bị dừng giữa chừng vì web đổi).
+Web đổi sang `1d420808` (App KH soát, sửa ba chỗ nhẹ và một chỗ vừa: đăng xuất lúc phần riêng bị tắt mà không đóng App thì nhắc cũ nằm lại, không ai biết). Bài Bước 6 thêm cảnh đó: dải "Xoá nốt" ở Tài khoản, chạm một cái là máy sạch. Phải chạy lại đủ mọi bước.
 ## Phát hiện
 - NGHI, chưa đo: `allowBackup="true"` thì lúc Google đang sao lưu App (ban đêm, vài giây) lời gọi dậy có thể bị bỏ, nhắc im tới lần mở App sau. Có sẵn từ 1.0.1. Đo và cân nhắc tắt ở bản sau.
 - NGHI: gập / mở máy gập, chia màn hình, đổi cỡ chữ lúc App đang mở có thể mất nối như đổi nền tối (hợp đồng mục 1). Đóng App mở lại là hết.
 - Trên Android 8, phần riêng bị tắt lúc trang đang mở rồi khách chạm "Bật lại": trang có thể chồng một lớp. Chưa kiểm.
 - Gộp vào main là máy tự tạo Release v1.1.0: chỉ gộp khi chủ quán đã đồng ý.
 ## Chưa kiểm
-Tất cả, chờ máy chạy. Điện thoại thật: chờ chủ quán.
+Web `1d420808` với phần riêng thật: chờ máy chạy. Điện thoại thật: chờ chủ quán.
