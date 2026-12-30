@@ -37,6 +37,12 @@ if [ "${BUOC:-*}" = "[78]" ]; then
   dot_bien quen_phien "$J/CauNoiWeb.java" 's/ ? soNho().getInt(MA_DANG_DUNG, maMoi()) : maMoi();/ ? maMoi() : maMoi();/'   # phần riêng sống lại mà quên mã của trang đang mở
   dot_bien xem_man "$J/CauNoiWeb.java" 's/ -> t.getTaskInfo().baseActivity != null)/ -> true)/'   # khách bấm Lùi thoát vẫn coi là còn trang
 fi
+# NHÁNH DÒ do4
+if [[ "${LAN:-e}" == [ef] ]]; then
+dot_bien khong_doi_mo "$J/CauNoiWeb.java" 's/^        if (lanNua < 1) return;$/        if (nhanLoi || lanNua < 1) return;/'   # Chrome nhận lời là thôi, không đợi cửa mở (bản cũ)
+dot_bien xin_thua "$J/CauNoiWeb.java" 's#^        luongChinh.removeCallbacksAndMessages(null); // cửa đã mở.*$##'   # cửa mở rồi vẫn xin nữa
+dot_bien xin_som "$J/CauNoiWeb.java" 's/DOI_CUA_MO_MS = 2000/DOI_CUA_MO_MS = 30/'   # xin lại khi cửa đang mở dở, như điện thoại chậm
+fi
 bash ci/kiem_goi.sh "$KQ" | tee "$KQ/kiem_goi.txt"
 git diff --exit-code --stat -- '*.java' '*/AndroidManifest.xml'  # mã App phải về nguyên như cũ (shortcuts.xml thì lần dựng nào cũng tự sinh)
 ls -l ./*.apk
