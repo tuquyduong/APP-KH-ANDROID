@@ -11,5 +11,5 @@ AAPT=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | tail -1)
 find "$T/c" -name '*.apk' | while read -r f; do echo "$("$AAPT" dump packagename "$f" 2>/dev/null) $(stat -c %s "$f") $f"; done | tee -a "$KQ/chromium_tep.txt" > "$T/ds"
 f=$(awk -v t="$TD" '$1==t{print $2,$3}' "$T/ds" | sort -n | tail -1 | cut -d' ' -f2-)
 [ -n "$f" ] && adb install -r -g "$f" || exit 1
-adb shell cmd role add-role-holder android.app.role.BROWSER "$TD"; adb shell pm disable-user --user 0 com.android.chrome
+dung_trinh_duyet
 adb shell pm path "$TD" | grep -q package:

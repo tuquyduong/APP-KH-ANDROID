@@ -1,6 +1,10 @@
 # Hàm chung cho các bài thử nhắc việc (từ Bước 3). Gọi sau thu/gia.sh.
 NK="$KQ/${TEN,,}_nhac.txt"; : > "$NK"; NGHE=
 nghe() { [ -n "$NGHE" ] && kill "$NGHE" 2>/dev/null; adb logcat -v epoch -s TQD_NHAC:V >> "$NK" 2>/dev/null & NGHE=$!; }
+# Tệp nghe trực tiếp có lúc sót dòng (Android 8, lượt 37dd5fc: máy báo đúng giờ mà tệp không có): lấy thêm từ nhật ký máy, bỏ dòng trùng
+ds_bao() { adb logcat -d -v epoch -s TQD_NHAC:V > "$TAM/nk" 2>/dev/null; cat "$NK" "$TAM/nk" | tr -d '\r' | grep ' bao id=' | sort -u | sort -n | tee "$TAM/bao"; }
+so_lan_bao() { cat "$TAM/nk_giu" 2>/dev/null > "$TAM/tam"; ds_bao >/dev/null; cat "$TAM/tam" "$TAM/bao" | sort -u | sort -n > "$TAM/nk_giu"; wc -l < "$TAM/nk_giu"; }
+bao_moi() { [ "$(so_lan_bao)" -gt "$1" ]; }                     # bao_moi <số lần trước>
 # goi_nhac <lệnh>: nhờ trang giả gửi danh sách, đợi máy trả lời
 goi_nhac() { dat_lenh "$1"; cho_toi 90 co ".su==\"nhac\" and .ca==\"$1\""; }
 tra_loi() { [ "$(jq -s "map(select(.su==\"nhac\" and .ca==\"$1\")) | last | $2" "$KET")" = true ]; }

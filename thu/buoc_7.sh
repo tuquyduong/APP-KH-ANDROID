@@ -10,10 +10,6 @@ noi_lai_web() { adb forward tcp:9222 localabstract:chrome_devtools_remote; }
 # Lệnh in dài thì đếm chứ đừng `grep -q` sau ống: ống đứt giữa chừng là báo hỏng oan (soát Bước 7)
 co_phan_rieng() { [ "$(adb shell dumpsys package $GOI | grep -c ChuongHen)" -gt 0 ]; }
 ban_cu() { [ -n "$(adb shell pm path $GOI)" ] && ! co_phan_rieng; }
-# Tệp nghe trực tiếp có lúc sót dòng (Android 8, lượt 37dd5fc: máy báo đúng giờ mà tệp không có): lấy thêm từ nhật ký máy, bỏ dòng trùng
-ds_bao() { adb logcat -d -v epoch -s TQD_NHAC:V > "$TAM/nk" 2>/dev/null; cat "$NK" "$TAM/nk" | tr -d '\r' | grep ' bao id=' | sort -u | sort -n | tee "$TAM/bao"; }
-so_lan_bao() { cat "$TAM/nk_giu" 2>/dev/null > "$TAM/tam"; ds_bao >/dev/null; cat "$TAM/tam" "$TAM/bao" | sort -u | sort -n > "$TAM/nk_giu"; wc -l < "$TAM/nk_giu"; }
-bao_moi() { [ "$(so_lan_bao)" -gt "$1" ]; }                     # bao_moi <số lần trước>
 tre_cuoi() { tail -1 "$TAM/nk_giu" | grep -oP 'tre=\K-?\d+'; }
 dung_hen() { local t; t=$(tre_cuoi) && [ "$t" -ge 0 ] && [ "$t" -le "$1" ]; }   # dung_hen <trễ nhiều nhất, mili giây>
 # Đời máy nào không phải xin giờ chính xác (Android 13 trở xuống) thì phải báo đúng phút; đời sau trễ trong mức Android cho (75% khoảng chờ).

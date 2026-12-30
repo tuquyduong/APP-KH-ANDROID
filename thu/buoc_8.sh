@@ -6,23 +6,25 @@ export WEB_THAT=$PWD/web-dang-chay; ln -sfn web-moi "$WEB_THAT"
 . thu/gia.sh; . thu/nhac.sh; . thu/web.sh
 BAN=$(grep -oP 'versionName "\K[^"]+' app/build.gradle)
 so_ban() { adb shell dumpsys package $GOI | grep -m1 -oP 'versionName=\K\S+' | tr -d '\r'; }
-so_lan_bao() { grep -c ' bao id=' "$NK"; }; bao_moi() { [ "$(so_lan_bao)" -gt "$1" ]; }
+NANG=app-rut-gon.apk; if git log -1 --format=%s | grep -qF '[giu 1.0.1]'; then NANG=app-cu.apk; echo "  GIỮ BẢN 1.0.1 để lấy bằng chứng đỏ"; fi
 co_hen() { [ "$(hen | cut -d" " -f1)" -ge 1 ]; }
-la_goc() { ! adb shell run-as $GOI true 2>/dev/null; }
-adb uninstall $GOI; adb install -r -g app-cu.apk; chrome_gia "--remote-allow-origins=*"; adb logcat -G 8M; adb logcat -c; nghe; adb forward tcp:9222 localabstract:chrome_devtools_remote
+la_phat_hanh() { ! adb shell run-as $GOI true 2>/dev/null; }
+dung_trinh_duyet; adb uninstall $GOI; adb install -r -g app-cu.apk; chrome_gia "--remote-allow-origins=*"; adb logcat -G 8M; adb logcat -c; nghe; adb forward tcp:9222 localabstract:chrome_devtools_remote
 kiem "máy đang có bản 1.0.1 (đối chứng)" [ "$(so_ban)" = 1.0.1 ]
 kiem "bản 1.0.1: mở được" mo_moi; kiem "bản 1.0.1: đăng nhập" vao; web 'gieo(90)'; sleep 3; VIEC=$(web 'viecLuu()')
 ve_nha; sleep 20
-kiem "nâng lên bản đóng gói (cài đè)" adb install -r app-rut-gon.apk
-kiem "đúng bản $BAN, khác 1.0.1" [ "$(so_ban)" = "$BAN" -a "$BAN" != 1.0.1 ]; kiem "là bản như phát hành, không phải bản gỡ lỗi (đối chứng)" la_goc
+kiem "nâng lên bản đóng gói (cài đè)" adb install -r $NANG
+kiem "đúng bản $BAN, khác 1.0.1" [ "$(so_ban)" = "$BAN" -a "$BAN" != 1.0.1 ]; kiem "là bản như phát hành, không phải bản gỡ lỗi (đối chứng)" la_phat_hanh
 kiem "bản đóng gói: mở được" mo_moi; sleep 5
 kiem "còn đăng nhập, còn đủ việc" la 'viecLuu()' "$VIEC"
 kiem "web nối được với phần riêng" cho_toi 60 la 'dau()' '"1"'
+if ! la 'dau()' '"1"'; then echo "  DỪNG SỚM: không nối được thì các ca nhắc chắc chắn hỏng, chưa chạy"; adb logcat -d > "$KQ/b8_logcat.txt"; chup b8_khong_noi; kill "$NGHE"; ket; exit 1; fi
+sleep 15  # việc và chuông của khách sang máy
 n=$(so_lan_bao); web 'gieo(3)'; sleep 8; dong_app
-kiem "đóng App: tới giờ máy báo" cho_toi 400 bao_moi "$n"; echo "  $(grep ' bao id=' "$NK" | tail -1)"
+kiem "đóng App: tới giờ máy báo" cho_toi 400 bao_moi "$n"; echo "  $(tail -1 "$TAM/nk_giu")"
 kiem "đúng việc của khách" tb_viec 'Viec that 1'; kiem "bằng nhóm chuông của khách" tb_viec 'channel=tqd_tieng_tthu'
 adb shell cmd statusbar expand-notifications; sleep 3; chup b8_thong_bao; cham_chu 'Viec that 1'
-kiem "chạm lời nhắc: mở đúng ngày, hiện bảng việc" cho_toi 90 la 'location.pathname + document.querySelectorAll(".nv-luu").length' '"/kehoach1"'; sleep 5; chup b8_cham_mo
+kiem "chạm lời nhắc: mở đúng ngày, hiện bảng việc" cho_toi 90 la 'location.pathname + document.querySelectorAll(".nv-luu").length' '"/kehoach1"'; kiem "chạm lời nhắc: khách nhìn thấy đúng bảng đó" cho_toi 60 thay_nut 'Gõ tên việc cần nhắc'; chup b8_cham_mo
 kiem "mở lại App" mo_moi; n=$(so_lan_bao); web 'gieo(4)'; kiem "đặt việc nữa: máy có hẹn (đối chứng)" cho_toi 40 co_hen; sang /taikhoan; kiem "bấm Đăng xuất" cho_toi 30 la 'bamChu("Đăng xuất")' '"ok"'; kiem "đăng xuất: máy hết hẹn" cho_toi 40 so_hen 0; dong_app; sleep 420
 kiem "đăng xuất rồi: tới giờ KHÔNG báo việc cũ" [ "$(so_lan_bao)" = "$n" ]
 adb logcat -d > "$KQ/b8_logcat.txt"; kiem "App không chết, không treo" khong_chet "$KQ/b8_logcat.txt"

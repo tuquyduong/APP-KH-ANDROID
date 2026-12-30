@@ -25,6 +25,11 @@ cham_chu() {
     sleep 1
   done; return 1
 }
+# dung_trinh_duyet: trình duyệt đang thử là mặc định, Chrome có sẵn thì tắt. Bài Bước 7 kết thúc bằng cảnh trình duyệt quá cũ nên bài sau phải gọi lại.
+dung_trinh_duyet() {
+  [ "$TD" = com.android.chrome ] && return 0
+  adb shell pm enable "$TD"; adb shell cmd role add-role-holder android.app.role.BROWSER "$TD"; adb shell pm disable-user --user 0 com.android.chrome
+}
 man_dang_mo() { adb shell dumpsys activity activities | grep -m1 -E 'topResumedActivity|mResumedActivity' | tr -d '\r'; }
 # co_mang: máy ảo ra được Internet (có lượt máy ảo dựng lên mà không có mạng: 8539fc9)
 co_mang() { [ "$(adb shell dumpsys connectivity | grep -c "&VALIDATED")" -gt 0 ]; }
