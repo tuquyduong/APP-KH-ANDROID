@@ -22,3 +22,7 @@ dot_bien con_do "$J/KhoTieng.java" 's/^        boDangNhan(app);$//'   # đổi k
 dot_bien so_hong "$J/NhacViec.java" 's/ && !so.ghi(app)) so.boKeuLai();/) so.ghi(app);/'   # sổ không ghi được mà vẫn hẹn kêu lại: reo hoài
 dot_bien luon_keu "$J/HenGio.java" 's/^        if (nhom <= UsageStatsManager.STANDBY_BUCKET_ACTIVE) return true;$/        if (nhom > 0) return true;/'   # App ít mở vẫn kêu lại, ăn vào suất của nhắc sau
 dot_bien cam "$J/BaoNhac.java" 's/^        if (cu != null .*may(app).cancel(NHAN, id);$//'   # khách dời giờ mà thông báo cũ còn nằm đó: báo lần nữa nhưng câm
+NUOT='s/ thu("xin", () -> phien.requestPostMessageChannel(trang, trang, new Bundle()));/ (conLai == SO_LAN_XIN || thu("xin", () -> phien.requestPostMessageChannel(trang, trang, new Bundle())));/'
+dot_bien nuot "$J/CauNoiWeb.java" "$NUOT"   # KHÔNG phải lỗi của App: giả trình duyệt nhận lời lần xin đầu rồi bỏ quên
+dot_bien nuot_khong_doi "$J/CauNoiWeb.java" "$NUOT; s/^        if (lanNua < 1) return;\$/        if (nhanLoi || lanNua < 1) return;/"   # cũng cảnh đó mà App nhận lời là thôi, không đợi cửa mở thật
+dot_bien xin_thua "$J/CauNoiWeb.java" 's#^        luongChinh.removeCallbacksAndMessages(null); // cửa đã mở.*$##'   # cửa mở rồi vẫn xin nữa
