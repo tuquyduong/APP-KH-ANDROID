@@ -1,0 +1,949 @@
+--------- beginning of main
+12-30 10:46:49.080 D/AndroidRuntime(19390): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-30 10:46:49.082 I/AndroidRuntime(19390): Using default boot image
+12-30 10:46:49.082 I/AndroidRuntime(19390): Leaving lock profiling enabled
+12-30 10:46:49.084 I/app_process(19390): Using CollectorTypeCMC GC.
+12-30 10:46:49.130 D/nativeloader(19390): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-30 10:46:49.136 D/nativeloader(19390): Load libicu_jni.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-30 10:46:49.136 D/app_process(19390): u_setTimeZoneFilesDirectory("/apex/com.android.tzdata/etc/tz/versioned/8/icu") succeeded. 
+12-30 10:46:49.136 D/app_process(19390): I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt75l.dat
+12-30 10:46:49.137 D/nativeloader(19390): Load libjavacore.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-30 10:46:49.137 D/nativeloader(19390): Load libopenjdk.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-30 10:46:49.138 W/app_process(19390): Unexpected CPU variant for x86: x86_64.
+12-30 10:46:49.138 W/app_process(19390): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-30 10:46:49.139 W/app_process(19390): ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*724373495]#PCL[/system/framework/android.test.mock.jar*1452759902]} | PCL[])
+12-30 10:46:49.140 W/app_process(19390): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*2496447986]#PCL[/system/framework/android.test.base.jar*724373495]} | PCL[/system/framework/android.test.runner.jar*2496447986])
+12-30 10:46:49.152 D/nativeloader(19390): Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-30 10:46:49.152 D/AndroidRuntime(19390): Calling main entry com.android.commands.uiautomator.Launcher
+12-30 10:46:49.154 D/UiAutomationConnection(19390): Created on user UserHandle{0}
+12-30 10:46:49.154 I/UiAutomation(19390): Initialized for user 0 on display 0
+12-30 10:46:49.154 W/UiAutomation(19390): Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+--------- beginning of system
+12-30 10:46:49.154 D/AccessibilityManagerService(  561): changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-30 10:46:49.155 I/UiAutomationManager(  561): Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation, flags=0x0) when called by user 0
+12-30 10:46:49.155 W/MagnificationConnectionManager(  561): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-30 10:46:49.156 I/AiAiEcho( 1485): Settings changed for uri: content://settings/secure/accessibility_enabled
+12-30 10:46:49.156 I/AiAiEcho( 1485): Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-30 10:46:49.156 I/AiAiEcho( 1485): EchoTargets: 
+12-30 10:46:49.156 I/AiAiEcho( 1485): Filtered by AiAi flag check: 
+12-30 10:46:49.156 I/AiAiEcho( 1485): [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:46:49.156 I/AiAiEcho( 1485): Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:46:49.156 I/AiAiEcho( 1485): #remoteViewsTwiddler: feature disabled.
+12-30 10:46:49.156 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:49.156 I/AiAiEcho( 1485): Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-30 10:46:49.156 I/AiAiEcho( 1485): EchoTargets: 
+12-30 10:46:49.156 I/AiAiEcho( 1485): Filtered by AiAi flag check: 
+12-30 10:46:49.156 I/AiAiEcho( 1485): [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:46:49.156 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:49.156 I/AiAiEcho( 1485): Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:46:49.156 I/AiAiEcho( 1485): #remoteViewsTwiddler: feature disabled.
+12-30 10:46:49.156 I/AiAiEcho( 1485): #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-30 10:46:49.157 I/AiAiEcho( 1485): #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-30 10:46:49.158 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:49.158 W/MagnificationConnectionManager(  561): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-30 10:46:49.159 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:49.159 I/AiAiEcho( 1485): Settings changed for uri: content://settings/secure/accessibility_enabled
+12-30 10:46:49.159 I/AiAiEcho( 1485): Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-30 10:46:49.159 I/AiAiEcho( 1485): EchoTargets: 
+12-30 10:46:49.159 I/AiAiEcho( 1485): Filtered by AiAi flag check: 
+12-30 10:46:49.159 I/AiAiEcho( 1485): [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:46:49.159 I/AiAiEcho( 1485): Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:46:49.159 I/AiAiEcho( 1485): #remoteViewsTwiddler: feature disabled.
+12-30 10:46:49.159 I/AiAiEcho( 1485): Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-30 10:46:49.159 I/AiAiEcho( 1485): EchoTargets: 
+12-30 10:46:49.159 I/AiAiEcho( 1485): Filtered by AiAi flag check: 
+12-30 10:46:49.159 I/AiAiEcho( 1485): [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:46:49.159 I/AiAiEcho( 1485): Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:46:49.159 I/AiAiEcho( 1485): #remoteViewsTwiddler: feature disabled.
+12-30 10:46:49.159 I/AiAiEcho( 1485): #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-30 10:46:49.159 I/AiAiEcho( 1485): #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-30 10:46:49.159 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:49.160 D/SsBaseTemplateCard( 3830): No text view can be set up
+12-30 10:46:49.160 D/SsBaseTemplateCard( 3830): Passed-in item info is null
+12-30 10:46:49.160 D/SsBaseTemplateCard( 3830): Passed-in item info is null
+12-30 10:46:49.160 D/SsBaseTemplateCard( 3830): Passed-in item info is null
+12-30 10:46:49.160 I/SsBaseTemplateCard( 3830): Secondary card pane is null
+12-30 10:46:49.160 D/SsBaseTemplateCard( 3830): No text view can be set up
+12-30 10:46:49.160 D/SsBaseTemplateCard( 3830): Passed-in item info is null
+12-30 10:46:49.160 D/SsBaseTemplateCard( 3830): Passed-in item info is null
+12-30 10:46:49.160 D/SsBaseTemplateCard( 3830): Passed-in item info is null
+12-30 10:46:49.160 I/SsBaseTemplateCard( 3830): Secondary card pane is null
+12-30 10:46:49.160 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:49.160 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:49.160 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:49.162 W/PageIndicator(  963): Total number of pages invalid: 0. Assuming 1 page.
+12-30 10:46:49.162 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:49.162 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:49.162 D/BatterySaverPolicy(  561): accessibility changed to true, updating policy.
+12-30 10:46:49.163 W/PageIndicator(  963): Total number of pages invalid: 0. Assuming 1 page.
+12-30 10:46:49.876 D/InetDiagMessage(  561): Destroyed 2 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-30 10:46:49.876 D/InetDiagMessage(  561): Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-30 10:46:49.876 D/InetDiagMessage(  561): Destroyed live tcp sockets for uids={10209} in 1ms
+12-30 10:46:49.877 D/InetDiagMessage(  561): Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-30 10:46:49.877 D/InetDiagMessage(  561): Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-30 10:46:49.877 D/InetDiagMessage(  561): Destroyed live tcp sockets for uids={20209} in 0ms
+12-30 10:46:50.163 I/AccessibilityNodeInfoDumper(19390): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@2a27e; boundsInParent: Rect(0, 0 - 0, 71); boundsInScreen: Rect(189, 166 - 189, 237); boundsInWindow: Rect(189, 166 - 189, 237); packageName: com.android.settings; className: android.widget.TextView; text: Tứ Quý Đường; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-30 10:46:50.163 I/AccessibilityNodeInfoDumper(19390): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@392be; boundsInParent: Rect(0, 0 - 0, 147); boundsInScreen: Rect(1080, 128 - 1080, 275); boundsInWindow: Rect(1080, 128 - 1080, 275); packageName: com.android.settings; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-30 10:46:50.163 I/AccessibilityNodeInfoDumper(19390): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@33c67; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(1038, 759 - 1038, 759); boundsInWindow: Rect(1038, 759 - 1038, 759); packageName: com.android.settings; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-30 10:46:50.164 W/AccessibilityNodeInfoDumper(19390): Fetch time: 2ms
+12-30 10:46:50.165 W/MagnificationConnectionManager(  561): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-30 10:46:50.165 D/AccessibilityManagerService(  561): restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-30 10:46:50.165 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:50.165 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:50.165 I/AiAiEcho( 1485): Settings changed for uri: content://settings/secure/accessibility_enabled
+12-30 10:46:50.166 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:50.166 I/AiAiEcho( 1485): Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-30 10:46:50.166 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:50.166 I/AiAiEcho( 1485): EchoTargets: 
+12-30 10:46:50.166 I/AiAiEcho( 1485): Filtered by AiAi flag check: 
+12-30 10:46:50.166 I/AiAiEcho( 1485): [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:46:50.166 I/AiAiEcho( 1485): Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:46:50.166 I/AiAiEcho( 1485): #remoteViewsTwiddler: feature disabled.
+12-30 10:46:50.166 D/AndroidRuntime(19390): Shutting down VM
+12-30 10:46:50.167 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:50.167 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:50.167 D/BatterySaverPolicy(  561): accessibility changed to false, updating policy.
+12-30 10:46:50.167 I/AiAiEcho( 1485): Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-30 10:46:50.167 I/AiAiEcho( 1485): EchoTargets: 
+12-30 10:46:50.167 I/AiAiEcho( 1485): Filtered by AiAi flag check: 
+12-30 10:46:50.167 I/AiAiEcho( 1485): [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:46:50.168 I/AiAiEcho( 1485): Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:46:50.168 I/AiAiEcho( 1485): #remoteViewsTwiddler: feature disabled.
+12-30 10:46:50.168 I/AiAiEcho( 1485): #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-30 10:46:50.168 I/AiAiEcho( 1485): #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-30 10:46:50.169 W/PageIndicator(  963): Total number of pages invalid: 0. Assuming 1 page.
+12-30 10:46:50.169 D/SsBaseTemplateCard( 3830): No text view can be set up
+12-30 10:46:50.169 D/SsBaseTemplateCard( 3830): Passed-in item info is null
+12-30 10:46:50.169 D/SsBaseTemplateCard( 3830): Passed-in item info is null
+12-30 10:46:50.169 D/SsBaseTemplateCard( 3830): Passed-in item info is null
+12-30 10:46:50.169 I/SsBaseTemplateCard( 3830): Secondary card pane is null
+12-30 10:46:51.406 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:51.407 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:51.407 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:51.407 I/ChimeraSrvcProxy( 1282): NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-30 10:46:51.408 I/BugleRcsEngine( 4345): handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[651a17ec-29f9]>Handler" thread_id=64 ]
+12-30 10:46:51.408 I/BugleRcsEngine( 4345): Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=58 ]
+12-30 10:46:51.408 W/.gms.persistent( 1282): Large reply transaction of 1056768 bytes, interface descriptor , code 1
+12-30 10:46:51.409 I/BugleRcsEngine( 4345): No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897] [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=64 ]
+12-30 10:46:51.744 D/ActivityManager(  561): freezing 2326 com.google.android.gms.unstable
+12-30 10:46:51.744 D/ActivityManager(  561): freezing 3915 com.google.android.gms.ui
+12-30 10:46:52.143 D/AndroidRuntime(19406): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-30 10:46:52.147 I/AndroidRuntime(19406): Using default boot image
+12-30 10:46:52.147 I/AndroidRuntime(19406): Leaving lock profiling enabled
+12-30 10:46:52.148 I/app_process(19406): Using CollectorTypeCMC GC.
+12-30 10:46:52.194 D/nativeloader(19406): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-30 10:46:52.200 D/nativeloader(19406): Load libicu_jni.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-30 10:46:52.201 D/app_process(19406): u_setTimeZoneFilesDirectory("/apex/com.android.tzdata/etc/tz/versioned/8/icu") succeeded. 
+12-30 10:46:52.201 D/app_process(19406): I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt75l.dat
+12-30 10:46:52.201 D/nativeloader(19406): Load libjavacore.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-30 10:46:52.202 D/nativeloader(19406): Load libopenjdk.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-30 10:46:52.203 W/app_process(19406): Unexpected CPU variant for x86: x86_64.
+12-30 10:46:52.203 W/app_process(19406): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-30 10:46:52.204 W/app_process(19406): ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*724373495]#PCL[/system/framework/android.test.mock.jar*1452759902]} | PCL[])
+12-30 10:46:52.204 W/app_process(19406): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*2496447986]#PCL[/system/framework/android.test.base.jar*724373495]} | PCL[/system/framework/android.test.runner.jar*2496447986])
+12-30 10:46:52.216 D/nativeloader(19406): Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-30 10:46:52.216 D/AndroidRuntime(19406): Calling main entry com.android.commands.uiautomator.Launcher
+12-30 10:46:52.218 D/UiAutomationConnection(19406): Created on user UserHandle{0}
+12-30 10:46:52.218 I/UiAutomation(19406): Initialized for user 0 on display 0
+12-30 10:46:52.218 W/UiAutomation(19406): Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-30 10:46:52.218 D/AccessibilityManagerService(  561): changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-30 10:46:52.219 I/UiAutomationManager(  561): Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation, flags=0x0) when called by user 0
+12-30 10:46:52.219 W/MagnificationConnectionManager(  561): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-30 10:46:52.219 I/AiAiEcho( 1485): Settings changed for uri: content://settings/secure/accessibility_enabled
+12-30 10:46:52.220 I/AiAiEcho( 1485): Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-30 10:46:52.220 I/AiAiEcho( 1485): EchoTargets: 
+12-30 10:46:52.220 I/AiAiEcho( 1485): Filtered by AiAi flag check: 
+12-30 10:46:52.220 I/AiAiEcho( 1485): [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:46:52.220 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:52.220 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:52.220 I/AiAiEcho( 1485): Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:46:52.220 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:52.220 I/AiAiEcho( 1485): #remoteViewsTwiddler: feature disabled.
+12-30 10:46:52.220 I/AiAiEcho( 1485): Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-30 10:46:52.220 I/AiAiEcho( 1485): EchoTargets: 
+12-30 10:46:52.220 I/AiAiEcho( 1485): Filtered by AiAi flag check: 
+12-30 10:46:52.220 I/AiAiEcho( 1485): [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:46:52.220 I/AiAiEcho( 1485): Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:46:52.220 I/AiAiEcho( 1485): #remoteViewsTwiddler: feature disabled.
+12-30 10:46:52.220 I/AiAiEcho( 1485): #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-30 10:46:52.220 W/MagnificationConnectionManager(  561): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-30 10:46:52.221 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:52.221 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:52.221 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:52.221 I/AiAiEcho( 1485): #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-30 10:46:52.221 D/SsBaseTemplateCard( 3830): No text view can be set up
+12-30 10:46:52.221 D/SsBaseTemplateCard( 3830): Passed-in item info is null
+12-30 10:46:52.221 D/SsBaseTemplateCard( 3830): Passed-in item info is null
+12-30 10:46:52.221 D/SsBaseTemplateCard( 3830): Passed-in item info is null
+12-30 10:46:52.221 I/SsBaseTemplateCard( 3830): Secondary card pane is null
+12-30 10:46:52.222 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:52.222 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:52.222 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:52.222 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:52.222 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:52.222 I/AiAiEcho( 1485): Settings changed for uri: content://settings/secure/accessibility_enabled
+12-30 10:46:52.223 I/AiAiEcho( 1485): Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-30 10:46:52.223 I/AiAiEcho( 1485): EchoTargets: 
+12-30 10:46:52.223 I/AiAiEcho( 1485): Filtered by AiAi flag check: 
+12-30 10:46:52.223 I/AiAiEcho( 1485): [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:46:52.223 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:52.223 I/AiAiEcho( 1485): Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:46:52.223 I/AiAiEcho( 1485): #remoteViewsTwiddler: feature disabled.
+12-30 10:46:52.223 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:52.223 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:52.223 I/AiAiEcho( 1485): Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-30 10:46:52.223 I/AiAiEcho( 1485): EchoTargets: 
+12-30 10:46:52.223 I/AiAiEcho( 1485): Filtered by AiAi flag check: 
+12-30 10:46:52.223 I/AiAiEcho( 1485): [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:46:52.223 I/AiAiEcho( 1485): Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:46:52.223 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:52.223 I/AiAiEcho( 1485): #remoteViewsTwiddler: feature disabled.
+12-30 10:46:52.223 W/PageIndicator(  963): Total number of pages invalid: 0. Assuming 1 page.
+12-30 10:46:52.223 D/BatterySaverPolicy(  561): accessibility changed to true, updating policy.
+12-30 10:46:52.223 I/AiAiEcho( 1485): #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-30 10:46:52.223 W/PageIndicator(  963): Total number of pages invalid: 0. Assuming 1 page.
+12-30 10:46:52.223 I/AiAiEcho( 1485): #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-30 10:46:52.224 D/SsBaseTemplateCard( 3830): No text view can be set up
+12-30 10:46:52.224 D/SsBaseTemplateCard( 3830): Passed-in item info is null
+12-30 10:46:52.224 D/SsBaseTemplateCard( 3830): Passed-in item info is null
+12-30 10:46:52.224 D/SsBaseTemplateCard( 3830): Passed-in item info is null
+12-30 10:46:52.224 I/SsBaseTemplateCard( 3830): Secondary card pane is null
+12-30 10:46:53.224 I/AccessibilityNodeInfoDumper(19406): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@2a28b; boundsInParent: Rect(0, 0 - 0, 71); boundsInScreen: Rect(189, 166 - 189, 237); boundsInWindow: Rect(189, 166 - 189, 237); packageName: com.android.settings; className: android.widget.TextView; text: Tứ Quý Đường; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-30 10:46:53.224 I/AccessibilityNodeInfoDumper(19406): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@392cb; boundsInParent: Rect(0, 0 - 0, 147); boundsInScreen: Rect(1080, 128 - 1080, 275); boundsInWindow: Rect(1080, 128 - 1080, 275); packageName: com.android.settings; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-30 10:46:53.225 I/AccessibilityNodeInfoDumper(19406): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@33c74; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(1038, 759 - 1038, 759); boundsInWindow: Rect(1038, 759 - 1038, 759); packageName: com.android.settings; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-30 10:46:53.225 W/AccessibilityNodeInfoDumper(19406): Fetch time: 1ms
+12-30 10:46:53.226 W/MagnificationConnectionManager(  561): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-30 10:46:53.226 D/AccessibilityManagerService(  561): restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-30 10:46:53.226 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:53.226 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:53.226 I/AiAiEcho( 1485): Settings changed for uri: content://settings/secure/accessibility_enabled
+12-30 10:46:53.226 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:53.227 I/AiAiEcho( 1485): Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-30 10:46:53.227 I/AiAiEcho( 1485): EchoTargets: 
+12-30 10:46:53.227 I/AiAiEcho( 1485): Filtered by AiAi flag check: 
+12-30 10:46:53.227 I/AiAiEcho( 1485): [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:46:53.227 I/AiAiEcho( 1485): Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:46:53.227 D/AndroidRuntime(19406): Shutting down VM
+12-30 10:46:53.227 I/AiAiEcho( 1485): #remoteViewsTwiddler: feature disabled.
+12-30 10:46:53.227 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:53.227 I/AiAiEcho( 1485): Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-30 10:46:53.227 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:53.227 I/AiAiEcho( 1485): EchoTargets: 
+12-30 10:46:53.227 I/AiAiEcho( 1485): Filtered by AiAi flag check: 
+12-30 10:46:53.227 I/AiAiEcho( 1485): [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:46:53.227 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:53.227 I/AiAiEcho( 1485): Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:46:53.227 I/AiAiEcho( 1485): #remoteViewsTwiddler: feature disabled.
+12-30 10:46:53.227 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:53.227 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:53.227 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:53.227 D/BatterySaverPolicy(  561): accessibility changed to false, updating policy.
+12-30 10:46:53.227 I/AiAiEcho( 1485): #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-30 10:46:53.227 I/AiAiEcho( 1485): #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-30 10:46:53.229 W/PageIndicator(  963): Total number of pages invalid: 0. Assuming 1 page.
+12-30 10:46:53.230 D/SsBaseTemplateCard( 3830): No text view can be set up
+12-30 10:46:53.230 D/SsBaseTemplateCard( 3830): Passed-in item info is null
+12-30 10:46:53.230 D/SsBaseTemplateCard( 3830): Passed-in item info is null
+12-30 10:46:53.230 D/SsBaseTemplateCard( 3830): Passed-in item info is null
+12-30 10:46:53.230 I/SsBaseTemplateCard( 3830): Secondary card pane is null
+12-30 10:46:54.935 D/ActivityManager(  561): freezing 19315 com.tuquyduong.app
+12-30 10:46:54.936 D/InetDiagMessage(  561): Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-30 10:46:54.936 D/InetDiagMessage(  561): Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-30 10:46:54.936 D/InetDiagMessage(  561): Destroyed live tcp sockets for uids={10210} in 1ms
+12-30 10:46:55.198 D/AndroidRuntime(19422): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-30 10:46:55.200 I/AndroidRuntime(19422): Using default boot image
+12-30 10:46:55.200 I/AndroidRuntime(19422): Leaving lock profiling enabled
+12-30 10:46:55.202 I/app_process(19422): Using CollectorTypeCMC GC.
+12-30 10:46:55.249 D/nativeloader(19422): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-30 10:46:55.255 D/nativeloader(19422): Load libicu_jni.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-30 10:46:55.255 D/app_process(19422): u_setTimeZoneFilesDirectory("/apex/com.android.tzdata/etc/tz/versioned/8/icu") succeeded. 
+12-30 10:46:55.255 D/app_process(19422): I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt75l.dat
+12-30 10:46:55.255 D/nativeloader(19422): Load libjavacore.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-30 10:46:55.256 D/nativeloader(19422): Load libopenjdk.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-30 10:46:55.257 W/app_process(19422): Unexpected CPU variant for x86: x86_64.
+12-30 10:46:55.257 W/app_process(19422): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-30 10:46:55.258 W/app_process(19422): ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*724373495]#PCL[/system/framework/android.test.mock.jar*1452759902]} | PCL[])
+12-30 10:46:55.258 W/app_process(19422): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*2496447986]#PCL[/system/framework/android.test.base.jar*724373495]} | PCL[/system/framework/android.test.runner.jar*2496447986])
+12-30 10:46:55.270 D/nativeloader(19422): Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-30 10:46:55.270 D/AndroidRuntime(19422): Calling main entry com.android.commands.uiautomator.Launcher
+12-30 10:46:55.272 D/UiAutomationConnection(19422): Created on user UserHandle{0}
+12-30 10:46:55.272 I/UiAutomation(19422): Initialized for user 0 on display 0
+12-30 10:46:55.272 W/UiAutomation(19422): Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-30 10:46:55.273 D/AccessibilityManagerService(  561): changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-30 10:46:55.273 I/UiAutomationManager(  561): Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation, flags=0x0) when called by user 0
+12-30 10:46:55.273 W/MagnificationConnectionManager(  561): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-30 10:46:55.274 I/AiAiEcho( 1485): Settings changed for uri: content://settings/secure/accessibility_enabled
+12-30 10:46:55.274 I/AiAiEcho( 1485): Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-30 10:46:55.274 I/AiAiEcho( 1485): EchoTargets: 
+12-30 10:46:55.274 I/AiAiEcho( 1485): Filtered by AiAi flag check: 
+12-30 10:46:55.274 I/AiAiEcho( 1485): [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:46:55.274 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:55.274 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:55.274 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:55.274 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:55.274 I/AiAiEcho( 1485): Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:46:55.274 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:55.274 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:55.274 I/AiAiEcho( 1485): #remoteViewsTwiddler: feature disabled.
+12-30 10:46:55.274 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:55.274 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:55.274 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:55.274 I/AiAiEcho( 1485): Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-30 10:46:55.274 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:55.274 I/AiAiEcho( 1485): EchoTargets: 
+12-30 10:46:55.274 I/AiAiEcho( 1485): Filtered by AiAi flag check: 
+12-30 10:46:55.274 I/AiAiEcho( 1485): [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:46:55.274 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:55.274 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:55.274 I/AiAiEcho( 1485): Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:46:55.274 D/BatterySaverPolicy(  561): accessibility changed to true, updating policy.
+12-30 10:46:55.274 I/AiAiEcho( 1485): #remoteViewsTwiddler: feature disabled.
+12-30 10:46:55.274 I/AiAiEcho( 1485): #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-30 10:46:55.274 I/AiAiEcho( 1485): #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-30 10:46:55.275 W/PageIndicator(  963): Total number of pages invalid: 0. Assuming 1 page.
+12-30 10:46:55.276 W/MagnificationConnectionManager(  561): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-30 10:46:55.276 I/AiAiEcho( 1485): Settings changed for uri: content://settings/secure/accessibility_enabled
+12-30 10:46:55.277 I/AiAiEcho( 1485): Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-30 10:46:55.277 I/AiAiEcho( 1485): EchoTargets: 
+12-30 10:46:55.277 I/AiAiEcho( 1485): Filtered by AiAi flag check: 
+12-30 10:46:55.277 I/AiAiEcho( 1485): [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:46:55.277 I/AiAiEcho( 1485): Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:46:55.277 I/AiAiEcho( 1485): #remoteViewsTwiddler: feature disabled.
+12-30 10:46:55.277 I/AiAiEcho( 1485): Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-30 10:46:55.277 I/AiAiEcho( 1485): EchoTargets: 
+12-30 10:46:55.277 I/AiAiEcho( 1485): Filtered by AiAi flag check: 
+12-30 10:46:55.277 I/AiAiEcho( 1485): [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:46:55.277 I/AiAiEcho( 1485): Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:46:55.277 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:55.277 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:55.277 I/AiAiEcho( 1485): #remoteViewsTwiddler: feature disabled.
+12-30 10:46:55.277 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:55.277 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:55.277 I/AiAiEcho( 1485): #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-30 10:46:55.277 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:55.277 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:55.277 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:55.277 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:55.277 I/AiAiEcho( 1485): #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-30 10:46:55.277 D/SsBaseTemplateCard( 3830): No text view can be set up
+12-30 10:46:55.278 D/SsBaseTemplateCard( 3830): Passed-in item info is null
+12-30 10:46:55.278 D/SsBaseTemplateCard( 3830): Passed-in item info is null
+12-30 10:46:55.278 D/SsBaseTemplateCard( 3830): Passed-in item info is null
+12-30 10:46:55.278 I/SsBaseTemplateCard( 3830): Secondary card pane is null
+12-30 10:46:55.278 D/SsBaseTemplateCard( 3830): No text view can be set up
+12-30 10:46:55.278 D/SsBaseTemplateCard( 3830): Passed-in item info is null
+12-30 10:46:55.278 D/SsBaseTemplateCard( 3830): Passed-in item info is null
+12-30 10:46:55.278 D/SsBaseTemplateCard( 3830): Passed-in item info is null
+12-30 10:46:55.278 I/SsBaseTemplateCard( 3830): Secondary card pane is null
+12-30 10:46:55.278 W/PageIndicator(  963): Total number of pages invalid: 0. Assuming 1 page.
+12-30 10:46:55.792 D/ActivityManager(  561): freezing 1610 com.google.android.gms
+12-30 10:46:56.280 I/AccessibilityNodeInfoDumper(19422): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@2a299; boundsInParent: Rect(0, 0 - 0, 71); boundsInScreen: Rect(189, 166 - 189, 237); boundsInWindow: Rect(189, 166 - 189, 237); packageName: com.android.settings; className: android.widget.TextView; text: Tứ Quý Đường; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-30 10:46:56.280 I/AccessibilityNodeInfoDumper(19422): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@392d9; boundsInParent: Rect(0, 0 - 0, 147); boundsInScreen: Rect(1080, 128 - 1080, 275); boundsInWindow: Rect(1080, 128 - 1080, 275); packageName: com.android.settings; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-30 10:46:56.280 I/AccessibilityNodeInfoDumper(19422): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@33c82; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(1038, 759 - 1038, 759); boundsInWindow: Rect(1038, 759 - 1038, 759); packageName: com.android.settings; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-30 10:46:56.281 W/AccessibilityNodeInfoDumper(19422): Fetch time: 2ms
+12-30 10:46:56.282 W/MagnificationConnectionManager(  561): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-30 10:46:56.282 D/AccessibilityManagerService(  561): restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-30 10:46:56.282 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:56.282 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:56.282 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:56.282 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:56.282 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:56.282 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:56.282 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:56.282 I/AiAiEcho( 1485): Settings changed for uri: content://settings/secure/accessibility_enabled
+12-30 10:46:56.282 D/AndroidRuntime(19422): Shutting down VM
+12-30 10:46:56.282 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:56.283 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:56.283 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:56.283 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:56.283 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:56.283 D/BatterySaverPolicy(  561): accessibility changed to false, updating policy.
+12-30 10:46:56.283 I/AiAiEcho( 1485): Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-30 10:46:56.283 I/AiAiEcho( 1485): EchoTargets: 
+12-30 10:46:56.283 I/AiAiEcho( 1485): Filtered by AiAi flag check: 
+12-30 10:46:56.283 I/AiAiEcho( 1485): [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:46:56.283 I/AiAiEcho( 1485): Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:46:56.283 I/AiAiEcho( 1485): #remoteViewsTwiddler: feature disabled.
+12-30 10:46:56.283 I/AiAiEcho( 1485): Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-30 10:46:56.283 I/AiAiEcho( 1485): EchoTargets: 
+12-30 10:46:56.283 I/AiAiEcho( 1485): Filtered by AiAi flag check: 
+12-30 10:46:56.283 I/AiAiEcho( 1485): [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:46:56.284 I/AiAiEcho( 1485): Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:46:56.284 I/AiAiEcho( 1485): #remoteViewsTwiddler: feature disabled.
+12-30 10:46:56.284 I/AiAiEcho( 1485): #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-30 10:46:56.284 I/AiAiEcho( 1485): #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-30 10:46:56.284 D/SsBaseTemplateCard( 3830): No text view can be set up
+12-30 10:46:56.284 D/SsBaseTemplateCard( 3830): Passed-in item info is null
+12-30 10:46:56.284 D/SsBaseTemplateCard( 3830): Passed-in item info is null
+12-30 10:46:56.284 D/SsBaseTemplateCard( 3830): Passed-in item info is null
+12-30 10:46:56.284 I/SsBaseTemplateCard( 3830): Secondary card pane is null
+12-30 10:46:56.285 W/PageIndicator(  963): Total number of pages invalid: 0. Assuming 1 page.
+12-30 10:46:58.258 D/AndroidRuntime(19438): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-30 10:46:58.261 I/AndroidRuntime(19438): Using default boot image
+12-30 10:46:58.261 I/AndroidRuntime(19438): Leaving lock profiling enabled
+12-30 10:46:58.264 I/app_process(19438): Using CollectorTypeCMC GC.
+12-30 10:46:58.312 D/nativeloader(19438): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-30 10:46:58.318 D/nativeloader(19438): Load libicu_jni.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-30 10:46:58.318 D/app_process(19438): u_setTimeZoneFilesDirectory("/apex/com.android.tzdata/etc/tz/versioned/8/icu") succeeded. 
+12-30 10:46:58.318 D/app_process(19438): I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt75l.dat
+12-30 10:46:58.319 D/nativeloader(19438): Load libjavacore.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-30 10:46:58.319 D/nativeloader(19438): Load libopenjdk.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-30 10:46:58.320 W/app_process(19438): Unexpected CPU variant for x86: x86_64.
+12-30 10:46:58.320 W/app_process(19438): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-30 10:46:58.321 W/app_process(19438): ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*724373495]#PCL[/system/framework/android.test.mock.jar*1452759902]} | PCL[])
+12-30 10:46:58.322 W/app_process(19438): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*2496447986]#PCL[/system/framework/android.test.base.jar*724373495]} | PCL[/system/framework/android.test.runner.jar*2496447986])
+12-30 10:46:58.334 D/nativeloader(19438): Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-30 10:46:58.334 D/AndroidRuntime(19438): Calling main entry com.android.commands.uiautomator.Launcher
+12-30 10:46:58.335 D/UiAutomationConnection(19438): Created on user UserHandle{0}
+12-30 10:46:58.336 I/UiAutomation(19438): Initialized for user 0 on display 0
+12-30 10:46:58.336 W/UiAutomation(19438): Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-30 10:46:58.336 D/AccessibilityManagerService(  561): changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-30 10:46:58.336 I/UiAutomationManager(  561): Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation, flags=0x0) when called by user 0
+12-30 10:46:58.337 W/MagnificationConnectionManager(  561): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-30 10:46:58.337 I/AiAiEcho( 1485): Settings changed for uri: content://settings/secure/accessibility_enabled
+12-30 10:46:58.337 I/AiAiEcho( 1485): Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-30 10:46:58.337 I/AiAiEcho( 1485): EchoTargets: 
+12-30 10:46:58.337 I/AiAiEcho( 1485): Filtered by AiAi flag check: 
+12-30 10:46:58.337 I/AiAiEcho( 1485): [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:46:58.337 I/AiAiEcho( 1485): Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:46:58.337 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:58.337 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:58.338 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:58.338 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:58.338 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:58.338 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:58.338 I/AiAiEcho( 1485): #remoteViewsTwiddler: feature disabled.
+12-30 10:46:58.338 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:58.338 I/AiAiEcho( 1485): Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-30 10:46:58.338 I/AiAiEcho( 1485): EchoTargets: 
+12-30 10:46:58.338 I/AiAiEcho( 1485): Filtered by AiAi flag check: 
+12-30 10:46:58.338 I/AiAiEcho( 1485): [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:46:58.338 I/AiAiEcho( 1485): Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:46:58.338 I/AiAiEcho( 1485): #remoteViewsTwiddler: feature disabled.
+12-30 10:46:58.338 I/AiAiEcho( 1485): #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-30 10:46:58.338 I/AiAiEcho( 1485): #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-30 10:46:58.338 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:58.339 W/MagnificationConnectionManager(  561): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-30 10:46:58.339 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:58.339 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:58.340 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:58.340 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:58.340 D/SsBaseTemplateCard( 3830): No text view can be set up
+12-30 10:46:58.340 D/SsBaseTemplateCard( 3830): Passed-in item info is null
+12-30 10:46:58.340 D/SsBaseTemplateCard( 3830): Passed-in item info is null
+12-30 10:46:58.340 D/SsBaseTemplateCard( 3830): Passed-in item info is null
+12-30 10:46:58.340 I/SsBaseTemplateCard( 3830): Secondary card pane is null
+12-30 10:46:58.340 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:58.340 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:58.340 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:58.340 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:58.340 W/PageIndicator(  963): Total number of pages invalid: 0. Assuming 1 page.
+12-30 10:46:58.340 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:58.340 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:58.340 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:58.340 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:58.340 D/BatterySaverPolicy(  561): accessibility changed to true, updating policy.
+12-30 10:46:58.341 I/AiAiEcho( 1485): Settings changed for uri: content://settings/secure/accessibility_enabled
+12-30 10:46:58.341 I/AiAiEcho( 1485): Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-30 10:46:58.341 I/AiAiEcho( 1485): EchoTargets: 
+12-30 10:46:58.341 I/AiAiEcho( 1485): Filtered by AiAi flag check: 
+12-30 10:46:58.341 I/AiAiEcho( 1485): [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:46:58.341 I/AiAiEcho( 1485): Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:46:58.341 I/AiAiEcho( 1485): #remoteViewsTwiddler: feature disabled.
+12-30 10:46:58.341 I/AiAiEcho( 1485): Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-30 10:46:58.341 I/AiAiEcho( 1485): EchoTargets: 
+12-30 10:46:58.341 I/AiAiEcho( 1485): Filtered by AiAi flag check: 
+12-30 10:46:58.341 I/AiAiEcho( 1485): [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:46:58.341 I/AiAiEcho( 1485): Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:46:58.341 I/AiAiEcho( 1485): #remoteViewsTwiddler: feature disabled.
+12-30 10:46:58.341 I/AiAiEcho( 1485): #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-30 10:46:58.342 W/PageIndicator(  963): Total number of pages invalid: 0. Assuming 1 page.
+12-30 10:46:58.342 I/AiAiEcho( 1485): #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-30 10:46:58.342 D/SsBaseTemplateCard( 3830): No text view can be set up
+12-30 10:46:58.342 D/SsBaseTemplateCard( 3830): Passed-in item info is null
+12-30 10:46:58.342 D/SsBaseTemplateCard( 3830): Passed-in item info is null
+12-30 10:46:58.342 D/SsBaseTemplateCard( 3830): Passed-in item info is null
+12-30 10:46:58.342 I/SsBaseTemplateCard( 3830): Secondary card pane is null
+12-30 10:46:59.344 I/AccessibilityNodeInfoDumper(19438): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@2a2a7; boundsInParent: Rect(0, 0 - 0, 71); boundsInScreen: Rect(189, 166 - 189, 237); boundsInWindow: Rect(189, 166 - 189, 237); packageName: com.android.settings; className: android.widget.TextView; text: Tứ Quý Đường; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-30 10:46:59.344 I/AccessibilityNodeInfoDumper(19438): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@392e7; boundsInParent: Rect(0, 0 - 0, 147); boundsInScreen: Rect(1080, 128 - 1080, 275); boundsInWindow: Rect(1080, 128 - 1080, 275); packageName: com.android.settings; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-30 10:46:59.344 I/AccessibilityNodeInfoDumper(19438): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@33c90; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(1038, 759 - 1038, 759); boundsInWindow: Rect(1038, 759 - 1038, 759); packageName: com.android.settings; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-30 10:46:59.345 W/AccessibilityNodeInfoDumper(19438): Fetch time: 2ms
+12-30 10:46:59.346 W/MagnificationConnectionManager(  561): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-30 10:46:59.346 D/AccessibilityManagerService(  561): restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-30 10:46:59.346 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:59.346 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:59.346 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:59.346 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:59.346 I/AiAiEcho( 1485): Settings changed for uri: content://settings/secure/accessibility_enabled
+12-30 10:46:59.346 D/AndroidRuntime(19438): Shutting down VM
+12-30 10:46:59.346 I/AiAiEcho( 1485): Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-30 10:46:59.346 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:59.346 I/AiAiEcho( 1485): EchoTargets: 
+12-30 10:46:59.346 I/AiAiEcho( 1485): Filtered by AiAi flag check: 
+12-30 10:46:59.346 I/AiAiEcho( 1485): [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:46:59.346 I/AiAiEcho( 1485): Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:46:59.346 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:59.347 I/AiAiEcho( 1485): #remoteViewsTwiddler: feature disabled.
+12-30 10:46:59.347 I/AiAiEcho( 1485): Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-30 10:46:59.347 I/AiAiEcho( 1485): EchoTargets: 
+12-30 10:46:59.347 I/AiAiEcho( 1485): Filtered by AiAi flag check: 
+12-30 10:46:59.347 I/AiAiEcho( 1485): [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:46:59.347 I/AiAiEcho( 1485): Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:46:59.347 I/AiAiEcho( 1485): #remoteViewsTwiddler: feature disabled.
+12-30 10:46:59.347 I/AiAiEcho( 1485): #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-30 10:46:59.347 I/AiAiEcho( 1485): #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-30 10:46:59.347 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:59.347 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:59.348 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:59.348 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:59.348 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:59.348 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:46:59.348 D/BatterySaverPolicy(  561): accessibility changed to false, updating policy.
+12-30 10:46:59.348 D/SsBaseTemplateCard( 3830): No text view can be set up
+12-30 10:46:59.348 D/SsBaseTemplateCard( 3830): Passed-in item info is null
+12-30 10:46:59.348 D/SsBaseTemplateCard( 3830): Passed-in item info is null
+12-30 10:46:59.348 D/SsBaseTemplateCard( 3830): Passed-in item info is null
+12-30 10:46:59.348 I/SsBaseTemplateCard( 3830): Secondary card pane is null
+12-30 10:46:59.349 W/PageIndicator(  963): Total number of pages invalid: 0. Assuming 1 page.
+12-30 10:47:00.002 I/AiAiEcho( 1485): Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-30 10:47:00.002 I/AiAiEcho( 1485): EchoTargets: 
+12-30 10:47:00.002 I/AiAiEcho( 1485): Filtered by AiAi flag check: 
+12-30 10:47:00.002 I/AiAiEcho( 1485): [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:47:00.002 I/AiAiEcho( 1485): Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:47:00.002 I/AiAiEcho( 1485): #remoteViewsTwiddler: feature disabled.
+12-30 10:47:00.002 I/AiAiEcho( 1485): Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-30 10:47:00.002 I/AiAiEcho( 1485): EchoTargets: 
+12-30 10:47:00.002 I/AiAiEcho( 1485): Filtered by AiAi flag check: 
+12-30 10:47:00.002 I/AiAiEcho( 1485): [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:47:00.002 I/AiAiEcho( 1485): Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:47:00.002 I/AiAiEcho( 1485): #remoteViewsTwiddler: feature disabled.
+12-30 10:47:00.003 I/AiAiEcho( 1485): #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-30 10:47:00.003 I/AiAiEcho( 1485): #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-30 10:47:00.003 D/SsBaseTemplateCard( 3830): No text view can be set up
+12-30 10:47:00.003 D/SsBaseTemplateCard( 3830): Passed-in item info is null
+12-30 10:47:00.003 D/SsBaseTemplateCard( 3830): Passed-in item info is null
+12-30 10:47:00.003 D/SsBaseTemplateCard( 3830): Passed-in item info is null
+12-30 10:47:00.003 I/SsBaseTemplateCard( 3830): Secondary card pane is null
+12-30 10:47:00.019 W/PageIndicator(  963): Total number of pages invalid: 0. Assuming 1 page.
+12-30 10:47:00.023 D/EGL_emulation(  963): app_time_stats: avg=4876.26ms min=13.20ms max=19310.70ms count=4
+12-30 10:47:01.319 D/AndroidRuntime(19454): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-30 10:47:01.321 I/AndroidRuntime(19454): Using default boot image
+12-30 10:47:01.321 I/AndroidRuntime(19454): Leaving lock profiling enabled
+12-30 10:47:01.323 I/app_process(19454): Using CollectorTypeCMC GC.
+12-30 10:47:01.370 D/nativeloader(19454): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-30 10:47:01.376 D/nativeloader(19454): Load libicu_jni.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-30 10:47:01.376 D/app_process(19454): u_setTimeZoneFilesDirectory("/apex/com.android.tzdata/etc/tz/versioned/8/icu") succeeded. 
+12-30 10:47:01.376 D/app_process(19454): I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt75l.dat
+12-30 10:47:01.377 D/nativeloader(19454): Load libjavacore.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-30 10:47:01.377 D/nativeloader(19454): Load libopenjdk.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-30 10:47:01.378 W/app_process(19454): Unexpected CPU variant for x86: x86_64.
+12-30 10:47:01.378 W/app_process(19454): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-30 10:47:01.379 W/app_process(19454): ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*724373495]#PCL[/system/framework/android.test.mock.jar*1452759902]} | PCL[])
+12-30 10:47:01.380 W/app_process(19454): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*2496447986]#PCL[/system/framework/android.test.base.jar*724373495]} | PCL[/system/framework/android.test.runner.jar*2496447986])
+12-30 10:47:01.391 D/nativeloader(19454): Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-30 10:47:01.392 D/AndroidRuntime(19454): Calling main entry com.android.commands.uiautomator.Launcher
+12-30 10:47:01.393 D/UiAutomationConnection(19454): Created on user UserHandle{0}
+12-30 10:47:01.394 I/UiAutomation(19454): Initialized for user 0 on display 0
+12-30 10:47:01.394 W/UiAutomation(19454): Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-30 10:47:01.394 D/AccessibilityManagerService(  561): changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-30 10:47:01.394 I/UiAutomationManager(  561): Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation, flags=0x0) when called by user 0
+12-30 10:47:01.395 W/MagnificationConnectionManager(  561): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-30 10:47:01.395 I/AiAiEcho( 1485): Settings changed for uri: content://settings/secure/accessibility_enabled
+12-30 10:47:01.395 I/AiAiEcho( 1485): Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-30 10:47:01.395 I/AiAiEcho( 1485): EchoTargets: 
+12-30 10:47:01.395 I/AiAiEcho( 1485): Filtered by AiAi flag check: 
+12-30 10:47:01.395 I/AiAiEcho( 1485): [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:47:01.395 I/AiAiEcho( 1485): Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:47:01.395 I/AiAiEcho( 1485): #remoteViewsTwiddler: feature disabled.
+12-30 10:47:01.395 I/AiAiEcho( 1485): Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-30 10:47:01.395 I/AiAiEcho( 1485): EchoTargets: 
+12-30 10:47:01.395 I/AiAiEcho( 1485): Filtered by AiAi flag check: 
+12-30 10:47:01.395 I/AiAiEcho( 1485): [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:47:01.396 I/AiAiEcho( 1485): Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:47:01.396 I/AiAiEcho( 1485): #remoteViewsTwiddler: feature disabled.
+12-30 10:47:01.396 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:01.396 I/AiAiEcho( 1485): #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-30 10:47:01.396 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:01.396 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:01.396 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:01.396 I/AiAiEcho( 1485): #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-30 10:47:01.396 W/PageIndicator(  963): Total number of pages invalid: 0. Assuming 1 page.
+12-30 10:47:01.396 D/SsBaseTemplateCard( 3830): No text view can be set up
+12-30 10:47:01.396 D/SsBaseTemplateCard( 3830): Passed-in item info is null
+12-30 10:47:01.396 D/SsBaseTemplateCard( 3830): Passed-in item info is null
+12-30 10:47:01.396 D/SsBaseTemplateCard( 3830): Passed-in item info is null
+12-30 10:47:01.396 I/SsBaseTemplateCard( 3830): Secondary card pane is null
+12-30 10:47:01.396 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:01.396 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:01.397 W/MagnificationConnectionManager(  561): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-30 10:47:01.397 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:01.397 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:01.397 I/AiAiEcho( 1485): Settings changed for uri: content://settings/secure/accessibility_enabled
+12-30 10:47:01.397 I/AiAiEcho( 1485): Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-30 10:47:01.397 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:01.397 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:01.397 I/AiAiEcho( 1485): EchoTargets: 
+12-30 10:47:01.397 I/AiAiEcho( 1485): Filtered by AiAi flag check: 
+12-30 10:47:01.397 I/AiAiEcho( 1485): [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:47:01.397 I/AiAiEcho( 1485): Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:47:01.397 I/AiAiEcho( 1485): #remoteViewsTwiddler: feature disabled.
+12-30 10:47:01.397 I/AiAiEcho( 1485): Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-30 10:47:01.397 I/AiAiEcho( 1485): EchoTargets: 
+12-30 10:47:01.397 I/AiAiEcho( 1485): Filtered by AiAi flag check: 
+12-30 10:47:01.397 I/AiAiEcho( 1485): [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:47:01.397 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:01.397 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:01.397 I/AiAiEcho( 1485): Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:47:01.397 I/AiAiEcho( 1485): #remoteViewsTwiddler: feature disabled.
+12-30 10:47:01.397 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:01.397 I/AiAiEcho( 1485): #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-30 10:47:01.398 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:01.398 I/AiAiEcho( 1485): #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-30 10:47:01.398 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:01.398 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:01.398 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:01.398 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:01.398 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:01.398 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:01.398 D/BatterySaverPolicy(  561): accessibility changed to true, updating policy.
+12-30 10:47:01.399 W/PageIndicator(  963): Total number of pages invalid: 0. Assuming 1 page.
+12-30 10:47:01.399 D/SsBaseTemplateCard( 3830): No text view can be set up
+12-30 10:47:01.399 D/SsBaseTemplateCard( 3830): Passed-in item info is null
+12-30 10:47:01.399 D/SsBaseTemplateCard( 3830): Passed-in item info is null
+12-30 10:47:01.399 D/SsBaseTemplateCard( 3830): Passed-in item info is null
+12-30 10:47:01.399 I/SsBaseTemplateCard( 3830): Secondary card pane is null
+12-30 10:47:02.401 I/AccessibilityNodeInfoDumper(19454): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@2a2b0; boundsInParent: Rect(0, 0 - 0, 71); boundsInScreen: Rect(189, 166 - 189, 237); boundsInWindow: Rect(189, 166 - 189, 237); packageName: com.android.settings; className: android.widget.TextView; text: Tứ Quý Đường; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-30 10:47:02.401 I/AccessibilityNodeInfoDumper(19454): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@392f0; boundsInParent: Rect(0, 0 - 0, 147); boundsInScreen: Rect(1080, 128 - 1080, 275); boundsInWindow: Rect(1080, 128 - 1080, 275); packageName: com.android.settings; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-30 10:47:02.401 I/AccessibilityNodeInfoDumper(19454): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@33c99; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(1038, 759 - 1038, 759); boundsInWindow: Rect(1038, 759 - 1038, 759); packageName: com.android.settings; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-30 10:47:02.402 W/AccessibilityNodeInfoDumper(19454): Fetch time: 2ms
+12-30 10:47:02.403 W/MagnificationConnectionManager(  561): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-30 10:47:02.403 D/AccessibilityManagerService(  561): restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-30 10:47:02.403 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:02.403 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:02.403 I/AiAiEcho( 1485): Settings changed for uri: content://settings/secure/accessibility_enabled
+12-30 10:47:02.403 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:02.403 I/AiAiEcho( 1485): Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-30 10:47:02.403 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:02.403 I/AiAiEcho( 1485): EchoTargets: 
+12-30 10:47:02.403 I/AiAiEcho( 1485): Filtered by AiAi flag check: 
+12-30 10:47:02.403 I/AiAiEcho( 1485): [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:47:02.403 I/AiAiEcho( 1485): Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:47:02.403 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:02.403 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:02.403 I/AiAiEcho( 1485): #remoteViewsTwiddler: feature disabled.
+12-30 10:47:02.403 I/AiAiEcho( 1485): Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-30 10:47:02.403 D/AndroidRuntime(19454): Shutting down VM
+12-30 10:47:02.403 I/AiAiEcho( 1485): EchoTargets: 
+12-30 10:47:02.403 I/AiAiEcho( 1485): Filtered by AiAi flag check: 
+12-30 10:47:02.403 I/AiAiEcho( 1485): [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:47:02.403 I/AiAiEcho( 1485): Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:47:02.403 I/AiAiEcho( 1485): #remoteViewsTwiddler: feature disabled.
+12-30 10:47:02.403 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:02.403 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:02.405 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:02.405 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:02.405 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:02.405 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:02.405 D/BatterySaverPolicy(  561): accessibility changed to false, updating policy.
+12-30 10:47:02.406 I/AiAiEcho( 1485): #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-30 10:47:02.406 I/AiAiEcho( 1485): #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-30 10:47:02.406 W/PageIndicator(  963): Total number of pages invalid: 0. Assuming 1 page.
+12-30 10:47:02.406 D/SsBaseTemplateCard( 3830): No text view can be set up
+12-30 10:47:02.406 D/SsBaseTemplateCard( 3830): Passed-in item info is null
+12-30 10:47:02.406 D/SsBaseTemplateCard( 3830): Passed-in item info is null
+12-30 10:47:02.406 D/SsBaseTemplateCard( 3830): Passed-in item info is null
+12-30 10:47:02.406 I/SsBaseTemplateCard( 3830): Secondary card pane is null
+12-30 10:47:03.387 D/EGL_emulation(  963): app_time_stats: avg=3363.89ms min=3363.89ms max=3363.89ms count=1
+12-30 10:47:03.753 D/ActivityManager(  561): freezing 19094 com.google.android.apps.wellbeing
+12-30 10:47:03.754 D/InetDiagMessage(  561): Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-30 10:47:03.754 D/InetDiagMessage(  561): Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-30 10:47:03.754 D/InetDiagMessage(  561): Destroyed live tcp sockets for uids={10143} in 1ms
+12-30 10:47:04.376 D/AndroidRuntime(19470): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-30 10:47:04.379 I/AndroidRuntime(19470): Using default boot image
+12-30 10:47:04.379 I/AndroidRuntime(19470): Leaving lock profiling enabled
+12-30 10:47:04.380 I/app_process(19470): Using CollectorTypeCMC GC.
+12-30 10:47:04.426 D/nativeloader(19470): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-30 10:47:04.432 D/nativeloader(19470): Load libicu_jni.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-30 10:47:04.432 D/app_process(19470): u_setTimeZoneFilesDirectory("/apex/com.android.tzdata/etc/tz/versioned/8/icu") succeeded. 
+12-30 10:47:04.432 D/app_process(19470): I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt75l.dat
+12-30 10:47:04.432 D/nativeloader(19470): Load libjavacore.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-30 10:47:04.433 D/nativeloader(19470): Load libopenjdk.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-30 10:47:04.434 W/app_process(19470): Unexpected CPU variant for x86: x86_64.
+12-30 10:47:04.434 W/app_process(19470): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-30 10:47:04.435 W/app_process(19470): ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*724373495]#PCL[/system/framework/android.test.mock.jar*1452759902]} | PCL[])
+12-30 10:47:04.435 W/app_process(19470): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*2496447986]#PCL[/system/framework/android.test.base.jar*724373495]} | PCL[/system/framework/android.test.runner.jar*2496447986])
+12-30 10:47:04.446 D/nativeloader(19470): Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-30 10:47:04.446 D/AndroidRuntime(19470): Calling main entry com.android.commands.uiautomator.Launcher
+12-30 10:47:04.448 D/UiAutomationConnection(19470): Created on user UserHandle{0}
+12-30 10:47:04.448 I/UiAutomation(19470): Initialized for user 0 on display 0
+12-30 10:47:04.448 W/UiAutomation(19470): Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-30 10:47:04.448 D/AccessibilityManagerService(  561): changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-30 10:47:04.449 I/UiAutomationManager(  561): Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation, flags=0x0) when called by user 0
+12-30 10:47:04.449 W/MagnificationConnectionManager(  561): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-30 10:47:04.450 I/AiAiEcho( 1485): Settings changed for uri: content://settings/secure/accessibility_enabled
+12-30 10:47:04.450 I/AiAiEcho( 1485): Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-30 10:47:04.450 I/AiAiEcho( 1485): EchoTargets: 
+12-30 10:47:04.450 I/AiAiEcho( 1485): Filtered by AiAi flag check: 
+12-30 10:47:04.450 I/AiAiEcho( 1485): [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:47:04.450 I/AiAiEcho( 1485): Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:47:04.450 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:04.450 I/AiAiEcho( 1485): #remoteViewsTwiddler: feature disabled.
+12-30 10:47:04.450 I/AiAiEcho( 1485): Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-30 10:47:04.450 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:04.450 I/AiAiEcho( 1485): EchoTargets: 
+12-30 10:47:04.450 I/AiAiEcho( 1485): Filtered by AiAi flag check: 
+12-30 10:47:04.450 I/AiAiEcho( 1485): [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:47:04.450 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:04.450 I/AiAiEcho( 1485): Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:47:04.450 I/AiAiEcho( 1485): #remoteViewsTwiddler: feature disabled.
+12-30 10:47:04.450 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:04.450 I/AiAiEcho( 1485): #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-30 10:47:04.450 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:04.450 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:04.450 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:04.450 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:04.450 I/AiAiEcho( 1485): #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-30 10:47:04.450 W/PageIndicator(  963): Total number of pages invalid: 0. Assuming 1 page.
+12-30 10:47:04.451 W/MagnificationConnectionManager(  561): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-30 10:47:04.451 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:04.451 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:04.452 I/AiAiEcho( 1485): Settings changed for uri: content://settings/secure/accessibility_enabled
+12-30 10:47:04.453 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:04.453 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:04.453 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:04.453 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:04.453 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:04.453 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:04.453 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:04.453 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:04.453 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:04.453 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:04.453 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:04.453 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:04.453 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:04.453 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:04.453 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:04.453 D/BatterySaverPolicy(  561): accessibility changed to true, updating policy.
+12-30 10:47:04.453 D/SsBaseTemplateCard( 3830): No text view can be set up
+12-30 10:47:04.453 D/SsBaseTemplateCard( 3830): Passed-in item info is null
+12-30 10:47:04.453 D/SsBaseTemplateCard( 3830): Passed-in item info is null
+12-30 10:47:04.453 D/SsBaseTemplateCard( 3830): Passed-in item info is null
+12-30 10:47:04.453 I/SsBaseTemplateCard( 3830): Secondary card pane is null
+12-30 10:47:04.454 I/AiAiEcho( 1485): Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-30 10:47:04.454 I/AiAiEcho( 1485): EchoTargets: 
+12-30 10:47:04.454 I/AiAiEcho( 1485): Filtered by AiAi flag check: 
+12-30 10:47:04.454 I/AiAiEcho( 1485): [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:47:04.454 I/AiAiEcho( 1485): Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:47:04.454 I/AiAiEcho( 1485): #remoteViewsTwiddler: feature disabled.
+12-30 10:47:04.454 I/AiAiEcho( 1485): Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-30 10:47:04.454 I/AiAiEcho( 1485): EchoTargets: 
+12-30 10:47:04.454 I/AiAiEcho( 1485): Filtered by AiAi flag check: 
+12-30 10:47:04.454 I/AiAiEcho( 1485): [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:47:04.454 I/AiAiEcho( 1485): Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:47:04.454 I/AiAiEcho( 1485): #remoteViewsTwiddler: feature disabled.
+12-30 10:47:04.454 I/AiAiEcho( 1485): #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-30 10:47:04.455 I/AiAiEcho( 1485): #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-30 10:47:04.465 D/SsBaseTemplateCard( 3830): No text view can be set up
+12-30 10:47:04.465 D/SsBaseTemplateCard( 3830): Passed-in item info is null
+12-30 10:47:04.465 D/SsBaseTemplateCard( 3830): Passed-in item info is null
+12-30 10:47:04.465 D/SsBaseTemplateCard( 3830): Passed-in item info is null
+12-30 10:47:04.465 I/SsBaseTemplateCard( 3830): Secondary card pane is null
+12-30 10:47:04.467 W/PageIndicator(  963): Total number of pages invalid: 0. Assuming 1 page.
+12-30 10:47:04.773 D/ActivityManager(  561): freezing 5162 com.android.keychain
+12-30 10:47:05.457 I/AccessibilityNodeInfoDumper(19470): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@2a2bd; boundsInParent: Rect(0, 0 - 0, 71); boundsInScreen: Rect(189, 166 - 189, 237); boundsInWindow: Rect(189, 166 - 189, 237); packageName: com.android.settings; className: android.widget.TextView; text: Tứ Quý Đường; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-30 10:47:05.457 I/AccessibilityNodeInfoDumper(19470): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@392fd; boundsInParent: Rect(0, 0 - 0, 147); boundsInScreen: Rect(1080, 128 - 1080, 275); boundsInWindow: Rect(1080, 128 - 1080, 275); packageName: com.android.settings; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-30 10:47:05.457 I/AccessibilityNodeInfoDumper(19470): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@33ca6; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(1038, 759 - 1038, 759); boundsInWindow: Rect(1038, 759 - 1038, 759); packageName: com.android.settings; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-30 10:47:05.458 W/AccessibilityNodeInfoDumper(19470): Fetch time: 2ms
+12-30 10:47:05.458 W/MagnificationConnectionManager(  561): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-30 10:47:05.459 D/AccessibilityManagerService(  561): restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-30 10:47:05.459 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:05.459 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:05.459 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:05.459 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:05.459 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:05.459 I/AiAiEcho( 1485): Settings changed for uri: content://settings/secure/accessibility_enabled
+12-30 10:47:05.459 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:05.459 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:05.459 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:05.459 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:05.459 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:05.459 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:05.459 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:05.459 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:05.459 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:05.459 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:05.459 D/BatterySaverPolicy(  561): accessibility changed to false, updating policy.
+12-30 10:47:05.460 I/AiAiEcho( 1485): Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-30 10:47:05.460 I/AiAiEcho( 1485): EchoTargets: 
+12-30 10:47:05.460 I/AiAiEcho( 1485): Filtered by AiAi flag check: 
+12-30 10:47:05.460 I/AiAiEcho( 1485): [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:47:05.460 I/AiAiEcho( 1485): Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:47:05.460 D/AndroidRuntime(19470): Shutting down VM
+12-30 10:47:05.460 I/AiAiEcho( 1485): #remoteViewsTwiddler: feature disabled.
+12-30 10:47:05.460 I/AiAiEcho( 1485): Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-30 10:47:05.460 I/AiAiEcho( 1485): EchoTargets: 
+12-30 10:47:05.460 I/AiAiEcho( 1485): Filtered by AiAi flag check: 
+12-30 10:47:05.460 I/AiAiEcho( 1485): [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:47:05.460 I/AiAiEcho( 1485): Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:47:05.460 I/AiAiEcho( 1485): #remoteViewsTwiddler: feature disabled.
+12-30 10:47:05.460 I/AiAiEcho( 1485): #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-30 10:47:05.460 I/AiAiEcho( 1485): #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-30 10:47:05.462 D/SsBaseTemplateCard( 3830): No text view can be set up
+12-30 10:47:05.462 D/SsBaseTemplateCard( 3830): Passed-in item info is null
+12-30 10:47:05.462 D/SsBaseTemplateCard( 3830): Passed-in item info is null
+12-30 10:47:05.462 D/SsBaseTemplateCard( 3830): Passed-in item info is null
+12-30 10:47:05.462 I/SsBaseTemplateCard( 3830): Secondary card pane is null
+12-30 10:47:05.462 W/PageIndicator(  963): Total number of pages invalid: 0. Assuming 1 page.
+12-30 10:47:07.429 D/AndroidRuntime(19486): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-30 10:47:07.431 I/AndroidRuntime(19486): Using default boot image
+12-30 10:47:07.431 I/AndroidRuntime(19486): Leaving lock profiling enabled
+12-30 10:47:07.433 I/app_process(19486): Using CollectorTypeCMC GC.
+12-30 10:47:07.478 D/nativeloader(19486): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-30 10:47:07.484 D/nativeloader(19486): Load libicu_jni.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-30 10:47:07.484 D/app_process(19486): u_setTimeZoneFilesDirectory("/apex/com.android.tzdata/etc/tz/versioned/8/icu") succeeded. 
+12-30 10:47:07.484 D/app_process(19486): I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt75l.dat
+12-30 10:47:07.484 D/nativeloader(19486): Load libjavacore.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-30 10:47:07.485 D/nativeloader(19486): Load libopenjdk.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-30 10:47:07.486 W/app_process(19486): Unexpected CPU variant for x86: x86_64.
+12-30 10:47:07.486 W/app_process(19486): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-30 10:47:07.487 W/app_process(19486): ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*724373495]#PCL[/system/framework/android.test.mock.jar*1452759902]} | PCL[])
+12-30 10:47:07.487 W/app_process(19486): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*2496447986]#PCL[/system/framework/android.test.base.jar*724373495]} | PCL[/system/framework/android.test.runner.jar*2496447986])
+12-30 10:47:07.498 D/nativeloader(19486): Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-30 10:47:07.498 D/AndroidRuntime(19486): Calling main entry com.android.commands.uiautomator.Launcher
+12-30 10:47:07.499 D/UiAutomationConnection(19486): Created on user UserHandle{0}
+12-30 10:47:07.499 I/UiAutomation(19486): Initialized for user 0 on display 0
+12-30 10:47:07.500 W/UiAutomation(19486): Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-30 10:47:07.500 D/AccessibilityManagerService(  561): changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-30 10:47:07.500 I/UiAutomationManager(  561): Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation, flags=0x0) when called by user 0
+12-30 10:47:07.501 I/AiAiEcho( 1485): Settings changed for uri: content://settings/secure/accessibility_enabled
+12-30 10:47:07.501 W/MagnificationConnectionManager(  561): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-30 10:47:07.501 I/AiAiEcho( 1485): Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-30 10:47:07.501 I/AiAiEcho( 1485): EchoTargets: 
+12-30 10:47:07.501 I/AiAiEcho( 1485): Filtered by AiAi flag check: 
+12-30 10:47:07.501 I/AiAiEcho( 1485): [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:47:07.501 I/AiAiEcho( 1485): Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:47:07.501 I/AiAiEcho( 1485): #remoteViewsTwiddler: feature disabled.
+12-30 10:47:07.501 I/AiAiEcho( 1485): Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-30 10:47:07.501 I/AiAiEcho( 1485): EchoTargets: 
+12-30 10:47:07.501 I/AiAiEcho( 1485): Filtered by AiAi flag check: 
+12-30 10:47:07.501 I/AiAiEcho( 1485): [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:47:07.501 I/AiAiEcho( 1485): Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:47:07.501 I/AiAiEcho( 1485): #remoteViewsTwiddler: feature disabled.
+12-30 10:47:07.502 I/AiAiEcho( 1485): #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-30 10:47:07.502 I/AiAiEcho( 1485): #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-30 10:47:07.502 W/PageIndicator(  963): Total number of pages invalid: 0. Assuming 1 page.
+12-30 10:47:07.502 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:07.502 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:07.502 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:07.502 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:07.502 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:07.502 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:07.502 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:07.502 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:07.502 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:07.502 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:07.502 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:07.502 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:07.502 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:07.502 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:07.502 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:07.502 D/BatterySaverPolicy(  561): accessibility changed to true, updating policy.
+12-30 10:47:07.502 W/MagnificationConnectionManager(  561): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-30 10:47:07.503 I/AiAiEcho( 1485): Settings changed for uri: content://settings/secure/accessibility_enabled
+12-30 10:47:07.503 I/AiAiEcho( 1485): Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-30 10:47:07.503 I/AiAiEcho( 1485): EchoTargets: 
+12-30 10:47:07.503 I/AiAiEcho( 1485): Filtered by AiAi flag check: 
+12-30 10:47:07.503 I/AiAiEcho( 1485): [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:47:07.503 I/AiAiEcho( 1485): Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:47:07.503 I/AiAiEcho( 1485): #remoteViewsTwiddler: feature disabled.
+12-30 10:47:07.503 I/AiAiEcho( 1485): Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-30 10:47:07.503 I/AiAiEcho( 1485): EchoTargets: 
+12-30 10:47:07.503 I/AiAiEcho( 1485): Filtered by AiAi flag check: 
+12-30 10:47:07.503 I/AiAiEcho( 1485): [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:47:07.503 I/AiAiEcho( 1485): Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:47:07.503 I/AiAiEcho( 1485): #remoteViewsTwiddler: feature disabled.
+12-30 10:47:07.503 I/AiAiEcho( 1485): #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-30 10:47:07.503 I/AiAiEcho( 1485): #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-30 10:47:07.503 D/SsBaseTemplateCard( 3830): No text view can be set up
+12-30 10:47:07.503 D/SsBaseTemplateCard( 3830): Passed-in item info is null
+12-30 10:47:07.503 D/SsBaseTemplateCard( 3830): Passed-in item info is null
+12-30 10:47:07.503 D/SsBaseTemplateCard( 3830): Passed-in item info is null
+12-30 10:47:07.503 I/SsBaseTemplateCard( 3830): Secondary card pane is null
+12-30 10:47:07.504 W/PageIndicator(  963): Total number of pages invalid: 0. Assuming 1 page.
+12-30 10:47:07.504 D/SsBaseTemplateCard( 3830): No text view can be set up
+12-30 10:47:07.504 D/SsBaseTemplateCard( 3830): Passed-in item info is null
+12-30 10:47:07.504 D/SsBaseTemplateCard( 3830): Passed-in item info is null
+12-30 10:47:07.504 D/SsBaseTemplateCard( 3830): Passed-in item info is null
+12-30 10:47:07.504 I/SsBaseTemplateCard( 3830): Secondary card pane is null
+12-30 10:47:07.505 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:07.505 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:07.505 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:07.505 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:07.505 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:07.505 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:07.505 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:07.505 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:07.505 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:07.506 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:08.507 I/AccessibilityNodeInfoDumper(19486): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@2a2c9; boundsInParent: Rect(0, 0 - 0, 71); boundsInScreen: Rect(189, 166 - 189, 237); boundsInWindow: Rect(189, 166 - 189, 237); packageName: com.android.settings; className: android.widget.TextView; text: Tứ Quý Đường; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-30 10:47:08.507 I/AccessibilityNodeInfoDumper(19486): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@39309; boundsInParent: Rect(0, 0 - 0, 147); boundsInScreen: Rect(1080, 128 - 1080, 275); boundsInWindow: Rect(1080, 128 - 1080, 275); packageName: com.android.settings; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-30 10:47:08.507 I/AccessibilityNodeInfoDumper(19486): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@33cb2; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(1038, 759 - 1038, 759); boundsInWindow: Rect(1038, 759 - 1038, 759); packageName: com.android.settings; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-30 10:47:08.508 W/AccessibilityNodeInfoDumper(19486): Fetch time: 2ms
+12-30 10:47:08.509 W/MagnificationConnectionManager(  561): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-30 10:47:08.509 D/AccessibilityManagerService(  561): restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-30 10:47:08.509 I/AiAiEcho( 1485): Settings changed for uri: content://settings/secure/accessibility_enabled
+12-30 10:47:08.509 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:08.509 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:08.509 I/AiAiEcho( 1485): Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-30 10:47:08.509 I/AiAiEcho( 1485): EchoTargets: 
+12-30 10:47:08.509 I/AiAiEcho( 1485): Filtered by AiAi flag check: 
+12-30 10:47:08.509 I/AiAiEcho( 1485): [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:47:08.509 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:08.509 I/AiAiEcho( 1485): Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:47:08.509 D/AndroidRuntime(19486): Shutting down VM
+12-30 10:47:08.509 I/AiAiEcho( 1485): #remoteViewsTwiddler: feature disabled.
+12-30 10:47:08.509 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:08.509 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:08.509 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:08.509 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:08.509 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:08.509 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:08.509 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:08.509 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:08.509 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:08.509 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:08.509 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:08.510 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:08.510 D/BatterySaverPolicy(  561): accessibility changed to false, updating policy.
+12-30 10:47:08.510 I/AiAiEcho( 1485): Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-30 10:47:08.510 I/AiAiEcho( 1485): EchoTargets: 
+12-30 10:47:08.510 I/AiAiEcho( 1485): Filtered by AiAi flag check: 
+12-30 10:47:08.510 I/AiAiEcho( 1485): [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:47:08.510 I/AiAiEcho( 1485): Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 10:47:08.510 I/AiAiEcho( 1485): #remoteViewsTwiddler: feature disabled.
+12-30 10:47:08.510 I/AiAiEcho( 1485): #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-30 10:47:08.510 I/AiAiEcho( 1485): #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-30 10:47:08.511 D/SsBaseTemplateCard( 3830): No text view can be set up
+12-30 10:47:08.511 D/SsBaseTemplateCard( 3830): Passed-in item info is null
+12-30 10:47:08.511 D/SsBaseTemplateCard( 3830): Passed-in item info is null
+12-30 10:47:08.511 D/SsBaseTemplateCard( 3830): Passed-in item info is null
+12-30 10:47:08.511 I/SsBaseTemplateCard( 3830): Secondary card pane is null
+12-30 10:47:08.511 W/PageIndicator(  963): Total number of pages invalid: 0. Assuming 1 page.
+12-30 10:47:09.432 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:09.432 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:09.432 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:09.432 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:09.432 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:09.433 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:09.433 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:09.433 W/IPCThreadState(  561): Sending oneway calls to frozen process.
+12-30 10:47:09.433 I/ChimeraSrvcProxy( 1282): NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-30 10:47:09.433 W/.gms.persistent( 1282): Large reply transaction of 1056768 bytes, interface descriptor , code 1
+12-30 10:47:09.433 I/BugleRcsEngine( 4345): handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[651a17ec-29f9]>Handler" thread_id=64 ]
+12-30 10:47:09.433 I/BugleRcsEngine( 4345): Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=58 ]
+12-30 10:47:09.436 I/BugleRcsEngine( 4345): No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897] [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=64 ]
+12-30 10:47:13.672 W/System  (19351): A resource failed to call close. 
+12-30 10:47:40.560 W/BpBinder(19517): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 10:47:40.560 W/ProcessState(19517): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 10:47:40.574 I/hwservicemanager(  159): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 10:47:40.574 I/Gralloc4(19517): mapper 4.x is not supported
