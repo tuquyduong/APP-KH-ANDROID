@@ -11,7 +11,7 @@ import androidx.browser.customtabs.PostMessageService;
 /**
  * Chrome chỉ gọi dịch vụ nhận tin theo ĐÚNG tên gốc của thư viện (đổi tên là Chrome từ chối mở cửa). Nên bản khai giữ tên gốc,
  * còn ở đây dựng {@link CuaTin} thay vào. Android 8 trở xuống không có cơ chế này: máy tắt phần riêng lúc trang đang mở thì cửa mất, khách
- * mở lại App hay chạm "Nối lại" là có cửa mới nhờ mã phiên mới ({@link CauNoiWeb#MA_PHIEN}).
+ * mở lại App hay chạm "Nối lại" là có cửa mới nhờ mã phiên mới ({@link CauNoiWeb#maPhienDeMoTrang}).
  */
 @TargetApi(Build.VERSION_CODES.P)
 public final class XuongDung extends AppComponentFactory {

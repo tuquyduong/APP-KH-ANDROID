@@ -18,8 +18,8 @@ NGUON: `thiet_ke/HOP_DONG_CAU_NOI_IOS.md` (kho App khách). Tên hàm, tham số
   `intent://tuquyduong.com/<đường dẫn đang đứng>#Intent;scheme=https;package=com.tuquyduong.app;end`. Trang sẽ tải lại từ đầu, nên phải lưu việc của khách TRƯỚC khi gọi.
 - **Có cửa rồi vẫn có thể mất phần riêng**: cửa cũ không báo gì, tin gửi đi không ai trả lời. Khách buộc dừng App thì Android bỏ luôn nhắc đang chờ. Máy đổi nền sáng / tối lúc App đang mở (khách đổi, tới giờ, hay Tiết kiệm pin tự bật) thì chỉ mất cửa, nhắc đã đặt vẫn kêu.
   Nên mỗi lần trang hiện ra lại (`visibilitychange`) và mỗi khi gặp `HET_GIO`, web chào lại như trên; chào đủ 20 lần không ai trả lời thì hiện nút "Nối lại". Nối lại xong là nhắc cũ tự hẹn lại.
-- **Trang tải lại trong cùng một ô có thể KHÔNG có cửa nữa**, tuỳ đời Chrome: khách bấm Lùi thoát rồi mở lại; máy thiếu bộ nhớ dọn trang đang nằm nền rồi Chrome tự tải lại. Phần riêng không nghe web chào trong 2 giây thì tự xin cửa lại, tối đa 3 lần, nên web có thể nhận thêm một cửa cho cùng trang (dùng cửa tới sau cùng). Vẫn không có: đợi quá 5 giây thì hiện "Nối lại" như trên.
-  Khách chạm "Nối lại" là có cửa trở lại (đo trên Android 8, 10, 13 đến 16, Chromium 138 và 162; trên Android 8, App đổi mã phiên mỗi lần chạy lại, xem `CauNoiWeb.MA_PHIEN`).
+- **Trang tải lại trong cùng một ô có thể KHÔNG có cửa nữa**, tuỳ đời Chrome: máy thiếu bộ nhớ dọn trang đang nằm nền rồi Chrome tự tải lại. Khi đó: đợi quá 5 giây thì hiện "Nối lại" như trên.
+  Khách chạm "Nối lại" là có cửa trở lại (đo trên Android 8, 10, 13 đến 16, Chromium 138 và 162; App mở từ đầu là một mã phiên mới, xem `CauNoiWeb.maPhienDeMoTrang`).
 - Phần riêng chỉ nhận tin do đúng trình duyệt đang giữ trang giao, và Chrome chỉ giao tin của `https://tuquyduong.com`.
 - Trên web thật, `assetlinks.json` phải có thêm quyền `delegate_permission/common.use_as_origin` thì Chrome mới mở cửa.
 

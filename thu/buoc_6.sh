@@ -21,12 +21,12 @@ kiem "chuông của khách sang tới máy" cho_toi 40 co_tieng
 dong_app; kiem "đóng App: tới giờ vẫn báo đúng việc" cho_toi 330 tb_viec 'Viec that 1'; echo "  $(grep ' bao id=' "$NK" | tail -1)"
 kiem "báo bằng nhóm chuông của khách" tb_viec 'channel=tqd_tieng_tthu'
 adb shell cmd statusbar expand-notifications; sleep 3; chup b6_thong_bao; cham_chu 'Viec that 1'
-kiem "chạm lời nhắc: mở đúng ngày, hiện bảng việc" cho_toi 90 la 'location.pathname + document.querySelectorAll(".nv-luu").length' '"/kehoach1"'; sleep 2; chup b6_cham_mo
+kiem "chạm lời nhắc: mở đúng ngày, hiện bảng việc" cho_toi 90 la 'location.pathname + document.querySelectorAll(".nv-luu").length' '"/kehoach1"'; kiem "chạm lời nhắc: khách nhìn thấy đúng bảng đó" cho_toi 60 thay_nut 'Gõ tên việc cần nhắc'; chup b6_cham_mo
 
-sang /kehoach; kiem "chưa có giờ chính xác: Kế hoạch mời cho phép" cho_toi 40 la 'dai()' '"dungGio"'; chup b6_dung_gio
+sang /kehoach; kiem "chưa có giờ chính xác: Kế hoạch mời cho phép" cho_toi 40 la 'dai()' '"dungGio"'; kiem "nút Cho phép vẽ thật trên màn" cho_toi 60 thay_nut 'Cho phép'; chup b6_dung_gio
 kiem "mở lại App từ biểu tượng" mo_moi; sang /kehoach; ve_nha; adb shell am force-stop $GOI; mo_app; sleep 3   # khách vào Cài đặt buộc dừng App: trang phải ẩn rồi mới hiện lại
-kiem "phần riêng bị tắt: Kế hoạch hiện Bật lại" cho_toi 60 la 'dai()' '"matNoi"'; chup b6_mat_noi
-kiem "khách chạm Bật lại" cham_chu 'Bật lại'; kiem "chạm xong là nối lại, nhắc còn trong máy" cho_toi 60 la 'dai() + dau()' '"dungGio1"'; kiem "sổ nhắc còn việc của khách" so_co 'Viec that 2'; chup b6_noi_lai
+kiem "phần riêng bị tắt: Kế hoạch hiện Bật lại" cho_toi 60 la 'dai()' '"matNoi"'; kiem "nút Bật lại vẽ thật trên màn" cho_toi 60 thay_nut 'Bật lại'; chup b6_mat_noi
+kiem "khách chạm Bật lại" cham_chu 'Bật lại'; kiem "chạm xong là nối lại, nhắc còn trong máy" cho_toi 60 la 'dai() + dau()' '"dungGio1"'; kiem "sổ nhắc còn việc của khách" so_co 'Viec that 2'; kiem "nối lại xong: màn vẽ lại, còn mời Cho phép" cho_toi 60 thay_nut 'Cho phép'; chup b6_noi_lai
 
 sang /taikhoan; kiem "bấm Đăng xuất" la 'bamChu("Đăng xuất")' '"ok"'
 kiem "đăng xuất: máy sạch cả nhắc lẫn chuông" cho_toi 40 may_sach; kiem "đăng xuất: không còn lệnh xoá dở" cho_toi 20 la 'dau()' '"1"'

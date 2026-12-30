@@ -4,6 +4,7 @@ import android.annotation.TargetApi;
 import android.app.ActivityManager;
 import android.content.ComponentName;
 import android.content.Context;
+import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -35,19 +36,9 @@ final class CauNoiWeb extends QualityEnforcer {
 
     /** Chỉ ghi trạng thái cửa, KHÔNG BAO GIỜ ghi nội dung tin. */
     private static final String NHAT_KY = "TQD_CUA";
-    /**
-     * Khung mở trang và cửa này phải dùng CHUNG mã phiên thì Chrome mới coi là một. Android 8 trở xuống không thay được dịch vụ nhận tin (xem {@link XuongDung}):
-     * App bị tắt rồi mở lại mà mã phiên như cũ thì Chrome còn sống vẫn giao tin vào tiến trình đã chết, nên mỗi lần App chạy lại phải là một mã mới.
-     */
-    static final int MA_PHIEN = Build.VERSION.SDK_INT >= Build.VERSION_CODES.P ? 96375 : new Random().nextInt(Integer.MAX_VALUE);
+    private static final String SO_NHO = "cua_noi", MA_DANG_DUNG = "ma_phien";
     private static final int SO_LAN_XIN = 10;
     private static final long NGHI_GIUA_HAI_LAN_XIN_MS = 500;
-    /**
-     * App web có cửa là chào ngay. Trang tải xong ngần này mà chưa nghe gì thì cửa đã rơi: khách mở lại App lúc Chrome còn sống thì Chrome đời cũ (đo ở bản 124, 138)
-     * nhận lời xin mà làm rơi cửa từ trang thứ hai. Xin lại; web luôn dùng cửa tới sau cùng nên xin thừa không sao. Phải ngắn hơn 5 giây web đợi trước khi mời "Nối lại".
-     */
-    private static final long DOI_WEB_CHAO_MS = 2_000;
-    private static final int SO_LAN_XIN_LAI = 3;
 
     private static CauNoiWeb chung;
     /** Bản thử (debug) đặt người nhận khác để đếm tin. */
@@ -61,8 +52,8 @@ final class CauNoiWeb extends QualityEnforcer {
     private CustomTabsClient chrome;
     private CustomTabsSession phien;
     private boolean daNoi;
-    private boolean daNgheTrangNay;
-    private int conXinLai = SO_LAN_XIN_LAI;
+    /** Xem {@link #maPhienDeMoTrang}. */
+    private int maPhien;
     /** Hai việc phải làm ngay khi nối được Chrome. Bình thường không việc nào: đợi trang tải xong. */
     private boolean noiLaDangKy;
     private boolean noiLaXinCua;
@@ -103,6 +94,29 @@ final class CauNoiWeb extends QualityEnforcer {
         this.app = app;
         this.trang = Uri.parse("https://" + app.getString(R.string.hostName));
         if (nguoiNhan == null) nguoiNhan = new HopThu(app);
+        // Android 8 trở xuống không thay được dịch vụ nhận tin (xem {@link XuongDung}): dùng lại mã cũ là tin rơi vào tiến trình đã chết, nên không đọc lại
+        maPhien = Build.VERSION.SDK_INT >= Build.VERSION_CODES.P ? soNho().getInt(MA_DANG_DUNG, maMoi()) : maMoi();
+    }
+
+    private SharedPreferences soNho() {
+        return app.getSharedPreferences(SO_NHO, Context.MODE_PRIVATE);
+    }
+
+    private static int maMoi() {
+        return new Random().nextInt(Integer.MAX_VALUE);
+    }
+
+    /**
+     * Khung mở trang và cửa này phải dùng CHUNG mã phiên thì Chrome mới coi là một. App mở từ đầu là một mã MỚI: Chrome đời cũ (đọc mã bản 124, 138) gặp lại mã
+     * đã từng có cửa thì ngắt cửa từ trang thứ hai và không mở lại nữa. Trang đang mở thì GIỮ mã, đổi là trang chồng thêm một lớp (đo ở Bước 1).
+     * Nhớ xuống máy vì phần riêng bị tắt lúc trang đang mở, khi sống lại phải dùng đúng mã của trang đó.
+     */
+    int maPhienDeMoTrang(boolean moTuDau) {
+        if (moTuDau) {
+            maPhien = maMoi();
+            soNho().edit().putInt(MA_DANG_DUNG, maPhien).apply();
+        }
+        return maPhien;
     }
 
     static synchronized CauNoiWeb lay(Context c) {
@@ -177,8 +191,6 @@ final class CauNoiWeb extends QualityEnforcer {
     public void onNavigationEvent(int suKien, Bundle them) {
         super.onNavigationEvent(suKien, them);
         if (suKien != NAVIGATION_FINISHED) return;
-        daNgheTrangNay = false;
-        conXinLai = SO_LAN_XIN_LAI;
         if (chrome == null) noiLaXinCua = true; // trang tải xong trước khi nối được
         xinCua(SO_LAN_XIN);
     }
@@ -190,7 +202,6 @@ final class CauNoiWeb extends QualityEnforcer {
 
     @Override
     public void onPostMessage(String tin, Bundle them) {
-        daNgheTrangNay = true;
         nguoiNhan.nhan(tin, this);
     }
 
@@ -200,7 +211,6 @@ final class CauNoiWeb extends QualityEnforcer {
         if (chrome == null) return;
         boolean nhanLoi = (phien != null || dangKy()) && thu("xin", () -> phien.requestPostMessageChannel(trang, trang, new Bundle()));
         Log.i(NHAT_KY, "xin cua: " + nhanLoi);
-        if (nhanLoi) luongChinh.postDelayed(this::xinLaiNeuIm, DOI_WEB_CHAO_MS);
         if (nhanLoi || conLai <= 1) return;
         luongChinh.postDelayed(() -> {
             lamNong();
@@ -209,15 +219,8 @@ final class CauNoiWeb extends QualityEnforcer {
         }, NGHI_GIUA_HAI_LAN_XIN_MS);
     }
 
-    private void xinLaiNeuIm() {
-        if (daNgheTrangNay || conXinLai <= 0) return;
-        conXinLai--;
-        Log.i(NHAT_KY, "cua im, xin lai");
-        xinCua(1);
-    }
-
     private boolean dangKy() {
-        return chrome != null && thu("dang ky", () -> (phien = chrome.newSession(this, MA_PHIEN)) != null);
+        return chrome != null && thu("dang ky", () -> (phien = chrome.newSession(this, maPhien)) != null);
     }
 
     private void lamNong() {
