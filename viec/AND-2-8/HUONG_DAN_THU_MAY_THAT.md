@@ -16,7 +16,7 @@ Bản mới tự nhắc việc cả khi đã đóng App. Đã thử trên điệ
 | 2 | Đăng nhập | Vào được như mọi khi |
 | 3 | Kế hoạch › chạm thẻ ngày › gõ "Kiểm 1", chọn giờ sau 3 phút › Nhắc tôi | Android 13 trở lên hỏi quyền thông báo, bấm Cho phép. Máy cũ hơn không hỏi cũng là đúng |
 | 4 | Vuốt bỏ App khỏi danh sách gần đây, tắt màn hình, đợi | Tới giờ điện thoại kêu, hiện "Kiểm 1". Trễ vài phút là bình thường nếu chưa làm ca 5 |
-| 5 | Mở Kế hoạch. Thấy dải "Lời nhắc có thể trễ vài phút" thì chạm Cho phép, bật lên | Quay lại App, dải mất. Không thấy dải nào cũng là đúng, làm tiếp ca 6 |
+| 5 | Mở Kế hoạch. Thấy dải "Cho phép nhận báo thức để App nhắc đúng giờ bạn hẹn" thì chạm Cho phép, bật lên | Quay lại App, dải mất. Không thấy dải nào cũng là đúng, làm tiếp ca 6 |
 | 6 | Đặt "Kiểm 2" sau 3 phút, bật chế độ máy bay, vuốt bỏ App | Vẫn kêu, đúng phút |
 | 7 | Tắt máy bay. Tài khoản › Chuông của bạn › Bắt đầu ghi âm (máy hỏi micro thì cho phép), nói một câu › Dừng › Lưu › Đặt mặc định. Đặt "Kiểm 3" sau 3 phút, vuốt bỏ App | Kêu đúng câu vừa ghi. Kêu lại lần nữa sau 30 giây là đúng |
 | 8 | Chạm vào lời nhắc | Mở thẳng Kế hoạch, đúng ngày |
