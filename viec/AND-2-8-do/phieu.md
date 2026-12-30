@@ -1,6 +1,6 @@
 # AND-2-8-do — nhánh DÒ của Bước 8 (không gộp, không tính là đạt)
 ## Mục tiêu
-Chạy riêng bài Bước 8 và phép kiểm gói nộp trên ba máy (Android 8, 14, 15), để lỗi của chính bài thử lộ ra trước lượt đủ hai tiếng.
+Lượt này: chạy bài Bước 7 và 8 trên cả bảy máy với bài thử đã sửa theo soát vòng 2, trong lúc `viec/AND-2-8` đang chạy Bước 0 đến 6. Lượt trước: thử riêng bài Bước 8 trên ba máy.
 ## Phạm vi
 `.github/workflows/may_ao.yml` (bớt máy), `viec/AND-2-8-do/`. Kết luận chép về `viec/AND-2-8`.
 ## Cấm
