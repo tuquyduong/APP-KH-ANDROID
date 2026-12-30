@@ -7,6 +7,9 @@ Bài thử dùng chung có đổi: `thu/hen_toi_da.py` (đọc được sổ h�
 Vòng 1 (8f3c051, 30.12.2026, đọc mã + thư viện 2.6.2 + chạy bộ đọc trên sổ thật): CHƯA ĐẠT, 0 nặng, 3 vừa, 7 nhẹ. Mã App: không có lỗi nặng, vừa. Chưa có kết quả máy lúc soát.
 Vừa, đã sửa: bộ đọc sổ hẹn không thấy gì trên Android 8 → "đăng xuất: máy hết hẹn" luôn xanh (thêm hai mẫu sổ thật ở `thu/mau`, bản cũ đỏ 29·1, bản mới 30·0) · đối chứng "có hẹn" luôn xanh vì còn việc ngày mai → đòi lần hẹn ở gần · hướng dẫn thử không báo trước là Đăng xuất xoá sạch Kế hoạch trên máy.
 Nhẹ, đã sửa: hướng dẫn theo từng đời máy, tên việc "Thử 3" dễ bị hiểu là thứ Ba, thiếu bước ghi âm · cảnh trình duyệt quá cũ không còn chạy bản 1.0.1 thật · kiểm gói thiếu biểu tượng và phần chỉ để thử.
+Vòng 2 (2ffb292, 30.12.2026): ĐẠT phần đọc mã, 0 nặng, 0 vừa, 4 nhẹ; lỗi vòng 1 đã hết. Bốn điều nhẹ đã sửa: `noi_ngay` không làm lại khi web báo mất nối · ghi đúng mức về ca đỏ Android 16 · kiểm gói thêm đối chứng cho bản khai trong gói nộp · hướng dẫn nhắc cả chuyện đăng nhập tài khoản khác.
+## Kết quả máy
+Lượt `965c0aa` (runs/52649261574): bảy máy bài Bước 7 và 8 xanh hết. Bước 8: 22·0 trên Android 8, 10, 13, 14, 15 (hai trình duyệt), 16. Kiểm gói nộp 12·0. Hai máy chạy Bước 0 đến 6: chưa xong lúc ghi. Ảnh `b8_*` của lượt này: chưa xem.
 ## Phát hiện
 - NGHI, chưa đo: `allowBackup="true"` thì lúc Google đang sao lưu App (ban đêm, vài giây) lời gọi dậy có thể bị bỏ, nhắc im tới lần mở App sau. Có sẵn từ 1.0.1. Đo và cân nhắc tắt ở bản sau.
 - NGHI: gập / mở máy gập, chia màn hình, đổi cỡ chữ lúc App đang mở có thể mất nối như đổi nền tối (hợp đồng mục 1). Đóng App mở lại là hết.

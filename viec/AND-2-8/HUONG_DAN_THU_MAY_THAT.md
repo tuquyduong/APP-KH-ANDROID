@@ -2,7 +2,7 @@
 Bản mới tự nhắc việc cả khi đã đóng App. Đã thử trên điện thoại ảo (Android 8, 10, 13, 14, 15, 16); phần này để chắc điện thoại thật cũng chạy.
 
 ## Đọc trước
-**Ca 10 bấm Đăng xuất: việc trong Kế hoạch, kết quả trắc nghiệm, giỏ hàng và chuông tự ghi trên điện thoại đó sẽ mất, App không hỏi lại.** Nên mượn máy, hoặc dùng máy chưa ghi gì quan trọng trong Kế hoạch. App và Chrome trên cùng một điện thoại dùng chung dữ liệu.
+**Ca 10 bấm Đăng xuất: việc trong Kế hoạch, kết quả trắc nghiệm, giỏ hàng và chuông tự ghi trên điện thoại đó sẽ mất, App không hỏi lại.** Nên mượn máy, hoặc dùng máy chưa ghi gì quan trọng trong Kế hoạch. Đăng nhập một tài khoản khác với tài khoản đang có trên máy cũng xoá như vậy, ngay từ ca 2. Máy tốt nhất là máy chưa từng đăng nhập Tứ Quý Đường. App và Chrome trên cùng một điện thoại dùng chung dữ liệu.
 
 ## Trước khi thử (chat Android làm cùng chủ quán)
 1. App KH gộp nhánh `viec/KH-AND-2` và thêm quyền ở `assetlinks.json`. **Chưa có bước này thì App mở được nhưng không nhắc được.**
