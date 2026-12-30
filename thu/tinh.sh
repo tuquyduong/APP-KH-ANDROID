@@ -23,6 +23,8 @@ man_toi() { ! man_sang "$1"; }
 kiem "phép 'màn đã sáng' KHÔNG nhận màn tối (xanh oan lượt 34f0c5c)" man_toi thu/mau/man_toi.raw.gz
 kiem "phép 'màn đã sáng' nhận Trang chủ" man_sang thu/mau/man_trang_chu.raw.gz
 kiem "phép 'dải hồng' nhận Trang chủ" bash -c "python3 thu/do_sang.py thu/mau/man_trang_chu.raw.gz dai | grep -qx hong"
+kiem "đọc được sổ hẹn của Android 8 (hai lần hẹn, chậm nhất 543 giây)" bash -c "[ \"\$(python3 thu/hen_toi_da.py < thu/mau/hen_android_8.txt)\" = '2 543' ]"
+kiem "đọc được sổ hẹn của Android 14 (một lần hẹn, chậm nhất 527 giây)" bash -c "[ \"\$(python3 thu/hen_toi_da.py < thu/mau/hen_android_14.txt)\" = '1 527' ]"
 G2=$(mktemp -d); python3 -c "import struct,sys; sys.stdout.buffer.write(struct.pack('<IIII',10,200,1,0)+bytes((250,250,250,255))*2000)" > "$G2/trang.raw"
 dai_khac() { ! python3 thu/do_sang.py "$1" dai | grep -qx hong; }
 kiem "phép 'màn đã sáng' KHÔNG nhận màn trống (xanh oan lượt 58e9071)" man_toi "$G2/trang.raw"

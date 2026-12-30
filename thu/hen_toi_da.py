@@ -19,4 +19,14 @@ for dong in sys.stdin:
     cuoi = re.search(r'maxWhenElapsed=(\S+)', dong)
     if ma and cuoi:
         hen[ma] = giay(cuoi.group(1))
+        ma = None
+        continue
+    # Android 8 không ghi sẵn lúc chậm nhất, chỉ ghi giờ hẹn rồi tới khoảng cho phép trễ ở dòng sau
+    dau_gio = re.search(r'\bwhenElapsed=(\S+)', dong)
+    if ma and dau_gio:
+        hen[ma] = giay(dau_gio.group(1))
+    tre = re.search(r'^\s*window=(\S+)', dong)
+    if ma and ma in hen and tre:
+        hen[ma] += max(0, giay(tre.group(1)))
+        ma = None
 print(len(hen), round(max(hen.values())) if hen else -1)

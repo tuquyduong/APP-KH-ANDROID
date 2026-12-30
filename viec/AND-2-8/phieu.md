@@ -6,7 +6,7 @@ Có một gói đúng như sẽ nộp Google (rút gọn mã, số bản 1.1.0),
 - `app/build.gradle`, `twa-manifest.json`: số bản 1.1.0 (versionCode 3). Không đổi gì khác.
 - `ci/dung_thu.sh`: dựng thêm gói nộp (AAB) chưa ký, kiểm gói; `.github/workflows/may_ao.yml`: chạy thêm bài Bước 8.
 - `thu/buoc_8.sh`, `README.md` (một đoạn về phần nhắc việc), `viec/AND-2-8/`.
-- Bài thử dùng chung: `thu/chung.sh` (`dung_trinh_duyet`), `thu/nhac.sh` (chuyển ba hàm nghe lời báo từ `thu/buoc_7.sh` sang, không đổi nội dung), `thu/chromium_moi.sh`.
+- Bài thử dùng chung: `thu/chung.sh` (`dung_trinh_duyet`), `thu/nhac.sh` (chuyển ba hàm nghe lời báo từ `thu/buoc_7.sh` sang, không đổi nội dung), `thu/chromium_moi.sh`, `thu/hen_toi_da.py` + mẫu ở `thu/mau/`, `thu/tinh.sh`; `thu/buoc_7.sh` (gỡ App trước khi cài lại 1.0.1); `ci/kiem_goi.sh`, `ci/goc_trong.py`.
 Không thêm thư viện. Mã App chỉ sửa khi người soát chỉ ra lỗi.
 ## Cấm
 main, Release, tag. KHÔNG ký bằng khoá thật, KHÔNG nộp Google. Không gọi web thật hay POS thật.

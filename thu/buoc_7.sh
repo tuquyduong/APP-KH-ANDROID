@@ -173,7 +173,7 @@ ban_chrome() { adb shell dumpsys package com.android.chrome | grep -m1 -oP 'vers
 if [ "$TD" != com.android.chrome ] && [ "$(ban_chrome)" -lt 115 ]; then
   adb shell pm enable com.android.chrome; adb shell cmd role add-role-holder android.app.role.BROWSER com.android.chrome; adb shell am force-stop $TD; adb shell pm disable-user --user 0 "$TD"
   TD=com.android.chrome; echo "  trình duyệt quá cũ: Chrome $(ban_chrome)"; mo_cu() { cai_roi_mo "$1"; sleep 25; }
-  chrome_gia "--remote-allow-origins=*"; adb logcat -c; mo_cu app-cu.apk; chup b7_chrome_cu_ban_1_0_1; adb logcat -d > "$KQ/b7_chrome_cu_101.txt"
+  chrome_gia "--remote-allow-origins=*"; adb logcat -c; adb uninstall $GOI; mo_cu app-cu.apk; chup b7_chrome_cu_ban_1_0_1; adb logcat -d > "$KQ/b7_chrome_cu_101.txt"
   chrome_gia "--remote-allow-origins=*"; adb logcat -c; so_tai=$(dem '.su=="tai"'); mo_cu $NANG; chup b7_chrome_cu_ban_moi
   kiem "trình duyệt quá cũ: trang web được tải thật" hon '.su=="tai"' "$so_tai"
   kiem "trình duyệt quá cũ: App mở ra trang trong trình duyệt" bash -c "adb shell dumpsys activity activities | grep -E 'topResumedActivity|mResumedActivity' | grep -q com.android.chrome"
