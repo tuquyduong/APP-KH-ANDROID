@@ -1,5 +1,5 @@
 # AND-2-8 — trạng thái
-Viết trước trong lúc máy chạy Bước 7, chưa tính là đã sang bước.
+**ĐẠT 30.12.2026 trên máy ảo** ở `153c6bb` (runs/52742524817), đủ Bước 0 đến 8. Dừng, chờ chủ quán: điện thoại thật, ký gói, tài khoản Google.
 ## Ảnh hưởng
 ĐỔI: số bản 1.0.1 (2) thành 1.1.0 (3). `CauNoiWeb.java`: cách xin cửa (H8). PHẢI GIỮ NGUYÊN: mã gói, phần còn lại của mã App Bước 7, hợp đồng tin với web, chữ khách thấy, quyền, main, gói 1.0.1.
 Bài thử dùng chung có đổi: `thu/hen_toi_da.py` (đọc được sổ hẹn của Android 8; đời khác cho số như cũ), ba hàm nghe lời báo chuyển từ `buoc_7.sh` sang `nhac.sh`, `buoc_7.sh` gỡ App trước khi cài lại bản 1.0.1 ở cảnh trình duyệt quá cũ. Bước 0 đến 7 không bớt ca nào.
@@ -30,6 +30,10 @@ Sửa ở `CauNoiWeb.xinCua`: Chrome nhận lời mà quá 2 giây chưa báo c�
 ### Soát độc lập chỗ sửa: 0 nặng, 2 vừa, 5 nhẹ
 Vừa 1 (điện thoại chậm có thể xin đôi): đo như trên, không hại. Còn phép hỏi `assetlinks.json` thật qua mạng yếu thì máy ảo bỏ qua, ghi ở Chưa kiểm. Vừa 2 (đột biến trong bài Bước 4 trông vào may rủi, hỏng kiểu gì cũng tính là bắt): thay bằng gói giả đúng cảnh trình duyệt bỏ quên lần xin đầu, chắc chắn, chạy được trên cả hai trình duyệt.
 Nhẹ: đã huỷ hẹn khi Chrome tắt, sửa ba câu chú thích, thêm đột biến `xin_thua`. Trang tải lại giữa lúc đang hẹn thì có thể xin đôi: để nguyên vì đo không hại.
+### Lượt đủ sau khi sửa: `153c6bb` (runs/52742524817), chín máy xanh hết
+Bước 0 đến 6 trên Chrome 124 và Chromium 162: 9, 51, 17, 81, 51 hoặc 50, 77, 49 · 0. Bước 7: 102, 110, 108, 108, 107, 105, 105 · 0. Bước 8: 25·0 ở Android 14, 15, 16, 22·0 ở 8, 10, 13. Kiểm gói nộp 13·0.
+Cảnh AD4: 10 vòng chạm "Nối lại" không hỏng vòng nào ở cả hai trình duyệt; "trình duyệt bỏ quên lần xin đầu" App tự xin lại; đột biến xin thừa bị bắt.
+Đã xem ảnh `b0`, `b3` đến `b8`: Trang chủ đủ, lời báo đúng việc, chạm ra đúng bảng việc trên cả bảy máy. `b7_sau_don` trên Android 13, 14, 15, 16 với Chromium 162 hiện dải "Bật lại": đúng hợp đồng mục 1 (máy thiếu bộ nhớ dọn trang nằm nền), chạm một cái là được, y như lượt `965c0aa` và `c231594`.
 
 ## Phát hiện
 - NGHI, chưa đo: `allowBackup="true"` thì lúc Google đang sao lưu App (ban đêm, vài giây) lời gọi dậy có thể bị bỏ, nhắc im tới lần mở App sau. Có sẵn từ 1.0.1. Đo và cân nhắc tắt ở bản sau.
@@ -37,4 +41,6 @@ Nhẹ: đã huỷ hẹn khi Chrome tắt, sửa ba câu chú thích, thêm độ
 - Trên Android 8, phần riêng bị tắt lúc trang đang mở rồi khách chạm "Bật lại": trang có thể chồng một lớp. Chưa kiểm.
 - Gộp vào main là máy tự tạo Release v1.1.0: chỉ gộp khi chủ quán đã đồng ý.
 ## Chưa kiểm
+Bản luật so thẳng với kho POS: lượt tự chạy không đọc được kho đó; sổ điều phối ghi `KHUON_LOI.md` ở POS vừa thêm bài ngày 30.12, bản chép ở đây còn là bản 29.12.
+Vân tay thật, đơn đẩy thật; Android 5 đến 7, 9, 11, 12; App thật khi web chưa có `use_as_origin`.
 Điện thoại thật: chờ chủ quán. Chrome hỏi `assetlinks.json` thật qua mạng yếu mất bao lâu, có quá 2 giây không (xem dòng `TQD_CUA` trong nhật ký máy).
