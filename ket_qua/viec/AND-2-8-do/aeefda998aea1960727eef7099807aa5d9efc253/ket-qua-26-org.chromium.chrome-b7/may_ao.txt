@@ -1,0 +1,270 @@
+Chromium bản dựng 1460026
+Performing Streamed Install
+Success
+Package org.chromium.chrome new state: enabled
+cmd: Can't find service: role
+Package com.android.chrome new state: disabled-user
+Android 8.0.0 · API 26
+Chrome versionName=138.0.7179.0
+Package com.android.vending new state: disabled-user
+Success
+/tmp/chrome-command-line: 1 file pushed, 0 skipped. 1.8 MB/s (134 bytes in 0.000s)
+cmd: Can't find service: locale
+Bad argument: java.lang.IllegalArgumentException: Unknown permission: android.permission.POST_NOTIFICATIONS
+usage: pm path [--user USER_ID] PACKAGE
+       pm dump PACKAGE
+       pm install [-lrtsfd] [-i PACKAGE] [--user USER_ID] [PATH]
+       pm install-create [-lrtsfdp] [-i PACKAGE] [-S BYTES]
+               [--install-location 0/1/2]
+               [--force-uuid internal|UUID]
+       pm install-write [-S BYTES] SESSION_ID SPLIT_NAME [PATH]
+       pm install-commit SESSION_ID
+       pm install-abandon SESSION_ID
+       pm uninstall [-k] [--user USER_ID] [--versionCode VERSION_CODE] PACKAGE
+       pm set-installer PACKAGE INSTALLER
+       pm move-package PACKAGE [internal|UUID]
+       pm move-primary-storage [internal|UUID]
+       pm clear [--user USER_ID] PACKAGE
+       pm enable [--user USER_ID] PACKAGE_OR_COMPONENT
+       pm disable [--user USER_ID] PACKAGE_OR_COMPONENT
+       pm disable-user [--user USER_ID] PACKAGE_OR_COMPONENT
+       pm disable-until-used [--user USER_ID] PACKAGE_OR_COMPONENT
+       pm default-state [--user USER_ID] PACKAGE_OR_COMPONENT
+       pm set-user-restriction [--user USER_ID] RESTRICTION VALUE
+       pm hide [--user USER_ID] PACKAGE_OR_COMPONENT
+       pm unhide [--user USER_ID] PACKAGE_OR_COMPONENT
+       pm grant [--user USER_ID] PACKAGE PERMISSION
+       pm revoke [--user USER_ID] PACKAGE PERMISSION
+       pm reset-permissions
+       pm set-app-link [--user USER_ID] PACKAGE {always|ask|never|undefined}
+       pm get-app-link [--user USER_ID] PACKAGE
+       pm set-install-location [0/auto] [1/internal] [2/external]
+       pm get-install-location
+       pm set-permission-enforced PERMISSION [true|false]
+       pm trim-caches DESIRED_FREE_SPACE [internal|UUID]
+       pm create-user [--profileOf USER_ID] [--managed] [--restricted] [--ephemeral] [--guest] USER_NAME
+       pm remove-user USER_ID
+       pm get-max-users
+
+NOTE: 'pm list' commands have moved! Run 'adb shell cmd package'
+  to display the new commands.
+
+pm path: print the path to the .apk of the given PACKAGE.
+
+pm dump: print system state associated with the given PACKAGE.
+
+pm install: install a single legacy package
+pm install-create: create an install session
+    -l: forward lock application
+    -r: replace existing application
+    -t: allow test packages
+    -i: specify the installer package name
+    -s: install application on sdcard
+    -f: install application on internal flash
+    -d: allow version code downgrade (debuggable packages only)
+    -p: partial application install
+    -g: grant all runtime permissions
+    -S: size in bytes of entire session
+
+pm install-write: write a package into existing session; path may
+  be '-' to read from stdin
+    -S: size in bytes of package, required for stdin
+
+pm install-commit: perform install of fully staged session
+pm install-abandon: abandon session
+
+pm set-installer: set installer package name
+
+pm uninstall: removes a package from the system. Options:
+    -k: keep the data and cache directories around after package removal.
+
+pm clear: deletes all data associated with a package.
+
+pm enable, disable, disable-user, disable-until-used, default-state:
+  these commands change the enabled state of a given package or
+  component (written as "package/class").
+
+pm grant, revoke: these commands either grant or revoke permissions
+    to apps. The permissions must be declared as used in the app's
+    manifest, be runtime permissions (protection level dangerous),
+    and the app targeting SDK greater than Lollipop MR1.
+
+pm reset-permissions: revert all runtime permissions to their default state.
+
+pm get-install-location: returns the current install location.
+    0 [auto]: Let system decide the best location
+    1 [internal]: Install on internal device storage
+    2 [external]: Install on external media
+
+pm set-install-location: changes the default install location.
+  NOTE: this is only intended for debugging; using this can cause
+  applications to break and other undersireable behavior.
+    0 [auto]: Let system decide the best location
+    1 [internal]: Install on internal device storage
+    2 [external]: Install on external media
+
+pm trim-caches: trim cache files to reach the given free space.
+
+pm create-user: create a new user with the given USER_NAME,
+  printing the new user identifier of the user.
+
+pm remove-user: remove the user with the given USER_IDENTIFIER,
+  deleting all data associated with that user
+
+CHỈ CHẠY BƯỚC 8 để lấy bằng chứng đỏ, KHÔNG tính là đạt
+== thu/buoc_8.sh
+Package org.chromium.chrome new state: enabled
+cmd: Can't find service: role
+Package com.android.chrome new state: disabled-user
+
+Exception occurred while executing:
+java.lang.IllegalArgumentException: Unknown package: com.tuquyduong.app
+	at com.android.server.pm.Settings.isOrphaned(Settings.java:4400)
+	at com.android.server.pm.PackageManagerService.isOrphaned(PackageManagerService.java:21529)
+	at com.android.server.pm.PackageManagerService.deletePackageVersioned(PackageManagerService.java:18603)
+	at com.android.server.pm.PackageInstallerService.uninstall(PackageInstallerService.java:913)
+	at com.android.server.pm.PackageManagerShellCommand.runUninstall(PackageManagerShellCommand.java:912)
+	at com.android.server.pm.PackageManagerShellCommand.onCommand(PackageManagerShellCommand.java:134)
+	at android.os.ShellCommand.exec(ShellCommand.java:96)
+	at com.android.server.pm.PackageManagerService.onShellCommand(PackageManagerService.java:21828)
+	at android.os.Binder.shellCommand(Binder.java:573)
+	at android.os.Binder.onTransact(Binder.java:473)
+	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:2644)
+	at com.android.server.pm.PackageManagerService.onTransact(PackageManagerService.java:3486)
+	at android.os.Binder.execTransact(Binder.java:674)
+Performing Streamed Install
+Success
+Success
+/tmp/chrome-command-line: 1 file pushed, 0 skipped. 2.1 MB/s (276 bytes in 0.000s)
+cmd: Can't find service: locale
+Bad argument: java.lang.IllegalArgumentException: Unknown permission: android.permission.POST_NOTIFICATIONS
+usage: pm path [--user USER_ID] PACKAGE
+       pm dump PACKAGE
+       pm install [-lrtsfd] [-i PACKAGE] [--user USER_ID] [PATH]
+       pm install-create [-lrtsfdp] [-i PACKAGE] [-S BYTES]
+               [--install-location 0/1/2]
+               [--force-uuid internal|UUID]
+       pm install-write [-S BYTES] SESSION_ID SPLIT_NAME [PATH]
+       pm install-commit SESSION_ID
+       pm install-abandon SESSION_ID
+       pm uninstall [-k] [--user USER_ID] [--versionCode VERSION_CODE] PACKAGE
+       pm set-installer PACKAGE INSTALLER
+       pm move-package PACKAGE [internal|UUID]
+       pm move-primary-storage [internal|UUID]
+       pm clear [--user USER_ID] PACKAGE
+       pm enable [--user USER_ID] PACKAGE_OR_COMPONENT
+       pm disable [--user USER_ID] PACKAGE_OR_COMPONENT
+       pm disable-user [--user USER_ID] PACKAGE_OR_COMPONENT
+       pm disable-until-used [--user USER_ID] PACKAGE_OR_COMPONENT
+       pm default-state [--user USER_ID] PACKAGE_OR_COMPONENT
+       pm set-user-restriction [--user USER_ID] RESTRICTION VALUE
+       pm hide [--user USER_ID] PACKAGE_OR_COMPONENT
+       pm unhide [--user USER_ID] PACKAGE_OR_COMPONENT
+       pm grant [--user USER_ID] PACKAGE PERMISSION
+       pm revoke [--user USER_ID] PACKAGE PERMISSION
+       pm reset-permissions
+       pm set-app-link [--user USER_ID] PACKAGE {always|ask|never|undefined}
+       pm get-app-link [--user USER_ID] PACKAGE
+       pm set-install-location [0/auto] [1/internal] [2/external]
+       pm get-install-location
+       pm set-permission-enforced PERMISSION [true|false]
+       pm trim-caches DESIRED_FREE_SPACE [internal|UUID]
+       pm create-user [--profileOf USER_ID] [--managed] [--restricted] [--ephemeral] [--guest] USER_NAME
+       pm remove-user USER_ID
+       pm get-max-users
+
+NOTE: 'pm list' commands have moved! Run 'adb shell cmd package'
+  to display the new commands.
+
+pm path: print the path to the .apk of the given PACKAGE.
+
+pm dump: print system state associated with the given PACKAGE.
+
+pm install: install a single legacy package
+pm install-create: create an install session
+    -l: forward lock application
+    -r: replace existing application
+    -t: allow test packages
+    -i: specify the installer package name
+    -s: install application on sdcard
+    -f: install application on internal flash
+    -d: allow version code downgrade (debuggable packages only)
+    -p: partial application install
+    -g: grant all runtime permissions
+    -S: size in bytes of entire session
+
+pm install-write: write a package into existing session; path may
+  be '-' to read from stdin
+    -S: size in bytes of package, required for stdin
+
+pm install-commit: perform install of fully staged session
+pm install-abandon: abandon session
+
+pm set-installer: set installer package name
+
+pm uninstall: removes a package from the system. Options:
+    -k: keep the data and cache directories around after package removal.
+
+pm clear: deletes all data associated with a package.
+
+pm enable, disable, disable-user, disable-until-used, default-state:
+  these commands change the enabled state of a given package or
+  component (written as "package/class").
+
+pm grant, revoke: these commands either grant or revoke permissions
+    to apps. The permissions must be declared as used in the app's
+    manifest, be runtime permissions (protection level dangerous),
+    and the app targeting SDK greater than Lollipop MR1.
+
+pm reset-permissions: revert all runtime permissions to their default state.
+
+pm get-install-location: returns the current install location.
+    0 [auto]: Let system decide the best location
+    1 [internal]: Install on internal device storage
+    2 [external]: Install on external media
+
+pm set-install-location: changes the default install location.
+  NOTE: this is only intended for debugging; using this can cause
+  applications to break and other undersireable behavior.
+    0 [auto]: Let system decide the best location
+    1 [internal]: Install on internal device storage
+    2 [external]: Install on external media
+
+pm trim-caches: trim cache files to reach the given free space.
+
+pm create-user: create a new user with the given USER_NAME,
+  printing the new user identifier of the user.
+
+pm remove-user: remove the user with the given USER_IDENTIFIER,
+  deleting all data associated with that user
+
+failed to clear the 'main' log
+9222
+  ✓ máy đang có bản 1.0.1 (đối chứng)
+  ✓ bản 1.0.1: mở được
+  ✓ bản 1.0.1: đăng nhập
+"2026-12-30"
+  ✓ nâng lên bản đóng gói (cài đè)
+  ✓ đúng bản 1.1.0, khác 1.0.1
+  ✓ là bản như phát hành, không phải bản gỡ lỗi (đối chứng)
+  ✓ bản đóng gói: mở được
+  ✓ còn đăng nhập, còn đủ việc
+  ✓ web nối được với phần riêng
+"2026-12-30"
+  ✓ đóng App: tới giờ máy báo
+           1798590240.008  5904  5904 I TQD_NHAC: bao id=1391728997 tre=2 ms
+  ✓ đúng việc của khách
+  ✓ bằng nhóm chuông của khách
+  ✓ chạm lời nhắc: mở đúng ngày, hiện bảng việc
+  ✓ chạm lời nhắc: khách nhìn thấy đúng bảng đó
+  ✓ mở lại App
+"2026-12-30"
+  ✗ đặt việc nữa: máy có hẹn (đối chứng)
+"ok"
+  ✗ bấm Đăng xuất
+  ✓ đăng xuất: máy hết hẹn
+  ✗ đăng xuất rồi: tới giờ KHÔNG báo việc cũ
+  ✓ App không chết, không treo
+  ✓ nhật ký máy không có tên việc
+BUOC_8: 18 đạt · 3 hỏng
+TỔNG: CÓ BÀI HỎNG
