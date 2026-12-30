@@ -10,12 +10,13 @@ const KHACH = { khach: { sdt: '0900000000', ten: 'Khach thu', xung_ho: 'chị', 
 function webThat(q, u, tra) {
   if (u.pathname.startsWith('/api/')) {
     const dung = u.pathname === '/api/kh/toi' && /khach-thu$/.test(q.headers.authorization || '');
+    if (dung) fs.appendFileSync(tepKet, JSON.stringify({ su: 'toi', luc: new Date().toISOString() }) + '\n'); // App hỏi "khách là ai": chưa hỏi được thì App không đặt nhắc
     return tra(dung ? 200 : u.pathname === '/api/kh/toi' ? 401 : 404, LOAI.json, JSON.stringify(dung ? KHACH : { error: 'chua gia', code: 'KHONG_TIM_THAY' }));
   }
   const tep = path.join(WEB, path.normalize(decodeURIComponent(u.pathname))), co = tep.startsWith(WEB) && fs.existsSync(tep) && fs.statSync(tep).isFile();
   if (!co && /\.[a-z0-9]+$/.test(u.pathname)) return tra(404, 'text/plain', '');
   const f = co ? tep : path.join(WEB, 'index.html');
-  if (!co) fs.appendFileSync(tepKet, JSON.stringify({ su: 'tai', duong: u.pathname }) + '\n'); // có người mở trang
+  if (!co) fs.appendFileSync(tepKet, JSON.stringify({ su: 'tai', duong: u.pathname, luc: new Date().toISOString() }) + '\n'); // có người mở trang
   return tra(200, LOAI[f.split('.').pop()] || 'application/octet-stream', fs.readFileSync(f));
 }
 const lenh = []; // lệnh bài thử đặt; trang giả tới lấy, mỗi lệnh phát đúng một lần

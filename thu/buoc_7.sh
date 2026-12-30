@@ -36,12 +36,13 @@ noi_duoc() {
 # Các cảnh khách mở lại App: phải nối được NGAY, không tính đường khách chạm "Bật lại" (chủ quán chốt AD3)
 noi_mot_luot() { sang /kehoach; sleep 5; sang_may "$1"; }
 # Wi-Fi của máy ảo có lúc tự rớt vài giây (Android 16, lượt 05b3cb7): trang chưa hỏi xong máy chủ "khách là ai" thì App cố ý chưa đặt nhắc, không phải mất nối. CHỈ khi nhật ký máy ghi Wi-Fi
-# ngắt giữa ca này mới làm lại, đúng một lần, và in ra; không có dòng đó thì vẫn là hỏng.
+# ngắt giữa ca này VÀ web không báo mất nối mới làm lại, đúng một lần, và in ra; còn lại vẫn là hỏng.
 mang_rot() { adb logcat -d -s wpa_supplicant:I 2>/dev/null | grep -c 'CTRL-EVENT-DISCONNECTED'; }
 noi_ngay() {
-  local r; r=$(mang_rot); noi_mot_luot "$1" && return 0
-  [ "$(mang_rot)" -gt "$r" ] || return 1
-  echo "  Wi-Fi máy ảo rớt giữa ca (việc $1 phút), làm lại một lần" >> "$KQ/b7_mang_rot.txt"; cho_toi 60 co_mang; noi_mot_luot $(($1 + 1))
+  local r tt; r=$(mang_rot); noi_mot_luot "$1" && return 0
+  tt=$(web '[dau(), dai()]'); echo "  việc $1 phút không sang máy, web đang thấy: $tt" >> "$KQ/b7_mang_rot.txt"
+  [ "$(mang_rot)" -gt "$r" ] && [ -n "$tt" ] && [[ "$tt" != *matNoi* ]] || return 1
+  echo "  Wi-Fi máy ảo rớt giữa ca, làm lại một lần" >> "$KQ/b7_mang_rot.txt"; cho_toi 60 co_mang; noi_mot_luot $(($1 + 1))
 }
 so_lop() { adb shell dumpsys activity activities > "$TAM/lop"; grep -cE 'Hist +#.*CustomTab' "$TAM/lop"; }
 tren_cung() { adb shell dumpsys activity activities | grep -E 'topResumedActivity|mResumedActivity' > "$TAM/tren"; grep -q "$1" "$TAM/tren"; }
