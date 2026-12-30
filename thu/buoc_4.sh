@@ -79,6 +79,33 @@ kiem "đúng là Cài đặt không mở (đối chứng)" tren_cung "$TD"
 kiem "khách chạm Nối lại rồi thì mở được" cua_moi cham_chu 'Nối lại máy'; kiem "nối lại rồi: mở được Cài đặt" hoi goi.noi_lai.moCaiDatApp.thong_bao '.tra.ket.da_mo==true'; kiem "nối lại rồi: đúng trang Cài đặt" cho_toi 20 tren_cung 'settings'
 adb shell input keyevent KEYCODE_HOME
 
+# Lặp cảnh trên: Chromium mới có lúc nhận lời xin cửa mà không mở (28/120 vòng ở lượt f96468d), một vòng thì xanh do may. Hỏng vòng nào giữ nhật ký máy của vòng đó rồi dừng.
+# lap_noi_lai <gói> <số vòng>: VONG_HONG = 0 là vòng nào chạm cũng có cửa
+lap_noi_lai() {
+  local v luc t ten=${1%.apk}; VONG_HONG=0
+  for v in $(seq 1 "$2"); do
+    luc=$(adb shell date '+%m-%d\ %H:%M:%S.000' | tr -d '\r\\')
+    if cua_moi cai_roi_mo "$1" >/dev/null 2>&1; then
+      ve_nha; adb shell am kill $GOI; sleep 5; mo_app >/dev/null; sleep 5; goi_ham "goi.lap_$ten$v.moCaiDatApp.thong_bao"; sleep 4
+      tren_cung settings && { adb shell input keyevent KEYCODE_BACK; sleep 3; }  # có lúc máy cho mở Cài đặt, che mất nút (lượt b6d23fd)
+      t=$(dem '.su=="co_cua"'); cham_chu 'Nối lại máy' && cho_toi 30 hon '.su=="co_cua"' "$t" && continue
+    fi
+    VONG_HONG=$v; chup "b4_lap_${ten}_$v"; adb shell "logcat -d -v time -T '$luc'" > "$KQ/b4_lap_${ten}_$v.txt"; grep TQD_CUA "$KQ/b4_lap_${ten}_$v.txt" | sed 's/^/    /'; return
+  done
+}
+lap_noi_lai app-thu.apk 10; kiem "chạm Nối lại 10 vòng, vòng nào cũng có cửa (hỏng ở vòng: $VONG_HONG)" [ "$VONG_HONG" -eq 0 ]
+# Giả đúng cảnh đó, không trông vào may rủi: gói "nuot" coi lần xin đầu của mỗi trang như bị trình duyệt bỏ quên (nhận lời mà không mở).
+xin_thua() { adb logcat -d -s TQD_CUA:V | awk '/cua mo/{m=1} /xin cua/&&m{n++} END{exit !n}'; }   # cửa mở rồi mà còn xin nữa
+khong_xin_thua() { [ "$(adb logcat -d -s TQD_CUA:V | grep -c 'cua mo')" -gt 0 ] && ! xin_thua; }
+adb logcat -c; cua_moi cai_roi_mo app-thu.apk; sleep 8; kiem "cửa mở rồi thì App không xin nữa" khong_xin_thua
+adb logcat -c; cua_moi cai_roi_mo app-db-xin_thua.apk; sleep 8; kiem "ĐỘT BIẾN cửa mở rồi vẫn xin: bài thử bắt được" xin_thua
+kiem "trình duyệt bỏ quên lần xin đầu: App tự xin lại, có cửa" cua_moi cai_roi_mo app-db-nuot.apk
+t=$(dem '.su=="co_cua"'); dat_lenh tai_lai; kiem "tải lại trang cũng vậy" cho_toi 40 hon '.su=="co_cua"' "$t"
+t=$(dem '.su=="co_cua"'); m=$(dem '.su=="mo"'); adb logcat -c; cai_roi_mo app-db-nuot_khong_doi.apk; kiem "ĐỘT BIẾN không đợi cửa mở: trang có mở (đối chứng)" cho_toi 60 hon '.su=="mo"' "$m"
+sleep 20; adb logcat -d -s TQD_CUA:V > "$KQ/b4_nuot.txt"; khong_cua() { [ "$(dem '.su=="co_cua"')" -eq "$t" ] && grep -q 'xin cua: true' "$KQ/b4_nuot.txt" && ! grep -q 'cua mo' "$KQ/b4_nuot.txt"; }
+kiem "ĐỘT BIẾN không đợi cửa mở: Chrome nhận lời mà web KHÔNG có cửa, bài thử bắt được" khong_cua
+adb shell input keyevent KEYCODE_HOME
+
 # Trang THẬT (có khoá bảo mật thật, không thanh địa chỉ): hộp hỏi phải là của App.
 adb shell am force-stop $GOI; adb uninstall $GOI; adb install app-thu.apk; dat_chrome --remote-allow-origins=*; mo_app; sleep 45
 adb forward tcp:9222 localabstract:chrome_devtools_remote; node --version; timeout 30 node --experimental-websocket thu/xin_quyen_that.js; sleep 4; chup b4_that_hop_hoi
