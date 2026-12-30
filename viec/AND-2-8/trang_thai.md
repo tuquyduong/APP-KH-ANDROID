@@ -10,6 +10,7 @@ Nhẹ, đã sửa: hướng dẫn theo từng đời máy, tên việc "Thử 3"
 Vòng 2 (2ffb292, 30.12.2026): ĐẠT phần đọc mã, 0 nặng, 0 vừa, 4 nhẹ; lỗi vòng 1 đã hết. Bốn điều nhẹ đã sửa: `noi_ngay` không làm lại khi web báo mất nối · ghi đúng mức về ca đỏ Android 16 · kiểm gói thêm đối chứng cho bản khai trong gói nộp · hướng dẫn nhắc cả chuyện đăng nhập tài khoản khác.
 ## Kết quả máy
 Lượt `965c0aa` (runs/52649261574): bảy máy bài Bước 7 và 8 xanh hết. Bước 8: 22·0 trên Android 8, 10, 13, 14, 15 (hai trình duyệt), 16. Kiểm gói nộp 12·0. Hai máy chạy Bước 0 đến 6: chưa xong lúc ghi. Ảnh `b8_*` của lượt này: chưa xem.
+Câu chữ dải giờ chính xác (H6): thêm ca vào `thu/buoc_8.sh`, web `7066eaa6`. CHƯA chạy máy.
 ## Phát hiện
 - NGHI, chưa đo: `allowBackup="true"` thì lúc Google đang sao lưu App (ban đêm, vài giây) lời gọi dậy có thể bị bỏ, nhắc im tới lần mở App sau. Có sẵn từ 1.0.1. Đo và cân nhắc tắt ở bản sau.
 - NGHI: gập / mở máy gập, chia màn hình, đổi cỡ chữ lúc App đang mở có thể mất nối như đổi nền tối (hợp đồng mục 1). Đóng App mở lại là hết.

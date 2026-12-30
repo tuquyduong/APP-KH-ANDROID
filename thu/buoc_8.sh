@@ -21,6 +21,12 @@ kiem "còn đăng nhập, còn đủ việc" la 'viecLuu()' "$VIEC"
 kiem "web nối được với phần riêng" cho_toi 60 la 'dau()' '"1"'
 if ! la 'dau()' '"1"'; then echo "  DỪNG SỚM: không nối được thì các ca nhắc chắc chắn hỏng, chưa chạy"; adb logcat -d > "$KQ/b8_logcat.txt"; chup b8_khong_noi; kill "$NGHE"; ket; exit 1; fi
 sleep 15  # việc và chuông của khách sang máy
+# Android 14 trở lên: dải mời cho phép giờ chính xác, đúng câu chủ quán chốt 30.12 (AD1), nút mở thẳng công tắc của App này nên câu không phải chỉ đường
+mo_cong_tac() { [[ "$(man_dang_mo)" == *settings* ]] && co_chu 'Tứ Quý Đường'; }
+if [ "$(adb shell getprop ro.build.version.sdk | tr -d '\r')" -ge 34 ]; then
+  sang /kehoach; kiem "dải giờ chính xác: đúng câu đã chốt" cho_toi 60 co_chu 'Cho phép nhận báo thức để App nhắc đúng giờ bạn hẹn'; kiem "dải giờ chính xác: nút Cho phép có thật trên màn" cho_toi 60 thay_nut 'Cho phép'; chup b8_dai_dung_gio
+  cham_chu 'Cho phép'; kiem "chạm Cho phép: mở thẳng công tắc của App này" cho_toi 30 mo_cong_tac; chup b8_cong_tac; adb shell input keyevent KEYCODE_BACK; sleep 5
+fi
 n=$(so_lan_bao); web 'gieo(3)'; sleep 8; dong_app
 kiem "đóng App: tới giờ máy báo" cho_toi 400 bao_moi "$n"; echo "  $(tail -1 "$TAM/nk_giu")"
 kiem "đúng việc của khách" tb_viec 'Viec that 1'; kiem "bằng nhóm chuông của khách" tb_viec 'channel=tqd_tieng_tthu'
