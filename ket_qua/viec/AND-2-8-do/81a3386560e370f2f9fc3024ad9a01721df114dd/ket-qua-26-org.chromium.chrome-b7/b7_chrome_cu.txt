@@ -1,0 +1,534 @@
+--------- beginning of main
+12-30 02:45:19.565  1507  1576 E AudioFlinger: not enough memory for AudioTrack size=131296
+12-30 02:45:19.565  1507  1576 D MemoryDealer:   AudioTrack (0xf09fc280, size=4194304)
+12-30 02:45:19.565  1507  1576 D MemoryDealer:     0: 0xf09fc290 | 0x00000000 | 0x000200E0 | A 
+12-30 02:45:19.565  1507  1576 D MemoryDealer:     1: 0xf09fc2b0 | 0x000200E0 | 0x000200E0 | A 
+12-30 02:45:19.565  1507  1576 D MemoryDealer:     2: 0xf09fc370 | 0x000401C0 | 0x000200E0 | A 
+12-30 02:45:19.565  1507  1576 D MemoryDealer:     3: 0xf09fc620 | 0x000602A0 | 0x000200E0 | A 
+12-30 02:45:19.565  1507  1576 D MemoryDealer:     4: 0xf09fc7f0 | 0x00080380 | 0x000200E0 | A 
+12-30 02:45:19.565  1507  1576 D MemoryDealer:     5: 0xf09fc980 | 0x000A0460 | 0x000200E0 | A 
+12-30 02:45:19.565  1507  1576 D MemoryDealer:     6: 0xf09fc300 | 0x000C0540 | 0x000200E0 | A 
+12-30 02:45:19.565  1507  1576 D MemoryDealer:     7: 0xf09fcd90 | 0x000E0620 | 0x000200E0 | A 
+12-30 02:45:19.565  1507  1576 D MemoryDealer:     8: 0xf0f192b0 | 0x00100700 | 0x000200E0 | A 
+12-30 02:45:19.565  1507  1576 D MemoryDealer:     9: 0xf0f19430 | 0x001207E0 | 0x000200E0 | A 
+12-30 02:45:19.565  1507  1576 D MemoryDealer:    10: 0xf09fcc10 | 0x001408C0 | 0x000200E0 | A 
+12-30 02:45:19.565  1507  1576 D MemoryDealer:    11: 0xf0f19780 | 0x001609A0 | 0x000200E0 | A 
+12-30 02:45:19.565  1507  1576 D MemoryDealer:    12: 0xf09fcea0 | 0x00180A80 | 0x000200E0 | A 
+12-30 02:45:19.565  1507  1576 D MemoryDealer:    13: 0xf0f19940 | 0x001A0B60 | 0x000200E0 | A 
+12-30 02:45:19.565  1507  1576 D MemoryDealer:    14: 0xf0f19ad0 | 0x001C0C40 | 0x000200E0 | A 
+12-30 02:45:19.565  1507  1576 D MemoryDealer:    15: 0xf0f19c20 | 0x001E0D20 | 0x000200E0 | A 
+12-30 02:45:19.565  1507  1576 D MemoryDealer:    16: 0xf0f19df0 | 0x00200E00 | 0x000200E0 | A 
+12-30 02:45:19.565  1507  1576 D MemoryDealer:    17: 0xf0f19f80 | 0x00220EE0 | 0x000200E0 | A 
+12-30 02:45:19.565  1507  1576 D MemoryDealer:    18: 0xeefe70d0 | 0x00240FC0 | 0x000200E0 | A 
+12-30 02:45:19.565  1507  1576 D MemoryDealer:    19: 0xeefe7250 | 0x002610A0 | 0x000200E0 | A 
+12-30 02:45:19.565  1507  1576 D MemoryDealer:    
+12-30 02:45:19.565  1507  1576 E AudioFlinger: createRecordTrack_l() initCheck failed -12; no control block?
+12-30 02:45:19.565  2405  2517 E AudioRecord: AudioFlinger could not create record track, status: -12
+12-30 02:45:19.573  1507 10183 I AudioFlinger: AudioFlinger's thread 0xecb06700 tid=10183 ready to run
+12-30 02:45:19.575  2405  2517 E AudioRecord-JNI: Error creating AudioRecord instance: initialization check failed with status -12.
+12-30 02:45:19.575  2405  2517 E android.media.AudioRecord: Error code -20 when initializing native AudioRecord object.
+12-30 02:45:19.575  2405  2517 I MicrophoneInputStream: mic_started com.google.android.apps.gsa.staticplugins.aa.c@cfcb349
+12-30 02:45:19.580  2405  2517 I MicrophoneInputStream: mic_close com.google.android.apps.gsa.staticplugins.aa.c@cfcb349
+12-30 02:45:19.581  2405  8411 I MicroRecognitionRunner: Detection finished
+12-30 02:45:19.581  2405  8411 W ErrorReporter: reportError [type: 211, code: 524300]: Error reading from input stream
+12-30 02:45:19.581  2405  2716 I MicroRecognitionRunner: Stopping hotword detection.
+12-30 02:45:19.581  2405  8411 W ErrorProcessor: onFatalError, processing error from engine(4)
+12-30 02:45:19.581  2405  8411 W ErrorProcessor: com.google.android.apps.gsa.shared.speech.b.g: Error reading from input stream
+12-30 02:45:19.581  2405  8411 W ErrorProcessor: 	at com.google.android.apps.gsa.staticplugins.recognizer.j.a.a(SourceFile:28)
+12-30 02:45:19.581  2405  8411 W ErrorProcessor: 	at com.google.android.apps.gsa.staticplugins.recognizer.j.b.run(SourceFile:15)
+12-30 02:45:19.581  2405  8411 W ErrorProcessor: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:457)
+12-30 02:45:19.581  2405  8411 W ErrorProcessor: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-30 02:45:19.581  2405  8411 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.ax.run(SourceFile:14)
+12-30 02:45:19.581  2405  8411 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+12-30 02:45:19.581  2405  8411 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+12-30 02:45:19.581  2405  8411 W ErrorProcessor: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+12-30 02:45:19.581  2405  8411 W ErrorProcessor: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+12-30 02:45:19.581  2405  8411 W ErrorProcessor: 	at java.lang.Thread.run(Thread.java:764)
+12-30 02:45:19.581  2405  8411 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.ai.run(SourceFile:6)
+12-30 02:45:19.581  2405  8411 W ErrorProcessor: Caused by: com.google.android.apps.gsa.shared.exception.GsaIOException: Error code: 393238 | Buffer overflow, no available space.
+12-30 02:45:19.581  2405  8411 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.Tee.f(SourceFile:103)
+12-30 02:45:19.581  2405  8411 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.au.read(SourceFile:2)
+12-30 02:45:19.581  2405  8411 W ErrorProcessor: 	at java.io.InputStream.read(InputStream.java:101)
+12-30 02:45:19.581  2405  8411 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.ao.run(SourceFile:18)
+12-30 02:45:19.581  2405  8411 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.an.run(SourceFile:2)
+12-30 02:45:19.581  2405  8411 W ErrorProcessor: 	... 9 more
+12-30 02:45:19.581  2405  8411 I AudioController: internalShutdown
+12-30 02:45:19.583  2405  2405 I MicroDetectionWorker: onReady
+12-30 02:45:19.583  2405  2405 I MicroDetector: Keeping mic open: false
+12-30 02:45:19.583  2405  2405 I MicroDetectionWorker: #onError(false)
+12-30 02:45:19.583  2405  8403 I DeviceStateChecker: DeviceStateChecker cancelled
+12-30 02:45:19.673  2050 10179 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-30 02:45:19.685  2405  8410 E PlaceStateUpdater: Received no places
+12-30 02:45:19.686 10175 10175 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-30 02:45:19.689  2050 10177 I ctxmgr  : [ProducerStatusImpl] updateStateForNewContextData: inactive, contextName=7 [CONTEXT service_id=47 ]
+12-30 02:45:19.689  2050  2050 I GeofencerStateMachine: removeGeofences: removeRequest=RemoveGeofencingRequest[REMOVE_BY_PENDING_INTENT pendingIntent=PendingIntent[creatorPackage=com.google.android.gms], packageName=com.google.android.gms]
+12-30 02:45:19.690  2050  2050 I GeofencerStateMachine: removeGeofences: removeRequest=RemoveGeofencingRequest[REMOVE_BY_PENDING_INTENT pendingIntent=PendingIntent[creatorPackage=com.google.android.gms], packageName=com.google.android.gms]
+12-30 02:45:19.691  2050 10179 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-30 02:45:19.691  2050 10186 I PlacesLogger: [PlaceInferenceEngine]: [anon] Changed inference mode: 0 [CONTEXT service_id=253 ]
+12-30 02:45:19.694  2050 10189 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-30 02:45:19.694  2405  8403 E PlaceStateUpdater: Received no places
+12-30 02:45:19.703  2050 10177 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-30 02:45:19.705  2050 10186 I LogUtils: [Places]: ?: PlacesBleScanner start() with priority 2 [CONTEXT service_id=253 ]
+12-30 02:45:19.706  2050 10186 I PlacesLogger: [PlaceInferenceEngine]: [anon] Changed inference mode: 1 [CONTEXT service_id=253 ]
+12-30 02:45:19.707  2050  2050 E BeaconBle: Missing BluetoothAdapter [CONTEXT service_id=111 ]
+12-30 02:45:19.707  2050  2050 I BeaconBle: BLE 'KK+' software access layer enabled [CONTEXT service_id=111 ]
+12-30 02:45:19.710 10175 10175 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-30 02:45:19.715  2050 10186 I Places  : Converted 1 out of 1 WiFi scans
+12-30 02:45:19.716  2050 10177 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-30 02:45:19.717  2050 10186 I PlacesLogger: [PlaceInferenceEngine]: [anon] Changed inference mode: 1 [CONTEXT service_id=253 ]
+12-30 02:45:19.717  2050 10187 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-30 02:45:19.718  2050 10177 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-30 02:45:19.718  2050  2050 I BeaconBle: Client requested scan, settings=BleSettings [scanMode=ZERO_POWER, callbackType=ALL_MATCHES, reportDelayMillis=0, 1 filters, 0 clients, callingClientName=Places] [CONTEXT service_id=111 ]
+12-30 02:45:19.718  2050  2050 I BeaconBle: Scan : No clients left, canceling alarm. [CONTEXT service_id=111 ]
+12-30 02:45:19.719  2050  2050 E BeaconBle: Scan couldn't start for Places [CONTEXT service_id=111 ]
+12-30 02:45:19.719  2050  2050 W Places  : BLE failure while scanning - code 5
+12-30 02:45:19.720 10175 10175 D AndroidRuntime: Calling main entry com.android.commands.pm.Pm
+12-30 02:45:19.723 10175 10175 I app_process: System.exit called, status: 1
+12-30 02:45:19.723 10175 10175 I AndroidRuntime: VM exiting with result code 1.
+12-30 02:45:19.730  2050 10187 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-30 02:45:19.730  2050 10177 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-30 02:45:19.731  2050 10186 I PlacesLogger: [PlaceInferenceEngine]: Too few candidate results: percentageOfMissingArea 100 [CONTEXT service_id=253 ]
+12-30 02:45:19.731  2234 10162 I Icing   : updateResources: need to parse acek{com.android.chrome}
+12-30 02:45:19.732  2050 10177 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-30 02:45:19.732  2050 10188 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-30 02:45:19.732  2050 10189 E cklt    : *~*~*~ Channel {0} was not shutdown properly!!! ~*~*~*
+12-30 02:45:19.732  2050 10189 E cklt    :     Make sure to call shutdown()/shutdownNow() and wait until awaitTermination() returns true.
+12-30 02:45:19.732  2050 10189 E cklt    : java.lang.RuntimeException: ManagedChannel allocation site
+12-30 02:45:19.732  2050 10189 E cklt    : 	at ckls.<init>(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+12-30 02:45:19.732  2050 10189 E cklt    : 	at cklt.<init>(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-30 02:45:19.732  2050 10189 E cklt    : 	at ckfk.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):21)
+12-30 02:45:19.732  2050 10189 E cklt    : 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):29)
+12-30 02:45:19.732  2050 10189 E cklt    : 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):52)
+12-30 02:45:19.732  2050 10189 E cklt    : 	at bjxl.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-30 02:45:19.732  2050 10189 E cklt    : 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+12-30 02:45:19.732  2050 10189 E cklt    : 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+12-30 02:45:19.732  2050 10189 E cklt    : 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+12-30 02:45:19.732  2050 10189 E cklt    : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+12-30 02:45:19.732  2050 10189 E cklt    : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+12-30 02:45:19.732  2050 10189 E cklt    : 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-30 02:45:19.732  2050 10189 E cklt    : 	at java.lang.Thread.run(Thread.java:764)
+12-30 02:45:19.733  2050 10184 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-30 02:45:19.738  2405  8406 E PlaceStateUpdater: Received no places
+12-30 02:45:19.751  2050 10188 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-30 02:45:19.751  2050 10188 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-30 02:45:19.751  2050 10188 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-30 02:45:19.754  2234 10162 I Icing   : Indexing com.android.chrome-omnibox from com.android.chrome
+12-30 02:45:19.755  1950  1950 D CarrierSvcBindHelper: No carrier app for: 0
+12-30 02:45:19.763 10207 10207 W zygote  : Unexpected CPU variant for X86 using defaults: x86_64
+12-30 02:45:19.765  2050 10188 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-30 02:45:19.765  2050 10188 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-30 02:45:19.765  2050 10188 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-30 02:45:19.781  2234 10162 I Icing   : Indexing done com.android.chrome-omnibox
+12-30 02:45:19.795  2050 10186 W LogUtils: [Places]: ?: Failed to download inference model weights SLS
+12-30 02:45:19.795  2050 10186 W LogUtils: ckdr: NOT_FOUND: Requested entity was not found.
+12-30 02:45:19.795  2050 10186 W LogUtils: 	at ckdq.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+12-30 02:45:19.795  2050 10186 W LogUtils: 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):57)
+12-30 02:45:19.795  2050 10186 W LogUtils: 	at bjxj.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-30 02:45:19.795  2050 10186 W LogUtils: 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+12-30 02:45:19.795  2050 10186 W LogUtils: 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+12-30 02:45:19.795  2050 10186 W LogUtils: 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+12-30 02:45:19.795  2050 10186 W LogUtils: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+12-30 02:45:19.795  2050 10186 W LogUtils: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+12-30 02:45:19.795  2050 10186 W LogUtils: 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-30 02:45:19.795  2050 10186 W LogUtils: 	at java.lang.Thread.run(Thread.java:764)
+12-30 02:45:19.795  2050 10186 W LogUtils: 
+12-30 02:45:19.795  2050 10186 W LogUtils: [CONTEXT service_id=253 ]
+12-30 02:45:19.795  2050 10186 W PlacesLogger: [PlaceInferenceEngine]: Failed to download model weights. Status code: 7 [CONTEXT service_id=253 ]
+12-30 02:45:19.795  2050 10187 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-30 02:45:19.795  2050 10179 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-30 02:45:19.799  2050 10186 W LogUtils: [Places]: ?: getPlaceInfos (SLS) failure
+12-30 02:45:19.799  2050 10186 W LogUtils: ckdr: NOT_FOUND: Requested entity was not found.
+12-30 02:45:19.799  2050 10186 W LogUtils: 	at ckdq.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+12-30 02:45:19.799  2050 10186 W LogUtils: 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):57)
+12-30 02:45:19.799  2050 10186 W LogUtils: 	at bjxl.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-30 02:45:19.799  2050 10186 W LogUtils: 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+12-30 02:45:19.799  2050 10186 W LogUtils: 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+12-30 02:45:19.799  2050 10186 W LogUtils: 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+12-30 02:45:19.799  2050 10186 W LogUtils: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+12-30 02:45:19.799  2050 10186 W LogUtils: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+12-30 02:45:19.799  2050 10186 W LogUtils: 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-30 02:45:19.799  2050 10186 W LogUtils: 	at java.lang.Thread.run(Thread.java:764)
+12-30 02:45:19.799  2050 10186 W LogUtils: 
+12-30 02:45:19.799  2050 10186 W LogUtils: [CONTEXT service_id=253 ]
+12-30 02:45:19.799  2050 10189 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-30 02:45:19.948  2332  2452 W OpenGLRenderer: Incorrectly called buildLayer on View: ShortcutAndWidgetContainer, destroying layer...
+--------- beginning of system
+12-30 02:45:22.562  1652  1756 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-30 02:45:23.546  1652  1671 E memtrack: Couldn't load memtrack module
+12-30 02:45:23.547  1652  1671 W android.os.Debug: failed to get memory consumption info: -1
+12-30 02:45:24.236  2234 10162 I ContentMaintenance: Internal cache bytes used: 0; limit: 100000000; download size: 0
+12-30 02:45:24.238  2234 10162 I RealtimeCacheCleanup: Beginning Realtime garbage collection.
+12-30 02:45:24.238  2234 10162 I RealtimeCacheCleanup: Finished Realtime garbage collection.
+12-30 02:45:24.583  2405  2405 I MicroDetectionWorker: #updateMicroDetector [detectionMode: [mDetectionMode: [1]]]
+12-30 02:45:24.583  2405  2405 I MicroDetectionWorker: #startMicroDetector [speakerMode: 0]
+12-30 02:45:24.584  2405  2405 I AudioController: Using mInputStreamFactoryBuilder
+12-30 02:45:24.584  2405  2405 I MicroDetectionWorker: onReady
+12-30 02:45:24.584  2405  8406 I MicroRecognitionRunner: Starting detection.
+12-30 02:45:24.585  2405  2517 I MicrophoneInputStream: mic_starting com.google.android.apps.gsa.staticplugins.aa.c@c9681ae
+12-30 02:45:24.585  1507 10230 I AudioFlinger: AudioFlinger's thread 0xec9836c0 tid=10230 ready to run
+12-30 02:45:24.586  1507  1576 E AudioFlinger: not enough memory for AudioTrack size=131296
+12-30 02:45:24.586  1507  1576 D MemoryDealer:   AudioTrack (0xf09fc280, size=4194304)
+12-30 02:45:24.586  1507  1576 D MemoryDealer:     0: 0xf09fc290 | 0x00000000 | 0x000200E0 | A 
+12-30 02:45:24.586  1507  1576 D MemoryDealer:     1: 0xf09fc2b0 | 0x000200E0 | 0x000200E0 | A 
+12-30 02:45:24.586  1507  1576 D MemoryDealer:     2: 0xf09fc370 | 0x000401C0 | 0x000200E0 | A 
+12-30 02:45:24.586  1507  1576 D MemoryDealer:     3: 0xf09fc620 | 0x000602A0 | 0x000200E0 | A 
+12-30 02:45:24.586  1507  1576 D MemoryDealer:     4: 0xf09fc7f0 | 0x00080380 | 0x000200E0 | A 
+12-30 02:45:24.586  1507  1576 D MemoryDealer:     5: 0xf09fc980 | 0x000A0460 | 0x000200E0 | A 
+12-30 02:45:24.586  1507  1576 D MemoryDealer:     6: 0xf09fc300 | 0x000C0540 | 0x000200E0 | A 
+12-30 02:45:24.586  1507  1576 D MemoryDealer:     7: 0xf09fcd90 | 0x000E0620 | 0x000200E0 | A 
+12-30 02:45:24.586  1507  1576 D MemoryDealer:     8: 0xf0f192b0 | 0x00100700 | 0x000200E0 | A 
+12-30 02:45:24.586  1507  1576 D MemoryDealer:     9: 0xf0f19430 | 0x001207E0 | 0x000200E0 | A 
+12-30 02:45:24.586  1507  1576 D MemoryDealer:    10: 0xf09fcc10 | 0x001408C0 | 0x000200E0 | A 
+12-30 02:45:24.586  1507  1576 D MemoryDealer:    11: 0xf0f19780 | 0x001609A0 | 0x000200E0 | A 
+12-30 02:45:24.586  1507  1576 D MemoryDealer:    12: 0xf09fcea0 | 0x00180A80 | 0x000200E0 | A 
+12-30 02:45:24.586  1507  1576 D MemoryDealer:    13: 0xf0f19940 | 0x001A0B60 | 0x000200E0 | A 
+12-30 02:45:24.586  1507  1576 D MemoryDealer:    14: 0xf0f19ad0 | 0x001C0C40 | 0x000200E0 | A 
+12-30 02:45:24.586  1507  1576 D MemoryDealer:    15: 0xf0f19c20 | 0x001E0D20 | 0x000200E0 | A 
+12-30 02:45:24.586  1507  1576 D MemoryDealer:    16: 0xf0f19df0 | 0x00200E00 | 0x000200E0 | A 
+12-30 02:45:24.586  1507  1576 D MemoryDealer:    17: 0xf0f19f80 | 0x00220EE0 | 0x000200E0 | A 
+12-30 02:45:24.586  1507  1576 D MemoryDealer:    18: 0xeefe70d0 | 0x00240FC0 | 0x000200E0 | A 
+12-30 02:45:24.586  1507  1576 D MemoryDealer:    19: 0xeefe7250 | 0x002610A0 | 0x000200E0 | A 
+12-30 02:45:24.586  1507  1576 D MemoryDealer:    
+12-30 02:45:24.586  1507  1576 E AudioFlinger: createRecordTrack_l() initCheck failed -12; no control block?
+12-30 02:45:24.586  2405  2517 E AudioRecord: AudioFlinger could not create record track, status: -12
+12-30 02:45:24.587  2405  2517 E AudioRecord-JNI: Error creating AudioRecord instance: initialization check failed with status -12.
+12-30 02:45:24.587  2405  2517 E android.media.AudioRecord: Error code -20 when initializing native AudioRecord object.
+12-30 02:45:24.587  2405  2517 I MicrophoneInputStream: mic_started com.google.android.apps.gsa.staticplugins.aa.c@c9681ae
+12-30 02:45:24.587  2405  2517 E ActivityThread: Failed to find provider info for com.google.android.apps.gsa.testing.ui.audio.recorded
+12-30 02:45:24.588  2405  2517 I MicrophoneInputStream: mic_close com.google.android.apps.gsa.staticplugins.aa.c@c9681ae
+12-30 02:45:24.588  2405  8406 I MicroRecognitionRunner: Detection finished
+12-30 02:45:24.589  2405  8406 W ErrorReporter: reportError [type: 211, code: 524300]: Error reading from input stream
+12-30 02:45:24.589  2405  2716 I MicroRecognitionRunner: Stopping hotword detection.
+12-30 02:45:24.589  2405  8406 W ErrorProcessor: onFatalError, processing error from engine(4)
+12-30 02:45:24.589  2405  8406 W ErrorProcessor: com.google.android.apps.gsa.shared.speech.b.g: Error reading from input stream
+12-30 02:45:24.589  2405  8406 W ErrorProcessor: 	at com.google.android.apps.gsa.staticplugins.recognizer.j.a.a(SourceFile:28)
+12-30 02:45:24.589  2405  8406 W ErrorProcessor: 	at com.google.android.apps.gsa.staticplugins.recognizer.j.b.run(SourceFile:15)
+12-30 02:45:24.589  2405  8406 W ErrorProcessor: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:457)
+12-30 02:45:24.589  2405  8406 W ErrorProcessor: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-30 02:45:24.589  2405  8406 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.ax.run(SourceFile:14)
+12-30 02:45:24.589  2405  8406 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+12-30 02:45:24.589  2405  8406 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+12-30 02:45:24.589  2405  8406 W ErrorProcessor: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+12-30 02:45:24.589  2405  8406 W ErrorProcessor: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+12-30 02:45:24.589  2405  8406 W ErrorProcessor: 	at java.lang.Thread.run(Thread.java:764)
+12-30 02:45:24.589  2405  8406 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.ai.run(SourceFile:6)
+12-30 02:45:24.589  2405  8406 W ErrorProcessor: Caused by: com.google.android.apps.gsa.shared.exception.GsaIOException: Error code: 393238 | Buffer overflow, no available space.
+12-30 02:45:24.589  2405  8406 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.Tee.f(SourceFile:103)
+12-30 02:45:24.589  2405  8406 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.au.read(SourceFile:2)
+12-30 02:45:24.589  2405  8406 W ErrorProcessor: 	at java.io.InputStream.read(InputStream.java:101)
+12-30 02:45:24.589  2405  8406 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.ao.run(SourceFile:18)
+12-30 02:45:24.589  2405  8406 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.an.run(SourceFile:2)
+12-30 02:45:24.589  2405  8406 W ErrorProcessor: 	... 9 more
+12-30 02:45:24.589  2405  8406 I AudioController: internalShutdown
+12-30 02:45:24.594  2405  2405 I MicroDetectionWorker: onReady
+12-30 02:45:24.594  2405  2405 I MicroDetector: Keeping mic open: false
+12-30 02:45:24.594  2405  2405 I MicroDetectionWorker: #onError(false)
+12-30 02:45:24.594  2405  8403 I DeviceStateChecker: DeviceStateChecker cancelled
+12-30 02:45:25.547  1652  1671 E memtrack: Couldn't load memtrack module
+12-30 02:45:25.547  1652  1671 W android.os.Debug: failed to get memory consumption info: -1
+12-30 02:45:25.898  1652  1684 W PackageParser: Unknown element under <manifest>: queries at /data/app/vmdl187400304.tmp/base.apk Binary XML file line #16
+12-30 02:45:25.899  1652  1684 I PackageManager.DexOptimizer: Running dexopt (dexoptNeeded=1) on: /data/app/vmdl187400304.tmp/base.apk pkg=com.tuquyduong.app isa=x86_64 dexoptFlags=boot_complete,debuggable,public target-filter=quicken oatDir=/data/app/vmdl187400304.tmp/oat sharedLibraries=null
+12-30 02:45:25.904 10237 10237 W dex2oat : Unexpected CPU variant for X86 using defaults: x86_64
+12-30 02:45:25.904 10237 10237 I dex2oat : /system/bin/dex2oat --input-vdex-fd=-1 --output-vdex-fd=10 --compiler-filter=quicken --debuggable --classpath-dir=/data/app/vmdl187400304.tmp
+12-30 02:45:26.283 10237 10237 I dex2oat : dex2oat took 378.871ms (840.321ms cpu) (threads: 4) arena alloc=10KB (10616B) java alloc=6MB (6770024B) native alloc=9MB (10481704B) free=2MB (2494424B)
+12-30 02:45:26.286  1652  1672 I ActivityManager: Force stopping com.tuquyduong.app appid=10079 user=-1: installPackageLI
+12-30 02:45:26.286  1652  1672 I ActivityManager: Killing 9936:com.tuquyduong.app/u0a79 (adj 900): stop com.tuquyduong.app
+12-30 02:45:26.301  1652  1684 I PackageManager: Package com.tuquyduong.app codePath changed from /data/app/com.tuquyduong.app--GdpK24zrclljCN3YtjQDQ== to /data/app/com.tuquyduong.app-16rvAsrQRrRHaN9RDzA6vQ==; Retaining data and using new
+12-30 02:45:26.301  1652  1684 W PackageManager: Code path for com.tuquyduong.app changing from /data/app/com.tuquyduong.app--GdpK24zrclljCN3YtjQDQ== to /data/app/com.tuquyduong.app-16rvAsrQRrRHaN9RDzA6vQ==
+12-30 02:45:26.301  1652  1684 W PackageManager: Resource path for com.tuquyduong.app changing from /data/app/com.tuquyduong.app--GdpK24zrclljCN3YtjQDQ== to /data/app/com.tuquyduong.app-16rvAsrQRrRHaN9RDzA6vQ==
+12-30 02:45:26.323  1652  1684 D PackageManager: Ephemeral installer not found with new action; try old one
+12-30 02:45:26.323  1652  1684 D PackageManager: Clear ephemeral installer activity
+12-30 02:45:26.325  2234 10154 I IntentFilterIntentOp: Verifying IntentFilter. verificationId:3 scheme:"https" hosts:"tuquyduong.com" package:"com.tuquyduong.app". [CONTEXT service_id=244 ]
+12-30 02:45:26.329  2234  2625 E cklt    : *~*~*~ Channel {0} was not shutdown properly!!! ~*~*~*
+12-30 02:45:26.329  2234  2625 E cklt    :     Make sure to call shutdown()/shutdownNow() and wait until awaitTermination() returns true.
+12-30 02:45:26.329  2234  2625 E cklt    : java.lang.RuntimeException: ManagedChannel allocation site
+12-30 02:45:26.329  2234  2625 E cklt    : 	at ckls.<init>(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+12-30 02:45:26.329  2234  2625 E cklt    : 	at cklt.<init>(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-30 02:45:26.329  2234  2625 E cklt    : 	at ckfk.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):21)
+12-30 02:45:26.329  2234  2625 E cklt    : 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):29)
+12-30 02:45:26.329  2234  2625 E cklt    : 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):52)
+12-30 02:45:26.329  2234  2625 E cklt    : 	at atnm.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):8)
+12-30 02:45:26.329  2234  2625 E cklt    : 	at atnm.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-30 02:45:26.329  2234  2625 E cklt    : 	at qld.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+12-30 02:45:26.329  2234  2625 E cklt    : 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+12-30 02:45:26.329  2234  2625 E cklt    : 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+12-30 02:45:26.329  2234  2625 E cklt    : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+12-30 02:45:26.329  2234  2625 E cklt    : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+12-30 02:45:26.329  2234  2625 E cklt    : 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-30 02:45:26.329  2234  2625 E cklt    : 	at java.lang.Thread.run(Thread.java:764)
+12-30 02:45:26.334  1652  1679 W ActivityManager: setHasOverlayUi called on unknown pid: 9936
+12-30 02:45:26.347  1652  1684 I zygote64: Explicit concurrent copying GC freed 54141(2MB) AllocSpace objects, 19(428KB) LOS objects, 38% free, 9MB/15MB, paused 79us total 22.416ms
+12-30 02:45:26.349  2234 10162 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-30 02:45:26.349  2234 10162 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-30 02:45:26.349  2234 10162 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-30 02:45:26.350  1510  2211 E         : Couldn't opendir /data/app/vmdl187400304.tmp: No such file or directory
+12-30 02:45:26.350  1510  2211 E installd: Failed to delete /data/app/vmdl187400304.tmp: No such file or directory
+12-30 02:45:26.350  1652  1684 I ActivityManager: Force stopping com.tuquyduong.app appid=10079 user=0: pkg removed
+12-30 02:45:26.352  1652  1672 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.tuquyduong.app flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-30 02:45:26.352  1652  1672 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.tuquyduong.app flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-30 02:45:26.353  1652  1672 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.tuquyduong.app flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-30 02:45:26.354  1652  1672 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.tuquyduong.app flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-30 02:45:26.360  1652  1672 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.tuquyduong.app flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+12-30 02:45:26.361  1652  1672 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.tuquyduong.app flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-30 02:45:26.361  1652  1672 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.tuquyduong.app flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-30 02:45:26.362  1652  1725 I InputReader: Reconfiguring input devices.  changes=0x00000010
+12-30 02:45:26.364  1652  1672 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REPLACED dat=package:com.tuquyduong.app flg=0x4000010 (has extras) } to com.google.android.apps.photos/.backgroundsignin.BackgroundSignInBroadcastReceiver
+12-30 02:45:26.364  1652  1672 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REPLACED dat=package:com.tuquyduong.app flg=0x4000010 (has extras) } to com.google.android.apps.photos/.experiments.phenotype.full.PhenotypeAppUpgradeBroadcastReceiver
+12-30 02:45:26.364  1652  1672 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REPLACED dat=package:com.tuquyduong.app flg=0x4000010 (has extras) } to com.google.android.apps.photos/.notificationchannels.AppUpdateBroadcastReceiver
+12-30 02:45:26.364  1652  1672 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REPLACED dat=package:com.tuquyduong.app flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+12-30 02:45:26.364  1652  1672 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REPLACED dat=package:com.tuquyduong.app flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-30 02:45:26.364  1652  1672 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REPLACED dat=package:com.tuquyduong.app flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-30 02:45:26.365  1652  1725 I InputReader: Reconfiguring input devices.  changes=0x00000010
+12-30 02:45:26.371 10249 10249 I zygote64: Late-enabling -Xcheck:jni
+12-30 02:45:26.375 10249 10249 W zygote64: Unexpected CPU variant for X86 using defaults: x86_64
+12-30 02:45:26.375  1652  1672 I ActivityManager: Start proc 10249:com.tuquyduong.app/u0a79 for broadcast com.tuquyduong.app/.ChuongHen
+12-30 02:45:26.376  1652  1935 I ActivityManager: Force stopping com.android.chrome appid=10044 user=0: from pid 10248
+12-30 02:45:26.376  1652  1935 I ActivityManager: Killing 10207:com.android.chrome/u0a44 (adj 700): stop com.android.chrome
+12-30 02:45:26.378  1950  1950 D CarrierSvcBindHelper: No carrier app for: 0
+12-30 02:45:26.378  1950  1950 D CarrierSvcBindHelper: No carrier app for: 0
+12-30 02:45:26.382  1950  1950 D ImsResolver: maybeAddedImsService, packageName: com.tuquyduong.app
+12-30 02:45:26.382  1950  1950 D CarrierSvcBindHelper: No carrier app for: 0
+12-30 02:45:26.382  1950  1950 D CarrierConfigLoader: mHandler: 9 phoneId: 0
+12-30 02:45:26.385  9657  9724 I ProvidersCache: Provider returned no roots. Possibly naughty: com.google.android.apps.docs.storage
+12-30 02:45:26.386  1652  1652 I Telecom : DefaultDialerCache: Refreshing default dialer for user 0: now com.google.android.dialer: DDC.oR@AIQ
+12-30 02:45:26.386  9657 10244 I ProvidersCache: Provider returned no roots. Possibly naughty: com.google.android.apps.docs.storage
+12-30 02:45:26.394  1652  1791 I ActivityManager: Force stopping com.tuquyduong.app appid=10079 user=0: from pid 10269
+12-30 02:45:26.394  1652  1791 I ActivityManager: Killing 10249:com.tuquyduong.app/u0a79 (adj 0): stop com.tuquyduong.app
+12-30 02:45:26.396  1950  1950 D CarrierSvcBindHelper: No carrier app for: 0
+12-30 02:45:26.400  2050 10174 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_REMOVED [CONTEXT service_id=17 ]
+12-30 02:45:26.404  2234 10162 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-30 02:45:26.404  2234 10162 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-30 02:45:26.404  2234 10162 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-30 02:45:26.407  2234 10278 I Auth    : [SupervisedAccountIntentOperation] onHandleIntent(): android.intent.action.PACKAGE_ADDED
+12-30 02:45:26.407  2234 10278 I Auth    : [SupervisedAccountIntentOperation] This operation is disabled
+12-30 02:45:26.411  1652  2346 I ActivityManager: START u0 {flg=0x10000000 cmp=com.tuquyduong.app/.LauncherActivity} from uid 2000
+12-30 02:45:26.415 10303 10303 I zygote64: Late-enabling -Xcheck:jni
+12-30 02:45:26.420 10303 10303 W zygote64: Unexpected CPU variant for X86 using defaults: x86_64
+12-30 02:45:26.423  1652  1791 I ActivityManager: Start proc 10303:com.tuquyduong.app/u0a79 for activity com.tuquyduong.app/.LauncherActivity
+12-30 02:45:26.426  2234 10278 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.tuquyduong.app flg=0x4000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-30 02:45:26.426  1652  3192 W ActivityManager: Unable to start service Intent { act=com.google.android.gms.auth.key.retrieval.service.START pkg=com.google.android.gms } U=0: not found
+12-30 02:45:26.431  1652  3192 W ActivityManager: Unbind failed: could not find connection for android.os.BinderProxy@3fd15a2
+12-30 02:45:26.431  2234  2478 E GmsClient: unable to connect to service: com.google.android.gms.auth.key.retrieval.service.START on com.google.android.gms
+12-30 02:45:26.447 10303 10303 D TWALauncherActivity: Using url from Manifest: https://tuquyduong.com/
+12-30 02:45:26.450 10303 10303 D TWAProviderPicker: Found Custom Tabs provider: com.android.chrome
+12-30 02:45:26.450 10303 10303 D TWAProviderPicker: Found browser: org.chromium.webview_shell
+12-30 02:45:26.450 10303 10303 D TWAProviderPicker: Found Custom Tabs provider: com.android.chrome
+12-30 02:45:26.450 10303 10303 D TWAProviderPicker: Found browser: org.chromium.webview_shell
+12-30 02:45:26.450 10303 10303 D TWAProviderPicker: Found no TWA providers, using first Custom Tabs provider: com.android.chrome
+12-30 02:45:26.453 10326 10326 W zygote  : Unexpected CPU variant for X86 using defaults: x86_64
+12-30 02:45:26.453  2234 10278 I ChromeSync: [Persistence,AffiliationManager] One of affiliation or grouping data for android://EJUXBI9AX3qTbvJCKwfcb7coifJXLEGQ1dM0n2-eJyWh7Qsm2coi496WrYBj0cYZ5Whuajbba1buJnh-NnVgbg==@com.tuquyduong.app/ was not found. Marking affiliation data as stale...
+12-30 02:45:26.454  2234  2625 I SingleHostAsyncVerifier: Verification result: checking for a statement with source # bsxx@8cd8c6f0, relation delegate_permission/common.handle_all_urls, and target # bsxx@34233eb3 --> false. [CONTEXT service_id=244 ]
+12-30 02:45:26.455  2234 10154 I IntentFilterIntentOp: Verification 3 complete. Success:false. Failed hosts:tuquyduong.com. [CONTEXT service_id=244 ]
+12-30 02:45:26.460  1652  3192 I ActivityManager: Start proc 10326:com.android.chrome/u0a44 for service com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService
+12-30 02:45:26.463 10326 10326 W ActivityThread: Application com.android.chrome can be debugged on port 8100...
+12-30 02:45:26.463  1652  1935 I ActivityManager: START u0 {act=android.intent.action.VIEW dat=https://tuquyduong.com/... pkg=com.android.chrome cmp=com.android.chrome/com.google.android.apps.chrome.IntentDispatcher (has extras)} from uid 10079
+12-30 02:45:26.476  1426  1439 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-30 02:45:26.477 10303 10347 D OpenGLRenderer: HWUI GL Pipeline
+12-30 02:45:26.486  1416  1416 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9826304
+12-30 02:45:26.487  2234  2918 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=AppsCorpus serviceId=36
+12-30 02:45:26.488 10303 10347 D         : HostConnection::get() New Host Connection established 0x732b37a3c3c0, tid 10347
+12-30 02:45:26.489  1416  1416 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9826304
+12-30 02:45:26.489  2234 10319 W Icing   : No valid account for uploading user actions
+12-30 02:45:26.490  1416  1416 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9826304
+12-30 02:45:26.490 10303 10347 I OpenGLRenderer: Initialized EGL, version 1.4
+12-30 02:45:26.490 10303 10347 D OpenGLRenderer: Swap behavior 1
+12-30 02:45:26.491 10303 10347 D EGL_emulation: eglCreateContext: 0x732b37a40c20: maj 3 min 0 rcv 3
+12-30 02:45:26.493 10303 10347 D EGL_emulation: eglMakeCurrent: 0x732b37a40c20: ver 3 0 (tinfo 0x732b37a0d920)
+12-30 02:45:26.499 10326 10348 W DynamiteModule: Local module descriptor class for com.google.android.gms.googlecertificates not found.
+12-30 02:45:26.508  1652  1920 I ActivityManager: START u0 {act=android.intent.action.VIEW dat=https://tuquyduong.com/... flg=0x800000 pkg=com.android.chrome cmp=com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabActivity (has extras)} from uid 10044
+12-30 02:45:26.523  2405  2715 E ContentStoreEUAS: Failed to commit the deferred actions
+12-30 02:45:26.527 10326 10348 W zygote  : Skipping duplicate class check due to unrecognized classloader
+12-30 02:45:26.527 10326 10348 I DynamiteModule: Considering local module com.google.android.gms.googlecertificates:0 and remote module com.google.android.gms.googlecertificates:4
+12-30 02:45:26.527 10326 10348 I DynamiteModule: Selected remote version of com.google.android.gms.googlecertificates, version >= 4
+12-30 02:45:26.530  2234 10319 I Icing   : Usage reports ok 1, Failed Usage reports 0, indexed 0, rejected 0
+12-30 02:45:26.548 10326 10348 I DynamiteLoaderV2: [70] Googlecertificates
+12-30 02:45:26.551  2234  2625 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=null serviceId=30
+12-30 02:45:26.551 10326 10348 W zygote  : Skipping duplicate class check due to unrecognized classloader
+12-30 02:45:26.552 10303 10303 I TQD_CUA : noi Chrome, dang ky=false xin=false
+12-30 02:45:26.554  2234 10319 W Icing   : No valid account for uploading user actions
+12-30 02:45:26.570 10303 10347 D EGL_emulation: eglMakeCurrent: 0x732b37a40c20: ver 3 0 (tinfo 0x732b37a0d920)
+12-30 02:45:26.578  2234 10319 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+12-30 02:45:26.661  1776  2116 W asset   : Asset path /data/app/com.tuquyduong.app--GdpK24zrclljCN3YtjQDQ==/base.apk is neither a directory nor file (type=1).
+12-30 02:45:26.661  1776  2116 E ResourcesManager: failed to add asset path /data/app/com.tuquyduong.app--GdpK24zrclljCN3YtjQDQ==/base.apk
+12-30 02:45:26.661  1776  2116 W PackageManager: Failure retrieving resources for com.tuquyduong.app
+12-30 02:45:26.662  1776  2116 W asset   : Asset path /data/app/com.tuquyduong.app--GdpK24zrclljCN3YtjQDQ==/base.apk is neither a directory nor file (type=1).
+12-30 02:45:26.662  1776  2116 E ResourcesManager: failed to add asset path /data/app/com.tuquyduong.app--GdpK24zrclljCN3YtjQDQ==/base.apk
+12-30 02:45:26.662  1776  2116 W PackageManager: Failure retrieving resources for com.tuquyduong.app
+12-30 02:45:26.662  1776  2116 W asset   : Asset path /data/app/com.tuquyduong.app--GdpK24zrclljCN3YtjQDQ==/base.apk is neither a directory nor file (type=1).
+12-30 02:45:26.662  1776  2116 E ResourcesManager: failed to add asset path /data/app/com.tuquyduong.app--GdpK24zrclljCN3YtjQDQ==/base.apk
+12-30 02:45:26.662  1776  2116 W PackageManager: Failure retrieving resources for com.tuquyduong.app
+12-30 02:45:26.662  1776  2116 W asset   : Asset path /data/app/com.tuquyduong.app--GdpK24zrclljCN3YtjQDQ==/base.apk is neither a directory nor file (type=1).
+12-30 02:45:26.662  1776  2116 E ResourcesManager: failed to add asset path /data/app/com.tuquyduong.app--GdpK24zrclljCN3YtjQDQ==/base.apk
+12-30 02:45:26.662  1776  2116 W PackageManager: Failure retrieving resources for com.tuquyduong.app
+12-30 02:45:26.662  1776  2116 W asset   : Asset path /data/app/com.tuquyduong.app--GdpK24zrclljCN3YtjQDQ==/base.apk is neither a directory nor file (type=1).
+12-30 02:45:26.662  1776  2116 E ResourcesManager: failed to add asset path /data/app/com.tuquyduong.app--GdpK24zrclljCN3YtjQDQ==/base.apk
+12-30 02:45:26.662  1776  2116 W PackageManager: Failure retrieving resources for com.tuquyduong.app
+12-30 02:45:26.717 10326 10349 I cr_ui   : Using UI locale en, system locale: en (Android name: en)
+12-30 02:45:26.717 10326 10349 I cr_ui   : Missing asset file: locales#lang_en/en-US.pak
+12-30 02:45:26.719 10326 10349 I cr_ui   : Found asset file: locales/en-GB.pak
+12-30 02:45:26.719 10326 10349 I cr_ui   : Using app bundle locale directory: locales
+12-30 02:45:26.719 10326 10349 I cr_ui   : UI Language: en requires .pak files: [en-GB, en-US]
+12-30 02:45:26.725 10326 10348 I cr_tabmodel: Starting to fetch tab list for tab_state8
+12-30 02:45:26.725 10326 10348 I cr_tabmodel: State file does not exist.
+12-30 02:45:26.755 10326 10349 I cr_FileUtils: Writing to /data/user/0/com.android.chrome/app_chrome/paks/en-GB.pak@14d826f3
+12-30 02:45:26.756 10326 10349 I cr_FileUtils: Writing to /data/user/0/com.android.chrome/app_chrome/paks/en-US.pak@14d826f3
+12-30 02:45:26.766  1426  1757 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-30 02:45:26.767 10326 10362 D OpenGLRenderer: HWUI GL Pipeline
+12-30 02:45:26.767 10326 10357 I cr_LibraryLoader: Time to load native libraries: 125 ms (timestamps 3049-3174)
+12-30 02:45:26.768 10326 10357 I chromium: [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+12-30 02:45:26.768 10326 10357 I cr_LibraryLoader: Expected native library version number "69.0.3497.100", actual native library version number "69.0.3497.100"
+12-30 02:45:26.768  1416  1416 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 552960
+12-30 02:45:26.775  1416  1416 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 552960
+12-30 02:45:26.778  1652  1679 I ActivityManager: Displayed com.tuquyduong.app/.LauncherActivity: +348ms
+12-30 02:45:26.802  1416  1416 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 552960
+12-30 02:45:26.804 10326 10326 I cr_BrowserStartup: Initializing chromium process, singleProcess=false
+12-30 02:45:26.834 10303 10347 D EGL_emulation: eglMakeCurrent: 0x732b37a40c20: ver 3 0 (tinfo 0x732b37a0d920)
+12-30 02:45:26.919 10326 10326 W cr_KnoxSettingsProvider: Permission to read device policy denied.
+12-30 02:45:26.922 10326 10377 W cr_ChildProcLH: Create a new ChildConnectionAllocator with package name = com.android.chrome, sandboxed = true
+12-30 02:45:26.927 10379 10379 E /system/bin/webview_zygote32: failed to make and chown /acct/uid_99017: Permission denied
+12-30 02:45:26.927 10379 10379 E Zygote  : createProcessGroup(99017, 0) failed: Permission denied
+12-30 02:45:26.928 10379 10379 W /system/bin/webview_zygote32: Unexpected CPU variant for X86 using defaults: x86_64
+12-30 02:45:26.943  1652  1920 I ActivityManager: Start proc 10379:com.android.chrome:sandboxed_process0/u0i17 for webview_service com.android.chrome/org.chromium.content.app.SandboxedProcessService0
+12-30 02:45:26.981 10379 10379 I SamplingProfilerIntegration: Profiling disabled.
+12-30 02:45:27.034 10398 10398 E asset   : setgid: Operation not permitted
+12-30 02:45:27.047 10379 10379 I cr_ChildProcessService: Creating new ChildProcessService pid=10379
+12-30 02:45:27.062 10326 10362 D         : HostConnection::get() New Host Connection established 0xc69c31c0, tid 10362
+12-30 02:45:27.062  1416  1416 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-30 02:45:27.064 10379 10379 E WebViewFactory: can't load with relro file; address space not reserved
+12-30 02:45:27.108 10326 10362 I OpenGLRenderer: Initialized EGL, version 1.4
+12-30 02:45:27.108 10326 10362 D OpenGLRenderer: Swap behavior 1
+12-30 02:45:27.108 10326 10362 D EGL_emulation: eglCreateContext: 0xd997f7c0: maj 3 min 0 rcv 3
+12-30 02:45:27.111  1416  1416 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-30 02:45:27.129 10326 10362 D EGL_emulation: eglMakeCurrent: 0xd997f7c0: ver 3 0 (tinfo 0xc9221810)
+12-30 02:45:27.130  1416  1416 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-30 02:45:27.175 10326 10326 I cr_SnippetsLauncher: Scheduling: 172800 172800
+12-30 02:45:27.260  1652  1791 I ActivityManager: Start proc 10403:com.android.chrome:privileged_process0/u0a44 for service com.android.chrome/org.chromium.content.app.PrivilegedProcessService0
+12-30 02:45:27.261 10326 10371 E BluetoothAdapter: Bluetooth binder is null
+12-30 02:45:27.262 10403 10403 W zygote  : Unexpected CPU variant for X86 using defaults: x86_64
+12-30 02:45:27.266 10379 10399 I cr_LibraryLoader: Time to load native libraries: 0 ms (timestamps 3672-3672)
+12-30 02:45:27.267 10379 10399 I chromium: [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+12-30 02:45:27.267 10379 10399 I cr_LibraryLoader: Expected native library version number "69.0.3497.100", actual native library version number "69.0.3497.100"
+12-30 02:45:27.274 10326 10362 D EGL_emulation: eglMakeCurrent: 0xd997f7c0: ver 3 0 (tinfo 0xc9221810)
+12-30 02:45:27.299 10403 10403 I cr_ChildProcessService: Creating new ChildProcessService pid=10403
+12-30 02:45:27.471  1652  1679 I ActivityManager: Displayed com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabActivity: +949ms
+12-30 02:45:27.478 10403 10424 I cr_LibraryLoader: Time to load native libraries: 1 ms (timestamps 3883-3884)
+12-30 02:45:27.480 10403 10424 I chromium: [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+12-30 02:45:27.480 10403 10424 I cr_LibraryLoader: Expected native library version number "69.0.3497.100", actual native library version number "69.0.3497.100"
+12-30 02:45:27.490 10403 10424 D         : HostConnection::get() New Host Connection established 0xdc023680, tid 10424
+12-30 02:45:27.495 10326 10369 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+12-30 02:45:27.498 10326 10369 I X509Util: Failed to validate the certificate chain, error: java.security.cert.CertPathValidatorException: Trust anchor for certification path not found.
+12-30 02:45:27.500  2332  2452 D EGL_emulation: eglMakeCurrent: 0x732b355fdda0: ver 3 0 (tinfo 0x732b29733fc0)
+12-30 02:45:27.501  2405  2648 D EGL_emulation: eglMakeCurrent: 0xdc005600: ver 3 0 (tinfo 0xdc003420)
+12-30 02:45:27.528 10326 10326 I cr_ContextualSearch: Tap suppression enabled: false
+12-30 02:45:27.529 10326 10326 I cr_ContextualSearch: Consructing ContextualSearchRankerLoggerImpl, enabled: true
+12-30 02:45:27.532  2234  2800 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
+12-30 02:45:27.537 10403 10424 D EGL_emulation: eglCreateContext: 0xdc0054e0: maj 3 min 0 rcv 3
+12-30 02:45:27.544 10403 10424 D EGL_emulation: eglMakeCurrent: 0xdc0054e0: ver 3 0 (tinfo 0xdc0035f0)
+12-30 02:45:27.598  1426  1426 W SurfaceFlinger: couldn't log to binary event log: overflow.
+12-30 02:45:27.636 10403 10424 I VideoCapabilities: Unsupported profile 4 for video/mp4v-es
+12-30 02:45:27.638 10403 10424 W cr_MediaCodecUtil: HW encoder for video/avc is not available on this device.
+12-30 02:45:27.644 10403 10424 D EGL_emulation: eglCreateContext: 0xdc005cc0: maj 3 min 0 rcv 3
+12-30 02:45:27.644 10403 10424 D EGL_emulation: eglMakeCurrent: 0xdc005cc0: ver 3 0 (tinfo 0xdc0035f0)
+12-30 02:45:27.646  2234  2800 I Icing   : Indexing done com.google.android.gms-apps
+12-30 02:45:27.646  2234  2800 I Icing   : Indexing com.google.android.gms-internal.3p:MobileApplication from com.google.android.gms
+12-30 02:45:27.647  2405  2405 W SearchService: Abort, client detached.
+12-30 02:45:27.655  2234  2800 I Icing   : Indexing done com.google.android.gms-internal.3p:MobileApplication
+12-30 02:45:27.667  1416  1416 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9551872
+12-30 02:45:27.672 10403 10424 D EGL_emulation: eglCreateContext: 0xdc0063e0: maj 3 min 0 rcv 3
+12-30 02:45:27.673 10403 10424 D EGL_emulation: eglMakeCurrent: 0xdc0063e0: ver 3 0 (tinfo 0xdc0035f0)
+12-30 02:45:27.684  2234  2800 I Icing   : Indexing com.google.android.gms-internal.3p:MobileApplication from com.google.android.gms
+12-30 02:45:27.685  2234  2800 I Icing   : Indexing done com.google.android.gms-internal.3p:MobileApplication
+12-30 02:45:27.691 10403 10424 D EGL_emulation: eglCreateContext: 0xdc006620: maj 3 min 0 rcv 3
+12-30 02:45:27.691 10403 10424 D EGL_emulation: eglMakeCurrent: 0xdc006620: ver 3 0 (tinfo 0xdc0035f0)
+12-30 02:45:27.708  2050  2502 E aoob    : Phenotype API error. Event # ccoz@28b197ff, EventCode: 7 [CONTEXT service_id=51 ]
+12-30 02:45:27.708  2050  2502 E aoob    : aonf: 29505: No config packages for log source, or config package not registered
+12-30 02:45:27.708  2050  2502 E aoob    : 	at aooq.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+12-30 02:45:27.708  2050  2502 E aoob    : 	at aoon.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-30 02:45:27.708  2050  2502 E aoob    : 	at aoob.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):91)
+12-30 02:45:27.708  2050  2502 E aoob    : 	at aoob.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):86)
+12-30 02:45:27.708  2050  2502 E aoob    : 	at aabt.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):9)
+12-30 02:45:27.708  2050  2502 E aoob    : 	at bnin.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-30 02:45:27.708  2050  2502 E aoob    : 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+12-30 02:45:27.708  2050  2502 E aoob    : 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+12-30 02:45:27.708  2050  2502 E aoob    : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+12-30 02:45:27.708  2050  2502 E aoob    : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+12-30 02:45:27.708  2050  2502 E aoob    : 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-30 02:45:27.708  2050  2502 E aoob    : 	at java.lang.Thread.run(Thread.java:764)
+12-30 02:45:27.709  2050  2502 E AsyncOperation: serviceID=51, operation=GetExperimentTokensOperationCall
+12-30 02:45:27.709  2050  2502 E AsyncOperation: OperationException[Status{statusCode=No config packages for log source, or config package not registered, resolution=null}]
+12-30 02:45:27.709  2050  2502 E AsyncOperation: 	at aoob.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):93)
+12-30 02:45:27.709  2050  2502 E AsyncOperation: 	at aoob.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):86)
+12-30 02:45:27.709  2050  2502 E AsyncOperation: 	at aabt.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):9)
+12-30 02:45:27.709  2050  2502 E AsyncOperation: 	at bnin.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-30 02:45:27.709  2050  2502 E AsyncOperation: 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+12-30 02:45:27.709  2050  2502 E AsyncOperation: 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+12-30 02:45:27.709  2050  2502 E AsyncOperation: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+12-30 02:45:27.709  2050  2502 E AsyncOperation: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+12-30 02:45:27.709  2050  2502 E AsyncOperation: 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-30 02:45:27.709  2050  2502 E AsyncOperation: 	at java.lang.Thread.run(Thread.java:764)
+12-30 02:45:27.923 10403 10424 D EGL_emulation: eglMakeCurrent: 0xdc0063e0: ver 3 0 (tinfo 0xdc0035f0)
+12-30 02:45:27.930 10403 10424 D EGL_emulation: eglMakeCurrent: 0xdc005cc0: ver 3 0 (tinfo 0xdc0035f0)
+12-30 02:45:27.963 10403 10424 D EGL_emulation: eglMakeCurrent: 0xdc006620: ver 3 0 (tinfo 0xdc0035f0)
+12-30 02:45:28.002 10326 10326 I zygote  : Deoptimizing int iY.j(android.view.View) due to JIT inline cache
+12-30 02:45:28.005 10403 10424 D EGL_emulation: eglMakeCurrent: 0xdc0063e0: ver 3 0 (tinfo 0xdc0035f0)
+12-30 02:45:28.005 10326 10326 I chromium: [INFO:CONSOLE(8)] "Uncaught SyntaxError: Unexpected token ?", source: https://tuquyduong.com/assets/index-EaLSzw4d.js (8)
+12-30 02:45:28.020 10326 10326 V NFC     : this device does not have NFC support
+12-30 02:45:28.035 10326 10332 I zygote  : Do partial code cache collection, code=31KB, data=22KB
+12-30 02:45:28.036 10326 10332 I zygote  : After code cache collection, code=30KB, data=22KB
+12-30 02:45:28.036 10326 10332 I zygote  : Increasing code cache capacity to 128KB
+12-30 02:45:28.116 10326 10326 W acm     : copyMemory is missing from platform - proto runtime falling back to safer methods.
+12-30 02:45:28.150 10440 10440 W dex2oat : Unexpected CPU variant for X86 using defaults: x86_64
+12-30 02:45:28.150 10440 10440 W dex2oat : Mismatch between dex2oat instruction set features (ISA: X86 Feature string: -ssse3,-sse4.1,-sse4.2,-avx,-avx2,-popcnt) and those of dex2oat executable (ISA: X86 Feature string: ssse3,sse4.1,sse4.2,-avx,-avx2,popcnt) for the command line:
+12-30 02:45:28.150 10440 10440 W dex2oat : /system/bin/dex2oat --runtime-arg -classpath --runtime-arg & --instruction-set=x86 --instruction-set-features=ssse3,sse4.1,sse4.2,-avx,-avx2,popcnt --runtime-arg -Xrelocate --boot-image=/system/framework/boot.art --runtime-arg -Xms64m --runtime-arg -Xmx512m --instruction-set-variant=x86_64 --instruction-set-features=default --dex-file=/data/data/com.android.chrome/app_dex/webapk5.dex --output-vdex-fd=159 --oat-fd=162 --oat-location=/data/data/com.android.chrome/app_dex/oat/x86/webapk5.odex --compiler-filter=quicken
+12-30 02:45:28.150 10440 10440 I dex2oat : /system/bin/dex2oat --dex-file=/data/data/com.android.chrome/app_dex/webapk5.dex --output-vdex-fd=159 --oat-fd=162 --oat-location=/data/data/com.android.chrome/app_dex/oat/x86/webapk5.odex --compiler-filter=quicken
+12-30 02:45:28.194 10440 10440 I dex2oat : dex2oat took 44.633ms (23.020ms cpu) (threads: 4) arena alloc=11KB (11272B) java alloc=64KB (65664B) native alloc=990KB (1014120B) free=2MB (2131608B)
+12-30 02:45:28.199 10326 10349 W zygote  : Skipping duplicate class check due to unrecognized classloader
+12-30 02:45:28.199 10326 10349 E cr_DexOptimzer: Failed to create dex.
+12-30 02:45:28.269  1416  1416 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9551872
+12-30 02:45:28.326  1416  1416 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9551872
+12-30 02:45:28.369 10326 10377 I cr_BindingManager: Moderate binding enabled: maxSize=40
+12-30 02:45:28.455  2234  2625 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.android.chrome componentName=null serviceId=36
+12-30 02:45:28.476  2234  2800 W Icing   : No valid account for uploading user actions
+12-30 02:45:28.493  2234  2625 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.android.chrome componentName=null serviceId=36
+12-30 02:45:28.501  2234  2800 I Icing   : Usage reports ok 2, Failed Usage reports 0, indexed 0, rejected 0
+12-30 02:45:28.502  2234  2800 W Icing   : No valid account for uploading user actions
+12-30 02:45:28.504  2234  2800 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+12-30 02:45:28.505  2234  2800 I Icing   : Removing corpus key com.android.chrome-omnibox for package com.android.chrome
+12-30 02:45:28.507  2234  2800 I native  : flash-index.cc:1509 Flash index sort hb 12 prefix-hits 16 -> 16 at 0.161ms
+12-30 02:45:28.532  2234  2800 I Icing   : Indexing com.android.chrome-omnibox from com.android.chrome
+12-30 02:45:28.550  2234  2800 I Icing   : Indexing done com.android.chrome-omnibox
+12-30 02:45:29.561  2050 10188 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-30 02:45:29.563  2050 10186 I LogUtils: [Places]: ?: PlacesBleScanner stop() [CONTEXT service_id=253 ]
+12-30 02:45:29.563  2050  2050 I BeaconBle: Scan : No clients left, canceling alarm. [CONTEXT service_id=111 ]
+12-30 02:45:29.563  2050  2050 I BeaconBle: Scan canceled successfully. [CONTEXT service_id=111 ]
+12-30 02:45:29.564  2050 10186 I PlacesLogger: [PlaceInferenceEngine]: [anon] Changed inference mode: 0 [CONTEXT service_id=253 ]
+12-30 02:45:29.565  2050 10188 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-30 02:45:29.569  2050 10189 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-30 02:45:29.571  2050  2050 I GeofencerStateMachine: removeGeofences: removeRequest=RemoveGeofencingRequest[REMOVE_BY_PENDING_INTENT pendingIntent=PendingIntent[creatorPackage=com.google.android.gms], packageName=com.google.android.gms]
+12-30 02:45:29.572  2050 10187 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-30 02:45:29.964 10403 10424 D EGL_emulation: eglMakeCurrent: 0xdc005cc0: ver 3 0 (tinfo 0xdc0035f0)
+12-30 02:45:29.970  1652  1652 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@62baa9e
+12-30 02:45:29.971 10303 10347 D EGL_emulation: eglMakeCurrent: 0x732b37a40c20: ver 3 0 (tinfo 0x732b37a0d920)
+12-30 02:45:30.415  1652  1756 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-30 02:45:31.591 10303 10450 D ProfileInstaller: Installing profile for com.tuquyduong.app
+12-30 02:45:32.691 10326 10348 I cr_omaha: Request to Server Successful. Timestamp for next request:1798602332691
+12-30 02:45:32.718 10326 10348 I cr_omaha: Request to Server Successful. Timestamp for next request:1798602332718
+12-30 02:45:32.718 10326 10348 I cr_omaha: Attempting to schedule next job for: Wed Dec 30 07:45:32 UTC 2026
+12-30 02:45:32.718 10326 10326 I cr_omaha: Scheduled using JobService
+12-30 02:45:32.718 10326 10326 E cr_BkgrdTaskJS: Tried finishing non-current BackgroundTask.
+12-30 02:45:34.564  2050  2050 I BeaconBle: Scan : No clients left, canceling alarm. [CONTEXT service_id=111 ]
+12-30 02:45:36.549  1652  1671 E memtrack: Couldn't load memtrack module
+12-30 02:45:36.549  1652  1671 W android.os.Debug: failed to get memory consumption info: -1
+12-30 02:45:37.549  1652  1671 E memtrack: Couldn't load memtrack module
+12-30 02:45:37.549  1652  1671 W android.os.Debug: failed to get memory consumption info: -1
+12-30 02:45:37.553  1652  1671 E memtrack: Couldn't load memtrack module
+12-30 02:45:37.553  1652  1671 W android.os.Debug: failed to get memory consumption info: -1
+12-30 02:45:37.648  2405 10461 I EventLogSendingHelper: Sending log events.
+12-30 02:45:47.550  1652  1671 E memtrack: Couldn't load memtrack module
+12-30 02:45:47.550  1652  1671 W android.os.Debug: failed to get memory consumption info: -1
+12-30 02:45:48.414  1652  1671 E memtrack: Couldn't load memtrack module
+12-30 02:45:48.414  1652  1671 W android.os.Debug: failed to get memory consumption info: -1
+12-30 02:45:48.415  2050  4035 E WakeLock: GCM_HB_ALARM release without a matched acquire!
+12-30 02:45:51.817  1426  1758 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-30 02:45:51.822  1416  1416 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-30 02:45:51.823 10465 10465 D         : HostConnection::get() New Host Connection established 0x77d1e682f780, tid 10465
