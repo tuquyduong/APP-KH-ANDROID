@@ -1,0 +1,730 @@
+Chromium bản dựng 1783396
+Performing Streamed Install
+Success
+Package org.chromium.chrome new state: enabled
+Package com.android.chrome new state: disabled-user
+Android 15 · API 35
+Chrome versionName=162.0.8246.0
+Package com.android.vending new state: disabled-user
+Success
+/tmp/chrome-command-line: 1 file pushed, 0 skipped. 2.3 MB/s (134 bytes in 0.000s)
+CHỈ CHẠY BƯỚC 7 để lấy bằng chứng đỏ, KHÔNG tính là đạt
+== thu/buoc_7.sh
+  SDK 35 · org.chromium.chrome versionName=162.0.8246.0
+Failure [DELETE_FAILED_INTERNAL_ERROR]
+Performing Streamed Install
+Success
+Success
+/tmp/chrome-command-line: 1 file pushed, 0 skipped. 3.9 MB/s (251 bytes in 0.000s)
+  ✓ mở lần đầu: có cửa (đối chứng)
+  ✓ vòng 1: có cửa · phần riêng 5092 → 5438 → 5438 · trình duyệt 5126 → 5126
+      12-30 06:34:17.140 I/TQD_CUA ( 5092): noi Chrome, dang ky=false xin=false
+      12-30 06:34:21.111 I/TQD_CUA ( 5092): xin cua: true
+      12-30 06:34:21.916 I/TQD_CUA ( 5092): cua mo
+      12-30 06:34:22.010 I/TQD_THU ( 5092): ca=mo_trang
+      12-30 06:34:28.233 I/TQD_CUA ( 5438): noi Chrome, dang ky=true xin=true
+      12-30 06:34:28.236 I/TQD_CUA ( 5438): xin cua: true
+      12-30 06:34:28.236 I/TQD_CUA ( 5438): cua mo
+      12-30 06:34:28.279 I/TQD_CUA ( 5438): cua mo
+      12-30 06:34:52.790 I/TQD_CUA ( 5438): xin cua: true
+      12-30 06:34:53.698 I/TQD_CUA ( 5438): cua mo
+      12-30 06:34:53.792 I/TQD_THU ( 5438): ca=mo_trang
+  ✗ vòng 2: chạm Nối lại mà KHÔNG có cửa · phần riêng 5700 → 5975 → 5975 → 5975 · trình duyệt 5756 → 5756
+              * ActivityRecord{99b8653 u0 org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity t11}
+              * ActivityRecord{e9c0e37 u0 com.tuquyduong.app/.LauncherActivity t11}
+            * Task{828b650 #11 type=standard A=10210:com.tuquyduong.app U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=2}
+          * Hist  #0: ActivityRecord{e9c0e37 u0 com.tuquyduong.app/.LauncherActivity t11}
+          * Hist  #1: ActivityRecord{99b8653 u0 org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity t11}
+          Resumed: ActivityRecord{99b8653 u0 org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity t11}
+          mLastPausedActivity: ActivityRecord{404be85 u0 org.chromium.chrome/com.google.android.apps.chrome.IntentDispatcher t-1 f}}
+          mSystemBarColorApps={ActivityRecord{99b8653 u0 org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity t11}}
+          topResumedActivity=ActivityRecord{99b8653 u0 org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity t11}
+        * Task{828b650 #11 type=standard A=10210:com.tuquyduong.app U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=2}
+        ResumedActivity: ActivityRecord{99b8653 u0 org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity t11}
+        deepestLastOrientationSource=ActivityRecord{99b8653 u0 org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity t11}
+        mFocusedApp=ActivityRecord{99b8653 u0 org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity t11}
+      12-30 06:34:54.821 D/ActivityManager(  567): freezing 1666 com.android.keychain
+      12-30 06:34:54.821 D/ActivityManager(  567): freezing 3232 com.android.dynsystem:dynsystem
+      12-30 06:34:54.821 D/ActivityManager(  567): freezing 3164 com.android.dynsystem
+      12-30 06:34:54.822 D/ActivityManager(  567): freezing 2081 com.android.localtransport
+      12-30 06:34:55.186 I/cr_CustomTab( 5126): To create AuxiliarySearchController on deferred startup.
+      12-30 06:34:55.398 I/ActivityManager(  567): Force stopping com.tuquyduong.app appid=10210 user=-1: installPackageLI
+      12-30 06:34:55.405 I/ActivityManager(  567): Killing 5438:com.tuquyduong.app/u0a210 (adj 0): stop com.tuquyduong.app due to installPackageLI
+      12-30 06:34:55.696 I/ActivityManager(  567): Force stopping com.tuquyduong.app appid=10210 user=0: pkg removed
+      12-30 06:34:55.904 I/ActivityManager(  567): Force stopping org.chromium.chrome appid=10209 user=0: from pid 5664
+      12-30 06:34:55.930 I/ActivityManager(  567): Killing 5126:org.chromium.chrome/u0a209 (adj 0): stop org.chromium.chrome due to from pid 5664
+      12-30 06:34:55.942 I/ActivityManager(  567): Killing 5237:org.chromium.chrome:privileged_process0/u0a209 (adj 0): stop org.chromium.chrome due to from pid 5664
+      12-30 06:34:55.944 I/ActivityManager(  567): Killing 5321:org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:5126_1/u0a209i-8999 (adj 0): isolated not needed
+      12-30 06:34:55.944 I/ActivityManager(  567): Killing 5579:org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:5126_3/u0a209i-8997 (adj 0): isolated not needed
+      12-30 06:34:55.960 I/ActivityManager(  567): Start proc 5667:com.tuquyduong.app/u0a210 for broadcast {com.tuquyduong.app/com.tuquyduong.app.ChuongHen}
+      12-30 06:34:56.163 I/ActivityManager(  567): Force stopping com.tuquyduong.app appid=10210 user=0: from pid 5674
+      12-30 06:34:56.164 I/ActivityManager(  567): Killing 5667:com.tuquyduong.app/u0a210 (adj -10000): stop com.tuquyduong.app due to from pid 5674
+      12-30 06:34:56.554 I/ActivityTaskManager(  567): START u0 {flg=0x10000000 cmp=com.tuquyduong.app/.LauncherActivity} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+      12-30 06:34:56.578 I/ActivityManager(  567): Start proc 5700:com.tuquyduong.app/u0a210 for next-top-activity {com.tuquyduong.app/com.tuquyduong.app.LauncherActivity}
+      12-30 06:34:57.738 I/ActivityManager(  567): Start proc 5756:org.chromium.chrome/u0a209 for service {org.chromium.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService}
+      12-30 06:34:58.142 D/ActivityManager(  567): Too many transaction errors, throttling freezer binder callback.
+      12-30 06:34:58.143 D/ActivityManager(  567): Too many transaction errors, throttling freezer binder callback.
+      12-30 06:34:58.329 I/TQD_CUA ( 5700): noi Chrome, dang ky=false xin=false
+      12-30 06:34:58.338 I/ActivityTaskManager(  567): Displayed com.tuquyduong.app/.LauncherActivity for user 0: +1s787ms
+      12-30 06:34:58.770 I/ActivityManager(  567): Start proc 5805:org.chromium.chrome:privileged_process0/u0a209 for service {org.chromium.chrome/org.chromium.content.app.PrivilegedProcessService0}
+      12-30 06:34:58.982 I/ActivityManager(  567): Start proc 5828:org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:5756_0/u0ai4 for  {org.chromium.chrome/org.chromium.content.app.SandboxedProcess
+      12-30 06:34:58.997 I/ActivityTaskManager(  567): START u0 {act=android.intent.action.VIEW dat=https://tuquyduong.com/... pkg=org.chromium.chrome cmp=org.chromium.chrome/com.google.android.apps.chrome.IntentDispatcher (has extras)}
+      12-30 06:34:59.331 I/ActivityManager(  567): Start proc 5875:org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:5756_1/u0ai5 for  {org.chromium.chrome/org.chromium.content.app.SandboxedProcess
+      12-30 06:34:59.350 I/ActivityTaskManager(  567): START u0 {act=android.intent.action.VIEW dat=https://tuquyduong.com/... flg=0x2810000 pkg=org.chromium.chrome cmp=org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivit
+      12-30 06:34:59.594 I/TQD_CUA ( 5700): xin cua: true
+      12-30 06:35:00.159 I/ActivityTaskManager(  567): Displayed org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity for user 0: +812ms
+      12-30 06:35:00.651 I/ActivityTaskManager(  567): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity (has extras)} with LAUNCH
+      12-30 06:35:00.742 I/TQD_CUA ( 5700): cua mo
+      12-30 06:35:00.788 I/TQD_THU ( 5700): ca=mo_trang
+      12-30 06:35:02.971 I/cr_CustomTab( 5756): To create AuxiliarySearchController on deferred startup.
+      12-30 06:35:05.034 D/ActivityManager(  567): freezing 1811 android.process.acore
+      12-30 06:35:05.696 I/ActivityManager(  567): Killing 5700:com.tuquyduong.app/u0a210 (adj 700): kill background
+      12-30 06:35:06.706 I/ActivityManager(  567): Start proc 5975:com.tuquyduong.app/u0a210 for service {com.tuquyduong.app/androidx.browser.customtabs.PostMessageService}
+      12-30 06:35:06.968 I/TQD_CUA ( 5975): noi Chrome, dang ky=true xin=true
+      12-30 06:35:06.975 I/TQD_CUA ( 5975): xin cua: true
+      12-30 06:35:06.975 I/TQD_CUA ( 5975): cua mo
+      12-30 06:35:06.985 I/ActivityManager(  567): Start proc 5990:org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:5756_2/u0ai6 for  {org.chromium.chrome/org.chromium.content.app.SandboxedProcess
+      12-30 06:35:07.002 I/TQD_CUA ( 5975): cua mo
+      12-30 06:35:10.777 I/ActivityTaskManager(  567): START u0 {flg=0x10000000 cmp=com.tuquyduong.app/.LauncherActivity} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=2
+      12-30 06:35:13.141 D/ActivityManager(  567): freezing 2804 com.google.android.rkpdapp
+      12-30 06:35:16.190 D/ActivityManager(  567): freezing 971 com.google.android.permissioncontroller
+      12-30 06:35:17.233 I/ActivityTaskManager(  567): START u0 {act=android.settings.APP_NOTIFICATION_SETTINGS flg=0x10000000 cmp=com.android.settings/.Settings$AppNotificationSettingsActivity (has extras)} with LAUNCH_MULTIPLE from ui
+      12-30 06:35:17.961 D/ActivityManager(  567): freezing 5002 com.android.providers.partnerbookmarks
+      12-30 06:35:21.277 D/ActivityManager(  567): freezing 1611 com.google.android.googlequicksearchbox:search
+      12-30 06:35:21.278 D/ActivityManager(  567): freezing 3152 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+      12-30 06:35:22.235 E/BLASTSyncEngine(  567): WM sent Transaction (#42, Transition-OPEN, tx=2435246458074) to organizer, but never received commit callback. Application ANR likely to follow.
+      12-30 06:35:27.820 I/ActivityTaskManager(  567): START u0 {act=android.intent.action.VIEW cat=[android.intent.category.BROWSABLE] dat=https://tuquyduong.com/... flg=0x14000000 pkg=com.tuquyduong.app cmp=com.tuquyduong.app/.Launche
+      12-30 06:35:27.833 I/ActivityManager(  567): Start proc 6076:org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:5756_3/u0ai7 for  {org.chromium.chrome/org.chromium.content.app.SandboxedProcess
+      12-30 06:35:27.840 I/ActivityManager(  567): Killing 5990:org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:5756_2/u0a209i-8994 (adj 0): isolated not needed
+      12-30 06:35:29.272 I/ActivityTaskManager(  567): Displayed com.tuquyduong.app/.LauncherActivity for user 0: +1s455ms
+      12-30 06:35:29.357 I/ActivityTaskManager(  567): START u0 {act=android.intent.action.VIEW dat=https://tuquyduong.com/... pkg=org.chromium.chrome cmp=org.chromium.chrome/com.google.android.apps.chrome.IntentDispatcher (has extras)}
+      12-30 06:35:29.873 I/ActivityTaskManager(  567): START u0 {act=android.intent.action.VIEW dat=https://tuquyduong.com/... flg=0x2810000 pkg=org.chromium.chrome cmp=org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivit
+      12-30 06:35:30.263 I/ActivityManager(  567): Killing 5828:org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:5756_0/u0a209i-8996 (adj 0): isolated not needed
+      12-30 06:35:30.278 I/TQD_CUA ( 5975): xin cua: true
+      12-30 06:35:30.965 I/ActivityTaskManager(  567): Displayed org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity for user 0: +1s102ms
+      12-30 06:35:31.617 I/cr_CustomTab( 5756): To create AuxiliarySearchController on deferred startup.
+      12-30 06:35:35.768 D/ActivityManager(  567): freezing 1666 com.android.keychain
+      12-30 06:35:35.769 D/ActivityManager(  567): freezing 1159 com.android.settings
+      12-30 06:35:35.770 D/ActivityManager(  567): freezing 3232 com.android.dynsystem:dynsystem
+      12-30 06:35:35.770 D/ActivityManager(  567): freezing 3164 com.android.dynsystem
+      12-30 06:35:35.770 D/ActivityManager(  567): freezing 2081 com.android.localtransport
+      12-30 06:35:39.058 D/ActivityManager(  567): freezing 1869 com.google.android.as.oss
+      12-30 06:35:39.402 D/ActivityManager(  567): freezing 1411 com.google.android.apps.wellbeing
+      {"chu":"tuquyduong.com","lanTai":"5qyfw3","su":"goi","ca":"goi.v2.moCaiDatApp.thong_bao","tra":{"tqd":1,"ket":{"da_mo":false},"so":1002},"web":"granted"}
+      {"chu":"tuquyduong.com","lanTai":"5qyfw3","su":"cham","nut":"Nối lại máy"}
+      {"chu":"tuquyduong.com","lanTai":"cp7x26","su":"mo","timKiem":"?noi_lai=1","duong":"/?noi_lai=1"}
+      {"chu":"tuquyduong.com","lanTai":"cp7x26","su":"xong","ca":"mo_trang","du":false,"coCua":false,"vong":0,"may":0,"coMang":true}
+    chạm lần hai: ĐƯỢC
+      12-30 06:34:58.329 I/TQD_CUA ( 5700): noi Chrome, dang ky=false xin=false
+      12-30 06:34:59.594 I/TQD_CUA ( 5700): xin cua: true
+      12-30 06:35:00.742 I/TQD_CUA ( 5700): cua mo
+      12-30 06:35:00.788 I/TQD_THU ( 5700): ca=mo_trang
+      12-30 06:35:06.968 I/TQD_CUA ( 5975): noi Chrome, dang ky=true xin=true
+      12-30 06:35:06.975 I/TQD_CUA ( 5975): xin cua: true
+      12-30 06:35:06.975 I/TQD_CUA ( 5975): cua mo
+      12-30 06:35:07.002 I/TQD_CUA ( 5975): cua mo
+      12-30 06:35:30.278 I/TQD_CUA ( 5975): xin cua: true
+      12-30 06:36:04.196 I/TQD_CUA ( 5975): noi Chrome, dang ky=false xin=false
+      12-30 06:36:05.358 I/TQD_CUA ( 5975): Chrome tat
+      12-30 06:36:05.738 I/TQD_CUA ( 5975): noi Chrome, dang ky=true xin=false
+      12-30 06:36:07.492 I/TQD_CUA ( 5975): xin cua: true
+      12-30 06:36:08.163 I/TQD_CUA ( 5975): cua mo
+      12-30 06:36:08.231 I/TQD_THU ( 5975): ca=mo_trang
+  ✓ vòng 3: có cửa · phần riêng 6681 → 6921 → 6921 · trình duyệt 6733 → 6733
+  ✗ vòng 4: chạm Nối lại mà KHÔNG có cửa · phần riêng 7156 → 7380 → 7380 → 7380 · trình duyệt 7185 → 7185
+              * ActivityRecord{2f8d13 u0 org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity t13}
+              * ActivityRecord{f1ec4ce u0 com.tuquyduong.app/.LauncherActivity t13}
+            * Task{fc7b0bd #13 type=standard A=10210:com.tuquyduong.app U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=2}
+          * Hist  #0: ActivityRecord{f1ec4ce u0 com.tuquyduong.app/.LauncherActivity t13}
+          * Hist  #1: ActivityRecord{2f8d13 u0 org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity t13}
+          Resumed: ActivityRecord{2f8d13 u0 org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity t13}
+          mLastPausedActivity: ActivityRecord{e6c769a u0 org.chromium.chrome/com.google.android.apps.chrome.IntentDispatcher t-1 f}}
+          mSystemBarColorApps={ActivityRecord{2f8d13 u0 org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity t13}}
+          topResumedActivity=ActivityRecord{2f8d13 u0 org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity t13}
+        * Task{fc7b0bd #13 type=standard A=10210:com.tuquyduong.app U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=2}
+        ResumedActivity: ActivityRecord{2f8d13 u0 org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity t13}
+        deepestLastOrientationSource=ActivityRecord{2f8d13 u0 org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity t13}
+        mFocusedApp=ActivityRecord{2f8d13 u0 org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity t13}
+      12-30 06:36:52.095 I/cr_CustomTab( 6733): To create AuxiliarySearchController on deferred startup.
+      12-30 06:36:52.603 I/ActivityManager(  567): Force stopping com.tuquyduong.app appid=10210 user=-1: installPackageLI
+      12-30 06:36:52.605 I/ActivityManager(  567): Killing 6921:com.tuquyduong.app/u0a210 (adj 0): stop com.tuquyduong.app due to installPackageLI
+      12-30 06:36:52.777 I/ActivityManager(  567): Force stopping com.tuquyduong.app appid=10210 user=0: pkg removed
+      12-30 06:36:52.889 I/ActivityManager(  567): Start proc 7096:com.tuquyduong.app/u0a210 for broadcast {com.tuquyduong.app/com.tuquyduong.app.ChuongHen}
+      12-30 06:36:52.954 I/ActivityManager(  567): Force stopping org.chromium.chrome appid=10209 user=0: from pid 7099
+      12-30 06:36:52.957 I/ActivityManager(  567): Killing 6733:org.chromium.chrome/u0a209 (adj 0): stop org.chromium.chrome due to from pid 7099
+      12-30 06:36:52.988 I/ActivityManager(  567): Killing 6782:org.chromium.chrome:privileged_process0/u0a209 (adj 0): stop org.chromium.chrome due to from pid 7099
+      12-30 06:36:52.991 I/ActivityManager(  567): Killing 7011:org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:6733_3/u0a209i-8977 (adj 0): isolated not needed
+      12-30 06:36:52.991 I/ActivityManager(  567): Killing 6841:org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:6733_1/u0a209i-8979 (adj 0): isolated not needed
+      12-30 06:36:53.430 D/ActivityManager(  567): Too many transaction errors, throttling freezer binder callback.
+      12-30 06:36:53.804 I/ActivityManager(  567): Force stopping com.tuquyduong.app appid=10210 user=0: from pid 7126
+      12-30 06:36:53.907 I/ActivityManager(  567): Killing 7096:com.tuquyduong.app/u0a210 (adj 0): stop com.tuquyduong.app due to from pid 7126
+      12-30 06:36:54.183 I/ActivityTaskManager(  567): START u0 {flg=0x10000000 cmp=com.tuquyduong.app/.LauncherActivity} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+      12-30 06:36:54.377 I/ActivityManager(  567): Start proc 7156:com.tuquyduong.app/u0a210 for next-top-activity {com.tuquyduong.app/com.tuquyduong.app.LauncherActivity}
+      12-30 06:36:54.980 I/ActivityManager(  567): Start proc 7185:org.chromium.chrome/u0a209 for service {org.chromium.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService}
+      12-30 06:36:55.536 I/TQD_CUA ( 7156): noi Chrome, dang ky=false xin=false
+      12-30 06:36:55.553 I/ActivityTaskManager(  567): Displayed com.tuquyduong.app/.LauncherActivity for user 0: +1s470ms
+      12-30 06:36:55.830 I/ActivityManager(  567): Start proc 7233:org.chromium.chrome:privileged_process0/u0a209 for service {org.chromium.chrome/org.chromium.content.app.PrivilegedProcessService0}
+      12-30 06:36:56.064 I/ActivityManager(  567): Start proc 7255:org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:7185_0/u0ai25 for  {org.chromium.chrome/org.chromium.content.app.SandboxedProces
+      12-30 06:36:56.166 I/ActivityTaskManager(  567): START u0 {act=android.intent.action.VIEW dat=https://tuquyduong.com/... pkg=org.chromium.chrome cmp=org.chromium.chrome/com.google.android.apps.chrome.IntentDispatcher (has extras)}
+      12-30 06:36:56.470 I/ActivityManager(  567): Start proc 7292:org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:7185_1/u0ai26 for  {org.chromium.chrome/org.chromium.content.app.SandboxedProces
+      12-30 06:36:56.475 I/ActivityTaskManager(  567): START u0 {act=android.intent.action.VIEW dat=https://tuquyduong.com/... flg=0x2810000 pkg=org.chromium.chrome cmp=org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivit
+      12-30 06:36:56.773 I/TQD_CUA ( 7156): xin cua: true
+      12-30 06:36:57.245 I/ActivityTaskManager(  567): Displayed org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity for user 0: +767ms
+      12-30 06:36:57.671 I/TQD_CUA ( 7156): cua mo
+      12-30 06:36:57.727 I/TQD_THU ( 7156): ca=mo_trang
+      12-30 06:36:57.728 I/ActivityTaskManager(  567): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity (has extras)} with LAUNCH
+      12-30 06:36:58.706 I/cr_CustomTab( 7185): To create AuxiliarySearchController on deferred startup.
+      12-30 06:37:02.762 I/ActivityManager(  567): Killing 7156:com.tuquyduong.app/u0a210 (adj 905): kill background
+      12-30 06:37:03.774 I/ActivityManager(  567): Start proc 7380:com.tuquyduong.app/u0a210 for service {com.tuquyduong.app/androidx.browser.customtabs.PostMessageService}
+      12-30 06:37:03.975 I/TQD_CUA ( 7380): noi Chrome, dang ky=true xin=true
+      12-30 06:37:03.981 I/TQD_CUA ( 7380): xin cua: true
+      12-30 06:37:03.981 I/TQD_CUA ( 7380): cua mo
+      12-30 06:37:03.994 I/ActivityManager(  567): Start proc 7397:org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:7185_2/u0ai27 for  {org.chromium.chrome/org.chromium.content.app.SandboxedProces
+      12-30 06:37:04.004 I/TQD_CUA ( 7380): cua mo
+      12-30 06:37:07.823 I/ActivityTaskManager(  567): START u0 {flg=0x10000000 cmp=com.tuquyduong.app/.LauncherActivity} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=2
+      12-30 06:37:12.932 D/ActivityManager(  567): freezing 971 com.google.android.permissioncontroller
+      12-30 06:37:13.715 D/ActivityManager(  567): freezing 5002 com.android.providers.partnerbookmarks
+      12-30 06:37:13.876 I/ActivityTaskManager(  567): START u0 {act=android.settings.APP_NOTIFICATION_SETTINGS flg=0x10000000 cmp=com.android.settings/.Settings$AppNotificationSettingsActivity (has extras)} with LAUNCH_MULTIPLE from ui
+      12-30 06:37:18.403 D/ActivityManager(  567): freezing 1611 com.google.android.googlequicksearchbox:search
+      12-30 06:37:18.404 D/ActivityManager(  567): freezing 3152 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+      12-30 06:37:18.875 E/BLASTSyncEngine(  567): WM sent Transaction (#63, Transition-OPEN, tx=2435246458786) to organizer, but never received commit callback. Application ANR likely to follow.
+      12-30 06:37:24.913 I/ActivityTaskManager(  567): START u0 {act=android.intent.action.VIEW cat=[android.intent.category.BROWSABLE] dat=https://tuquyduong.com/... flg=0x14000000 pkg=com.tuquyduong.app cmp=com.tuquyduong.app/.Launche
+      12-30 06:37:24.949 I/ActivityManager(  567): Process org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:7185_2 (pid 7397) has died: fg  BTOP
+      12-30 06:37:25.010 I/ActivityManager(  567): Start proc 7485:org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:7185_3/u0ai28 for  {org.chromium.chrome/org.chromium.content.app.SandboxedProces
+      12-30 06:37:25.069 I/ActivityManager(  567): Start proc 7486:org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:7185_2/u0ai29 for  {org.chromium.chrome/org.chromium.content.app.SandboxedProces
+      12-30 06:37:25.238 I/ActivityManager(  567): Killing 7486:org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:7185_2/u0a209i-8971 (adj 905): isolated not needed
+      12-30 06:37:26.312 I/ActivityTaskManager(  567): Displayed com.tuquyduong.app/.LauncherActivity for user 0: +1s392ms
+      12-30 06:37:26.345 I/ActivityTaskManager(  567): START u0 {act=android.intent.action.VIEW dat=https://tuquyduong.com/... pkg=org.chromium.chrome cmp=org.chromium.chrome/com.google.android.apps.chrome.IntentDispatcher (has extras)}
+      12-30 06:37:27.041 I/ActivityTaskManager(  567): START u0 {act=android.intent.action.VIEW dat=https://tuquyduong.com/... flg=0x2810000 pkg=org.chromium.chrome cmp=org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivit
+      12-30 06:37:27.488 I/TQD_CUA ( 7380): xin cua: true
+      12-30 06:37:27.489 I/ActivityManager(  567): Process org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:7185_0 (pid 7255) has died: prcl TRNB
+      12-30 06:37:27.933 I/ActivityTaskManager(  567): Displayed org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity for user 0: +899ms
+      12-30 06:37:28.350 I/cr_CustomTab( 7185): To create AuxiliarySearchController on deferred startup.
+      12-30 06:37:32.788 D/ActivityManager(  567): freezing 1666 com.android.keychain
+      12-30 06:37:32.789 D/ActivityManager(  567): freezing 1159 com.android.settings
+      12-30 06:37:32.789 D/ActivityManager(  567): freezing 3232 com.android.dynsystem:dynsystem
+      12-30 06:37:32.790 D/ActivityManager(  567): freezing 3164 com.android.dynsystem
+      12-30 06:37:32.790 D/ActivityManager(  567): freezing 2081 com.android.localtransport
+      12-30 06:37:36.417 D/ActivityManager(  567): freezing 1411 com.google.android.apps.wellbeing
+      {"chu":"tuquyduong.com","lanTai":"so68dl","su":"goi","ca":"goi.v4.moCaiDatApp.thong_bao","tra":{"tqd":1,"ket":{"da_mo":false},"so":1002},"web":"granted"}
+      {"chu":"tuquyduong.com","lanTai":"so68dl","su":"cham","nut":"Nối lại máy"}
+      {"chu":"tuquyduong.com","lanTai":"4eyxal","su":"mo","timKiem":"?noi_lai=1","duong":"/?noi_lai=1"}
+      {"chu":"tuquyduong.com","lanTai":"4eyxal","su":"xong","ca":"mo_trang","du":false,"coCua":false,"vong":0,"may":0,"coMang":true}
+    chạm lần hai: ĐƯỢC
+      12-30 06:36:55.536 I/TQD_CUA ( 7156): noi Chrome, dang ky=false xin=false
+      12-30 06:36:56.773 I/TQD_CUA ( 7156): xin cua: true
+      12-30 06:36:57.671 I/TQD_CUA ( 7156): cua mo
+      12-30 06:36:57.727 I/TQD_THU ( 7156): ca=mo_trang
+      12-30 06:37:03.975 I/TQD_CUA ( 7380): noi Chrome, dang ky=true xin=true
+      12-30 06:37:03.981 I/TQD_CUA ( 7380): xin cua: true
+      12-30 06:37:03.981 I/TQD_CUA ( 7380): cua mo
+      12-30 06:37:04.004 I/TQD_CUA ( 7380): cua mo
+      12-30 06:37:27.488 I/TQD_CUA ( 7380): xin cua: true
+      12-30 06:38:01.126 I/TQD_CUA ( 7380): noi Chrome, dang ky=false xin=false
+      12-30 06:38:02.341 I/TQD_CUA ( 7380): Chrome tat
+      12-30 06:38:02.724 I/TQD_CUA ( 7380): noi Chrome, dang ky=true xin=false
+      12-30 06:38:04.363 I/TQD_CUA ( 7380): xin cua: true
+      12-30 06:38:04.515 I/TQD_CUA ( 7380): cua mo
+      12-30 06:38:04.539 I/TQD_THU ( 7380): ca=mo_trang
+  ✓ vòng 5: có cửa · phần riêng 8039 → 8275 → 8275 · trình duyệt 8087 → 8087
+  ✓ vòng 6: có cửa · phần riêng 8501 → 8759 → 8759 · trình duyệt 8568 → 8568
+  ✓ vòng 7: có cửa · phần riêng 8966 → 9176 → 9176 · trình duyệt 8993 → 8993
+  ✓ vòng 8: có cửa · phần riêng 9394 → 9602 → 9602 · trình duyệt 9414 → 9414
+  ✓ vòng 9: có cửa · phần riêng 9815 → 10067 → 10067 · trình duyệt 9875 → 9875
+  ✓ vòng 10: có cửa · phần riêng 10296 → 10538 → 10538 · trình duyệt 10352 → 10352
+  ✓ vòng 11: có cửa · phần riêng 10726 → 10961 → 10961 · trình duyệt 10773 → 10773
+  ✓ vòng 12: có cửa · phần riêng 11150 → 11379 → 11379 · trình duyệt 11196 → 11196
+  ✓ vòng 13: có cửa · phần riêng 11592 → 11817 → 11817 · trình duyệt 11629 → 11629
+  ✗ vòng 14: chạm Nối lại mà KHÔNG có cửa · phần riêng 12050 → 12256 → 12256 → 12256 · trình duyệt 12072 → 12072
+              * ActivityRecord{4361888 u0 org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity t23}
+              * ActivityRecord{a25d29e u0 com.tuquyduong.app/.LauncherActivity t23}
+            * Task{eebd727 #23 type=standard A=10210:com.tuquyduong.app U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=2}
+          * Hist  #0: ActivityRecord{a25d29e u0 com.tuquyduong.app/.LauncherActivity t23}
+          * Hist  #1: ActivityRecord{4361888 u0 org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity t23}
+          Resumed: ActivityRecord{4361888 u0 org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity t23}
+          mLastPausedActivity: ActivityRecord{630e3e0 u0 org.chromium.chrome/com.google.android.apps.chrome.IntentDispatcher t-1 f}}
+          mSystemBarColorApps={ActivityRecord{4361888 u0 org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity t23}}
+          topResumedActivity=ActivityRecord{4361888 u0 org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity t23}
+        * Task{eebd727 #23 type=standard A=10210:com.tuquyduong.app U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=2}
+        ResumedActivity: ActivityRecord{4361888 u0 org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity t23}
+        deepestLastOrientationSource=ActivityRecord{4361888 u0 org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity t23}
+        mFocusedApp=ActivityRecord{4361888 u0 org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity t23}
+      12-30 06:43:50.373 I/cr_CustomTab(11629): To create AuxiliarySearchController on deferred startup.
+      12-30 06:43:50.670 I/ActivityManager(  567): Force stopping com.tuquyduong.app appid=10210 user=-1: installPackageLI
+      12-30 06:43:50.672 I/ActivityManager(  567): Killing 11817:com.tuquyduong.app/u0a210 (adj 0): stop com.tuquyduong.app due to installPackageLI
+      12-30 06:43:50.916 I/ActivityManager(  567): Force stopping com.tuquyduong.app appid=10210 user=0: pkg removed
+      12-30 06:43:51.005 I/ActivityManager(  567): Start proc 11978:com.tuquyduong.app/u0a210 for broadcast {com.tuquyduong.app/com.tuquyduong.app.ChuongHen}
+      12-30 06:43:51.032 I/ActivityManager(  567): Force stopping org.chromium.chrome appid=10209 user=0: from pid 11981
+      12-30 06:43:51.033 I/ActivityManager(  567): Killing 11629:org.chromium.chrome/u0a209 (adj 0): stop org.chromium.chrome due to from pid 11981
+      12-30 06:43:51.039 I/ActivityManager(  567): Killing 11679:org.chromium.chrome:privileged_process0/u0a209 (adj 0): stop org.chromium.chrome due to from pid 11981
+      12-30 06:43:51.040 I/ActivityManager(  567): Killing 11752:org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:11629_1/u0a209i-8925 (adj 0): isolated not needed
+      12-30 06:43:51.040 I/ActivityManager(  567): Killing 11909:org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:11629_3/u0a209i-8923 (adj 0): isolated not needed
+      12-30 06:43:51.186 I/ActivityManager(  567): Force stopping com.tuquyduong.app appid=10210 user=0: from pid 11999
+      12-30 06:43:51.216 D/ActivityManager(  567): Too many transaction errors, throttling freezer binder callback.
+      12-30 06:43:51.229 I/ActivityManager(  567): Killing 11978:com.tuquyduong.app/u0a210 (adj 0): stop com.tuquyduong.app due to from pid 11999
+      12-30 06:43:51.728 D/ActivityManager(  567): Too many transaction errors, throttling freezer binder callback.
+      12-30 06:43:51.944 I/ActivityTaskManager(  567): START u0 {flg=0x10000000 cmp=com.tuquyduong.app/.LauncherActivity} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+      12-30 06:43:52.020 I/ActivityManager(  567): Start proc 12050:com.tuquyduong.app/u0a210 for next-top-activity {com.tuquyduong.app/com.tuquyduong.app.LauncherActivity}
+      12-30 06:43:52.740 I/ActivityManager(  567): Start proc 12072:org.chromium.chrome/u0a209 for service {org.chromium.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService}
+      12-30 06:43:53.006 D/ActivityManager(  567): Too many transaction errors, throttling freezer binder callback.
+      12-30 06:43:53.007 D/ActivityManager(  567): Too many transaction errors, throttling freezer binder callback.
+      12-30 06:43:53.298 I/TQD_CUA (12050): noi Chrome, dang ky=false xin=false
+      12-30 06:43:53.308 I/ActivityTaskManager(  567): Displayed com.tuquyduong.app/.LauncherActivity for user 0: +1s554ms
+      12-30 06:43:53.525 I/ActivityManager(  567): Start proc 12122:org.chromium.chrome:privileged_process0/u0a209 for service {org.chromium.chrome/org.chromium.content.app.PrivilegedProcessService0}
+      12-30 06:43:53.721 I/ActivityTaskManager(  567): START u0 {act=android.intent.action.VIEW dat=https://tuquyduong.com/... pkg=org.chromium.chrome cmp=org.chromium.chrome/com.google.android.apps.chrome.IntentDispatcher (has extras)}
+      12-30 06:43:53.951 I/ActivityManager(  567): Start proc 12151:org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:12072_0/u0ai78 for  {org.chromium.chrome/org.chromium.content.app.SandboxedProc
+      12-30 06:43:54.219 I/ActivityTaskManager(  567): START u0 {act=android.intent.action.VIEW dat=https://tuquyduong.com/... flg=0x2810000 pkg=org.chromium.chrome cmp=org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivit
+      12-30 06:43:54.279 I/ActivityManager(  567): Start proc 12194:org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:12072_1/u0ai79 for  {org.chromium.chrome/org.chromium.content.app.SandboxedProc
+      12-30 06:43:54.904 I/ActivityTaskManager(  567): Displayed org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity for user 0: +682ms
+      12-30 06:43:55.254 I/TQD_CUA (12050): xin cua: true
+      12-30 06:43:55.693 I/TQD_CUA (12050): cua mo
+      12-30 06:43:55.698 I/TQD_THU (12050): ca=mo_trang
+      12-30 06:43:56.500 I/cr_CustomTab(12072): To create AuxiliarySearchController on deferred startup.
+      12-30 06:43:57.378 I/ActivityTaskManager(  567): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity (has extras)} with LAUNCH
+      12-30 06:44:02.438 I/ActivityManager(  567): Killing 12050:com.tuquyduong.app/u0a210 (adj 905): kill background
+      12-30 06:44:03.449 I/ActivityManager(  567): Start proc 12256:com.tuquyduong.app/u0a210 for service {com.tuquyduong.app/androidx.browser.customtabs.PostMessageService}
+      12-30 06:44:03.661 I/TQD_CUA (12256): noi Chrome, dang ky=true xin=true
+      12-30 06:44:03.664 I/TQD_CUA (12256): xin cua: true
+      12-30 06:44:03.664 I/TQD_CUA (12256): cua mo
+      12-30 06:44:03.675 I/ActivityManager(  567): Start proc 12270:org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:12072_2/u0ai80 for  {org.chromium.chrome/org.chromium.content.app.SandboxedProc
+      12-30 06:44:03.689 I/TQD_CUA (12256): cua mo
+      12-30 06:44:07.491 I/ActivityTaskManager(  567): START u0 {flg=0x10000000 cmp=com.tuquyduong.app/.LauncherActivity} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=2
+      12-30 06:44:11.213 D/ActivityManager(  567): freezing 971 com.google.android.permissioncontroller
+      12-30 06:44:12.986 D/ActivityManager(  567): freezing 5002 com.android.providers.partnerbookmarks
+      12-30 06:44:13.372 I/ActivityTaskManager(  567): START u0 {act=android.settings.APP_NOTIFICATION_SETTINGS flg=0x10000000 cmp=com.android.settings/.Settings$AppNotificationSettingsActivity (has extras)} with LAUNCH_MULTIPLE from ui
+      12-30 06:44:17.828 D/ActivityManager(  567): freezing 1611 com.google.android.googlequicksearchbox:search
+      12-30 06:44:17.829 D/ActivityManager(  567): freezing 3152 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+      12-30 06:44:18.375 E/BLASTSyncEngine(  567): WM sent Transaction (#163, Transition-OPEN, tx=2435246461860) to organizer, but never received commit callback. Application ANR likely to follow.
+      12-30 06:44:24.157 I/ActivityTaskManager(  567): START u0 {act=android.intent.action.VIEW cat=[android.intent.category.BROWSABLE] dat=https://tuquyduong.com/... flg=0x14000000 pkg=com.tuquyduong.app cmp=com.tuquyduong.app/.Launche
+      12-30 06:44:24.208 I/ActivityManager(  567): Process org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:12072_2 (pid 12270) has died: fg  BTOP
+      12-30 06:44:24.227 I/ActivityManager(  567): Start proc 12349:org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:12072_3/u0ai81 for  {org.chromium.chrome/org.chromium.content.app.SandboxedProc
+      12-30 06:44:24.246 I/ActivityManager(  567): Start proc 12360:org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:12072_2/u0ai82 for  {org.chromium.chrome/org.chromium.content.app.SandboxedProc
+      12-30 06:44:24.583 I/ActivityManager(  567): Killing 12360:org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:12072_2/u0a209i-8918 (adj 905): isolated not needed
+      12-30 06:44:25.525 I/ActivityTaskManager(  567): Displayed com.tuquyduong.app/.LauncherActivity for user 0: +1s343ms
+      12-30 06:44:25.592 I/ActivityTaskManager(  567): START u0 {act=android.intent.action.VIEW dat=https://tuquyduong.com/... pkg=org.chromium.chrome cmp=org.chromium.chrome/com.google.android.apps.chrome.IntentDispatcher (has extras)}
+      12-30 06:44:26.130 I/ActivityTaskManager(  567): START u0 {act=android.intent.action.VIEW dat=https://tuquyduong.com/... flg=0x2810000 pkg=org.chromium.chrome cmp=org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivit
+      12-30 06:44:26.480 I/TQD_CUA (12256): xin cua: true
+      12-30 06:44:26.501 I/ActivityManager(  567): Process org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:12072_0 (pid 12151) has died: cch CACC
+      12-30 06:44:27.057 I/ActivityTaskManager(  567): Displayed org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity for user 0: +909ms
+      12-30 06:44:27.725 I/cr_CustomTab(12072): To create AuxiliarySearchController on deferred startup.
+      12-30 06:44:30.991 D/ActivityManager(  567): freezing 1666 com.android.keychain
+      12-30 06:44:30.992 D/ActivityManager(  567): freezing 1159 com.android.settings
+      12-30 06:44:35.699 D/ActivityManager(  567): freezing 10267 com.google.android.apps.wellbeing
+      12-30 06:44:54.251 I/ActivityManager(  567): Start proc 12414:org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:12072_4/u0ai83 for  {org.chromium.chrome/org.chromium.content.app.SandboxedProc
+      12-30 06:44:54.309 I/ActivityManager(  567): Killing 12414:org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:12072_4/u0a209i-8917 (adj 0): isolated not needed
+      {"chu":"tuquyduong.com","lanTai":"fvnp6k","su":"goi","ca":"goi.v14.moCaiDatApp.thong_bao","tra":{"tqd":1,"ket":{"da_mo":false},"so":1002},"web":"granted"}
+      {"chu":"tuquyduong.com","lanTai":"fvnp6k","su":"cham","nut":"Nối lại máy"}
+      {"chu":"tuquyduong.com","lanTai":"oqjg0n","su":"mo","timKiem":"?noi_lai=1","duong":"/?noi_lai=1"}
+      {"chu":"tuquyduong.com","lanTai":"oqjg0n","su":"xong","ca":"mo_trang","du":false,"coCua":false,"vong":0,"may":0,"coMang":true}
+    chạm lần hai: ĐƯỢC
+      12-30 06:43:53.298 I/TQD_CUA (12050): noi Chrome, dang ky=false xin=false
+      12-30 06:43:55.254 I/TQD_CUA (12050): xin cua: true
+      12-30 06:43:55.693 I/TQD_CUA (12050): cua mo
+      12-30 06:43:55.698 I/TQD_THU (12050): ca=mo_trang
+      12-30 06:44:03.661 I/TQD_CUA (12256): noi Chrome, dang ky=true xin=true
+      12-30 06:44:03.664 I/TQD_CUA (12256): xin cua: true
+      12-30 06:44:03.664 I/TQD_CUA (12256): cua mo
+      12-30 06:44:03.689 I/TQD_CUA (12256): cua mo
+      12-30 06:44:26.480 I/TQD_CUA (12256): xin cua: true
+      12-30 06:45:00.455 I/TQD_CUA (12256): noi Chrome, dang ky=false xin=false
+      12-30 06:45:02.065 I/TQD_CUA (12256): xin cua: true
+      12-30 06:45:02.853 I/TQD_CUA (12256): cua mo
+      12-30 06:45:02.954 I/TQD_THU (12256): ca=mo_trang
+  ✗ vòng 15: chạm Nối lại mà KHÔNG có cửa · phần riêng 12739 → 12959 → 12959 → 12959 · trình duyệt 12771 → 12771
+              * ActivityRecord{24fa325 u0 org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity t24}
+              * ActivityRecord{e2d536b u0 com.tuquyduong.app/.LauncherActivity t24}
+            * Task{6833a9c #24 type=standard A=10210:com.tuquyduong.app U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=2}
+          * Hist  #0: ActivityRecord{e2d536b u0 com.tuquyduong.app/.LauncherActivity t24}
+          * Hist  #1: ActivityRecord{24fa325 u0 org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity t24}
+          Resumed: ActivityRecord{24fa325 u0 org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity t24}
+          mLastPausedActivity: ActivityRecord{38710b3 u0 org.chromium.chrome/com.google.android.apps.chrome.IntentDispatcher t-1 f}}
+          mSystemBarColorApps={ActivityRecord{24fa325 u0 org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity t24}}
+          topResumedActivity=ActivityRecord{24fa325 u0 org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity t24}
+        * Task{6833a9c #24 type=standard A=10210:com.tuquyduong.app U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=2}
+        ResumedActivity: ActivityRecord{24fa325 u0 org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity t24}
+        deepestLastOrientationSource=ActivityRecord{24fa325 u0 org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity t24}
+        mFocusedApp=ActivityRecord{24fa325 u0 org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity t24}
+      12-30 06:45:04.087 I/ActivityManager(  567): Force stopping com.tuquyduong.app appid=10210 user=-1: installPackageLI
+      12-30 06:45:04.094 I/ActivityManager(  567): Killing 12256:com.tuquyduong.app/u0a210 (adj 0): stop com.tuquyduong.app due to installPackageLI
+      12-30 06:45:04.252 I/ActivityManager(  567): Force stopping com.tuquyduong.app appid=10210 user=0: pkg removed
+      12-30 06:45:04.414 I/ActivityManager(  567): Start proc 12675:com.tuquyduong.app/u0a210 for broadcast {com.tuquyduong.app/com.tuquyduong.app.ChuongHen}
+      12-30 06:45:04.486 I/ActivityManager(  567): Force stopping org.chromium.chrome appid=10209 user=0: from pid 12678
+      12-30 06:45:04.487 I/ActivityManager(  567): Killing 12072:org.chromium.chrome/u0a209 (adj 0): stop org.chromium.chrome due to from pid 12678
+      12-30 06:45:04.512 I/ActivityManager(  567): Killing 12122:org.chromium.chrome:privileged_process0/u0a209 (adj 0): stop org.chromium.chrome due to from pid 12678
+      12-30 06:45:04.515 I/ActivityManager(  567): Killing 12537:org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:12072_7/u0a209i-8914 (adj 0): isolated not needed
+      12-30 06:45:04.515 I/ActivityManager(  567): Killing 12577:org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:12072_9/u0a209i-8912 (adj 0): isolated not needed
+      12-30 06:45:04.678 I/ActivityManager(  567): Force stopping com.tuquyduong.app appid=10210 user=0: from pid 12698
+      12-30 06:45:04.686 E/ActivityManager(  567): Unable to freeze binder for 12675: -11
+      12-30 06:45:04.692 I/ActivityManager(  567): Killing 12675:com.tuquyduong.app/u0a210 (adj -10000): stop com.tuquyduong.app due to from pid 12698
+      12-30 06:45:04.877 I/ActivityTaskManager(  567): START u0 {flg=0x10000000 cmp=com.tuquyduong.app/.LauncherActivity} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+      12-30 06:45:04.907 I/ActivityManager(  567): Start proc 12739:com.tuquyduong.app/u0a210 for next-top-activity {com.tuquyduong.app/com.tuquyduong.app.LauncherActivity}
+      12-30 06:45:05.447 I/ActivityManager(  567): Start proc 12771:org.chromium.chrome/u0a209 for service {org.chromium.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService}
+      12-30 06:45:05.886 I/ActivityTaskManager(  567): Displayed com.tuquyduong.app/.LauncherActivity for user 0: +1s56ms
+      12-30 06:45:05.897 I/TQD_CUA (12739): noi Chrome, dang ky=false xin=false
+      12-30 06:45:06.549 I/ActivityManager(  567): Start proc 12819:org.chromium.chrome:privileged_process0/u0a209 for service {org.chromium.chrome/org.chromium.content.app.PrivilegedProcessService0}
+      12-30 06:45:06.721 I/ActivityTaskManager(  567): START u0 {act=android.intent.action.VIEW dat=https://tuquyduong.com/... pkg=org.chromium.chrome cmp=org.chromium.chrome/com.google.android.apps.chrome.IntentDispatcher (has extras)}
+      12-30 06:45:06.904 I/ActivityManager(  567): Start proc 12842:org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:12771_0/u0ai90 for  {org.chromium.chrome/org.chromium.content.app.SandboxedProc
+      12-30 06:45:07.218 I/ActivityManager(  567): Start proc 12892:org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:12771_1/u0ai91 for  {org.chromium.chrome/org.chromium.content.app.SandboxedProc
+      12-30 06:45:07.219 I/ActivityTaskManager(  567): START u0 {act=android.intent.action.VIEW dat=https://tuquyduong.com/... flg=0x2810000 pkg=org.chromium.chrome cmp=org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivit
+      12-30 06:45:07.932 I/ActivityTaskManager(  567): Displayed org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity for user 0: +726ms
+      12-30 06:45:07.949 I/TQD_CUA (12739): xin cua: true
+      12-30 06:45:08.508 I/TQD_CUA (12739): cua mo
+      12-30 06:45:08.558 I/TQD_THU (12739): ca=mo_trang
+      12-30 06:45:09.360 I/cr_CustomTab(12771): To create AuxiliarySearchController on deferred startup.
+      12-30 06:45:10.208 I/ActivityTaskManager(  567): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity (has extras)} with LAUNCH
+      12-30 06:45:15.258 I/ActivityManager(  567): Killing 12739:com.tuquyduong.app/u0a210 (adj 905): kill background
+      12-30 06:45:16.268 I/ActivityManager(  567): Start proc 12959:com.tuquyduong.app/u0a210 for service {com.tuquyduong.app/com.tuquyduong.app.DelegationService}
+      12-30 06:45:16.453 I/TQD_CUA (12959): noi Chrome, dang ky=true xin=true
+      12-30 06:45:16.456 I/TQD_CUA (12959): xin cua: true
+      12-30 06:45:16.456 I/TQD_CUA (12959): cua mo
+      12-30 06:45:16.472 I/ActivityManager(  567): Start proc 12973:org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:12771_2/u0ai92 for  {org.chromium.chrome/org.chromium.content.app.SandboxedProc
+      12-30 06:45:16.477 I/TQD_CUA (12959): cua mo
+      12-30 06:45:20.311 I/ActivityTaskManager(  567): START u0 {flg=0x10000000 cmp=com.tuquyduong.app/.LauncherActivity} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=2
+      12-30 06:45:24.377 D/ActivityManager(  567): freezing 5002 com.android.providers.partnerbookmarks
+      12-30 06:45:24.448 D/ActivityManager(  567): freezing 971 com.google.android.permissioncontroller
+      12-30 06:45:26.281 I/ActivityTaskManager(  567): START u0 {act=android.settings.APP_NOTIFICATION_SETTINGS flg=0x10000000 cmp=com.android.settings/.Settings$AppNotificationSettingsActivity (has extras)} with LAUNCH_MULTIPLE from ui
+      12-30 06:45:30.591 D/ActivityManager(  567): freezing 1611 com.google.android.googlequicksearchbox:search
+      12-30 06:45:30.592 D/ActivityManager(  567): freezing 3152 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+      12-30 06:45:31.284 E/BLASTSyncEngine(  567): WM sent Transaction (#174, Transition-OPEN, tx=2435246462264) to organizer, but never received commit callback. Application ANR likely to follow.
+      12-30 06:45:37.118 I/ActivityTaskManager(  567): START u0 {act=android.intent.action.VIEW cat=[android.intent.category.BROWSABLE] dat=https://tuquyduong.com/... flg=0x14000000 pkg=com.tuquyduong.app cmp=com.tuquyduong.app/.Launche
+      12-30 06:45:37.139 I/ActivityManager(  567): Start proc 13059:org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:12771_3/u0ai93 for  {org.chromium.chrome/org.chromium.content.app.SandboxedProc
+      12-30 06:45:37.189 I/ActivityManager(  567): Killing 12973:org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:12771_2/u0a209i-8908 (adj 0): isolated not needed
+      12-30 06:45:38.359 I/ActivityTaskManager(  567): START u0 {act=android.intent.action.VIEW dat=https://tuquyduong.com/... pkg=org.chromium.chrome cmp=org.chromium.chrome/com.google.android.apps.chrome.IntentDispatcher (has extras)}
+      12-30 06:45:38.369 I/ActivityTaskManager(  567): Displayed com.tuquyduong.app/.LauncherActivity for user 0: +1s198ms
+      12-30 06:45:39.192 I/ActivityTaskManager(  567): START u0 {act=android.intent.action.VIEW dat=https://tuquyduong.com/... flg=0x2810000 pkg=org.chromium.chrome cmp=org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivit
+      12-30 06:45:39.491 I/ActivityManager(  567): Killing 12842:org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:12771_0/u0a209i-8910 (adj 0): isolated not needed
+      12-30 06:45:39.554 I/TQD_CUA (12959): xin cua: true
+      12-30 06:45:40.095 I/ActivityTaskManager(  567): Displayed org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity for user 0: +917ms
+      12-30 06:45:40.864 I/cr_CustomTab(12771): To create AuxiliarySearchController on deferred startup.
+      12-30 06:45:44.268 D/ActivityManager(  567): freezing 1666 com.android.keychain
+      12-30 06:45:44.269 D/ActivityManager(  567): freezing 1159 com.android.settings
+      12-30 06:45:48.516 D/ActivityManager(  567): freezing 10267 com.google.android.apps.wellbeing
+      12-30 06:46:07.239 I/ActivityManager(  567): Start proc 13116:org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:12771_4/u0ai94 for  {org.chromium.chrome/org.chromium.content.app.SandboxedProc
+      12-30 06:46:07.290 I/ActivityManager(  567): Killing 13116:org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:12771_4/u0a209i-8906 (adj 0): isolated not needed
+      12-30 06:46:07.304 I/ActivityManager(  567): Start proc 13142:org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:12771_5/u0ai95 for  {org.chromium.chrome/org.chromium.content.app.SandboxedProc
+      12-30 06:46:07.433 I/ActivityManager(  567): Killing 13142:org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:12771_5/u0a209i-8905 (adj 0): isolated not needed
+      {"chu":"tuquyduong.com","lanTai":"qhqmi5","su":"goi","ca":"goi.v15.moCaiDatApp.thong_bao","tra":{"tqd":1,"ket":{"da_mo":false},"so":1002},"web":"granted"}
+      {"chu":"tuquyduong.com","lanTai":"qhqmi5","su":"cham","nut":"Nối lại máy"}
+      {"chu":"tuquyduong.com","lanTai":"skay19","su":"mo","timKiem":"?noi_lai=1","duong":"/?noi_lai=1"}
+      {"chu":"tuquyduong.com","lanTai":"skay19","su":"xong","ca":"mo_trang","du":false,"coCua":false,"vong":0,"may":0,"coMang":true}
+    chạm lần hai: ĐƯỢC
+      12-30 06:45:05.897 I/TQD_CUA (12739): noi Chrome, dang ky=false xin=false
+      12-30 06:45:07.949 I/TQD_CUA (12739): xin cua: true
+      12-30 06:45:08.508 I/TQD_CUA (12739): cua mo
+      12-30 06:45:08.558 I/TQD_THU (12739): ca=mo_trang
+      12-30 06:45:16.453 I/TQD_CUA (12959): noi Chrome, dang ky=true xin=true
+      12-30 06:45:16.456 I/TQD_CUA (12959): xin cua: true
+      12-30 06:45:16.456 I/TQD_CUA (12959): cua mo
+      12-30 06:45:16.477 I/TQD_CUA (12959): cua mo
+      12-30 06:45:39.554 I/TQD_CUA (12959): xin cua: true
+      12-30 06:46:13.243 I/TQD_CUA (12959): noi Chrome, dang ky=false xin=false
+      12-30 06:46:14.193 I/TQD_CUA (12959): Chrome tat
+      12-30 06:46:14.509 I/TQD_CUA (12959): noi Chrome, dang ky=true xin=false
+      12-30 06:46:15.931 I/TQD_CUA (12959): xin cua: true
+      12-30 06:46:16.205 I/TQD_CUA (12959): cua mo
+      12-30 06:46:16.508 I/TQD_THU (12959): ca=mo_trang
+  ✓ vòng 16: có cửa · phần riêng 13682 → 13904 → 13904 · trình duyệt 13722 → 13722
+  ✓ vòng 17: có cửa · phần riêng 14143 → 14345 → 14345 · trình duyệt 14161 → 14161
+  ✓ vòng 18: có cửa · phần riêng 14572 → 14772 → 14772 · trình duyệt 14591 → 14591
+  ✓ vòng 19: có cửa · phần riêng 15001 → 15207 → 15207 · trình duyệt 15021 → 15021
+  ✗ vòng 20: chạm Nối lại mà KHÔNG có cửa · phần riêng 15440 → 15648 → 15648 → 15648 · trình duyệt 15463 → 15463
+              * ActivityRecord{69d4217 u0 org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity t29}
+              * ActivityRecord{88c461b u0 com.tuquyduong.app/.LauncherActivity t29}
+            * Task{5921a4d #29 type=standard A=10210:com.tuquyduong.app U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=2}
+          * Hist  #0: ActivityRecord{88c461b u0 com.tuquyduong.app/.LauncherActivity t29}
+          * Hist  #1: ActivityRecord{69d4217 u0 org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity t29}
+          Resumed: ActivityRecord{69d4217 u0 org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity t29}
+          mLastPausedActivity: ActivityRecord{c42ade5 u0 org.chromium.chrome/com.google.android.apps.chrome.IntentDispatcher t-1 f}}
+          mSystemBarColorApps={ActivityRecord{69d4217 u0 org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity t29}}
+          topResumedActivity=ActivityRecord{69d4217 u0 org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity t29}
+        * Task{5921a4d #29 type=standard A=10210:com.tuquyduong.app U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=2}
+        ResumedActivity: ActivityRecord{69d4217 u0 org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity t29}
+        deepestLastOrientationSource=ActivityRecord{69d4217 u0 org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity t29}
+        mFocusedApp=ActivityRecord{69d4217 u0 org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity t29}
+      12-30 06:48:42.125 I/TQD_CUA (15207): cua mo
+      12-30 06:48:42.305 I/TQD_THU (15207): ca=mo_trang
+      12-30 06:48:42.309 I/ActivityManager(  567): Killing 15100:org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:15021_0/u0a209i-8979 (adj 0): isolated not needed
+      12-30 06:48:42.551 I/cr_CustomTab(15021): To create AuxiliarySearchController on deferred startup.
+      12-30 06:48:42.968 I/ActivityManager(  567): Force stopping com.tuquyduong.app appid=10210 user=-1: installPackageLI
+      12-30 06:48:42.970 I/ActivityManager(  567): Killing 15207:com.tuquyduong.app/u0a210 (adj 0): stop com.tuquyduong.app due to installPackageLI
+      12-30 06:48:43.127 I/ActivityManager(  567): Force stopping com.tuquyduong.app appid=10210 user=0: pkg removed
+      12-30 06:48:43.326 I/ActivityManager(  567): Start proc 15357:com.tuquyduong.app/u0a210 for broadcast {com.tuquyduong.app/com.tuquyduong.app.ChuongHen}
+      12-30 06:48:43.416 I/ActivityManager(  567): Force stopping org.chromium.chrome appid=10209 user=0: from pid 15378
+      12-30 06:48:43.419 I/ActivityManager(  567): Killing 15021:org.chromium.chrome/u0a209 (adj 0): stop org.chromium.chrome due to from pid 15378
+      12-30 06:48:43.426 I/ActivityManager(  567): Killing 15069:org.chromium.chrome:privileged_process0/u0a209 (adj 0): stop org.chromium.chrome due to from pid 15378
+      12-30 06:48:43.437 I/ActivityManager(  567): Killing 15294:org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:15021_3/u0a209i-8976 (adj 0): isolated not needed
+      12-30 06:48:43.438 I/ActivityManager(  567): Killing 15146:org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:15021_1/u0a209i-8978 (adj 0): isolated not needed
+      12-30 06:48:43.912 I/ActivityManager(  567): Force stopping com.tuquyduong.app appid=10210 user=0: from pid 15389
+      12-30 06:48:43.996 I/ActivityManager(  567): Killing 15357:com.tuquyduong.app/u0a210 (adj 0): stop com.tuquyduong.app due to from pid 15389
+      12-30 06:48:44.218 I/ActivityTaskManager(  567): START u0 {flg=0x10000000 cmp=com.tuquyduong.app/.LauncherActivity} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+      12-30 06:48:44.239 I/ActivityManager(  567): Start proc 15440:com.tuquyduong.app/u0a210 for next-top-activity {com.tuquyduong.app/com.tuquyduong.app.LauncherActivity}
+      12-30 06:48:44.952 I/ActivityManager(  567): Start proc 15463:org.chromium.chrome/u0a209 for service {org.chromium.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService}
+      12-30 06:48:45.739 I/TQD_CUA (15440): noi Chrome, dang ky=false xin=false
+      12-30 06:48:45.766 I/ActivityTaskManager(  567): Displayed com.tuquyduong.app/.LauncherActivity for user 0: +1s567ms
+      12-30 06:48:45.944 I/ActivityManager(  567): Start proc 15515:org.chromium.chrome:privileged_process0/u0a209 for service {org.chromium.chrome/org.chromium.content.app.PrivilegedProcessService0}
+      12-30 06:48:46.356 I/ActivityManager(  567): Start proc 15536:org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:15463_0/u0ai25 for  {org.chromium.chrome/org.chromium.content.app.SandboxedProc
+      12-30 06:48:46.469 I/ActivityTaskManager(  567): START u0 {act=android.intent.action.VIEW dat=https://tuquyduong.com/... pkg=org.chromium.chrome cmp=org.chromium.chrome/com.google.android.apps.chrome.IntentDispatcher (has extras)}
+      12-30 06:48:46.687 I/ActivityManager(  567): Start proc 15572:org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:15463_1/u0ai26 for  {org.chromium.chrome/org.chromium.content.app.SandboxedProc
+      12-30 06:48:46.693 I/ActivityTaskManager(  567): START u0 {act=android.intent.action.VIEW dat=https://tuquyduong.com/... flg=0x2810000 pkg=org.chromium.chrome cmp=org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivit
+      12-30 06:48:47.368 I/ActivityTaskManager(  567): Displayed org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity for user 0: +679ms
+      12-30 06:48:47.695 I/TQD_CUA (15440): xin cua: true
+      12-30 06:48:48.042 I/TQD_CUA (15440): cua mo
+      12-30 06:48:48.043 I/TQD_THU (15440): ca=mo_trang
+      12-30 06:48:49.036 I/cr_CustomTab(15463): To create AuxiliarySearchController on deferred startup.
+      12-30 06:48:50.002 I/ActivityTaskManager(  567): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity (has extras)} with LAUNCH
+      12-30 06:48:55.061 I/ActivityManager(  567): Killing 15440:com.tuquyduong.app/u0a210 (adj 905): kill background
+      12-30 06:48:56.075 I/ActivityManager(  567): Start proc 15648:com.tuquyduong.app/u0a210 for service {com.tuquyduong.app/androidx.browser.customtabs.PostMessageService}
+      12-30 06:48:56.281 I/TQD_CUA (15648): noi Chrome, dang ky=true xin=true
+      12-30 06:48:56.285 I/TQD_CUA (15648): xin cua: true
+      12-30 06:48:56.286 I/TQD_CUA (15648): cua mo
+      12-30 06:48:56.296 I/ActivityManager(  567): Start proc 15662:org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:15463_2/u0ai27 for  {org.chromium.chrome/org.chromium.content.app.SandboxedProc
+      12-30 06:48:56.311 I/TQD_CUA (15648): cua mo
+      12-30 06:49:00.160 I/ActivityTaskManager(  567): START u0 {flg=0x10000000 cmp=com.tuquyduong.app/.LauncherActivity} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=2
+      12-30 06:49:03.406 D/ActivityManager(  567): freezing 971 com.google.android.permissioncontroller
+      12-30 06:49:04.038 D/ActivityManager(  567): freezing 5002 com.android.providers.partnerbookmarks
+      12-30 06:49:05.884 I/ActivityTaskManager(  567): START u0 {act=android.settings.APP_NOTIFICATION_SETTINGS flg=0x10000000 cmp=com.android.settings/.Settings$AppNotificationSettingsActivity (has extras)} with LAUNCH_MULTIPLE from ui
+      12-30 06:49:10.423 D/ActivityManager(  567): freezing 1611 com.google.android.googlequicksearchbox:search
+      12-30 06:49:10.425 D/ActivityManager(  567): freezing 3152 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+      12-30 06:49:10.886 E/BLASTSyncEngine(  567): WM sent Transaction (#223, Transition-OPEN, tx=2435246463815) to organizer, but never received commit callback. Application ANR likely to follow.
+      12-30 06:49:17.056 I/ActivityTaskManager(  567): START u0 {act=android.intent.action.VIEW cat=[android.intent.category.BROWSABLE] dat=https://tuquyduong.com/... flg=0x14000000 pkg=com.tuquyduong.app cmp=com.tuquyduong.app/.Launche
+      12-30 06:49:17.088 I/ActivityManager(  567): Start proc 15738:org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:15463_3/u0ai28 for  {org.chromium.chrome/org.chromium.content.app.SandboxedProc
+      12-30 06:49:17.290 D/ActivityManager(  567): Too many transaction errors, throttling freezer binder callback.
+      12-30 06:49:17.291 D/ActivityManager(  567): Too many transaction errors, throttling freezer binder callback.
+      12-30 06:49:17.301 D/ActivityManager(  567): Too many transaction errors, throttling freezer binder callback.
+      12-30 06:49:17.301 D/ActivityManager(  567): Too many transaction errors, throttling freezer binder callback.
+      12-30 06:49:17.301 I/ActivityManager(  567): Killing 15662:org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:15463_2/u0a209i-8973 (adj 905): isolated not needed
+      12-30 06:49:18.522 I/ActivityTaskManager(  567): Displayed com.tuquyduong.app/.LauncherActivity for user 0: +1s453ms
+      12-30 06:49:18.550 I/ActivityTaskManager(  567): START u0 {act=android.intent.action.VIEW dat=https://tuquyduong.com/... pkg=org.chromium.chrome cmp=org.chromium.chrome/com.google.android.apps.chrome.IntentDispatcher (has extras)}
+      12-30 06:49:19.065 I/ActivityTaskManager(  567): START u0 {act=android.intent.action.VIEW dat=https://tuquyduong.com/... flg=0x2810000 pkg=org.chromium.chrome cmp=org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivit
+      12-30 06:49:19.330 I/ActivityManager(  567): Process org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:15463_0 (pid 15536) has died: cch CACC
+      12-30 06:49:19.367 I/TQD_CUA (15648): xin cua: true
+      12-30 06:49:19.789 I/ActivityTaskManager(  567): Displayed org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity for user 0: +734ms
+      12-30 06:49:20.613 I/cr_CustomTab(15463): To create AuxiliarySearchController on deferred startup.
+      12-30 06:49:23.201 D/ActivityManager(  567): freezing 1666 com.android.keychain
+      12-30 06:49:23.202 D/ActivityManager(  567): freezing 1159 com.android.settings
+      12-30 06:49:27.619 D/ActivityManager(  567): freezing 1611 com.google.android.googlequicksearchbox:search
+      12-30 06:49:27.620 D/ActivityManager(  567): freezing 3152 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+      12-30 06:49:28.691 D/ActivityManager(  567): freezing 10267 com.google.android.apps.wellbeing
+      12-30 06:49:46.402 I/ActivityManager(  567): Start proc 15808:org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:15463_4/u0ai29 for  {org.chromium.chrome/org.chromium.content.app.SandboxedProc
+      12-30 06:49:46.442 I/ActivityManager(  567): Killing 15808:org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:15463_4/u0a209i-8971 (adj 0): isolated not needed
+      {"chu":"tuquyduong.com","lanTai":"h0qnjx","su":"goi","ca":"goi.v20.moCaiDatApp.thong_bao","tra":{"tqd":1,"ket":{"da_mo":false},"so":1002},"web":"granted"}
+      {"chu":"tuquyduong.com","lanTai":"h0qnjx","su":"cham","nut":"Nối lại máy"}
+      {"chu":"tuquyduong.com","lanTai":"88svx9","su":"mo","timKiem":"?noi_lai=1","duong":"/?noi_lai=1"}
+      {"chu":"tuquyduong.com","lanTai":"88svx9","su":"xong","ca":"mo_trang","du":false,"coCua":false,"vong":0,"may":0,"coMang":true}
+    chạm lần hai: ĐƯỢC
+      12-30 06:48:42.125 I/TQD_CUA (15207): cua mo
+      12-30 06:48:42.305 I/TQD_THU (15207): ca=mo_trang
+      12-30 06:48:45.739 I/TQD_CUA (15440): noi Chrome, dang ky=false xin=false
+      12-30 06:48:47.695 I/TQD_CUA (15440): xin cua: true
+      12-30 06:48:48.042 I/TQD_CUA (15440): cua mo
+      12-30 06:48:48.043 I/TQD_THU (15440): ca=mo_trang
+      12-30 06:48:56.281 I/TQD_CUA (15648): noi Chrome, dang ky=true xin=true
+      12-30 06:48:56.285 I/TQD_CUA (15648): xin cua: true
+      12-30 06:48:56.286 I/TQD_CUA (15648): cua mo
+      12-30 06:48:56.311 I/TQD_CUA (15648): cua mo
+      12-30 06:49:19.367 I/TQD_CUA (15648): xin cua: true
+      12-30 06:49:58.234 I/TQD_CUA (15648): noi Chrome, dang ky=false xin=false
+      12-30 06:49:59.192 I/TQD_CUA (15648): Chrome tat
+      12-30 06:49:59.573 I/TQD_CUA (15648): noi Chrome, dang ky=true xin=false
+      12-30 06:50:01.979 I/TQD_CUA (15648): xin cua: true
+      12-30 06:50:02.078 I/TQD_CUA (15648): cua mo
+      12-30 06:50:02.078 I/TQD_THU (15648): ca=mo_trang
+  ✓ vòng 21: có cửa · phần riêng 16176 → 16405 → 16405 · trình duyệt 16213 → 16534
+  ✗ vòng 22: chạm Nối lại mà KHÔNG có cửa · phần riêng 16782 → 16992 → 16992 → 16992 · trình duyệt 16809 → 16809
+              * ActivityRecord{8c33cd7 u0 com.tuquyduong.app/.LauncherActivity t31}
+              * ActivityRecord{f4bc61c u0 org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity t31}
+            * Task{e4e772a #31 type=standard A=10210:com.tuquyduong.app U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=2}
+          * Hist  #0: ActivityRecord{8c33cd7 u0 com.tuquyduong.app/.LauncherActivity t31}
+          * Hist  #1: ActivityRecord{f4bc61c u0 org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity t31}
+          Resumed: ActivityRecord{f4bc61c u0 org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity t31}
+          mLastPausedActivity: ActivityRecord{fed1897 u0 org.chromium.chrome/com.google.android.apps.chrome.IntentDispatcher t-1 f}}
+          mSystemBarColorApps={ActivityRecord{f4bc61c u0 org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity t31}}
+          topResumedActivity=ActivityRecord{f4bc61c u0 org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity t31}
+        * Task{e4e772a #31 type=standard A=10210:com.tuquyduong.app U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=2}
+        ResumedActivity: ActivityRecord{f4bc61c u0 org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity t31}
+        deepestLastOrientationSource=ActivityRecord{f4bc61c u0 org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity t31}
+        mFocusedApp=ActivityRecord{f4bc61c u0 org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity t31}
+      12-30 06:50:43.609 I/ActivityManager(  567): Force stopping com.tuquyduong.app appid=10210 user=-1: installPackageLI
+      12-30 06:50:43.610 I/ActivityManager(  567): Killing 16405:com.tuquyduong.app/u0a210 (adj 100): stop com.tuquyduong.app due to installPackageLI
+      12-30 06:50:43.787 I/ActivityManager(  567): Force stopping com.tuquyduong.app appid=10210 user=0: pkg removed
+      12-30 06:50:43.838 I/ActivityManager(  567): Start proc 16716:com.tuquyduong.app/u0a210 for broadcast {com.tuquyduong.app/com.tuquyduong.app.ChuongHen}
+      12-30 06:50:43.857 I/ActivityManager(  567): Force stopping org.chromium.chrome appid=10209 user=0: from pid 16721
+      12-30 06:50:43.858 I/ActivityManager(  567): Killing 16534:org.chromium.chrome/u0a209 (adj 0): stop org.chromium.chrome due to from pid 16721
+      12-30 06:50:43.869 I/ActivityManager(  567): Killing 16584:org.chromium.chrome:privileged_process0/u0a209 (adj 0): stop org.chromium.chrome due to from pid 16721
+      12-30 06:50:43.870 I/ActivityManager(  567): Killing 16615:org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:16534_0/u0a209i-8962 (adj 0): isolated not needed
+      12-30 06:50:43.870 I/ActivityManager(  567): Killing 16656:org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:16534_1/u0a209i-8961 (adj 0): isolated not needed
+      12-30 06:50:44.327 I/ActivityManager(  567): Force stopping com.tuquyduong.app appid=10210 user=0: from pid 16750
+      12-30 06:50:44.328 I/ActivityManager(  567): Killing 16716:com.tuquyduong.app/u0a210 (adj 0): stop com.tuquyduong.app due to from pid 16750
+      12-30 06:50:44.344 D/ActivityManager(  567): Too many transaction errors, throttling freezer binder callback.
+      12-30 06:50:44.653 I/ActivityTaskManager(  567): START u0 {flg=0x10000000 cmp=com.tuquyduong.app/.LauncherActivity} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+      12-30 06:50:44.767 I/ActivityManager(  567): Start proc 16782:com.tuquyduong.app/u0a210 for next-top-activity {com.tuquyduong.app/com.tuquyduong.app.LauncherActivity}
+      12-30 06:50:45.666 I/ActivityManager(  567): Start proc 16809:org.chromium.chrome/u0a209 for service {org.chromium.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService}
+      12-30 06:50:45.889 D/ActivityManager(  567): Too many transaction errors, throttling freezer binder callback.
+      12-30 06:50:45.890 D/ActivityManager(  567): Too many transaction errors, throttling freezer binder callback.
+      12-30 06:50:46.202 I/ActivityTaskManager(  567): Displayed com.tuquyduong.app/.LauncherActivity for user 0: +1s661ms
+      12-30 06:50:46.225 I/TQD_CUA (16782): noi Chrome, dang ky=false xin=false
+      12-30 06:50:46.418 I/ActivityManager(  567): Start proc 16861:org.chromium.chrome:privileged_process0/u0a209 for service {org.chromium.chrome/org.chromium.content.app.PrivilegedProcessService0}
+      12-30 06:50:46.752 I/ActivityManager(  567): Start proc 16888:org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:16809_0/u0ai40 for  {org.chromium.chrome/org.chromium.content.app.SandboxedProc
+      12-30 06:50:46.807 I/ActivityTaskManager(  567): START u0 {act=android.intent.action.VIEW dat=https://tuquyduong.com/... pkg=org.chromium.chrome cmp=org.chromium.chrome/com.google.android.apps.chrome.IntentDispatcher (has extras)}
+      12-30 06:50:47.094 I/ActivityTaskManager(  567): START u0 {act=android.intent.action.VIEW dat=https://tuquyduong.com/... flg=0x2810000 pkg=org.chromium.chrome cmp=org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivit
+      12-30 06:50:47.094 I/ActivityManager(  567): Start proc 16932:org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:16809_1/u0ai41 for  {org.chromium.chrome/org.chromium.content.app.SandboxedProc
+      12-30 06:50:47.390 I/TQD_CUA (16782): xin cua: true
+      12-30 06:50:47.759 I/ActivityTaskManager(  567): Displayed org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity for user 0: +666ms
+      12-30 06:50:48.154 I/TQD_CUA (16782): cua mo
+      12-30 06:50:48.166 I/TQD_THU (16782): ca=mo_trang
+      12-30 06:50:48.365 I/ActivityTaskManager(  567): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity (has extras)} with LAUNCH
+      12-30 06:50:50.626 I/cr_CustomTab(16809): To create AuxiliarySearchController on deferred startup.
+      12-30 06:50:53.418 I/ActivityManager(  567): Killing 16782:com.tuquyduong.app/u0a210 (adj 700): kill background
+      12-30 06:50:54.427 I/ActivityManager(  567): Start proc 16992:com.tuquyduong.app/u0a210 for service {com.tuquyduong.app/com.tuquyduong.app.DelegationService}
+      12-30 06:50:54.629 I/TQD_CUA (16992): noi Chrome, dang ky=true xin=true
+      12-30 06:50:54.632 I/TQD_CUA (16992): xin cua: true
+      12-30 06:50:54.632 I/TQD_CUA (16992): cua mo
+      12-30 06:50:54.657 I/TQD_CUA (16992): cua mo
+      12-30 06:50:54.657 I/ActivityManager(  567): Start proc 17007:org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:16809_2/u0ai42 for  {org.chromium.chrome/org.chromium.content.app.SandboxedProc
+      12-30 06:50:58.474 I/ActivityTaskManager(  567): START u0 {flg=0x10000000 cmp=com.tuquyduong.app/.LauncherActivity} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=2
+      12-30 06:51:04.237 D/ActivityManager(  567): freezing 5002 com.android.providers.partnerbookmarks
+      12-30 06:51:04.609 D/ActivityManager(  567): freezing 971 com.google.android.permissioncontroller
+      12-30 06:51:04.695 I/ActivityTaskManager(  567): START u0 {act=android.settings.APP_NOTIFICATION_SETTINGS flg=0x10000000 cmp=com.android.settings/.Settings$AppNotificationSettingsActivity (has extras)} with LAUNCH_MULTIPLE from ui
+      12-30 06:51:08.858 D/ActivityManager(  567): freezing 1611 com.google.android.googlequicksearchbox:search
+      12-30 06:51:08.859 D/ActivityManager(  567): freezing 3152 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+      12-30 06:51:09.695 E/BLASTSyncEngine(  567): WM sent Transaction (#243, Transition-OPEN, tx=2435246464503) to organizer, but never received commit callback. Application ANR likely to follow.
+      12-30 06:51:15.448 I/ActivityManager(  567): Start proc 17083:org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:16809_3/u0ai43 for  {org.chromium.chrome/org.chromium.content.app.SandboxedProc
+      12-30 06:51:15.449 I/ActivityTaskManager(  567): START u0 {act=android.intent.action.VIEW cat=[android.intent.category.BROWSABLE] dat=https://tuquyduong.com/... flg=0x14000000 pkg=com.tuquyduong.app cmp=com.tuquyduong.app/.Launche
+      12-30 06:51:15.459 I/ActivityManager(  567): Killing 17007:org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:16809_2/u0a209i-8958 (adj 0): isolated not needed
+      12-30 06:51:16.943 I/ActivityTaskManager(  567): Displayed com.tuquyduong.app/.LauncherActivity for user 0: +1s478ms
+      12-30 06:51:16.950 I/ActivityTaskManager(  567): START u0 {act=android.intent.action.VIEW dat=https://tuquyduong.com/... pkg=org.chromium.chrome cmp=org.chromium.chrome/com.google.android.apps.chrome.IntentDispatcher (has extras)}
+      12-30 06:51:17.055 I/ActivityTaskManager(  567): START u0 {act=android.intent.action.VIEW dat=https://tuquyduong.com/... flg=0x2810000 pkg=org.chromium.chrome cmp=org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivit
+      12-30 06:51:17.419 I/TQD_CUA (16992): xin cua: true
+      12-30 06:51:17.589 I/ActivityManager(  567): Killing 16888:org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:16809_0/u0a209i-8960 (adj 0): isolated not needed
+      12-30 06:51:18.253 I/ActivityTaskManager(  567): Displayed org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity for user 0: +1s201ms
+      12-30 06:51:18.809 I/cr_CustomTab(16809): To create AuxiliarySearchController on deferred startup.
+      12-30 06:51:23.874 D/ActivityManager(  567): freezing 1666 com.android.keychain
+      12-30 06:51:23.875 D/ActivityManager(  567): freezing 1159 com.android.settings
+      12-30 06:51:27.027 D/ActivityManager(  567): freezing 10267 com.google.android.apps.wellbeing
+      {"chu":"tuquyduong.com","lanTai":"r9mymw","su":"goi","ca":"goi.v22.moCaiDatApp.thong_bao","tra":{"tqd":1,"ket":{"da_mo":false},"so":1002},"web":"granted"}
+      {"chu":"tuquyduong.com","lanTai":"r9mymw","su":"cham","nut":"Nối lại máy"}
+      {"chu":"tuquyduong.com","lanTai":"ua6amf","su":"mo","timKiem":"?noi_lai=1","duong":"/?noi_lai=1"}
+      {"chu":"tuquyduong.com","lanTai":"ua6amf","su":"xong","ca":"mo_trang","du":false,"coCua":false,"vong":0,"may":0,"coMang":true}
+    chạm lần hai: ĐƯỢC
+      12-30 06:50:46.225 I/TQD_CUA (16782): noi Chrome, dang ky=false xin=false
+      12-30 06:50:47.390 I/TQD_CUA (16782): xin cua: true
+      12-30 06:50:48.154 I/TQD_CUA (16782): cua mo
+      12-30 06:50:48.166 I/TQD_THU (16782): ca=mo_trang
+      12-30 06:50:54.629 I/TQD_CUA (16992): noi Chrome, dang ky=true xin=true
+      12-30 06:50:54.632 I/TQD_CUA (16992): xin cua: true
+      12-30 06:50:54.632 I/TQD_CUA (16992): cua mo
+      12-30 06:50:54.657 I/TQD_CUA (16992): cua mo
+      12-30 06:51:17.419 I/TQD_CUA (16992): xin cua: true
+      12-30 06:51:51.696 I/TQD_CUA (16992): noi Chrome, dang ky=false xin=false
+      12-30 06:51:53.527 I/TQD_CUA (16992): xin cua: true
+      12-30 06:51:53.997 I/TQD_CUA (16992): cua mo
+      12-30 06:51:54.210 I/TQD_THU (16992): ca=mo_trang
+  ✓ vòng 23: có cửa · phần riêng 17324 → 17537 → 17537 · trình duyệt 17353 → 17353
+  ✓ vòng 24: có cửa · phần riêng 17733 → 17971 → 17971 · trình duyệt 17784 → 17784
+  ✓ vòng 25: có cửa · phần riêng 18145 → 18378 → 18378 · trình duyệt 18188 → 18188
+  ✓ vòng 26: có cửa · phần riêng 18599 → 18811 → 18811 · trình duyệt 18621 → 18621
+  ✓ vòng 27: có cửa · phần riêng 19011 → 19240 → 19240 · trình duyệt 19053 → 19053
+  ✓ vòng 28: có cửa · phần riêng 19457 → 19657 → 19657 · trình duyệt 19477 → 19477
+  ✓ vòng 29: có cửa · phần riêng 19862 → 20089 → 20089 · trình duyệt 19903 → 19903
+  ✓ vòng 30: có cửa · phần riêng 20292 → 20549 → 20549 · trình duyệt 20342 → 20342
+  ✓ vòng 31: có cửa · phần riêng 20789 → 21000 → 21000 · trình duyệt 20812 → 20812
+  ✗ vòng 32: chạm Nối lại mà KHÔNG có cửa · phần riêng 21220 → 21431 → 21431 → 21431 · trình duyệt 21239 → 21239
+              * ActivityRecord{3c307d3 u0 org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity t41}
+              * ActivityRecord{e094ad9 u0 com.tuquyduong.app/.LauncherActivity t41}
+            * Task{7044401 #41 type=standard A=10210:com.tuquyduong.app U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=2}
+          * Hist  #0: ActivityRecord{e094ad9 u0 com.tuquyduong.app/.LauncherActivity t41}
+          * Hist  #1: ActivityRecord{3c307d3 u0 org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity t41}
+          Resumed: ActivityRecord{3c307d3 u0 org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity t41}
+          mLastPausedActivity: ActivityRecord{11fdc12 u0 org.chromium.chrome/com.google.android.apps.chrome.IntentDispatcher t-1 f}}
+          mSystemBarColorApps={ActivityRecord{3c307d3 u0 org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity t41}}
+          topResumedActivity=ActivityRecord{3c307d3 u0 org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity t41}
+        * Task{7044401 #41 type=standard A=10210:com.tuquyduong.app U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=2}
+        ResumedActivity: ActivityRecord{3c307d3 u0 org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity t41}
+        deepestLastOrientationSource=ActivityRecord{3c307d3 u0 org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity t41}
+        mFocusedApp=ActivityRecord{3c307d3 u0 org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity t41}
+      12-30 06:57:39.680 I/ActivityManager(  567): Force stopping com.tuquyduong.app appid=10210 user=-1: installPackageLI
+      12-30 06:57:39.681 I/ActivityManager(  567): Killing 21000:com.tuquyduong.app/u0a210 (adj 0): stop com.tuquyduong.app due to installPackageLI
+      12-30 06:57:39.758 I/ActivityManager(  567): Force stopping com.tuquyduong.app appid=10210 user=0: pkg removed
+      12-30 06:57:39.901 I/ActivityManager(  567): Start proc 21147:com.tuquyduong.app/u0a210 for broadcast {com.tuquyduong.app/com.tuquyduong.app.ChuongHen}
+      12-30 06:57:39.977 I/ActivityManager(  567): Force stopping org.chromium.chrome appid=10209 user=0: from pid 21162
+      12-30 06:57:39.983 I/ActivityManager(  567): Killing 20812:org.chromium.chrome/u0a209 (adj 0): stop org.chromium.chrome due to from pid 21162
+      12-30 06:57:40.100 I/ActivityManager(  567): Killing 20860:org.chromium.chrome:privileged_process0/u0a209 (adj 0): stop org.chromium.chrome due to from pid 21162
+      12-30 06:57:40.104 I/ActivityManager(  567): Killing 21087:org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:20812_3/u0a209i-8918 (adj 0): isolated not needed
+      12-30 06:57:40.105 I/ActivityManager(  567): Killing 20923:org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:20812_1/u0a209i-8920 (adj 0): isolated not needed
+      12-30 06:57:40.398 I/ActivityManager(  567): Force stopping com.tuquyduong.app appid=10210 user=0: from pid 21171
+      12-30 06:57:40.404 I/ActivityManager(  567): Killing 21147:com.tuquyduong.app/u0a210 (adj 0): stop com.tuquyduong.app due to from pid 21171
+      12-30 06:57:40.704 I/ActivityTaskManager(  567): START u0 {flg=0x10000000 cmp=com.tuquyduong.app/.LauncherActivity} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+      12-30 06:57:40.951 I/ActivityManager(  567): Start proc 21220:com.tuquyduong.app/u0a210 for next-top-activity {com.tuquyduong.app/com.tuquyduong.app.LauncherActivity}
+      12-30 06:57:41.368 I/ActivityManager(  567): Start proc 21239:org.chromium.chrome/u0a209 for service {org.chromium.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService}
+      12-30 06:57:41.713 D/ActivityManager(  567): Too many transaction errors, throttling freezer binder callback.
+      12-30 06:57:41.923 I/ActivityTaskManager(  567): Displayed com.tuquyduong.app/.LauncherActivity for user 0: +1s385ms
+      12-30 06:57:41.947 I/TQD_CUA (21220): noi Chrome, dang ky=false xin=false
+      12-30 06:57:42.125 I/ActivityManager(  567): Start proc 21289:org.chromium.chrome:privileged_process0/u0a209 for service {org.chromium.chrome/org.chromium.content.app.PrivilegedProcessService0}
+      12-30 06:57:42.505 I/ActivityManager(  567): Start proc 21324:org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:21239_0/u0ai83 for  {org.chromium.chrome/org.chromium.content.app.SandboxedProc
+      12-30 06:57:42.599 I/ActivityTaskManager(  567): START u0 {act=android.intent.action.VIEW dat=https://tuquyduong.com/... pkg=org.chromium.chrome cmp=org.chromium.chrome/com.google.android.apps.chrome.IntentDispatcher (has extras)}
+      12-30 06:57:42.824 I/ActivityManager(  567): Start proc 21366:org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:21239_1/u0ai84 for  {org.chromium.chrome/org.chromium.content.app.SandboxedProc
+      12-30 06:57:42.835 I/ActivityTaskManager(  567): START u0 {act=android.intent.action.VIEW dat=https://tuquyduong.com/... flg=0x2810000 pkg=org.chromium.chrome cmp=org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivit
+      12-30 06:57:43.119 I/TQD_CUA (21220): xin cua: true
+      12-30 06:57:43.602 I/ActivityTaskManager(  567): Displayed org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity for user 0: +780ms
+      12-30 06:57:43.881 I/TQD_CUA (21220): cua mo
+      12-30 06:57:43.902 I/TQD_THU (21220): ca=mo_trang
+      12-30 06:57:44.204 I/ActivityTaskManager(  567): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity (has extras)} with LAUNCH
+      12-30 06:57:45.015 I/cr_CustomTab(21239): To create AuxiliarySearchController on deferred startup.
+      12-30 06:57:49.130 I/ActivityManager(  567): Killing 21220:com.tuquyduong.app/u0a210 (adj 905): kill background
+      12-30 06:57:50.143 I/ActivityManager(  567): Start proc 21431:com.tuquyduong.app/u0a210 for service {com.tuquyduong.app/com.tuquyduong.app.DelegationService}
+      12-30 06:57:50.344 I/TQD_CUA (21431): noi Chrome, dang ky=true xin=true
+      12-30 06:57:50.347 I/TQD_CUA (21431): xin cua: true
+      12-30 06:57:50.347 I/TQD_CUA (21431): cua mo
+      12-30 06:57:50.368 I/ActivityManager(  567): Start proc 21446:org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:21239_2/u0ai85 for  {org.chromium.chrome/org.chromium.content.app.SandboxedProc
+      12-30 06:57:50.372 I/TQD_CUA (21431): cua mo
+      12-30 06:57:54.189 I/ActivityTaskManager(  567): START u0 {flg=0x10000000 cmp=com.tuquyduong.app/.LauncherActivity} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=2
+      12-30 06:57:59.954 D/ActivityManager(  567): freezing 971 com.google.android.permissioncontroller
+      12-30 06:58:00.015 D/ActivityManager(  567): freezing 5002 com.android.providers.partnerbookmarks
+      12-30 06:58:00.353 I/ActivityTaskManager(  567): START u0 {act=android.settings.APP_NOTIFICATION_SETTINGS flg=0x10000000 cmp=com.android.settings/.Settings$AppNotificationSettingsActivity (has extras)} with LAUNCH_MULTIPLE from ui
+      12-30 06:58:04.783 D/ActivityManager(  567): freezing 1611 com.google.android.googlequicksearchbox:search
+      12-30 06:58:04.784 D/ActivityManager(  567): freezing 3152 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+      12-30 06:58:05.358 E/BLASTSyncEngine(  567): WM sent Transaction (#336, Transition-OPEN, tx=2435246467424) to organizer, but never received commit callback. Application ANR likely to follow.
+      12-30 06:58:11.342 I/ActivityTaskManager(  567): START u0 {act=android.intent.action.VIEW cat=[android.intent.category.BROWSABLE] dat=https://tuquyduong.com/... flg=0x14000000 pkg=com.tuquyduong.app cmp=com.tuquyduong.app/.Launche
+      12-30 06:58:11.370 I/ActivityManager(  567): Start proc 21518:org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:21239_3/u0ai86 for  {org.chromium.chrome/org.chromium.content.app.SandboxedProc
+      12-30 06:58:11.421 I/ActivityManager(  567): Process org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:21239_2 (pid 21446) has died: fg  SVC 
+      12-30 06:58:12.725 I/ActivityTaskManager(  567): Displayed com.tuquyduong.app/.LauncherActivity for user 0: +1s367ms
+      12-30 06:58:12.755 I/ActivityTaskManager(  567): START u0 {act=android.intent.action.VIEW dat=https://tuquyduong.com/... pkg=org.chromium.chrome cmp=org.chromium.chrome/com.google.android.apps.chrome.IntentDispatcher (has extras)}
+      12-30 06:58:12.903 I/ActivityTaskManager(  567): START u0 {act=android.intent.action.VIEW dat=https://tuquyduong.com/... flg=0x2810000 pkg=org.chromium.chrome cmp=org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivit
+      12-30 06:58:13.550 I/TQD_CUA (21431): xin cua: true
+      12-30 06:58:13.633 I/ActivityManager(  567): Killing 21324:org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:21239_0/u0a209i-8917 (adj 0): isolated not needed
+      12-30 06:58:14.186 I/ActivityTaskManager(  567): Displayed org.chromium.chrome/.browser.customtabs.TranslucentCustomTabActivity for user 0: +1s288ms
+      12-30 06:58:14.825 I/cr_CustomTab(21239): To create AuxiliarySearchController on deferred startup.
+      12-30 06:58:19.874 D/ActivityManager(  567): freezing 1666 com.android.keychain
+      12-30 06:58:19.875 D/ActivityManager(  567): freezing 1159 com.android.settings
+      12-30 06:58:22.813 D/ActivityManager(  567): freezing 10267 com.google.android.apps.wellbeing
+      {"chu":"tuquyduong.com","lanTai":"zzcvye","su":"goi","ca":"goi.v32.moCaiDatApp.thong_bao","tra":{"tqd":1,"ket":{"da_mo":false},"so":1002},"web":"granted"}
+      {"chu":"tuquyduong.com","lanTai":"zzcvye","su":"cham","nut":"Nối lại máy"}
+      {"chu":"tuquyduong.com","lanTai":"l8sv3h","su":"mo","timKiem":"?noi_lai=1","duong":"/?noi_lai=1"}
+      {"chu":"tuquyduong.com","lanTai":"l8sv3h","su":"xong","ca":"mo_trang","du":false,"coCua":false,"vong":0,"may":0,"coMang":true}
+    chạm lần hai: ĐƯỢC
+      12-30 06:57:41.947 I/TQD_CUA (21220): noi Chrome, dang ky=false xin=false
+      12-30 06:57:43.119 I/TQD_CUA (21220): xin cua: true
+      12-30 06:57:43.881 I/TQD_CUA (21220): cua mo
+      12-30 06:57:43.902 I/TQD_THU (21220): ca=mo_trang
+      12-30 06:57:50.344 I/TQD_CUA (21431): noi Chrome, dang ky=true xin=true
+      12-30 06:57:50.347 I/TQD_CUA (21431): xin cua: true
+      12-30 06:57:50.347 I/TQD_CUA (21431): cua mo
+      12-30 06:57:50.372 I/TQD_CUA (21431): cua mo
+      12-30 06:58:13.550 I/TQD_CUA (21431): xin cua: true
+      12-30 06:58:47.740 I/TQD_CUA (21431): noi Chrome, dang ky=false xin=false
+      12-30 06:58:48.869 I/TQD_CUA (21431): Chrome tat
+      12-30 06:58:49.359 I/TQD_CUA (21431): noi Chrome, dang ky=true xin=false
+      12-30 06:58:50.779 I/TQD_CUA (21431): xin cua: false
+      12-30 06:58:51.336 I/TQD_CUA (21431): xin cua: true
+      12-30 06:58:51.539 I/TQD_CUA (21431): cua mo
+      12-30 06:58:51.549 I/TQD_THU (21431): ca=mo_trang
+  ✓ vòng 33: có cửa · phần riêng 21948 → 22185 → 22185 · trình duyệt 21995 → 21995
+  ✓ vòng 34: có cửa · phần riêng 22413 → 22619 → 22619 · trình duyệt 22432 → 22432
+  ✓ vòng 35: có cửa · phần riêng 22839 → 23069 → 23069 · trình duyệt 22882 → 22882
+  ✓ vòng 36: có cửa · phần riêng 23276 → 23506 → 23506 · trình duyệt 23323 → 23323
+  ✓ vòng 37: có cửa · phần riêng 23696 → 23932 → 23932 · trình duyệt 23751 → 23751
+  ✓ vòng 38: có cửa · phần riêng 24172 → 24373 → 24373 · trình duyệt 24192 → 24192
+  ✓ vòng 39: có cửa · phần riêng 24600 → 24803 → 24803 · trình duyệt 24620 → 24620
+  ✓ vòng 40: có cửa · phần riêng 25016 → 25231 → 25231 · trình duyệt 25045 → 25045
+BUOC_7: 34 đạt · 7 hỏng
+TỔNG: CÓ BÀI HỎNG
