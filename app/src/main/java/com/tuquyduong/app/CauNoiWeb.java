@@ -39,6 +39,9 @@ final class CauNoiWeb extends QualityEnforcer {
     private static final String SO_NHO = "cua_noi", MA_DANG_DUNG = "ma_phien";
     private static final int SO_LAN_XIN = 10;
     private static final long NGHI_GIUA_HAI_LAN_XIN_MS = 500;
+    /** Chrome nhận lời rồi mà cửa chưa mở: đợi chừng này thì xin lại, tối đa ngần này lần cho một trang. Xong trước lúc web hiện nút "Nối lại" (5 giây). */
+    private static final long DOI_CUA_MO_MS = 2000;
+    private static final int SO_LAN_DOI_MO = 3;
 
     private static CauNoiWeb chung;
     /** Bản thử (debug) đặt người nhận khác để đếm tin. */
@@ -127,6 +130,7 @@ final class CauNoiWeb extends QualityEnforcer {
     /** Khung sắp mở trang bằng trình duyệt này. Khách vừa đổi trình duyệt mặc định thì bỏ cửa cũ. */
     void noiDeMoTrang(String trinhDuyetSeMo) {
         if (daNoi && !trinhDuyetSeMo.equals(trinhDuyet)) ngat();
+        luongChinh.removeCallbacksAndMessages(null); // lần xin lại của trang cũ mà chạy lúc này là giành đăng ký trước khung
         phien = null; // khung sắp đăng ký đè lên phiên cũ
         if (chrome == null) noiLaDangKy = false; // Chrome đang sống lại thì nhường khung đăng ký trước, khung còn phải gửi ảnh màn chờ
         noi(trinhDuyetSeMo, false, false);
@@ -197,6 +201,7 @@ final class CauNoiWeb extends QualityEnforcer {
 
     @Override
     public void onMessageChannelReady(Bundle them) {
+        luongChinh.removeCallbacksAndMessages(null); // cửa đã mở thì KHÔNG xin nữa: xin thừa làm hỏng cửa của trang sau
         Log.i(NHAT_KY, "cua mo");
     }
 
@@ -205,18 +210,25 @@ final class CauNoiWeb extends QualityEnforcer {
         nguoiNhan.nhan(tin, this);
     }
 
-    /** Chrome từ chối khi chưa khởi động xong, khi khách chưa qua màn chào của Chrome, hoặc khi khung vừa đăng ký đè: đăng ký lại rồi xin lại. */
+    /**
+     * Chrome từ chối khi chưa khởi động xong, khi khách chưa qua màn chào của Chrome, hoặc khi khung vừa đăng ký đè: đăng ký lại rồi xin lại.
+     * Chrome nhận lời cũng chưa chắc: trang tải xong trước khi màn dựng xong thì Chromium mới bỏ quên lần xin đó (28/120 vòng, lượt f96468d). Nên đợi cửa mở
+     * thật ({@link #onMessageChannelReady}), quá hạn thì xin lại trên CÙNG phiên. Trang đang ở web lạ thì cửa không mở là đúng, hết lượt thì thôi.
+     */
     private void xinCua(int conLai) {
         luongChinh.removeCallbacksAndMessages(null);
         if (chrome == null) return;
         boolean nhanLoi = (phien != null || dangKy()) && thu("xin", () -> phien.requestPostMessageChannel(trang, trang, new Bundle()));
         Log.i(NHAT_KY, "xin cua: " + nhanLoi);
-        if (nhanLoi || conLai <= 1) return;
+        int lanNua = (nhanLoi ? Math.min(conLai, SO_LAN_DOI_MO) : conLai) - 1;
+        if (lanNua < 1) return;
         luongChinh.postDelayed(() -> {
-            lamNong();
-            phien = null;
-            xinCua(conLai - 1);
-        }, NGHI_GIUA_HAI_LAN_XIN_MS);
+            if (!nhanLoi) {
+                lamNong();
+                phien = null;
+            }
+            xinCua(lanNua);
+        }, nhanLoi ? DOI_CUA_MO_MS : NGHI_GIUA_HAI_LAN_XIN_MS);
     }
 
     private boolean dangKy() {
