@@ -43,6 +43,7 @@ dat_chrome() {
   adb shell cmd locale set-app-locales $TD --locales vi-VN || true
   adb shell pm grant $TD android.permission.POST_NOTIFICATIONS
   adb shell am force-stop $TD
+  sleep 10   # mở App ngay lúc này thì máy ảo có khi kẹt tiến trình Chrome ("start not valid", lượt 57949ea): App đứng ở màn chờ vì Android không gọi được Chrome
 }
 # khong_chet <tệp nhật ký máy>: App không sập và không treo lần nào
 khong_chet() {
