@@ -1,5 +1,6 @@
 # AND-2-8 — trạng thái
-**ĐẠT 30.12.2026 trên máy ảo** ở `153c6bb` (runs/52742524817), đủ Bước 0 đến 8. Đó là với App web trước KH-AND-4. Với App web mới (H9) xem mục cuối.
+**ĐẠT 30.12.2026 trên máy ảo** ở `153c6bb` (runs/52742524817), đủ Bước 0 đến 8. Đó là với App web trước KH-AND-4.
+**ĐẠT 02.01.2027 trên máy ảo với App web mới `7fe1d8d9` (H9)** ở `07a6a37` (runs/53154156996), đủ Bước 0 đến 8, mã App y nguyên `153c6bb`. Chưa thử điện thoại thật.
 ## Ảnh hưởng
 ĐỔI: số bản 1.0.1 (2) thành 1.1.0 (3). `CauNoiWeb.java`: cách xin cửa (H8). PHẢI GIỮ NGUYÊN: mã gói, phần còn lại của mã App Bước 7, hợp đồng tin với web, chữ khách thấy, quyền, main, gói 1.0.1.
 Bài thử dùng chung có đổi: `thu/hen_toi_da.py` (đọc được sổ hẹn của Android 8; đời khác cho số như cũ), ba hàm nghe lời báo chuyển từ `buoc_7.sh` sang `nhac.sh`, `buoc_7.sh` gỡ App trước khi cài lại bản 1.0.1 ở cảnh trình duyệt quá cũ. Bước 0 đến 7 không bớt ca nào.
@@ -50,8 +51,9 @@ Hợp đồng mục 3.1 thêm câu "`ds` rỗng không bao giờ trả `TU_CHOI`
 
 ### Chạy lại với web `8e9b4e4f` (H9), 01.01.2027 chiều
 ĐỔI: chỉ `thu/` và hồ sơ. PHẢI GIỮ NGUYÊN: mã App, số bản 1.1.0 (3), hợp đồng, main.
-Thử trước bằng trình duyệt trên máy chat (máy chủ giả, không có phần riêng thật): web cũ `1d420808` đỏ ở ba cảnh người sau đăng nhập, xoá tài khoản, có mạng lại; web mới xanh cả ba. Kết quả điện thoại ảo (`995eabd`): Bước 0–5, 7, 8 xanh; Bước 6 ĐỎ vì một lỗi thật của App web (dấu "chưa xoá" bị trang nằm nền ghi lại sau khi đăng xuất) và ba chỗ của bài thử (đã sửa). CHƯA ĐẠT: lỗi web đã được App KH sửa (KH-AND-5, main `7fe1d8d9`, thư 2 ngày 01.01 18:25); chạy lại đủ ở `57949ea`: tám máy xanh hết, máy thứ chín đỏ Bước 6 vì máy ảo kẹt Chrome (xem `bang_chung_do.txt`), chạy lại riêng Bước 6 ở `b1903f7`: 86 · 0 trên cả hai trình duyệt. Lượt đủ để chốt: ĐANG CHẠY.
+Thử trước bằng trình duyệt trên máy chat (máy chủ giả, không có phần riêng thật): web cũ `1d420808` đỏ ở ba cảnh người sau đăng nhập, xoá tài khoản, có mạng lại; web mới xanh cả ba. Kết quả điện thoại ảo (`995eabd`): Bước 0–5, 7, 8 xanh; Bước 6 ĐỎ vì một lỗi thật của App web (dấu "chưa xoá" bị trang nằm nền ghi lại sau khi đăng xuất) và ba chỗ của bài thử (đã sửa). CHƯA ĐẠT: lỗi web đã được App KH sửa (KH-AND-5, main `7fe1d8d9`, thư 2 ngày 01.01 18:25); chạy lại đủ ở `57949ea`: tám máy xanh hết, máy thứ chín đỏ Bước 6 vì máy ảo kẹt Chrome (xem `bang_chung_do.txt`), chạy lại riêng Bước 6 ở `b1903f7`: 86 · 0 trên cả hai trình duyệt. Lượt đủ để chốt `07a6a37`: chín máy xanh hết, ĐẠT.
+Gói để ký: `ket-qua-may`, `ket_qua/viec/AND-2-8/07a6a37cf4ba5e61396a185dd28362a6e5888fd2/ket-qua-35-com.android.chrome-b7/tuquyduong-1.1.0-chua-ky.aab`, sha256 `3a234d86fab7974a5bf191fb5d4ff285acb69d9e2f5ba8370836bec535bda07a`.
 Soát độc lập lượt 2: ĐẠT phần sửa (0 nặng, 0 vừa, 7 nhẹ), đã sửa các lỗi nhẹ. Lượt dò `91c37a8` sau khi sửa bài thử: 83 · 1 trên cả hai trình duyệt, chỉ còn lỗi của App web. Chi tiết `bang_chung_do.txt`.
-Soát độc lập lượt 1: CHƯA ĐẠT, 0 nặng, 1 vừa, 8 nhẹ, đều ở bài thử và hồ sơ; đã sửa, chưa soát lại.
+Soát độc lập lượt 1: CHƯA ĐẠT, 0 nặng, 1 vừa, 8 nhẹ, đều ở bài thử và hồ sơ; đã sửa, lượt 2 soát lại ĐẠT.
 Chưa kiểm: điện thoại Android thật.
 Phát hiện (ngoài phạm vi, chưa làm): App đang mở mà Android không gọi được Chrome thì App đứng mãi ở màn chờ, trên máy ảo, tắt cả Chrome lẫn App rồi mở lại thì hết; chưa thử chỉ đóng và mở App. Chưa thấy giờ chờ tối đa nào trong nhật ký. Mới gặp một lần, khi bài thử tắt Chrome dồn dập.
