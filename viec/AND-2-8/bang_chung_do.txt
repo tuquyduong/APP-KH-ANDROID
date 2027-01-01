@@ -22,3 +22,4 @@ Web MỚI 8e9b4e4f, lượt đủ `995eabd` (run 53110289631): Bước 0–5 xan
   - "đóng màn đó thì về Tài khoản" (+ 3 ca sau nó) đỏ 1/2: bài chạm hụt, ảnh cuối vẫn còn màn "Đã xoá tài khoản".
   - "quay lại App: hộp đã tự đóng" đỏ 1/2: nghi bài kéo App lại ngay khi Cài đặt vừa hiện nên trang chưa kịp bị che. CHƯA chứng minh; đã thêm 5 giây, chờ lượt sau.
   - Lượt `7df5658`: ca đối chứng "đang không có mạng" đỏ vì bài bỏ cờ trước khi mạng ngắt hẳn; máy org.chromium không dựng được gói (Gradle), không có kết quả.
+  - Lượt `91c37a8` (run 53125705723, chỉ Bước 6, bài đã sửa, web 8e9b4e4f): 83 đạt · 1 hỏng trên CẢ HAI trình duyệt, chỉ còn "đăng xuất: không còn lệnh xoá dở". Lúc đó trình duyệt có hai trang App: trang đang dùng và một trang cũ (`/trangchu` + `/kehoach`; `/trangchu` + `/taikhoan`), khớp với nguyên nhân đã dựng lại. Ba ca đỏ oan trước đó nay xanh, mỗi trình duyệt một lượt.
