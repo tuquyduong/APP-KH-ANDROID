@@ -44,3 +44,6 @@ Cảnh AD4: 10 vòng chạm "Nối lại" không hỏng vòng nào ở cả hai 
 Bản luật so thẳng với kho POS: lượt tự chạy không đọc được kho đó; sổ điều phối ghi `KHUON_LOI.md` ở POS vừa thêm bài ngày 30.12, bản chép ở đây còn là bản 29.12.
 Vân tay thật, đơn đẩy thật; Android 5 đến 7, 9, 11, 12; App thật khi web chưa có `use_as_origin`.
 Điện thoại thật: chờ chủ quán. Chrome hỏi `assetlinks.json` thật qua mạng yếu mất bao lâu, có quá 2 giây không (xem dòng `TQD_CUA` trong nhật ký máy).
+
+## 01.01.2027 · chat Android
+Hợp đồng mục 3.1 thêm câu "`ds` rỗng không bao giờ trả `TU_CHOI`" theo thư App KH 31.12 (khớp `NhacViec.dongBo` đang có). Mã App không đổi, không chạy lại máy ảo. App KH đã gộp phần web (PR #83, #84). Chờ KH-AND-4 rồi chạy lại Bước 6 đến 8 với web mới.
