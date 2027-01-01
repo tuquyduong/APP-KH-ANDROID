@@ -30,7 +30,7 @@ kiem "phần riêng bị tắt: Kế hoạch hiện Bật lại" cho_toi 60 la '
 kiem "khách chạm Bật lại" cham_chu 'Bật lại'; kiem "chạm xong là nối lại, nhắc còn trong máy" cho_toi 60 la 'dai() + dau()' '"dungGio1"'; kiem "sổ nhắc còn việc của khách" so_co 'Viec that 2'; kiem "nối lại xong: màn vẽ lại, còn mời Cho phép" cho_toi 60 thay_nut 'Cho phép'; chup b6_noi_lai
 
 sang /taikhoan; kiem "bấm Đăng xuất" la 'bamChu("Đăng xuất")' '"ok"'
-kiem "đăng xuất: máy sạch cả nhắc lẫn chuông" cho_toi 40 may_sach; kiem "đăng xuất: không còn lệnh xoá dở" cho_toi 20 la 'dau()' '"1"'
+kiem "đăng xuất: máy sạch cả nhắc lẫn chuông" cho_toi 40 may_sach; kiem "đăng xuất: không còn lệnh xoá dở" cho_toi 20 la 'dau()' '"1"'; echo "  trang App đang mở trong trình duyệt: $(curl -s http://127.0.0.1:9222/json | jq -c '[.[] | select(.type=="page") | .url]')"   # "Bật lại" có khi để lại trang cũ nằm nền: trang đó không được ghi lại dấu (lượt 995eabd)
 
 kiem "đăng nhập lại" vao; web 'gieo(60)'; kiem "nhắc và chuông sang máy lần nữa (đối chứng)" cho_toi 60 co_tieng
 kiem "mở lại App lần nữa" mo_moi; kiem "mở lại xong máy có đủ chuông" cho_toi 60 co_tieng; sang /taikhoan; ve_nha; adb shell am force-stop $GOI; mo_app; sleep 15; kiem "bấm Đăng xuất khi phần riêng đã bị tắt" cho_toi 30 la 'bamChu("Đăng xuất")' '"ok"'; echo "  dấu trên máy: $(web 'dau()')"
@@ -51,10 +51,10 @@ kiem "đăng nhập lần bốn" vao; web 'gieo(60)'; kiem "nhắc và chuông s
 touch "$POS_TAT"; kiem "mất mạng: App vẫn mở được" mo_moi; web 'window.danhDau = 1'; M=$(moc_so); web 'gieo(75)'; sleep 15; kiem "mất mạng, chưa hỏi được khách là ai: chưa đặt gì vào máy (đối chứng)" [ -n "$M" -a "$(moc_so)" = "$M" ]
 rm -f "$POS_TAT"; ve_nha; mo_app; kiem "có mạng lại, khách quay lại App: việc mới sang máy" cho_toi 60 moc_doi "$M"; kiem "trang chưa tải lại lần nào (đối chứng)" con_trang
 # Lần này khách ngồi yên trong App, mạng của máy rớt thật rồi có lại
-touch "$POS_TAT"; kiem "mất mạng lần hai: App vẫn mở được" mo_moi; web 'window.danhDau = 1'; adb shell cmd connectivity airplane-mode enable; rm -f "$POS_TAT"; M=$(moc_so); web 'gieo(80)'; sleep 10; kiem "máy đang không có mạng, chưa đặt gì (đối chứng)" eval '[ -n "$M" ] && [ "$(moc_so)" = "$M" ] && la navigator.onLine false'
-adb shell cmd connectivity airplane-mode disable; kiem "có mạng lại khi App đang mở: việc mới sang máy" cho_toi 120 moc_doi "$M"; kiem "trang vẫn chưa tải lại (đối chứng)" con_trang; cho_toi 60 co_mang
+touch "$POS_TAT"; kiem "mất mạng lần hai: App vẫn mở được" mo_moi; web 'window.danhDau = 1'; adb shell cmd connectivity airplane-mode enable; cho_toi 30 la navigator.onLine false; M=$(moc_so); web 'gieo(80)'; sleep 10; kiem "máy đang không có mạng, chưa đặt gì (đối chứng)" eval '[ -n "$M" ] && [ "$(moc_so)" = "$M" ] && la navigator.onLine false'
+rm -f "$POS_TAT"; adb shell cmd connectivity airplane-mode disable; kiem "có mạng lại khi App đang mở: việc mới sang máy" cho_toi 120 moc_doi "$M"; kiem "trang vẫn chưa tải lại (đối chứng)" con_trang; cho_toi 60 co_mang
 
-sang /trangchu; web 'moHop()'; kiem "hộp xin quyền vẽ thật nút Mở Cài đặt" cho_toi 60 thay_nut 'Mở Cài đặt'; chup b6_hop_quyen; web 'canhHop()'; kiem "khách chạm Mở Cài đặt" cham_chu 'Mở Cài đặt'; kiem "máy mở đúng màn Cài đặt" cho_toi 20 tren_cung settings
+sang /trangchu; web 'moHop()'; kiem "hộp xin quyền vẽ thật nút Mở Cài đặt" cho_toi 60 thay_nut 'Mở Cài đặt'; chup b6_hop_quyen; web 'canhHop()'; kiem "khách chạm Mở Cài đặt" cham_chu 'Mở Cài đặt'; kiem "máy mở đúng màn Cài đặt" cho_toi 20 tren_cung settings; sleep 5
 mo_app; kiem "lúc máy chuyển sang Cài đặt hộp vẫn còn, không đóng sớm" cho_toi 20 la 'window.hopLucChe' '"Mở Cài đặt"'; kiem "quay lại App: hộp đã tự đóng" cho_toi 30 la 'location.pathname + hop()' '"/trangchu"'
 dung_app; web 'moHop()'; kiem "phần riêng bị tắt: hộp mời Bật lại" cho_toi 40 la 'hop()' '"Bật lại"'; kiem "nút Bật lại trong hộp vẽ thật trên màn" cho_toi 60 thay_nut 'Bật lại'; chup b6_hop_mat_noi
 kiem "khách chạm Bật lại trong hộp" cham_chu 'Bật lại'; sleep 12; kiem "chạm xong là nối lại, việc mới sang máy" sang_may 85
@@ -67,7 +67,7 @@ if cho_toi 10 moi_xoa; then echo "  người sau thấy dải Xoá nốt"; cham_
 
 web 'gieo(60)'; kiem "nhắc và chuông sang máy lần năm (đối chứng)" cho_toi 60 co_tieng
 sang /taikhoan/xoa; kiem "màn Xoá tài khoản mở được" cho_toi 40 la 'document.querySelectorAll(".xtk-nut").length' 1; dung_app; kiem "khách xoá tài khoản, phần riêng đang bị tắt" la 'xoaTk()' '"ok"'
-kiem "hiện màn Đã xoá tài khoản" cho_toi 30 la 'document.querySelectorAll(".xtk-xong").length' 1; kiem "xoá tài khoản xong: máy còn giữ chuông (đối chứng)" co_tieng; chup b6_da_xoa_tk; cham_chu 'Về Trang chủ'
+kiem "hiện màn Đã xoá tài khoản" cho_toi 30 la 'document.querySelectorAll(".xtk-xong").length' 1; kiem "xoá tài khoản xong: máy còn giữ chuông (đối chứng)" co_tieng; chup b6_da_xoa_tk; dong_da_xoa() { cham_chu 'Về Trang chủ' 5; sleep 2; la 'document.querySelectorAll(".xtk-xong").length' 0; }; kiem "khách chạm Về Trang chủ, màn đó đóng" cho_toi 60 dong_da_xoa   # lượt 995eabd: chạm hụt lúc máy còn đang vẽ
 kiem "đóng màn đó thì về Tài khoản, có dải Xoá nốt" cho_toi 60 la '[localStorage.getItem("kh_token"), location.pathname, dai()]' '[null,"/taikhoan","xoaNot"]'; kiem "nút Xoá nốt vẽ thật trên màn (sau khi xoá tài khoản)" cho_toi 60 thay_nut 'Xoá nốt'; chup b6_xoa_tk_not
 kiem "chạm Xoá nốt sau khi xoá tài khoản" cham_chu 'Xoá nốt'; kiem "máy sạch cả nhắc lẫn chuông (sau khi xoá tài khoản)" cho_toi 90 may_sach
 
