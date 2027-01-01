@@ -3,7 +3,7 @@ const cho = (ms) => new Promise((x) => setTimeout(x, ms));
 const dau = () => localStorage.getItem('kh_may_nhac_android');
 const dai = () => { const x = document.getElementById('androidNhac'); return x ? x.dataset.dai : ''; };
 const den = (duong) => { setTimeout(() => { location.href = duong; }, 100); return 'ok'; };
-const dangNhapThu = () => { localStorage.setItem('kh_token', 'khach-thu'); return den('/trangchu'); };
+const dangNhapThu = (phien = 'khach-thu') => { localStorage.setItem('kh_token', phien); return den('/trangchu'); };
 const gioVN = (them) => new Date(Date.now() + 7 * 3600000 + them * 60000).toISOString();
 /** Chuông 6 giây dạng WAV (App web thật thì trình duyệt ghi; Bước 5 đã thử tệp trình duyệt ghi). */
 const tiengWav = () => {
@@ -31,6 +31,8 @@ const bamChu = (chu) => { const x = [...document.querySelectorAll('button, [role
 /** Hộp xin quyền thông báo, như lúc khách bấm "Nhắc tôi" mà máy đang chặn. `hop()`: chữ trên nút chính của hộp, '' là hộp đã đóng. */
 const moHop = () => { window.dispatchEvent(new CustomEvent('tqd-can-quyen-nhac', { detail: { tuChoi: true } })); return 'ok'; };
 const hop = () => { const x = document.querySelector('.bn-cuoi .bn-xong'); return x ? x.textContent.trim() : ''; };
+/** Nhớ hộp còn mở không ĐÚNG lúc trang bị che (khách sang Cài đặt). Web cũ đóng hộp ngay khi chạm nút nên ra ''. */
+const canhHop = () => { document.addEventListener('visibilitychange', () => { window.hopLucChe = hop(); }, { once: true }); return 'ok'; };
 /** Đứng ở /taikhoan/xoa: tích ô đã hiểu, gõ mã, bấm xoá, như khách. */
 const xoaTk = async () => {
   const o = document.querySelector('.xtk-hieu input'), ma = document.querySelector('.otp-in');

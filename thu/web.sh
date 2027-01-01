@@ -9,7 +9,7 @@ tb_viec() { adb shell dumpsys notification --noredact > "$KQ/${TEN,,}_tb.txt"; g
 # Trình duyệt ghi kho xuống máy khi App ra nền; tắt ngang sớm hơn thì mất việc vừa lưu (lượt ff54afc, 41a53bf). Khách tắt App cũng luôn đi qua màn chính.
 mo_moi() { if [ -n "$(pid $TD)" ]; then ve_nha; sleep 20; fi; adb shell am force-stop $TD; adb shell am force-stop $GOI; mo_app; cho_toi 90 la 'document.querySelectorAll(".phone").length' 1; }
 sang() { web "den('$1')"; sleep 4; cho_toi 60 la 'document.readyState' '"complete"'; }   # đi tới một màn, tải trang mới như khách mở liên kết
-vao() { web 'dangNhapThu()'; sleep 4; cho_toi 60 la '!!localStorage.getItem("kh_chu")' true; }
+vao() { web "dangNhapThu('${1:-khach-thu}')"; sleep 4; cho_toi 60 la '!!localStorage.getItem("kh_chu")' true; }
 da_ve() { adb exec-out screencap > "$TAM/ve.raw" && [ "$(python3 thu/do_sang.py "$TAM/ve.raw")" -ge 150 ] && [ "$(python3 thu/do_sang.py "$TAM/ve.raw" mau)" -ge 8 ]; }   # máy ảo vẽ chậm: chữ đã có mà màn còn trắng hoặc đen (đo 60 ảnh lượt eeab3e5: màn trống 1 màu, Kế hoạch ít nhất 15)
 co_chu() { adb shell uiautomator dump /sdcard/co.xml && adb shell cat /sdcard/co.xml > "$TAM/co.xml" && grep -q "$1" "$TAM/co.xml"; }
 # thay_nut '<chữ trên nút>': nút có thật trên ẢNH màn hình, không chỉ có trong trang
