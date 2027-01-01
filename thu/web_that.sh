@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Dựng App web THẬT (kho App khách, công khai) ở đúng các commit ghi trong thu/web_that.txt → web-moi/ (nhánh KH-AND-2), web-cu/ (bản khách đang dùng, để đối chứng). Không địa chỉ POS: mọi lời gọi rơi vào máy chủ giả.
+# Dựng App web THẬT (kho App khách, công khai) ở đúng các commit ghi trong thu/web_that.txt → web-moi/ (main đang chạy thật), web-cu/ (main ngay trước KH-AND-2, để đối chứng). Không địa chỉ POS: mọi lời gọi rơi vào máy chủ giả.
 set -euo pipefail
 cd "$(dirname "$0")/.."; GOC=$PWD
 while read -r ten m; do

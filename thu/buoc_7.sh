@@ -18,10 +18,6 @@ bao_viec() { # bao_viec <lần báo trước> <đợi giây> <lời>
   kiem "$3: máy có báo" cho_toi "$2" bao_moi "$1"; kiem "$3: không sớm, trễ dưới $((TRE_CHO / 1000)) giây" dung_hen $TRE_CHO; echo "  ĐỘ TRỄ $3: $(tre_cuoi) ms"
   kiem "$3: đúng việc của khách" tb_viec 'Viec that 1'
 }
-# Việc khách vừa đặt có sang tới máy không: đặt việc ở giờ khác, giờ trong sổ của máy phải đổi theo.
-moc_so() { doc_so | grep -oP '"moc":\K\d+' | sort | tr '\n' ' '; }
-moc_doi() { local m; m=$(moc_so); [ -n "$m" ] && [ "$m" != "$1" ]; }
-sang_may() { local c l; for l in 1 2 3; do c=$(moc_so); [ -n "$c" ] && break; sleep 2; done; [ -n "$c" ] || ! so_co Viec || return 1; web "gieo($1)" >/dev/null; cho_toi 25 moc_doi "$c"; }
 # noi_duoc <phút>: đặt việc là sang máy; không thì màn Kế hoạch phải mời "Bật lại" và khách chạm MỘT lần là được
 noi_duoc() {
   sang_may "$1" && { echo "ngay" > "$TAM/noi"; return 0; }
@@ -41,7 +37,6 @@ noi_ngay() {
   echo "  Wi-Fi máy ảo rớt giữa ca, làm lại một lần" >> "$KQ/b7_mang_rot.txt"; cho_toi 60 co_mang; noi_mot_luot $(($1 + 1))
 }
 so_lop() { adb shell dumpsys activity activities > "$TAM/lop"; grep -cE 'Hist +#.*CustomTab' "$TAM/lop"; }
-tren_cung() { adb shell dumpsys activity activities | grep -E 'topResumedActivity|mResumedActivity' > "$TAM/tren"; grep -q "$1" "$TAM/tren"; }
 # Khách vuốt bỏ App khỏi danh sách gần đây, trình duyệt còn sống (nó đang giữ trang khác). `mo_moi` luôn tắt cả trình duyệt nên không thấy cảnh này (soát vòng 2: Android 8 mất nối hẳn).
 vuot_bo() { p_td=$(pid $TD); p_goi=$(pid $GOI); GIU_TD=1 dong_app; echo "  vuốt bỏ App: phần riêng $p_goi → $(pid $GOI), trình duyệt $p_td → $(pid $TD)"; }
 con_td() { [ -n "$p_td" ] && [ "$(pid $TD)" = "$p_td" ]; }
@@ -65,7 +60,7 @@ echo "  SDK $SDK · $TD $(adb shell dumpsys package $TD | grep -m1 versionName |
 adb uninstall $GOI; adb install -r -g app-cu.apk; chrome_gia "--remote-allow-origins=*"; adb logcat -G 8M; adb logcat -c; nghe; noi_lai_web
 for q in ACCESS_FINE_LOCATION ACCESS_COARSE_LOCATION; do adb shell pm grant $TD android.permission.$q; done; adb shell settings put secure location_mode 3
 kiem "máy đang có bản 1.0.1 (đối chứng)" ban_cu
-kiem "bản 1.0.1 + web hôm nay: mở được" mo_moi
+kiem "bản 1.0.1 + web cũ: mở được" mo_moi
 kiem "bản 1.0.1: đăng nhập" vao; web 'gieo(90)'; sleep 3; sang /trangchu; sleep 5
 VIEC=$(web 'viecLuu()'); WEB_CU=$(web 'banWeb()'); echo "  việc đã lưu: $VIEC"
 kiem "có việc đã lưu trước khi nâng (đối chứng)" bash -c "[[ '$VIEC' == *'Viec that 1'*'Viec that 2'* ]]"

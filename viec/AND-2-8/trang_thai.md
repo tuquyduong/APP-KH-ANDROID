@@ -47,3 +47,7 @@ Vân tay thật, đơn đẩy thật; Android 5 đến 7, 9, 11, 12; App thật 
 
 ## 01.01.2027 · chat Android
 Hợp đồng mục 3.1 thêm câu "`ds` rỗng không bao giờ trả `TU_CHOI`" theo thư App KH 31.12 (khớp `NhacViec.dongBo` đang có). Mã App không đổi, không chạy lại máy ảo. App KH đã gộp phần web (PR #83, #84). Chờ KH-AND-4 rồi chạy lại Bước 6 đến 8 với web mới.
+
+### Chạy lại với web `8e9b4e4f` (H9), 01.01.2027 chiều
+ĐỔI: chỉ `thu/` và hồ sơ. PHẢI GIỮ NGUYÊN: mã App, số bản 1.1.0 (3), hợp đồng, main.
+Thử trước bằng trình duyệt trên máy chat (máy chủ giả, không có phần riêng thật): web cũ `1d420808` đỏ ở ba cảnh người sau đăng nhập, xoá tài khoản, có mạng lại; web mới xanh cả ba. Kết quả điện thoại ảo: ĐANG CHẠY.

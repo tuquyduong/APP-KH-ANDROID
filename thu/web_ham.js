@@ -28,6 +28,17 @@ const gieo = async (phut) => {
   return ngay;
 };
 const bamChu = (chu) => { const x = [...document.querySelectorAll('button, [role=button]')].filter((e) => e.textContent.trim() === chu).pop(); if (!x) return 'khong thay'; x.click(); return 'ok'; };
+/** Hộp xin quyền thông báo, như lúc khách bấm "Nhắc tôi" mà máy đang chặn. `hop()`: chữ trên nút chính của hộp, '' là hộp đã đóng. */
+const moHop = () => { window.dispatchEvent(new CustomEvent('tqd-can-quyen-nhac', { detail: { tuChoi: true } })); return 'ok'; };
+const hop = () => { const x = document.querySelector('.bn-cuoi .bn-xong'); return x ? x.textContent.trim() : ''; };
+/** Đứng ở /taikhoan/xoa: tích ô đã hiểu, gõ mã, bấm xoá, như khách. */
+const xoaTk = async () => {
+  const o = document.querySelector('.xtk-hieu input'), ma = document.querySelector('.otp-in');
+  if (!o || !ma) return 'khong thay man xoa';
+  o.click(); Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(ma, '123456'); ma.dispatchEvent(new Event('input', { bubbles: true }));
+  await cho(300);
+  return bamChu('Xoá tài khoản vĩnh viễn');
+};
 // ----- Bước 7 -----
 /** Thứ khách mất là thấy ngay: phiên đăng nhập và các việc đã lưu. */
 const viecLuu = () => { const k = JSON.parse(localStorage.getItem('kh_kehoach') || '{}'); return [localStorage.getItem('kh_token'), ...(k.viec || []).map((v) => `${v.id} ${v.tieu} ${v.ngay} ${v.gio}`), ...(k.thuoc || []).map((t) => t.ten)].join('|'); };

@@ -6,9 +6,12 @@ const TRANG_LA = 'trang-la.test';
 const WEB = process.env.WEB_THAT; // Bước 6: thư mục App web thật đã dựng (liên kết, bài thử đổi được giữa chừng); có thì tuquyduong.com là App web đó + POS giả, không thì là trang giả
 const LOAI = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', json: 'application/json', webmanifest: 'application/manifest+json', svg: 'image/svg+xml', webp: 'image/webp', png: 'image/png', woff2: 'font/woff2' };
 const KHACH = { khach: { sdt: '0900000000', ten: 'Khach thu', xung_ho: 'chị', ngay_tao: '2026-01-01 00:00:00', qr: 'QR' } };
+const XOA_TK = { '/api/kh/toi/truoc-khi-xoa': { so_du_vi: 0, diem: 0 }, '/api/kh/toi/xoa-tai-khoan': { da_xoa: true } }; // khách giả tự xoá tài khoản
 /** App web thật: tệp có thì trả, đường dẫn màn thì trả index.html. POS giả chỉ biết một khách giả; mọi cửa khác báo chưa có. */
 function webThat(q, u, tra) {
   if (u.pathname.startsWith('/api/')) {
+    if (process.env.POS_TAT && fs.existsSync(process.env.POS_TAT)) return q.socket.destroy(); // bài thử đang giả cảnh mạng rớt: không cửa nào trả lời
+    if (/khach-thu$/.test(q.headers.authorization || '') && XOA_TK[u.pathname]) return tra(200, LOAI.json, JSON.stringify(XOA_TK[u.pathname]));
     const dung = u.pathname === '/api/kh/toi' && /khach-thu$/.test(q.headers.authorization || '');
     if (dung) fs.appendFileSync(tepKet, JSON.stringify({ su: 'toi', luc: new Date().toISOString() }) + '\n'); // App hỏi "khách là ai": chưa hỏi được thì App không đặt nhắc
     return tra(dung ? 200 : u.pathname === '/api/kh/toi' ? 401 : 404, LOAI.json, JSON.stringify(dung ? KHACH : { error: 'chua gia', code: 'KHONG_TIM_THAY' }));

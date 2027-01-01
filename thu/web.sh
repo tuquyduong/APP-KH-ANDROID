@@ -14,3 +14,8 @@ da_ve() { adb exec-out screencap > "$TAM/ve.raw" && [ "$(python3 thu/do_sang.py 
 co_chu() { adb shell uiautomator dump /sdcard/co.xml && adb shell cat /sdcard/co.xml > "$TAM/co.xml" && grep -q "$1" "$TAM/co.xml"; }
 # thay_nut '<chữ trên nút>': nút có thật trên ẢNH màn hình, không chỉ có trong trang
 thay_nut() { adb shell uiautomator dump /sdcard/nut.xml && adb shell cat /sdcard/nut.xml > "$TAM/nut.xml" && adb exec-out screencap > "$TAM/nut.raw" && python3 thu/thay_nut.py "$TAM/nut.xml" "$TAM/nut.raw" "$1"; }
+# Việc khách vừa đặt có sang tới máy không: đặt việc ở giờ khác, giờ trong sổ của máy phải đổi theo.
+moc_so() { doc_so | grep -oP '"moc":\K\d+' | sort | tr '\n' ' '; }
+moc_doi() { local m; m=$(moc_so); [ -n "$m" ] && [ "$m" != "$1" ]; }
+sang_may() { local c l; for l in 1 2 3; do c=$(moc_so); [ -n "$c" ] && break; sleep 2; done; [ -n "$c" ] || ! so_co Viec || return 1; web "gieo($1)" >/dev/null; cho_toi 25 moc_doi "$c"; }
+tren_cung() { adb shell dumpsys activity activities | grep -E 'topResumedActivity|mResumedActivity' > "$TAM/tren"; grep -q "$1" "$TAM/tren"; }
