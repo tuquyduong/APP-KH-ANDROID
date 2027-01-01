@@ -1,0 +1,15 @@
+AND-2-8 — bằng chứng đỏ
+Bài `tinh`: bộ đọc sổ hẹn bản cũ (8f3c051) đỏ 29·1 trên sổ thật của Android 8, bản mới 30·0.
+Bài `buoc_8`, giữ bản 1.0.1 không nâng (`f620a8c`, https://github.com/tuquyduong/APP-KH-ANDROID/actions/runs/52643762343), Android 14: 6·3, đỏ đúng ở số bản, bản phát hành, web nối với phần riêng.
+Bài `buoc_8` bản đóng gói, nhánh dò (`aeefda9`, https://github.com/tuquyduong/APP-KH-ANDROID/actions/runs/52643757126): Android 14 21·0, 15 Chrome 124 21·0, 8 18·3. Android 8 đỏ vì bộ đọc sổ hẹn cũ, và vì trang của trình duyệt đứng khoảng 100 giây (bộ vẽ máy ảo khựng) nên bài thử không bấm được Đăng xuất: xem lại ở lượt đủ.
+Kiểm gói nộp chưa ký ở hai lượt đó: 8·0.
+Lượt 965c0aa (https://github.com/tuquyduong/APP-KH-ANDROID/actions/runs/52649261574): `buoc_8` 22·0 trên cả bảy máy, kể cả Android 8.
+Lượt c231594 (https://github.com/tuquyduong/APP-KH-ANDROID/actions/runs/52678194043): `buoc_6` 49·0 trên cả hai trình duyệt; `buoc_8` 25·0 ở Android 14, 15, 16, 22·0 ở 8, 10, 13. `buoc_4` ĐỎ 40·3 trên Chromium 162, chưa sửa, xem trang_thai.md.
+Lặp cảnh đỏ (f96468d, https://github.com/tuquyduong/APP-KH-ANDROID/actions/runs/52694824957): Chromium 162 30·11, 31·10, 34·7; Chrome 124 không có vòng đỏ.
+Bản sửa H8, nhánh dò (b6d23fd, https://github.com/tuquyduong/APP-KH-ANDROID/actions/runs/52728778240): Chromium 162 hỏng 0/120, Chrome 124 hỏng 0/40; bản cũ (đột biến) hỏng 5/20.
+Bài `buoc_4` thêm: 10 vòng chạm "Nối lại", trình duyệt bỏ quên lần xin đầu, cửa mở rồi không xin nữa; đột biến `nuot_khong_doi` là đúng hành vi bản trước, `xin_thua`. Chạy riêng ở bd6be43 (https://github.com/tuquyduong/APP-KH-ANDROID/actions/runs/52736811489): Chrome 124 50·1, Chromium 162 49·1; một ca đỏ OAN do bài thử đặt trùng tên biến (nhật ký máy và danh sách cửa đúng như ca đòi), đã sửa. Kết quả đủ: xem lượt sau.
+Lượt đủ 153c6bb (https://github.com/tuquyduong/APP-KH-ANDROID/actions/runs/52742524817), chín máy xanh hết: Chrome 124 và Chromium 162 Bước 0 đến 6: 9, 51, 17, 81, `buoc_4` 51 (Chrome 124) và 50 (Chromium 162), 77, 49 · 0 hỏng; `buoc_7` 102, 110, 108, 108, 107, 105, 105 · 0; `buoc_8` 25·0 ở Android 14, 15, 16, 22·0 ở 8, 10, 13; kiểm gói 13·0.
+SỐ CA tinh: 30
+SỐ CA buoc_4: 51 (Chrome 124); Chromium 162: 50
+SỐ CA buoc_6: 49
+SỐ CA buoc_8: 22
