@@ -62,12 +62,12 @@ kiem "khách chạm Bật lại trong hộp" cham_chu 'Bật lại'; sleep 12; k
 # Người trước đăng xuất lúc phần riêng bị tắt, người sau đăng nhập luôn: nhắc và chuông của người trước không được nằm lại mà không ai biết
 moi_xoa() { la '[!!localStorage.getItem("kh_token"), location.pathname, dai()]' '[true,"/taikhoan","xoaNot"]'; }
 sang /taikhoan; kiem "máy đang giữ chuông của người trước (đối chứng)" cho_toi 40 co_tieng; dung_app; kiem "người trước bấm Đăng xuất, phần riêng đang bị tắt" cho_toi 30 la 'bamChu("Đăng xuất")' '"ok"'; kiem "App nhớ là chưa xoá" cho_toi 40 la 'dau()' '"xoa_het"'
-kiem "người sau (số khác) đăng nhập" vao khach-sau; sang /taikhoan; kiem "người sau: máy đã sạch, hoặc Tài khoản mời xoá nốt" cho_toi 60 eval 'moi_xoa || may_sach'; chup b6_nguoi_sau
-if cho_toi 10 moi_xoa; then echo "  người sau thấy dải Xoá nốt"; cham_chu 'Xoá nốt'; else echo "  người sau: không có dải, $(web '[dau(), dai()]')"; fi; kiem "người sau: máy sạch nhắc và chuông của người trước" cho_toi 90 may_sach
+kiem "người sau (số khác) đăng nhập" vao khach-sau; sang /taikhoan; kiem "người sau: máy đã sạch, hoặc Tài khoản mời xoá nốt" cho_toi 60 eval 'moi_xoa || may_sach'
+if cho_toi 10 moi_xoa; then echo "  người sau thấy dải Xoá nốt"; kiem "người sau: nút Xoá nốt vẽ thật trên màn" cho_toi 60 thay_nut 'Xoá nốt'; chup b6_nguoi_sau; kiem "người sau chạm Xoá nốt" cham_chu 'Xoá nốt'; else echo "  người sau: không có dải, $(web '[dau(), dai()]')"; fi; kiem "người sau: máy sạch nhắc và chuông của người trước" cho_toi 90 may_sach
 
 web 'gieo(60)'; kiem "nhắc và chuông sang máy lần năm (đối chứng)" cho_toi 60 co_tieng
 sang /taikhoan/xoa; kiem "màn Xoá tài khoản mở được" cho_toi 40 la 'document.querySelectorAll(".xtk-nut").length' 1; dung_app; kiem "khách xoá tài khoản, phần riêng đang bị tắt" la 'xoaTk()' '"ok"'
-kiem "hiện màn Đã xoá tài khoản" cho_toi 30 la 'document.querySelectorAll(".xtk-xong").length' 1; kiem "xoá tài khoản xong: máy còn giữ chuông (đối chứng)" co_tieng; chup b6_da_xoa_tk; dong_da_xoa() { cham_chu 'Về Trang chủ' 5; sleep 2; la 'document.querySelectorAll(".xtk-xong").length' 0; }; kiem "khách chạm Về Trang chủ, màn đó đóng" cho_toi 60 dong_da_xoa   # lượt 995eabd: chạm hụt lúc máy còn đang vẽ
+kiem "hiện màn Đã xoá tài khoản" cho_toi 30 la 'document.querySelectorAll(".xtk-xong").length' 1; kiem "xoá tài khoản xong: máy còn giữ chuông (đối chứng)" co_tieng; chup b6_da_xoa_tk; LAN=0; dong_da_xoa() { LAN=$((LAN+1)); cham_chu 'Về Trang chủ' 5; sleep 2; la 'document.querySelectorAll(".xtk-xong").length' 0; }; kiem "khách chạm Về Trang chủ, màn đó đóng" cho_toi 60 dong_da_xoa; echo "  số lần chạm: $LAN"   # lượt 995eabd: chạm hụt lúc máy còn đang vẽ
 kiem "đóng màn đó thì về Tài khoản, có dải Xoá nốt" cho_toi 60 la '[localStorage.getItem("kh_token"), location.pathname, dai()]' '[null,"/taikhoan","xoaNot"]'; kiem "nút Xoá nốt vẽ thật trên màn (sau khi xoá tài khoản)" cho_toi 60 thay_nut 'Xoá nốt'; chup b6_xoa_tk_not
 kiem "chạm Xoá nốt sau khi xoá tài khoản" cham_chu 'Xoá nốt'; kiem "máy sạch cả nhắc lẫn chuông (sau khi xoá tài khoản)" cho_toi 90 may_sach
 

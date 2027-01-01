@@ -1,5 +1,5 @@
 # AND-2-8 — trạng thái
-**ĐẠT 30.12.2026 trên máy ảo** ở `153c6bb` (runs/52742524817), đủ Bước 0 đến 8. Dừng, chờ chủ quán: điện thoại thật, ký gói, tài khoản Google.
+**ĐẠT 30.12.2026 trên máy ảo** ở `153c6bb` (runs/52742524817), đủ Bước 0 đến 8. Đó là với App web trước KH-AND-4. Với App web mới (H9) xem mục cuối.
 ## Ảnh hưởng
 ĐỔI: số bản 1.0.1 (2) thành 1.1.0 (3). `CauNoiWeb.java`: cách xin cửa (H8). PHẢI GIỮ NGUYÊN: mã gói, phần còn lại của mã App Bước 7, hợp đồng tin với web, chữ khách thấy, quyền, main, gói 1.0.1.
 Bài thử dùng chung có đổi: `thu/hen_toi_da.py` (đọc được sổ hẹn của Android 8; đời khác cho số như cũ), ba hàm nghe lời báo chuyển từ `buoc_7.sh` sang `nhac.sh`, `buoc_7.sh` gỡ App trước khi cài lại bản 1.0.1 ở cảnh trình duyệt quá cũ. Bước 0 đến 7 không bớt ca nào.
@@ -53,4 +53,4 @@ Hợp đồng mục 3.1 thêm câu "`ds` rỗng không bao giờ trả `TU_CHOI`
 Thử trước bằng trình duyệt trên máy chat (máy chủ giả, không có phần riêng thật): web cũ `1d420808` đỏ ở ba cảnh người sau đăng nhập, xoá tài khoản, có mạng lại; web mới xanh cả ba. Kết quả điện thoại ảo (`995eabd`): Bước 0–5, 7, 8 xanh; Bước 6 ĐỎ vì một lỗi thật của App web (dấu "chưa xoá" bị trang nằm nền ghi lại sau khi đăng xuất) và ba chỗ của bài thử (đã sửa). CHƯA ĐẠT: lỗi web đã được App KH sửa (KH-AND-5, main `7fe1d8d9`, thư 2 ngày 01.01 18:25); chạy lại đủ ở `57949ea`: tám máy xanh hết, máy thứ chín đỏ Bước 6 vì máy ảo kẹt Chrome (xem `bang_chung_do.txt`), đang chạy lại riêng Bước 6. Lượt dò `91c37a8` sau khi sửa bài thử: 83 · 1 trên cả hai trình duyệt, chỉ còn lỗi của App web. Chi tiết `bang_chung_do.txt`.
 Soát độc lập lượt 1: CHƯA ĐẠT, 0 nặng, 1 vừa, 8 nhẹ, đều ở bài thử và hồ sơ; đã sửa, chưa soát lại.
 Chưa kiểm: điện thoại Android thật.
-Phát hiện (ngoài phạm vi, chưa làm): App đang mở mà Android không gọi được Chrome thì App đứng mãi ở màn chờ, khách phải đóng rồi mở lại; thư viện khung không có giờ chờ tối đa. Mới thấy trên máy ảo khi bài thử tắt Chrome dồn dập.
+Phát hiện (ngoài phạm vi, chưa làm): App đang mở mà Android không gọi được Chrome thì App đứng mãi ở màn chờ, trên máy ảo, tắt cả Chrome lẫn App rồi mở lại thì hết; chưa thử chỉ đóng và mở App. Chưa thấy giờ chờ tối đa nào trong nhật ký. Mới gặp một lần, khi bài thử tắt Chrome dồn dập.
