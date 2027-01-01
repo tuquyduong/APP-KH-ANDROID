@@ -50,6 +50,6 @@ Hợp đồng mục 3.1 thêm câu "`ds` rỗng không bao giờ trả `TU_CHOI`
 
 ### Chạy lại với web `8e9b4e4f` (H9), 01.01.2027 chiều
 ĐỔI: chỉ `thu/` và hồ sơ. PHẢI GIỮ NGUYÊN: mã App, số bản 1.1.0 (3), hợp đồng, main.
-Thử trước bằng trình duyệt trên máy chat (máy chủ giả, không có phần riêng thật): web cũ `1d420808` đỏ ở ba cảnh người sau đăng nhập, xoá tài khoản, có mạng lại; web mới xanh cả ba. Kết quả điện thoại ảo (`995eabd`): Bước 0–5, 7, 8 xanh; Bước 6 ĐỎ vì một lỗi thật của App web (dấu "chưa xoá" bị trang nằm nền ghi lại sau khi đăng xuất) và ba chỗ của bài thử (đã sửa). CHƯA ĐẠT: chờ App KH sửa rồi chạy lại. Lượt dò `91c37a8` sau khi sửa bài thử: 83 · 1 trên cả hai trình duyệt, chỉ còn lỗi của App web. Chi tiết `bang_chung_do.txt`.
+Thử trước bằng trình duyệt trên máy chat (máy chủ giả, không có phần riêng thật): web cũ `1d420808` đỏ ở ba cảnh người sau đăng nhập, xoá tài khoản, có mạng lại; web mới xanh cả ba. Kết quả điện thoại ảo (`995eabd`): Bước 0–5, 7, 8 xanh; Bước 6 ĐỎ vì một lỗi thật của App web (dấu "chưa xoá" bị trang nằm nền ghi lại sau khi đăng xuất) và ba chỗ của bài thử (đã sửa). CHƯA ĐẠT: lỗi web đã được App KH sửa (KH-AND-5, main `7fe1d8d9`, thư 2 ngày 01.01 18:25); ĐANG chạy lại đủ Bước 0 đến 8 trên bản đó. Lượt dò `91c37a8` sau khi sửa bài thử: 83 · 1 trên cả hai trình duyệt, chỉ còn lỗi của App web. Chi tiết `bang_chung_do.txt`.
 Soát độc lập lượt 1: CHƯA ĐẠT, 0 nặng, 1 vừa, 8 nhẹ, đều ở bài thử và hồ sơ; đã sửa, chưa soát lại.
 Chưa kiểm: điện thoại Android thật.
