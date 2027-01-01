@@ -1,0 +1,981 @@
+--------- beginning of main
+01-01 12:20:56.318 11953 11953 I abb     : StartCommandInProcess(73657474696e67730067657400676c6f settings.get.glo [truncated])
+01-01 12:20:56.318   536   536 W binder:536_A: type=1400 audit(0.0:68): avc:  denied  { getopt } for  scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+01-01 12:20:56.329 11953 11953 I abb     : StartCommandInProcess(7061636b61676500696e7374616c6c00 package.install. [truncated])
+01-01 12:20:56.318   536   536 W binder:536_A: type=1400 audit(0.0:69): avc:  denied  { getopt } for  scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+01-01 12:20:56.318   536   536 W binder:536_A: type=1400 audit(0.0:70): avc:  denied  { getopt } for  scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+01-01 12:20:56.370   536   536 W binder:536_A: type=1400 audit(0.0:71): avc:  denied  { getopt } for  scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+--------- beginning of system
+01-01 12:20:56.413   536   587 I PackageManager: Integrity check passed for file:///data/app/vmdl2142365654.tmp
+01-01 12:20:56.416   536   564 I ActivityManager: Force stopping com.tuquyduong.app appid=10192 user=-1: installPackageLI
+01-01 12:20:56.416   536   564 E libprocessgroup: No such cgroup attribute: /sys/fs/cgroup/uid_4294877488/cgroup.freeze
+01-01 12:20:56.416   536   564 W libprocessgroup: Failed to apply Frozen process profile: No such file or directory
+01-01 12:20:56.416   536   553 D DisplayManagerService: Drop pending events for gone uid 10192
+01-01 12:20:56.416   536   587 I PackageManager: Update package com.tuquyduong.app code path from /data/app/~~VvFmotsLKlv0RxDfWcPTHw==/com.tuquyduong.app-6GtF7WTk78NOB4hhlk-lNQ== to /data/app/~~mi0JucsWhi4d_p3AuvwOqQ==/com.tuquyduong.app-uQm1BCQxRaYrlZCpOyPlMw==; Retain data and using new
+01-01 12:20:56.416   536   564 I ActivityManager: Killing 13979:com.tuquyduong.app/u0a192 (adj 900): stop com.tuquyduong.app due to installPackageLI
+01-01 12:20:56.417   536   564 E libprocessgroup: No such cgroup attribute: /sys/fs/cgroup/uid_4294877488/cgroup.freeze
+01-01 12:20:56.417   536   564 W libprocessgroup: Failed to apply Unfrozen process profile: No such file or directory
+01-01 12:20:56.419   536   587 I PermissionManager: Permission ownership changed. Updating all permissions.
+01-01 12:20:56.425   354   354 I Zygote  : Process 13979 exited due to signal 9 (Killed)
+01-01 12:20:56.476   536   555 W ActivityManager: setHasOverlayUi called on unknown pid: 13979
+01-01 12:20:56.477   536   549 V ActivityManager: Got obituary of 13979:com.tuquyduong.app
+01-01 12:20:56.481   536   587 D ActivityManager: sync unfroze 3062 com.google.android.gms.unstable for 10
+01-01 12:20:56.483 12533 12533 I IntentFilterVerRcvr: S+ domain verification enabled [CONTEXT service_id=244 ]
+01-01 12:20:56.484   536   587 I ActivityManager: Force stopping com.tuquyduong.app appid=10192 user=0: pkg removed
+01-01 12:20:56.485 12533 14429 I AppLinksIntentOperation: Verifying requested domains [CONTEXT service_id=244 ]
+01-01 12:20:56.486 12533 14429 I AppLinksRequestHandler: (REDACTED) Processing %d input requests
+01-01 12:20:56.486 12533 14429 I AppLinksUtilsV1: Legacy cross-profile verification enabled [CONTEXT service_id=244 ]
+01-01 12:20:56.545   536   587 D CompatibilityChangeReporter: Compat change id reported: 168419799; UID 10192; state: DISABLED
+01-01 12:20:56.545   536   682 E AppOps  : attributionTag VCN not declared in manifest of android
+01-01 12:20:56.545   536   587 D CompatibilityChangeReporter: Compat change id reported: 273564678; UID 10192; state: DISABLED
+01-01 12:20:56.548 12533 12603 E enyj    : *~*~*~ Previous channel {0} was not shutdown properly!!! ~*~*~*
+01-01 12:20:56.548 12533 12603 E enyj    :     Make sure to call shutdown()/shutdownNow() and wait until awaitTermination() returns true.
+01-01 12:20:56.548 12533 12603 E enyj    : java.lang.RuntimeException: ManagedChannel allocation site
+01-01 12:20:56.548 12533 12603 E enyj    : 	at enyi.<init>(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+01-01 12:20:56.548 12533 12603 E enyj    : 	at enyj.<init>(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+01-01 12:20:56.548 12533 12603 E enyj    : 	at enyh.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):21)
+01-01 12:20:56.548 12533 12603 E enyj    : 	at enqe.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+01-01 12:20:56.548 12533 12603 E enyj    : 	at abxw.H(:com.google.android.gms@231818047@23.18.18 (190800-535401451):22)
+01-01 12:20:56.548 12533 12603 E enyj    : 	at abxw.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+01-01 12:20:56.548 12533 12603 E enyj    : 	at cdbp.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+01-01 12:20:56.548 12533 12603 E enyj    : 	at cday.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+01-01 12:20:56.548 12533 12603 E enyj    : 	at cday.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+01-01 12:20:56.548 12533 12603 E enyj    : 	at zcr.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+01-01 12:20:56.548 12533 12603 E enyj    : 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+01-01 12:20:56.548 12533 12603 E enyj    : 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+01-01 12:20:56.548 12533 12603 E enyj    : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+01-01 12:20:56.548 12533 12603 E enyj    : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+01-01 12:20:56.548 12533 12603 E enyj    : 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+01-01 12:20:56.548 12533 12603 E enyj    : 	at java.lang.Thread.run(Thread.java:1012)
+01-01 12:20:56.548   536   587 D PackageInstallerSession: Marking session 2142365654 as applied
+01-01 12:20:56.549   536   631 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS
+01-01 12:20:56.546   536   536 W binder:536_A: type=1400 audit(0.0:72): avc:  denied  { getopt } for  scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+01-01 12:20:56.557   923   923 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_REMOVED
+01-01 12:20:56.558   923   923 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_REMOVED
+01-01 12:20:56.561   923   923 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_ADDED
+01-01 12:20:56.561   923   923 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_ADDED
+01-01 12:20:56.562   536   721 I SdkSandboxManager: No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10192, mPackageName='com.tuquyduong.app, mAppProcessToken='null'}
+01-01 12:20:56.563  1268  1279 W System  : A resource failed to call release. 
+01-01 12:20:56.563  1268  1279 W System  : A resource failed to call release. 
+01-01 12:20:56.563  1268  1279 W System  : A resource failed to call release. 
+01-01 12:20:56.563   536   631 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS
+01-01 12:20:56.563   536   721 I SdkSandboxManager: No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10192, mPackageName='com.tuquyduong.app, mAppProcessToken='null'}
+01-01 12:20:56.564   536   642 W PackageConfigPersister: App-specific configuration not found for packageName: com.tuquyduong.app and userId: 0
+01-01 12:20:56.565   536   682 E AppOps  : attributionTag VCN not declared in manifest of android
+01-01 12:20:56.565   853   853 I SafetyLabelChangedBroadcastReceiver: received broadcast packageName: com.tuquyduong.app, current user: UserHandle{0}, packageChangeEvent: UPDATE, intent user: UserHandle{0}
+01-01 12:20:56.566   536   682 E AppOps  : attributionTag VCN not declared in manifest of android
+01-01 12:20:56.566   953   953 D CarrierSvcBindHelper: onPackageUpdateFinished: com.tuquyduong.app
+01-01 12:20:56.568   536   631 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS
+01-01 12:20:56.569   536   564 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10192; state: DISABLED
+01-01 12:20:56.569   536   564 D CompatibilityChangeReporter: Compat change id reported: 177438394; UID 10192; state: DISABLED
+01-01 12:20:56.569   536   564 D CompatibilityChangeReporter: Compat change id reported: 135772972; UID 10192; state: DISABLED
+01-01 12:20:56.570   536   564 D CompatibilityChangeReporter: Compat change id reported: 135754954; UID 10192; state: ENABLED
+01-01 12:20:56.570   536   565 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10192; state: ENABLED
+01-01 12:20:56.581   536   536 I Telecom : CarModeTracker: Package com.tuquyduong.app is not tracked.: SSH.oR@AN8
+01-01 12:20:56.581   536   536 I Telecom : InCallController: updateCarModeForConnections: car mode apps: : SSH.oR@AN8
+01-01 12:20:56.581   536   536 I Telecom : InCallController: update carmode current:UserHandle{0} parent:null: SSH.oR@AN8
+01-01 12:20:56.581   354   354 D Zygote  : Forked child process 14483
+01-01 12:20:56.581   536   565 I ActivityManager: Start proc 14483:com.tuquyduong.app/u0a192 for broadcast {com.tuquyduong.app/com.tuquyduong.app.ChuongHen}
+01-01 12:20:56.585 12533 14479 D TrafficStats: tagSocket(155) with statsTag=0x30002500, statsUid=-1
+01-01 12:20:56.592   953   953 D CarrierSvcBindHelper: No carrier app for: 0
+01-01 12:20:56.592   953   953 D CarrierSvcBindHelper: onPackageModified: com.tuquyduong.app
+01-01 12:20:56.592   536   536 V BackupManagerConstants: getFullBackupIntervalMilliseconds(...) returns 86400000
+01-01 12:20:56.592   536   536 V BackupManagerConstants: getFullBackupRequiredNetworkType(...) returns 2
+01-01 12:20:56.593   536   536 V BackupManagerConstants: getFullBackupRequireCharging(...) returns true
+01-01 12:20:56.594 12533 14484 I ContentMaintenance: Internal cache bytes used: 0; limit: 100000000; download size: 0
+01-01 12:20:56.599   536   617 I RoleService: Granting default roles...
+01-01 12:20:56.599   536   536 D CompatibilityChangeReporter: Compat change id reported: 171306433; UID 10192; state: ENABLED
+01-01 12:20:56.599   536   536 D CompatibilityChangeReporter: Compat change id reported: 226439802; UID 10192; state: ENABLED
+01-01 12:20:56.599   536   536 D CompatibilityChangeReporter: Compat change id reported: 218533173; UID 10192; state: ENABLED
+01-01 12:20:56.599   536   536 W AlarmManager: Package com.tuquyduong.app, uid 10192 lost permission to set exact alarms!
+01-01 12:20:56.600   953   953 D CarrierSvcBindHelper: No carrier app for: 0
+01-01 12:20:56.615 12533 14479 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+01-01 12:20:56.615 12533 14479 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+01-01 12:20:56.615 12533 14479 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+01-01 12:20:56.620   853 12498 I PermissionControllerServiceImpl: Updating user sensitive for uid 10192
+01-01 12:20:56.629 14483 14483 I .tuquyduong.app: Late-enabling -Xcheck:jni
+01-01 12:20:56.630   536  1789 I ActivityManager: Force stopping com.android.chrome appid=10142 user=0: from pid 14485
+01-01 12:20:56.638 12533 14484 I RealtimeCacheCleanup: Beginning Realtime garbage collection.
+01-01 12:20:56.638 12533 14484 I RealtimeCacheCleanup: Finished Realtime garbage collection.
+01-01 12:20:56.642   853 14486 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+01-01 12:20:56.643   853 14486 I Role    : com.google.android.gms not qualified for android.app.role.SYSTEM_CALL_STREAMING due to missing RequiredComponent{mIntentFilterData=IntentFilterData{mAction='android.telecom.CallStreamingService', mCategories='[]', mDataScheme='null', mDataType='null'}, mMinTargetSdkVersion=1, mFlags='0', mPermission='android.permission.BIND_CALL_STREAMING_SERVICE', mQueryFlags=0, mMetaData=[]}
+01-01 12:20:56.643   853 14486 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.SYSTEM_CALL_STREAMING
+01-01 12:20:56.643   853 14486 W Role    : Default holder doesn't have required signing certificate: com.google.android.apps.work.clouddpc:23962F4B43B9857638EA66F4D419518EAE282491ACDA4B94707BD59003C45E58
+01-01 12:20:56.644   953  1113 D ImsResolver: maybeAddedImsService, packageName: com.tuquyduong.app
+01-01 12:20:56.649   536   563 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+01-01 12:20:56.650   953   953 D CarrierSvcBindHelper: onHandleForceStop: [com.android.chrome]
+01-01 12:20:56.650   953   953 D CarrierSvcBindHelper: No carrier app for: 0
+01-01 12:20:56.660 14483 14483 I .tuquyduong.app: Using CollectorTypeCC GC.
+01-01 12:20:56.660 14483 14483 W .tuquyduong.app: Unexpected CPU variant for x86: x86_64.
+01-01 12:20:56.660 14483 14483 W .tuquyduong.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+01-01 12:20:56.665  1160  1168 I .gms.persistent: Background concurrent copying GC freed 178236(7642KB) AllocSpace objects, 1(16KB) LOS objects, 49% free, 14MB/28MB, paused 36us,15us total 132.600ms
+01-01 12:20:56.665   536   563 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+01-01 12:20:56.668   428   443 I adbd    : jdwp connection from 14483
+01-01 12:20:56.671  1160  1170 W SQLiteConnectionPool: A SQLiteConnection object for database '/data/user/0/com.google.android.gms/databases/metadata.db' was leaked!  Please fix your application to end transactions in progress properly and to close the database when it is no longer needed.
+01-01 12:20:56.672  1160  1170 W System  : A resource failed to call SQLiteConnection.close. 
+01-01 12:20:56.676   536  1060 I ActivityManager: Force stopping com.tuquyduong.app appid=10192 user=0: from pid 14503
+01-01 12:20:56.677   536   553 D DisplayManagerService: Drop pending events for gone uid 10192
+01-01 12:20:56.677  1446  1446 I AiAiEcho: AppFetcherImpl onPackageChanged com.tuquyduong.app.
+01-01 12:20:56.677   536  1060 I ActivityManager: Killing 14483:com.tuquyduong.app/u0a192 (adj -10000): stop com.tuquyduong.app due to from pid 14503
+01-01 12:20:56.679  1446 13729 I AiAiEcho: AppIndexer Package:[com.tuquyduong.app] UserProfile:[0] Enabled:[true].
+01-01 12:20:56.679  1446 13729 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.tuquyduong.app], userId:[0], reason:[package is updated.].
+01-01 12:20:56.683   953   953 D CarrierSvcBindHelper: onHandleForceStop: [com.tuquyduong.app]
+01-01 12:20:56.683   953   953 D CarrierSvcBindHelper: No carrier app for: 0
+01-01 12:20:56.695   354   354 I Zygote  : Process 14483 exited due to signal 9 (Killed)
+01-01 12:20:56.717   536  1060 W ActivityTaskManager: callingPackage for (uid=2000, pid=14510) has no WPC
+01-01 12:20:56.718   536  1060 D CompatibilityChangeReporter: Compat change id reported: 265464455; UID 10192; state: DISABLED
+01-01 12:20:56.718   536  1060 D CompatibilityChangeReporter: Compat change id reported: 265452344; UID 10192; state: DISABLED
+01-01 12:20:56.718   536  1060 D CompatibilityChangeReporter: Compat change id reported: 266124927; UID 10192; state: DISABLED
+01-01 12:20:56.718   536  1060 D CompatibilityChangeReporter: Compat change id reported: 265451093; UID 10192; state: DISABLED
+01-01 12:20:56.718   536  1060 D CompatibilityChangeReporter: Compat change id reported: 265456536; UID 10192; state: DISABLED
+01-01 12:20:56.718   536  1060 D CompatibilityChangeReporter: Compat change id reported: 255940284; UID 10192; state: DISABLED
+01-01 12:20:56.718   536  1060 D CompatibilityChangeReporter: Compat change id reported: 236283604; UID 10192; state: DISABLED
+01-01 12:20:56.718   536  1060 D CompatibilityChangeReporter: Compat change id reported: 263959004; UID 10192; state: DISABLED
+01-01 12:20:56.719   536  1060 D CompatibilityChangeReporter: Compat change id reported: 264304459; UID 10192; state: DISABLED
+01-01 12:20:56.719   536  1060 D CompatibilityChangeReporter: Compat change id reported: 264301586; UID 10192; state: DISABLED
+01-01 12:20:56.719   536  1060 D CompatibilityChangeReporter: Compat change id reported: 254631730; UID 10192; state: DISABLED
+01-01 12:20:56.719   536  1060 D CompatibilityChangeReporter: Compat change id reported: 273509367; UID 10192; state: DISABLED
+01-01 12:20:56.719   536  1060 D CompatibilityChangeReporter: Compat change id reported: 263259275; UID 10192; state: DISABLED
+01-01 12:20:56.719   536  1060 D CompatibilityChangeReporter: Compat change id reported: 174042980; UID 10192; state: DISABLED
+01-01 12:20:56.719   536  1060 D CompatibilityChangeReporter: Compat change id reported: 174042936; UID 10192; state: DISABLED
+01-01 12:20:56.719   536  1060 D CompatibilityChangeReporter: Compat change id reported: 181136395; UID 10192; state: DISABLED
+01-01 12:20:56.719   536  1060 D CompatibilityChangeReporter: Compat change id reported: 194480991; UID 10192; state: ENABLED
+01-01 12:20:56.723   536  1060 D CompatibilityChangeReporter: Compat change id reported: 184838306; UID 10192; state: DISABLED
+01-01 12:20:56.723   536  1060 D CompatibilityChangeReporter: Compat change id reported: 185004937; UID 10192; state: DISABLED
+01-01 12:20:56.733   536  1060 D CompatibilityChangeReporter: Compat change id reported: 205907456; UID 10192; state: ENABLED
+01-01 12:20:56.743   536  1060 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.tuquyduong.app/.LauncherActivity} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+01-01 12:20:56.745   753   794 V WindowManagerShell: Transition requested: android.os.BinderProxy@42327c4 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=13 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.tuquyduong.app/.LauncherActivity } baseActivity=ComponentInfo{com.tuquyduong.app/com.tuquyduong.app.LauncherActivity} topActivity=ComponentInfo{com.tuquyduong.app/com.tuquyduong.app.LauncherActivity} origActivity=null realActivity=ComponentInfo{com.tuquyduong.app/com.tuquyduong.app.LauncherActivity} numActivities=1 lastActiveTime=924197 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@eadd6ad} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{e3b4de2 com.tuquyduong.app.LauncherActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+01-01 12:20:56.754  1268  1646 D EGL_emulation: app_time_stats: avg=296.66ms min=23.44ms max=655.38ms count=5
+01-01 12:20:56.776   354   354 D Zygote  : Forked child process 14513
+01-01 12:20:56.777   536   565 I ActivityManager: Start proc 14513:com.tuquyduong.app/u0a192 for next-top-activity {com.tuquyduong.app/com.tuquyduong.app.LauncherActivity}
+01-01 12:20:56.779   419   419 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+01-01 12:20:56.800   536   545 I system_server: Background concurrent copying GC freed 394377(18MB) AllocSpace objects, 53(1212KB) LOS objects, 47% free, 26MB/50MB, paused 33us,49us total 268.289ms
+01-01 12:20:56.809   536   547 W System  : A resource failed to call close. 
+01-01 12:20:56.809   536   547 W System  : A resource failed to call HardwareBuffer.close. 
+01-01 12:20:56.809   536   547 W System  : A resource failed to call HardwareBuffer.close. 
+01-01 12:20:56.820 14513 14513 I .tuquyduong.app: Late-enabling -Xcheck:jni
+01-01 12:20:56.837 14513 14513 I .tuquyduong.app: Using CollectorTypeCC GC.
+01-01 12:20:56.837 14513 14513 W .tuquyduong.app: Unexpected CPU variant for x86: x86_64.
+01-01 12:20:56.837 14513 14513 W .tuquyduong.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+01-01 12:20:56.844   428   443 I adbd    : jdwp connection from 14513
+01-01 12:20:56.899 14513 14513 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10192; state: ENABLED
+01-01 12:20:56.899 14513 14513 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10192; state: ENABLED
+01-01 12:20:56.903   536  2502 D CompatibilityChangeReporter: Compat change id reported: 170503758; UID 10192; state: ENABLED
+01-01 12:20:56.903   536  1786 W ActivityTaskManager: takeTaskSnapshot: taskId=13 not found or not visible
+01-01 12:20:56.905 14513 14513 W ziparchive: Unable to open '/data/app/~~mi0JucsWhi4d_p3AuvwOqQ==/com.tuquyduong.app-uQm1BCQxRaYrlZCpOyPlMw==/base.dm': No such file or directory
+01-01 12:20:56.905 14513 14513 W ziparchive: Unable to open '/data/app/~~mi0JucsWhi4d_p3AuvwOqQ==/com.tuquyduong.app-uQm1BCQxRaYrlZCpOyPlMw==/base.dm': No such file or directory
+01-01 12:20:57.036  1437  1437 W MediaProvider: WorkProfileOwnerApps cache is empty
+01-01 12:20:57.038  1460  1460 I GsaVoiceInteractionSrv: O received Intent { act=android.intent.action.PACKAGE_REMOVED dat=package: flg=0x4000010 (has extras) }
+01-01 12:20:57.043 14513 14513 D nativeloader: Configuring clns-6 for other apk /data/app/~~mi0JucsWhi4d_p3AuvwOqQ==/com.tuquyduong.app-uQm1BCQxRaYrlZCpOyPlMw==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~mi0JucsWhi4d_p3AuvwOqQ==/com.tuquyduong.app-uQm1BCQxRaYrlZCpOyPlMw==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.tuquyduong.app
+01-01 12:20:57.048   753   753 D ControlsListingControllerImpl: ServiceConfig reloaded, count: 0
+01-01 12:20:57.049  1460  1460 I GsaVoiceInteractionSrv: O received Intent { act=android.intent.action.PACKAGE_ADDED dat=package: flg=0x4000010 (has extras) }
+01-01 12:20:57.050  1460  1460 I GsaVoiceInteractionSrv: O received Intent { act=android.intent.action.PACKAGE_REPLACED dat=package: flg=0x4000010 (has extras) }
+01-01 12:20:57.051 14513 14513 V GraphicsEnvironment: Currently set values for:
+01-01 12:20:57.051 14513 14513 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+01-01 12:20:57.051 14513 14513 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+01-01 12:20:57.051 14513 14513 V GraphicsEnvironment: ANGLE GameManagerService for com.tuquyduong.app: false
+01-01 12:20:57.051 14513 14513 V GraphicsEnvironment: com.tuquyduong.app is not listed in per-application setting
+01-01 12:20:57.051 14513 14513 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+01-01 12:20:57.052   753   753 D ControlsListingControllerImpl: ServiceConfig reloaded, count: 0
+01-01 12:20:57.056   753   753 D ControlsListingControllerImpl: ServiceConfig reloaded, count: 0
+01-01 12:20:57.066  1607  2650 W SearchServiceCore: Abort, client detached.
+01-01 12:20:57.069  1607  2650 W SearchServiceCore: Abort, client detached.
+01-01 12:20:57.073   536  3329 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10192. pid: 14513
+01-01 12:20:57.078  1160 14534 I ProximityAuth: [RecentAppsMediator] Package added: (user=UserHandle{0}) com.tuquyduong.app
+01-01 12:20:57.082 12533 14427 I Auth    : [SupervisedAccountIntentOperation] onHandleIntent(): android.intent.action.PACKAGE_ADDED
+01-01 12:20:57.084   536   703 D CompatibilityChangeReporter: Compat change id reported: 161252188; UID 10192; state: DISABLED
+01-01 12:20:57.084 14513 14537 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+01-01 12:20:57.085 14513 14537 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+01-01 12:20:57.087  1160 14426 I Fitness : (REDACTED) FitCleanupIntentOperation received Intent %s
+01-01 12:20:57.089 14513 14537 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+01-01 12:20:57.098  1160  1198 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+01-01 12:20:57.100 14513 14513 D TWALauncherActivity: Using url from Manifest: https://tuquyduong.com/
+01-01 12:20:57.101 12533 14425 W SQLiteLog: (28) double-quoted string literal: "com.tuquyduong.app"
+01-01 12:20:57.104  1160  1198 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+01-01 12:20:57.105 12533 14479 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+01-01 12:20:57.105 12533 14479 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+01-01 12:20:57.105 12533 14479 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+01-01 12:20:57.108 12533 12533 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+01-01 12:20:57.108 12533 12533 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+01-01 12:20:57.111 14513 14513 D TWAProviderPicker: Found TWA provider, finishing search: com.android.chrome
+01-01 12:20:57.115 12533 12533 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+01-01 12:20:57.117   536  1788 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10142; state: DISABLED
+01-01 12:20:57.118   536   565 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10142; state: ENABLED
+01-01 12:20:57.123   354   354 D Zygote  : Forked child process 14561
+01-01 12:20:57.123   536   565 I ActivityManager: Start proc 14561:com.android.chrome/u0a142 for service {com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService}
+01-01 12:20:57.135 12533 12582 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=AppsCorpus serviceId=36
+01-01 12:20:57.160 12533 12603 I AppLinksAsyncVerifierV2: (REDACTED) Verification result: checking for a statement with source %s, relation delegate_permission/common.handle_all_urls, and target %s --> %b.
+01-01 12:20:57.161 12533 14429 I AppLinksHostsVerifierV2: (REDACTED) Verification %s complete. Successful hosts: %s. Failed hosts: %s. Error hosts: %s.
+01-01 12:20:57.161 12533 14429 I WebApkHostsVerifierV2: (REDACTED) Processing %d input requests
+01-01 12:20:57.161 12533 14429 I AppLinksUtilsV1: Legacy cross-profile verification enabled [CONTEXT service_id=244 ]
+01-01 12:20:57.161 14561 14561 I .android.chrome: Using CollectorTypeCC GC.
+01-01 12:20:57.162 12533 14429 I WebApkHostsVerifierV2: (REDACTED) Returning %d non-WebAPK requests
+01-01 12:20:57.163 14561 14561 W .android.chrome: Unexpected CPU variant for x86: x86_64.
+01-01 12:20:57.163 14561 14561 W .android.chrome: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+01-01 12:20:57.164   536  1786 D CompatibilityChangeReporter: Compat change id reported: 161252188; UID 10142; state: DISABLED
+01-01 12:20:57.165 14561 14561 E .android.chrome: Not starting debugger since process cannot load the jdwp agent.
+01-01 12:20:57.167 12533 12582 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=null serviceId=30
+01-01 12:20:57.171   536  3329 D CompatibilityChangeReporter: Compat change id reported: 168419799; UID 10142; state: DISABLED
+01-01 12:20:57.171   536  3329 D CompatibilityChangeReporter: Compat change id reported: 273564678; UID 10142; state: DISABLED
+01-01 12:20:57.172   536   609 D CompatibilityChangeReporter: Compat change id reported: 265195908; UID 10142; state: ENABLED
+01-01 12:20:57.172   536  3329 D CompatibilityChangeReporter: Compat change id reported: 261072174; UID 10192; state: ENABLED
+01-01 12:20:57.173 14513 14513 D CompatibilityChangeReporter: Compat change id reported: 160794467; UID 10192; state: ENABLED
+01-01 12:20:57.173 14561 14561 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10142; state: ENABLED
+01-01 12:20:57.173 14561 14561 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10142; state: ENABLED
+01-01 12:20:57.175 12533 14002 I Icing   : Usage reports ok 3, Failed Usage reports 0, indexed 0, rejected 0
+01-01 12:20:57.178   536  3329 D CompatibilityChangeReporter: Compat change id reported: 170503758; UID 10142; state: ENABLED
+01-01 12:20:57.179 14513 14513 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10192; state: DISABLED
+01-01 12:20:57.179 14561 14561 W ziparchive: Unable to open '/data/app/~~aPjw1k2HmoF11XqoMGCXqg==/com.google.android.trichromelibrary_567263637--S8885T_CwuxG70nUY862A==/TrichromeLibrary.dm': No such file or directory
+01-01 12:20:57.179 14561 14561 W ziparchive: Unable to open '/data/app/~~aPjw1k2HmoF11XqoMGCXqg==/com.google.android.trichromelibrary_567263637--S8885T_CwuxG70nUY862A==/TrichromeLibrary.dm': No such file or directory
+01-01 12:20:57.179 14561 14561 W .android.chrome: Entry not found
+01-01 12:20:57.180 14561 14561 D nativeloader: Configuring clns-6 for other apk /data/app/~~aPjw1k2HmoF11XqoMGCXqg==/com.google.android.trichromelibrary_567263637--S8885T_CwuxG70nUY862A==/TrichromeLibrary.apk. target_sdk_version=34, uses_libraries=ALL, library_path=/data/app/~~606y8aiFh2-pI9bUdTTifQ==/com.android.chrome-BUx156t_QJQuxG5Ftiy5uQ==/lib/x86_64:/data/app/~~606y8aiFh2-pI9bUdTTifQ==/com.android.chrome-BUx156t_QJQuxG5Ftiy5uQ==/Chrome.apk!/lib/x86_64:/data/app/~~aPjw1k2HmoF11XqoMGCXqg==/com.google.android.trichromelibrary_567263637--S8885T_CwuxG70nUY862A==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.android.chrome
+01-01 12:20:57.180 14513 14513 W OpenGLRenderer: Unknown dataspace 0
+01-01 12:20:57.181 14561 14561 D nativeloader: Configuring clns-7 for other apk /data/app/~~606y8aiFh2-pI9bUdTTifQ==/com.android.chrome-BUx156t_QJQuxG5Ftiy5uQ==/Chrome.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~606y8aiFh2-pI9bUdTTifQ==/com.android.chrome-BUx156t_QJQuxG5Ftiy5uQ==/lib/x86_64:/data/app/~~606y8aiFh2-pI9bUdTTifQ==/com.android.chrome-BUx156t_QJQuxG5Ftiy5uQ==/Chrome.apk!/lib/x86_64:/data/app/~~aPjw1k2HmoF11XqoMGCXqg==/com.google.android.trichromelibrary_567263637--S8885T_CwuxG70nUY862A==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.android.chrome
+01-01 12:20:57.187   536  1788 D CoreBackPreview: Window{8728a0f u0 com.tuquyduong.app/com.tuquyduong.app.LauncherActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@6b5c87a, mPriority=0, mIsAnimationCallback=false}
+01-01 12:20:57.202 12533 14002 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+01-01 12:20:57.227 14561 14561 V GraphicsEnvironment: Currently set values for:
+01-01 12:20:57.227 14561 14561 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+01-01 12:20:57.227 14561 14561 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+01-01 12:20:57.227 14561 14561 V GraphicsEnvironment: ANGLE GameManagerService for com.android.chrome: false
+01-01 12:20:57.227 14561 14561 V GraphicsEnvironment: com.android.chrome is not listed in per-application setting
+01-01 12:20:57.228 14561 14561 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+01-01 12:20:57.228 14561 14561 I LoadedApk: No resource references to update in package com.google.android.trichromelibrary
+01-01 12:20:57.229 14561 14561 I cr_SplitCompatApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=true processName=com.android.chrome isIsolated=false
+01-01 12:20:57.231 14513 14535 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+01-01 12:20:57.252 14561 14561 I cr_CommandLine: COMMAND-LINE FLAGS: [_, --disable-fre, --no-default-browser-check, --no-first-run, --disable-digital-asset-link-verification-for-url=https://tuquyduong.com, --ignore-certificate-errors, --host-resolver-rules=MAP tuquyduong.com 10.0.2.2:8443, MAP trang-la.test 10.0.2.2:8443, --remote-allow-origins=*] (from /data/local/tmp/chrome-command-line)
+01-01 12:20:57.274 12533 14002 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
+01-01 12:20:57.277 14561 14586 I cr_LibraryLoader: Loading monochrome_64 from within /data/app/~~606y8aiFh2-pI9bUdTTifQ==/com.android.chrome-BUx156t_QJQuxG5Ftiy5uQ==/Chrome.apk
+01-01 12:20:57.282   536  2502 D CompatibilityChangeReporter: Compat change id reported: 161145287; UID 10142; state: ENABLED
+01-01 12:20:57.284  1160  3218 I FontLog : (REDACTED) Received query %s, URI %s
+01-01 12:20:57.284  1160  3218 I FontLog : (REDACTED) Query [%s] resolved to %s
+01-01 12:20:57.289   536  1788 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10142. pid: 14561
+01-01 12:20:57.293 12533 14002 I Icing   : Indexing done com.google.android.gms-apps
+01-01 12:20:57.298  1160  3218 I FontLog : (REDACTED) Font PFD returned from cache for %s
+01-01 12:20:57.298  1160  3218 I FontLog : (REDACTED) Fetch %s end status %s
+01-01 12:20:57.305 14561 14589 D CompatibilityChangeReporter: Compat change id reported: 183155436; UID 10142; state: ENABLED
+01-01 12:20:57.306 14561 14589 W DynamiteModule: Local module descriptor class for com.google.android.gms.googlecertificates not found.
+01-01 12:20:57.313  1160  3218 I FontLog : (REDACTED) Pulling font file for id = %d, cache size = %d
+01-01 12:20:57.315 14561 14586 I cr_Linker: loadLibraryImplLocked: monochrome_64, relroMode=1
+01-01 12:20:57.318  1160  3091 I FontLog : (REDACTED) Received query %s, URI %s
+01-01 12:20:57.318  1160  3091 I FontLog : (REDACTED) Query [%s] resolved to %s
+01-01 12:20:57.318   155   155 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+01-01 12:20:57.318 14513 14535 I Gralloc4: mapper 4.x is not supported
+01-01 12:20:57.319  1160  3091 I FontLog : (REDACTED) Font PFD returned from cache for %s
+01-01 12:20:57.319 14561 14589 W ziparchive: Unable to open '/data/user_de/0/com.google.android.gms/app_chimera/m/00000002/DynamiteLoader.dm': No such file or directory
+01-01 12:20:57.319 14561 14589 W ziparchive: Unable to open '/data/user_de/0/com.google.android.gms/app_chimera/m/00000002/DynamiteLoader.dm': No such file or directory
+01-01 12:20:57.320  1160  3091 I FontLog : (REDACTED) Fetch %s end status %s
+01-01 12:20:57.321  1160  3091 I FontLog : (REDACTED) Pulling font file for id = %d, cache size = %d
+01-01 12:20:57.322 14561 14589 I DynamiteModule: Considering local module com.google.android.gms.googlecertificates:0 and remote module com.google.android.gms.googlecertificates:7
+01-01 12:20:57.322 14561 14589 I DynamiteModule: Selected remote version of com.google.android.gms.googlecertificates, version >= 7
+01-01 12:20:57.340 14561 14589 W ziparchive: Unable to open '/data/user_de/0/com.google.android.gms/app_chimera/m/00000005/GoogleCertificates.dm': No such file or directory
+01-01 12:20:57.340 14561 14589 W ziparchive: Unable to open '/data/user_de/0/com.google.android.gms/app_chimera/m/00000005/GoogleCertificates.dm': No such file or directory
+01-01 12:20:57.341  1160  3091 I FontLog : (REDACTED) Received query %s, URI %s
+01-01 12:20:57.342  1160  3091 I FontLog : (REDACTED) Query [%s] resolved to %s
+01-01 12:20:57.352 14561 14586 I cr_LibraryLoader: Successfully loaded native library
+01-01 12:20:57.354  1160  3091 I FontLog : (REDACTED) Fetch %s end status %s
+01-01 12:20:57.355 14561 14586 I cr_CachingUmaRecorder: Flushed 22 samples from 21 histograms.
+01-01 12:20:57.356  1160  3091 I FontLog : (REDACTED) Pulling font file for id = %d, cache size = %d
+01-01 12:20:57.368   753   753 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+01-01 12:20:57.513   753   794 V WindowManagerShell: onTransitionReady android.os.BinderProxy@42327c4: {id=27 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@b7e30a9} m=OPEN f=TRANSLUCENT leash=Surface(name=Task=13)/@0xfc73573 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+01-01 12:20:57.513   753   794 V WindowManagerShell: Playing animation for (#27)android.os.BinderProxy@42327c4@0
+01-01 12:20:57.513   753   794 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultMixedHandler@1c4dedd
+01-01 12:20:57.513   753   794 V WindowManagerShell:  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@8a86a52
+01-01 12:20:57.513   753   794 V WindowManagerShell:  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@d867123
+01-01 12:20:57.513   753   794 V WindowManagerShell:  try handler com.android.wm.shell.recents.RecentsTransitionHandler@cc90620
+01-01 12:20:57.513   753   794 V ShellRecents: RecentsTransitionHandler.startAnimation: no controller found
+01-01 12:20:57.513   753   794 V WindowManagerShell:  try handler com.android.wm.shell.pip.PipTransition@e358bd9
+01-01 12:20:57.513   753   794 V WindowManagerShell:  try handler com.android.wm.shell.splitscreen.StageCoordinator@3ed99e
+01-01 12:20:57.513   753   794 V WindowManagerShell:  try handler com.android.wm.shell.transition.RemoteTransitionHandler@f44fc7f
+01-01 12:20:57.513   753   794 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=27 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@b7e30a9} m=OPEN f=TRANSLUCENT leash=Surface(name=Task=13)/@0xfc73573 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+01-01 12:20:57.513   753   794 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@f00f0b1, appThread = android.app.IApplicationThread$Stub$Proxy@6a29996, debugName = LauncherToDream }}
+01-01 12:20:57.513   753   794 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@e0b4917, appThread = android.app.IApplicationThread$Stub$Proxy@9dd5104, debugName = QuickstepLaunchHome }}
+01-01 12:20:57.513   753   794 V WindowManagerShell:  Delegate animation for #27 to null
+01-01 12:20:57.513   753   794 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultTransitionHandler@8fd7938
+01-01 12:20:57.513   753   794 V WindowManagerShell: start default transition animation, info = {id=27 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@b7e30a9} m=OPEN f=TRANSLUCENT leash=Surface(name=Task=13)/@0xfc73573 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+01-01 12:20:57.513   753   794 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@344662e animAttr=0x4 type=OPEN isEntrance=true
+01-01 12:20:57.514   753   794 V WindowManagerShell:  animated by com.android.wm.shell.transition.DefaultTransitionHandler@8fd7938
+01-01 12:20:57.514   536   552 W ziparchive: Unable to open '/data/app/~~mi0JucsWhi4d_p3AuvwOqQ==/com.tuquyduong.app-uQm1BCQxRaYrlZCpOyPlMw==/base.dm': No such file or directory
+01-01 12:20:57.515   536   552 I ActivityTaskManager: Displayed com.tuquyduong.app/.LauncherActivity for user 0: +793ms
+01-01 12:20:57.515   536   552 V WindowManager: Sent Transition #27 createdAt=01-01 12:20:56.720 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=13 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.tuquyduong.app/.LauncherActivity } baseActivity=ComponentInfo{com.tuquyduong.app/com.tuquyduong.app.LauncherActivity} topActivity=ComponentInfo{com.tuquyduong.app/com.tuquyduong.app.LauncherActivity} origActivity=null realActivity=ComponentInfo{com.tuquyduong.app/com.tuquyduong.app.LauncherActivity} numActivities=1 lastActiveTime=924197 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{d8ba9fb Task{1bf29cc #13 type=standard A=10192:com.tuquyduong.app}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{5640a18 com.tuquyduong.app.LauncherActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+01-01 12:20:57.515   536   552 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+01-01 12:20:57.515   536   552 V WindowManager:     info={id=27 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{d8ba9fb Task{1bf29cc #13 type=standard A=10192:com.tuquyduong.app}}} m=OPEN f=TRANSLUCENT leash=Surface(name=Task=13)/@0x32da72c sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+01-01 12:20:57.516 14513 14513 I TQD_CUA : noi Chrome, dang ky=false xin=false
+01-01 12:20:57.523   753   794 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#27)android.os.BinderProxy@42327c4@0
+01-01 12:20:57.524   536   552 V WindowManager: Finish Transition #27: created at 01-01 12:20:56.720 collect-started=0.045ms request-sent=19.247ms started=51.755ms ready=174.671ms sent=792.237ms finished=804.121ms
+01-01 12:20:57.525   753   794 V WindowManagerShell: Track 0 became idle
+01-01 12:20:57.525   753   794 V WindowManagerShell: All active transition animations finished
+01-01 12:20:57.526   536  2502 D CompatibilityChangeReporter: Compat change id reported: 261072174; UID 10142; state: ENABLED
+01-01 12:20:57.551   536  1060 D CompatibilityChangeReporter: Compat change id reported: 214016041; UID 10192; state: ENABLED
+01-01 12:20:57.551   536  1060 I ImeTracker: com.tuquyduong.app:3bdca1a4: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+01-01 12:20:57.551   536  1060 I ImeTracker: com.tuquyduong.app:3bdca1a4: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 12:20:57.557  1387  1387 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+01-01 12:20:57.557  1387  1387 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+01-01 12:20:57.557  1387  1387 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.tuquyduong.app fieldId=0 fieldName=null extras=null}, false)
+01-01 12:20:57.557  1387  1387 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+01-01 12:20:57.558  1387  1387 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+01-01 12:20:57.619 14561 14561 I chromium: [INFO:policy_logger.cc(142)] :components/enterprise/browser/controller/chrome_browser_cloud_management_controller.cc(272) Deferring CBCM Controller Initialization until it is unblocked.
+01-01 12:20:57.621   536  3329 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10142; state: DISABLED
+01-01 12:20:57.621   536   565 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10142; state: ENABLED
+01-01 12:20:57.629   354   354 D Zygote  : Forked child process 14619
+01-01 12:20:57.630   536   565 I ActivityManager: Start proc 14619:com.android.chrome:privileged_process0/u0a142 for service {com.android.chrome/org.chromium.content.app.PrivilegedProcessService0}
+01-01 12:20:57.649   536  1060 D CompatibilityChangeReporter: Compat change id reported: 161252188; UID 10127; state: DISABLED
+01-01 12:20:57.653 12533 12533 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.credential.manager.service.firstparty.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsApiService }
+01-01 12:20:57.656 12533 12533 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.credential.manager.service.firstparty.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsApiService }
+01-01 12:20:57.671 14619 14619 I ileged_process0: Using CollectorTypeCC GC.
+01-01 12:20:57.671 14619 14619 W ileged_process0: Unexpected CPU variant for x86: x86_64.
+01-01 12:20:57.671 14619 14619 W ileged_process0: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+01-01 12:20:57.688 14619 14619 E ileged_process0: Not starting debugger since process cannot load the jdwp agent.
+01-01 12:20:57.689 14561 14561 I cr_SmsProviderGms: construction successfull KT2@2df4207, HT2@7976f34
+01-01 12:20:57.710 14619 14619 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10142; state: ENABLED
+01-01 12:20:57.710 14619 14619 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10142; state: ENABLED
+01-01 12:20:57.713 14619 14619 W ziparchive: Unable to open '/data/app/~~aPjw1k2HmoF11XqoMGCXqg==/com.google.android.trichromelibrary_567263637--S8885T_CwuxG70nUY862A==/TrichromeLibrary.dm': No such file or directory
+01-01 12:20:57.713 14619 14619 W ziparchive: Unable to open '/data/app/~~aPjw1k2HmoF11XqoMGCXqg==/com.google.android.trichromelibrary_567263637--S8885T_CwuxG70nUY862A==/TrichromeLibrary.dm': No such file or directory
+01-01 12:20:57.714 14619 14619 W ileged_process0: Entry not found
+01-01 12:20:57.718 14619 14619 D nativeloader: Configuring clns-6 for other apk /data/app/~~aPjw1k2HmoF11XqoMGCXqg==/com.google.android.trichromelibrary_567263637--S8885T_CwuxG70nUY862A==/TrichromeLibrary.apk. target_sdk_version=34, uses_libraries=ALL, library_path=/data/app/~~606y8aiFh2-pI9bUdTTifQ==/com.android.chrome-BUx156t_QJQuxG5Ftiy5uQ==/lib/x86_64:/data/app/~~606y8aiFh2-pI9bUdTTifQ==/com.android.chrome-BUx156t_QJQuxG5Ftiy5uQ==/Chrome.apk!/lib/x86_64:/data/app/~~aPjw1k2HmoF11XqoMGCXqg==/com.google.android.trichromelibrary_567263637--S8885T_CwuxG70nUY862A==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.android.chrome
+01-01 12:20:57.720 14619 14619 D nativeloader: Configuring clns-7 for other apk /data/app/~~606y8aiFh2-pI9bUdTTifQ==/com.android.chrome-BUx156t_QJQuxG5Ftiy5uQ==/Chrome.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~606y8aiFh2-pI9bUdTTifQ==/com.android.chrome-BUx156t_QJQuxG5Ftiy5uQ==/lib/x86_64:/data/app/~~606y8aiFh2-pI9bUdTTifQ==/com.android.chrome-BUx156t_QJQuxG5Ftiy5uQ==/Chrome.apk!/lib/x86_64:/data/app/~~aPjw1k2HmoF11XqoMGCXqg==/com.google.android.trichromelibrary_567263637--S8885T_CwuxG70nUY862A==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.android.chrome
+01-01 12:20:57.730  1160  3091 I FontLog : (REDACTED) Received query %s, URI %s
+01-01 12:20:57.731  1160  3091 I FontLog : (REDACTED) Query [%s] resolved to %s
+01-01 12:20:57.734 12533 12533 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.auth.key.retrieval.service.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsApiService }
+01-01 12:20:57.734 12533 12533 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.auth.key.retrieval.service.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsApiService }
+01-01 12:20:57.736  1160  3091 I FontLog : (REDACTED) Fetch %s end status %s
+01-01 12:20:57.740  1160  3091 I FontLog : (REDACTED) Pulling font file for id = %d, cache size = %d
+01-01 12:20:57.744  1160  3091 I FontLog : (REDACTED) Pulling font file for id = %d, cache size = %d
+01-01 12:20:57.750 14619 14619 V GraphicsEnvironment: Currently set values for:
+01-01 12:20:57.751 14619 14619 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+01-01 12:20:57.751 14619 14619 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+01-01 12:20:57.751 14619 14619 V GraphicsEnvironment: ANGLE GameManagerService for com.android.chrome: false
+01-01 12:20:57.751 14619 14619 V GraphicsEnvironment: com.android.chrome is not listed in per-application setting
+01-01 12:20:57.751 14619 14619 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+01-01 12:20:57.751 14619 14619 I LoadedApk: No resource references to update in package com.google.android.trichromelibrary
+01-01 12:20:57.754 14561 14561 W cr_KnoxSettingsProvider: Permission to read device policy denied.
+01-01 12:20:57.757 14619 14619 I cr_SplitCompatApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=true processName=com.android.chrome:privileged_process0 isIsolated=false
+01-01 12:20:57.769   536  1060 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10142. pid: 14619
+01-01 12:20:57.771   536  1788 D ConnectivityService: requestNetwork for uid/pid:10142/14561 activeRequest: null callbackRequest: 227 [NetworkRequest [ REQUEST id=228, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10142 RequestorUid: 10142 RequestorPkg: com.android.chrome UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+01-01 12:20:57.772   536   565 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10142; state: ENABLED
+01-01 12:20:57.772 14619 14619 I cr_ChildProcessService: Creating new ChildProcessService pid=14619
+01-01 12:20:57.773   536   565 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10142; state: DISABLED
+01-01 12:20:57.773   536   565 D CompatibilityChangeReporter: Compat change id reported: 177438394; UID 10142; state: DISABLED
+01-01 12:20:57.773   536   565 D CompatibilityChangeReporter: Compat change id reported: 135772972; UID 10142; state: DISABLED
+01-01 12:20:57.773   536   565 D CompatibilityChangeReporter: Compat change id reported: 135754954; UID 10142; state: ENABLED
+01-01 12:20:57.773   354   354 W Zygote  : forkRepeatedly terminated due to non-simple command
+01-01 12:20:57.773   354   354 D Zygote  : mbuffer starts with 15, nice name is com.android.chrome_zygote, mEnd = 415, mNext = 199, mLinesLeft = 6, mFd = 5
+01-01 12:20:57.782   536   676 D ConnectivityService: NetReassign [228 : null → 102] [c 0] [a 10] [i 1]
+01-01 12:20:57.787   536   669 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=228, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10142 RequestorUid: 10142 RequestorPkg: com.android.chrome UnderlyingNetworks: Null] ]
+01-01 12:20:57.787   536   669 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=228, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10142 RequestorUid: 10142 RequestorPkg: com.android.chrome UnderlyingNetworks: Null] ]
+01-01 12:20:57.787   536   669 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=228, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10142 RequestorUid: 10142 RequestorPkg: com.android.chrome UnderlyingNetworks: Null] ]
+01-01 12:20:57.787   536   669 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=228, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10142 RequestorUid: 10142 RequestorPkg: com.android.chrome UnderlyingNetworks: Null] ]
+01-01 12:20:57.788   536   676 D ConnectivityService: NetReassign [no changes] [c 0] [a 0] [i 6]
+01-01 12:20:57.801 14619 14641 I cr_LibraryLoader: Loading monochrome_64 from within /data/app/~~606y8aiFh2-pI9bUdTTifQ==/com.android.chrome-BUx156t_QJQuxG5Ftiy5uQ==/Chrome.apk
+01-01 12:20:57.801 14619 14641 I cr_Linker: loadLibraryImplLocked: monochrome_64, relroMode=2
+01-01 12:20:57.803   354   354 D Zygote  : Forked child process 14649
+01-01 12:20:57.805   536   565 W ZygoteProcess: Got error connecting to zygote, retrying. msg= Connection refused
+01-01 12:20:57.813 14561 14613 W cr_media: BLUETOOTH_CONNECT permission is missing.
+01-01 12:20:57.813 14561 14613 W cr_media: registerBluetoothIntentsIfNeeded: Requires BLUETOOTH permission
+01-01 12:20:57.828 14649 14649 I d.chrome_zygote: Using CollectorTypeCC GC.
+01-01 12:20:57.835 14619 14641 I cr_LibraryLoader: Successfully loaded native library
+01-01 12:20:57.835 14619 14641 I cr_CachingUmaRecorder: Flushed 11 samples from 11 histograms.
+01-01 12:20:57.842 14619 14641 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+01-01 12:20:57.842 14561 14561 I cr_CompositorSurfaceMgr: Transitioning to surface with format: -1
+01-01 12:20:57.845 14513 14513 D TwaLauncher: Launching Trusted Web Activity.
+01-01 12:20:57.847 14561 14616 D CompatibilityChangeReporter: Compat change id reported: 263076149; UID 10142; state: ENABLED
+01-01 12:20:57.848   536  1060 D CompatibilityChangeReporter: Compat change id reported: 265464455; UID 10142; state: DISABLED
+01-01 12:20:57.848   536  1060 D CompatibilityChangeReporter: Compat change id reported: 265452344; UID 10142; state: DISABLED
+01-01 12:20:57.848   536  1060 D CompatibilityChangeReporter: Compat change id reported: 266124927; UID 10142; state: DISABLED
+01-01 12:20:57.848   536  1060 D CompatibilityChangeReporter: Compat change id reported: 265451093; UID 10142; state: DISABLED
+01-01 12:20:57.848   536  1060 D CompatibilityChangeReporter: Compat change id reported: 265456536; UID 10142; state: DISABLED
+01-01 12:20:57.848   536  1060 D CompatibilityChangeReporter: Compat change id reported: 255940284; UID 10142; state: DISABLED
+01-01 12:20:57.849   536  1060 D CompatibilityChangeReporter: Compat change id reported: 236283604; UID 10142; state: DISABLED
+01-01 12:20:57.849 14619 14641 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+01-01 12:20:57.849   536  1060 D CompatibilityChangeReporter: Compat change id reported: 263959004; UID 10142; state: DISABLED
+01-01 12:20:57.849   536  1060 D CompatibilityChangeReporter: Compat change id reported: 264304459; UID 10142; state: DISABLED
+01-01 12:20:57.849   536  1060 D CompatibilityChangeReporter: Compat change id reported: 264301586; UID 10142; state: DISABLED
+01-01 12:20:57.849   536  1060 D CompatibilityChangeReporter: Compat change id reported: 254631730; UID 10142; state: DISABLED
+01-01 12:20:57.849   536  1060 D CompatibilityChangeReporter: Compat change id reported: 273509367; UID 10142; state: DISABLED
+01-01 12:20:57.849   536  1060 D CompatibilityChangeReporter: Compat change id reported: 263259275; UID 10142; state: DISABLED
+01-01 12:20:57.849   536  1060 D CompatibilityChangeReporter: Compat change id reported: 174042980; UID 10142; state: DISABLED
+01-01 12:20:57.849   536  1060 D CompatibilityChangeReporter: Compat change id reported: 174042936; UID 10142; state: DISABLED
+01-01 12:20:57.849   536  1060 D CompatibilityChangeReporter: Compat change id reported: 181136395; UID 10142; state: DISABLED
+01-01 12:20:57.849   536  1060 D CompatibilityChangeReporter: Compat change id reported: 184838306; UID 10142; state: DISABLED
+01-01 12:20:57.849   536  1060 D CompatibilityChangeReporter: Compat change id reported: 185004937; UID 10142; state: DISABLED
+01-01 12:20:57.850 14619 14641 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+01-01 12:20:57.850 14561 14561 D CompatibilityChangeReporter: Compat change id reported: 210923482; UID 10142; state: ENABLED
+01-01 12:20:57.850   536  1060 D CompatibilityChangeReporter: Compat change id reported: 194480991; UID 10142; state: ENABLED
+01-01 12:20:57.853   536  1060 E Transition: Trying to add a ready-group twice: Display{#0 state=ON size=1080x2400 ROTATION_0}
+01-01 12:20:57.854   753   794 V WindowManagerShell: Transition requested: android.os.BinderProxy@5b4b73a TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=13 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.tuquyduong.app/.LauncherActivity } baseActivity=ComponentInfo{com.tuquyduong.app/com.tuquyduong.app.LauncherActivity} topActivity=ComponentInfo{com.android.chrome/org.chromium.chrome.browser.document.ChromeLauncherActivity} origActivity=null realActivity=ComponentInfo{com.tuquyduong.app/com.tuquyduong.app.LauncherActivity} numActivities=2 lastActiveTime=925310 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@ea1dfeb} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{7e82148 com.google.android.apps.chrome.IntentDispatcher} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+01-01 12:20:57.854   536  1060 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=https://tuquyduong.com/... pkg=com.android.chrome cmp=com.android.chrome/com.google.android.apps.chrome.IntentDispatcher (has extras)} with LAUNCH_MULTIPLE from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+01-01 12:20:57.856   536   565 I AppZygote: Starting application preload.
+01-01 12:20:57.874 14649 14649 I AppZygoteInit: Beginning application preload for com.android.chrome
+01-01 12:20:57.875   419   419 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+01-01 12:20:57.878 14649 14649 W ziparchive: Unable to open '/data/app/~~aPjw1k2HmoF11XqoMGCXqg==/com.google.android.trichromelibrary_567263637--S8885T_CwuxG70nUY862A==/TrichromeLibrary.dm': No such file or directory
+01-01 12:20:57.878 14649 14649 W ziparchive: Unable to open '/data/app/~~aPjw1k2HmoF11XqoMGCXqg==/com.google.android.trichromelibrary_567263637--S8885T_CwuxG70nUY862A==/TrichromeLibrary.dm': No such file or directory
+01-01 12:20:57.878 14649 14649 W d.chrome_zygote: Entry not found
+01-01 12:20:57.878 14649 14649 D nativeloader: Configuring clns-6 for other apk /data/app/~~aPjw1k2HmoF11XqoMGCXqg==/com.google.android.trichromelibrary_567263637--S8885T_CwuxG70nUY862A==/TrichromeLibrary.apk. target_sdk_version=34, uses_libraries=ALL, library_path=/data/app/~~606y8aiFh2-pI9bUdTTifQ==/com.android.chrome-BUx156t_QJQuxG5Ftiy5uQ==/lib/x86_64:/data/app/~~606y8aiFh2-pI9bUdTTifQ==/com.android.chrome-BUx156t_QJQuxG5Ftiy5uQ==/Chrome.apk!/lib/x86_64:/data/app/~~aPjw1k2HmoF11XqoMGCXqg==/com.google.android.trichromelibrary_567263637--S8885T_CwuxG70nUY862A==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+01-01 12:20:57.882 14649 14649 D nativeloader: Configuring clns-7 for other apk /data/app/~~606y8aiFh2-pI9bUdTTifQ==/com.android.chrome-BUx156t_QJQuxG5Ftiy5uQ==/Chrome.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~606y8aiFh2-pI9bUdTTifQ==/com.android.chrome-BUx156t_QJQuxG5Ftiy5uQ==/lib/x86_64:/data/app/~~606y8aiFh2-pI9bUdTTifQ==/com.android.chrome-BUx156t_QJQuxG5Ftiy5uQ==/Chrome.apk!/lib/x86_64:/data/app/~~aPjw1k2HmoF11XqoMGCXqg==/com.google.android.trichromelibrary_567263637--S8885T_CwuxG70nUY862A==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+01-01 12:20:57.883 14649 14649 I cr_ZygotePreload: Loaded Zygote. version=113.0.5672.136 minSdkVersion=29 isBundle=true
+01-01 12:20:57.888 14649 14649 I cr_LibraryLoader: Loading monochrome_64 from within /data/app/~~606y8aiFh2-pI9bUdTTifQ==/com.android.chrome-BUx156t_QJQuxG5Ftiy5uQ==/Chrome.apk
+01-01 12:20:57.888 14649 14649 I cr_Linker: loadLibraryImplLocked: monochrome_64, relroMode=1
+01-01 12:20:57.928   536   565 I AppZygote: Application preload done.
+01-01 12:20:57.928 14649 14649 I AppZygoteInit: Application preload done
+01-01 12:20:57.932 14649 14649 I Zygote  : Entering forkRepeatedly native zygote loop
+01-01 12:20:57.937 14649 14649 D Zygote  : Forked child process 14661
+01-01 12:20:57.941 14661 14661 I ocessService0:0: Using CollectorTypeCC GC.
+01-01 12:20:57.942 14661 14661 W ocessService0:0: Unexpected CPU variant for x86: x86_64.
+01-01 12:20:57.942 14661 14661 W ocessService0:0: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+01-01 12:20:57.954 14661 14661 E ocessService0:0: Not starting debugger since process cannot load the jdwp agent.
+01-01 12:20:57.966   536   565 W ActivityManager: Slow operation: 204ms so far, now at startProcess: returned from zygote!
+01-01 12:20:57.966   536  2502 D CompatibilityChangeReporter: Compat change id reported: 182734110; UID 10142; state: ENABLED
+01-01 12:20:57.966   536   565 W ActivityManager: Slow operation: 204ms so far, now at startProcess: done updating battery stats
+01-01 12:20:57.966   536   565 W ActivityManager: Slow operation: 204ms so far, now at startProcess: building log message
+01-01 12:20:57.966   536   565 I ActivityManager: Start proc 14661:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai0 for  {com.android.chrome/org.chromium.content.app.SandboxedProcessService0:0}
+01-01 12:20:57.966   536   565 W ActivityManager: Slow operation: 204ms so far, now at startProcess: starting to update pids map
+01-01 12:20:57.967   536   565 W ActivityManager: Slow operation: 204ms so far, now at startProcess: done updating pids map
+01-01 12:20:57.967 14561 14677 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+01-01 12:20:57.967   536  2502 D CompatibilityChangeReporter: Compat change id reported: 149924527; UID 10142; state: ENABLED
+01-01 12:20:57.967   536  2502 D CompatibilityChangeReporter: Compat change id reported: 132649864; UID 10142; state: DISABLED
+01-01 12:20:57.968 14561 14677 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+01-01 12:20:57.969 14561 14677 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+01-01 12:20:57.985   536  1263 D ConnectivityService: requestNetwork for uid/pid:10142/14561 activeRequest: null callbackRequest: 230 [NetworkRequest [ REQUEST id=231, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10142 RequestorUid: 10142 RequestorPkg: com.android.chrome UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+01-01 12:20:57.987   536   676 D ConnectivityService: NetReassign [231 : null → 102] [c 1] [a 0] [i 1]
+01-01 12:20:57.988 14619 14641 E platform: Failed to open rendernode: No such file or directory
+01-01 12:20:57.988 14619 14641 I androidemu: HealthMonitor enabled. Returning monitor.
+01-01 12:20:57.990 14619 14641 D vulkan  : searching for layers in '/data/app/~~606y8aiFh2-pI9bUdTTifQ==/com.android.chrome-BUx156t_QJQuxG5Ftiy5uQ==/lib/x86_64'
+01-01 12:20:57.990 14619 14641 D vulkan  : searching for layers in '/data/app/~~606y8aiFh2-pI9bUdTTifQ==/com.android.chrome-BUx156t_QJQuxG5Ftiy5uQ==/Chrome.apk!/lib/x86_64'
+01-01 12:20:57.990 14619 14641 D vulkan  : searching for layers in '/data/app/~~aPjw1k2HmoF11XqoMGCXqg==/com.google.android.trichromelibrary_567263637--S8885T_CwuxG70nUY862A==/TrichromeLibrary.apk!/lib/x86_64'
+01-01 12:20:57.991   536   669 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=231, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10142 RequestorUid: 10142 RequestorPkg: com.android.chrome UnderlyingNetworks: Null] ]
+01-01 12:20:57.991   536   669 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=231, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10142 RequestorUid: 10142 RequestorPkg: com.android.chrome UnderlyingNetworks: Null] ]
+01-01 12:20:57.991   536   669 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=231, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10142 RequestorUid: 10142 RequestorPkg: com.android.chrome UnderlyingNetworks: Null] ]
+01-01 12:20:57.991   536   669 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=231, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10142 RequestorUid: 10142 RequestorPkg: com.android.chrome UnderlyingNetworks: Null] ]
+01-01 12:20:57.995   536   676 D ConnectivityService: NetReassign [no changes] [c 0] [a 0] [i 1]
+01-01 12:20:58.006 14661 14661 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 90000; state: ENABLED
+01-01 12:20:58.006 14661 14661 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 90000; state: ENABLED
+01-01 12:20:58.006   536   905 D CompatibilityChangeReporter: Compat change id reported: 259743961; UID 10142; state: ENABLED
+01-01 12:20:58.018   536   905 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=https://tuquyduong.com/... flg=0x810000 pkg=com.android.chrome cmp=com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity (has extras)} with LAUNCH_MULTIPLE from uid 10142 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+01-01 12:20:58.028 14661 14661 I LoadedApk: No resource references to update in package com.google.android.trichromelibrary
+01-01 12:20:58.031 14661 14661 I cr_SplitCompatApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=true processName=com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 isIsolated=true
+01-01 12:20:58.033 14661 14661 W SystemServiceRegistry: No service published for: uimode
+01-01 12:20:58.033   536  3329 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 90000. pid: 14661
+01-01 12:20:58.034 14661 14661 W SystemServiceRegistry: No service published for: virtualdevice
+01-01 12:20:58.034 14661 14661 I cr_ChildProcessService: Creating new ChildProcessService pid=14661
+01-01 12:20:58.056 14661 14690 I cr_LibraryLoader: Successfully loaded native library
+01-01 12:20:58.057 14661 14690 I cr_CachingUmaRecorder: Flushed 10 samples from 10 histograms.
+01-01 12:20:58.096 14561 14561 I cr_SplitCompatClassLoader: Splits: null
+01-01 12:20:58.102 14561 14561 D CompatibilityChangeReporter: Compat change id reported: 160794467; UID 10142; state: ENABLED
+01-01 12:20:58.124 14561 14561 W cr_ContextualSearch: No manager!
+01-01 12:20:58.127  1160  2716 I FontLog : (REDACTED) Received query %s, URI %s
+01-01 12:20:58.127  1160  2716 I FontLog : (REDACTED) Query [%s] resolved to %s
+01-01 12:20:58.129  1160  2716 I FontLog : (REDACTED) Fetch %s end status %s
+01-01 12:20:58.142 14561 14561 D CompatibilityChangeReporter: Compat change id reported: 193247900; UID 10142; state: ENABLED
+01-01 12:20:58.156  1160  1198 E bwfc    : Phenotype API error. Event # edax@19b8dea7, EventCode: 7 [CONTEXT service_id=51 ]
+01-01 12:20:58.156  1160  1198 E bwfc    : bwdx: 29505: No config packages for log source, or config package not registered
+01-01 12:20:58.156  1160  1198 E bwfc    : 	at bwfz.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+01-01 12:20:58.156  1160  1198 E bwfc    : 	at bwfw.g(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+01-01 12:20:58.156  1160  1198 E bwfc    : 	at bwfc.e(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+01-01 12:20:58.156  1160  1198 E bwfc    : 	at bwfc.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+01-01 12:20:58.156  1160  1198 E bwfc    : 	at avsy.eo(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+01-01 12:20:58.156  1160  1198 E bwfc    : 	at avtf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+01-01 12:20:58.156  1160  1198 E bwfc    : 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+01-01 12:20:58.156  1160  1198 E bwfc    : 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+01-01 12:20:58.156  1160  1198 E bwfc    : 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+01-01 12:20:58.156  1160  1198 E bwfc    : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+01-01 12:20:58.156  1160  1198 E bwfc    : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+01-01 12:20:58.156  1160  1198 E bwfc    : 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+01-01 12:20:58.156  1160  1198 E bwfc    : 	at java.lang.Thread.run(Thread.java:1012)
+01-01 12:20:58.157  1160  1198 W AsyncOperation: operation=GetExperimentTokensOperationCall, opStatusCode=29505 [CONTEXT service_id=51 ]
+01-01 12:20:58.157  1160  1198 W AsyncOperation: OperationException[Status{statusCode=No config packages for log source, or config package not registered, resolution=null}]
+01-01 12:20:58.157  1160  1198 W AsyncOperation: 	at bwfc.e(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+01-01 12:20:58.157  1160  1198 W AsyncOperation: 	at bwfc.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+01-01 12:20:58.157  1160  1198 W AsyncOperation: 	at avsy.eo(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+01-01 12:20:58.157  1160  1198 W AsyncOperation: 	at avtf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+01-01 12:20:58.157  1160  1198 W AsyncOperation: 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+01-01 12:20:58.157  1160  1198 W AsyncOperation: 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+01-01 12:20:58.157  1160  1198 W AsyncOperation: 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+01-01 12:20:58.157  1160  1198 W AsyncOperation: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+01-01 12:20:58.157  1160  1198 W AsyncOperation: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+01-01 12:20:58.157  1160  1198 W AsyncOperation: 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+01-01 12:20:58.157  1160  1198 W AsyncOperation: 	at java.lang.Thread.run(Thread.java:1012)
+01-01 12:20:58.162  1160  3218 I FontLog : (REDACTED) Pulling font file for id = %d, cache size = %d
+01-01 12:20:58.163 14561 14561 I ContentCaptureHelper: Setting logging level to OFF
+01-01 12:20:58.164  1160  3091 I FontLog : (REDACTED) Received query %s, URI %s
+01-01 12:20:58.165  1160  3091 I FontLog : (REDACTED) Query [%s] resolved to %s
+01-01 12:20:58.166  1160  3091 I FontLog : (REDACTED) Fetch %s end status %s
+01-01 12:20:58.168  1160  3218 I FontLog : (REDACTED) Pulling font file for id = %d, cache size = %d
+01-01 12:20:58.169  1160  1562 I FontLog : (REDACTED) Received query %s, URI %s
+01-01 12:20:58.170  1160  1562 I FontLog : (REDACTED) Query [%s] resolved to %s
+01-01 12:20:58.171 14561 14561 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10142; state: DISABLED
+01-01 12:20:58.172 14561 14561 W OpenGLRenderer: Unknown dataspace 0
+01-01 12:20:58.174  1160  1562 I FontLog : (REDACTED) Font PFD returned from cache for %s
+01-01 12:20:58.174  1160  1562 I FontLog : (REDACTED) Fetch %s end status %s
+01-01 12:20:58.176  1160  1562 I FontLog : (REDACTED) Pulling font file for id = %d, cache size = %d
+01-01 12:20:58.177  1160  1562 I FontLog : (REDACTED) Received query %s, URI %s
+01-01 12:20:58.177  1160  1562 I FontLog : (REDACTED) Query [%s] resolved to %s
+01-01 12:20:58.179  1160  1562 I FontLog : (REDACTED) Font PFD returned from cache for %s
+01-01 12:20:58.179  1160  1562 I FontLog : (REDACTED) Fetch %s end status %s
+01-01 12:20:58.179  1160  1562 I FontLog : (REDACTED) Pulling font file for id = %d, cache size = %d
+01-01 12:20:58.199   536   703 D CoreBackPreview: Window{d8901b9 u0 com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@2868e62, mPriority=-1, mIsAnimationCallback=false}
+01-01 12:20:58.199   536  1567 D CoreBackPreview: Window{d8901b9 u0 com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@478abf3, mPriority=0, mIsAnimationCallback=false}
+01-01 12:20:58.223 14561 14561 I cr_StartSurfaceConfig: Recorded Startup.Android.FirstDrawCompletedTime.NoInstant = 133 ms
+01-01 12:20:58.251 14561 14575 D CompatibilityChangeReporter: Compat change id reported: 150939131; UID 10142; state: ENABLED
+01-01 12:20:58.252  1160 13915 I SQLiteConnectionPool: The connection pool for /data/user/0/com.google.android.gms/databases/metadata.db has been closed but there are still 1 connections in use.  They will be closed as they are released back to the pool.
+01-01 12:20:58.252  1160 13914 W FontLog : Error updating last accessed time for {Google Sans, wdth 100.0, wght 500, ital 0.0, bestEffort false}. [CONTEXT service_id=132 ]
+01-01 12:20:58.252  1160 13914 W FontLog : java.lang.IllegalStateException: Cannot perform this operation because the connection pool has been closed.
+01-01 12:20:58.252  1160 13914 W FontLog : 	at android.database.sqlite.SQLiteConnectionPool.throwIfClosedLocked(SQLiteConnectionPool.java:1096)
+01-01 12:20:58.252  1160 13914 W FontLog : 	at android.database.sqlite.SQLiteConnectionPool.waitForConnection(SQLiteConnectionPool.java:787)
+01-01 12:20:58.252  1160 13914 W FontLog : 	at android.database.sqlite.SQLiteConnectionPool.acquireConnection(SQLiteConnectionPool.java:392)
+01-01 12:20:58.252  1160 13914 W FontLog : 	at android.database.sqlite.SQLiteSession.acquireConnection(SQLiteSession.java:896)
+01-01 12:20:58.252  1160 13914 W FontLog : 	at android.database.sqlite.SQLiteSession.executeForChangedRowCount(SQLiteSession.java:754)
+01-01 12:20:58.252  1160 13914 W FontLog : 	at android.database.sqlite.SQLiteStatement.executeUpdateDelete(SQLiteStatement.java:67)
+01-01 12:20:58.252  1160 13914 W FontLog : 	at android.database.sqlite.SQLiteDatabase.executeSql(SQLiteDatabase.java:2089)
+01-01 12:20:58.252  1160 13914 W FontLog : 	at android.database.sqlite.SQLiteDatabase.execSQL(SQLiteDatabase.java:2066)
+01-01 12:20:58.252  1160 13914 W FontLog : 	at anyn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+01-01 12:20:58.252  1160 13914 W FontLog : 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+01-01 12:20:58.252  1160 13914 W FontLog : 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+01-01 12:20:58.252  1160 13914 W FontLog : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+01-01 12:20:58.252  1160 13914 W FontLog : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+01-01 12:20:58.252  1160 13914 W FontLog : 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+01-01 12:20:58.252  1160 13914 W FontLog : 	at java.lang.Thread.run(Thread.java:1012)
+01-01 12:20:58.255 14561 14607 W cr_PartnerCustomize: Partner homepage must be HTTP(S) or NewTabPage. Got invalid URL ""
+01-01 12:20:58.277 14561 14616 W cr_PartnerCustomize: Partner homepage must be HTTP(S) or NewTabPage. Got invalid URL ""
+01-01 12:20:58.283 14406 14407 I AidlLazyServiceRegistrar: Process has 0 (of 1 available) client(s) in use after notification artd has clients: 0
+01-01 12:20:58.283 14406 14407 I AidlLazyServiceRegistrar: Trying to shut down the service. No clients in use for any service in process.
+01-01 12:20:58.289 14406 14407 I AidlLazyServiceRegistrar: Unregistered all clients and exiting
+01-01 12:20:58.342 14561 14669 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+01-01 12:20:58.379   155   155 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+01-01 12:20:58.379 14561 14669 I Gralloc4: mapper 4.x is not supported
+01-01 12:20:58.667 14561 14561 W TextView: onProvideContentCaptureStructure(): calling assumeLayout()
+01-01 12:20:58.667 14561 14561 D CompatibilityChangeReporter: Compat change id reported: 163400105; UID 10142; state: ENABLED
+01-01 12:20:58.671   536   552 I ActivityTaskManager: Displayed com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity for user 0: +654ms
+01-01 12:20:58.671   536   552 V WindowManager: Sent Transition #28 createdAt=01-01 12:20:57.850 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=13 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.tuquyduong.app/.LauncherActivity } baseActivity=ComponentInfo{com.tuquyduong.app/com.tuquyduong.app.LauncherActivity} topActivity=ComponentInfo{com.android.chrome/org.chromium.chrome.browser.document.ChromeLauncherActivity} origActivity=null realActivity=ComponentInfo{com.tuquyduong.app/com.tuquyduong.app.LauncherActivity} numActivities=2 lastActiveTime=925310 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{d8ba9fb Task{1bf29cc #13 type=standard A=10192:com.tuquyduong.app}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{6a065e0 com.google.android.apps.chrome.IntentDispatcher} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+01-01 12:20:58.671   536   552 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+01-01 12:20:58.671   536   552 V WindowManager:     info={id=28 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=TRANSLUCENT|FILLS_TASK|NO_ANIMATION leash=Surface(name=ActivityRecord{31dd5b4 u0 com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity)/@0xff35412 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2400) d=-1->0 r=-1->0:-1}]}
+01-01 12:20:58.671   753   794 V WindowManagerShell: onTransitionReady android.os.BinderProxy@5b4b73a: {id=28 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=TRANSLUCENT|FILLS_TASK|NO_ANIMATION leash=Surface(name=ActivityRecord{31dd5b4 u0 com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity)/@0xdaa4be1 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2400) d=-1->0 r=-1->0:-1}]}
+01-01 12:20:58.671   753   794 V WindowManagerShell: Playing animation for (#28)android.os.BinderProxy@5b4b73a@0
+01-01 12:20:58.671   753   794 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultMixedHandler@1c4dedd
+01-01 12:20:58.671   753   794 V WindowManagerShell:  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@8a86a52
+01-01 12:20:58.671   753   794 V WindowManagerShell:  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@d867123
+01-01 12:20:58.671   753   794 V WindowManagerShell:  try handler com.android.wm.shell.recents.RecentsTransitionHandler@cc90620
+01-01 12:20:58.671   753   794 V ShellRecents: RecentsTransitionHandler.startAnimation: no controller found
+01-01 12:20:58.671   753   794 V WindowManagerShell:  try handler com.android.wm.shell.pip.PipTransition@e358bd9
+01-01 12:20:58.671   753   794 V WindowManagerShell:  try handler com.android.wm.shell.splitscreen.StageCoordinator@3ed99e
+01-01 12:20:58.671   753   794 V WindowManagerShell:  try handler com.android.wm.shell.transition.RemoteTransitionHandler@f44fc7f
+01-01 12:20:58.671   753   794 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=28 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=TRANSLUCENT|FILLS_TASK|NO_ANIMATION leash=Surface(name=ActivityRecord{31dd5b4 u0 com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity)/@0xdaa4be1 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2400) d=-1->0 r=-1->0:-1}]}
+01-01 12:20:58.671   753   794 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@f00f0b1, appThread = android.app.IApplicationThread$Stub$Proxy@6a29996, debugName = LauncherToDream }}
+01-01 12:20:58.671   753   794 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@e0b4917, appThread = android.app.IApplicationThread$Stub$Proxy@9dd5104, debugName = QuickstepLaunchHome }}
+01-01 12:20:58.671   753   794 V WindowManagerShell:  Delegate animation for #28 to null
+01-01 12:20:58.671   753   794 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultTransitionHandler@8fd7938
+01-01 12:20:58.671   753   794 V WindowManagerShell: start default transition animation, info = {id=28 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=TRANSLUCENT|FILLS_TASK|NO_ANIMATION leash=Surface(name=ActivityRecord{31dd5b4 u0 com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity)/@0xdaa4be1 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2400) d=-1->0 r=-1->0:-1}]}
+01-01 12:20:58.672   753   794 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#28)android.os.BinderProxy@5b4b73a@0
+01-01 12:20:58.673   536   552 V WindowManager: Finish Transition #28: created at 01-01 12:20:57.850 collect-started=0.024ms request-sent=2.756ms started=4.688ms ready=220.151ms sent=819.694ms finished=822.401ms
+01-01 12:20:58.673   753   794 V WindowManagerShell: Track 0 became idle
+01-01 12:20:58.673   753   794 V WindowManagerShell: All active transition animations finished
+01-01 12:20:58.673   753   794 V WindowManagerShell:  animated by com.android.wm.shell.transition.DefaultTransitionHandler@8fd7938
+01-01 12:20:58.673   753   794 V WindowManagerShell: Track 0 became idle
+01-01 12:20:58.673   753   794 V WindowManagerShell: All active transition animations finished
+01-01 12:20:58.673 14561 14561 I cr_CompositorSurfaceMgr: Transitioning to surface with format: -3
+01-01 12:20:58.682 14561 14561 I cr_CompositorSurfaceMgr: surfaceCreated format: 0
+01-01 12:20:58.683 14561 14561 W cr_ContextualSearch: Not allowed to be active! Checking reasons:
+01-01 12:20:58.687 14561 14561 W cr_ContextualSearch: !isIncognito: true getFirstRunFlowComplete: false !isContextualSearchDisabled: true isDefaultSearchEngineGoogle: true !needToCheckForSearchEnginePromo: true !isRunningInCompatibilityMode: true !isShowingErrorPage: true isDeviceOnline: true
+01-01 12:20:58.706 14561 14607 I cr_X509Util: Failed to validate the certificate chain, error: java.security.cert.CertPathValidatorException: Trust anchor for certification path not found.
+01-01 12:20:58.718 14561 14561 I ContentCaptureHelper: Setting logging level to OFF
+01-01 12:20:58.726   536   703 D ConnectivityService: requestNetwork for uid/pid:10142/14561 activeRequest: null callbackRequest: 233 [NetworkRequest [ REQUEST id=234, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10142 RequestorUid: 10142 RequestorPkg: com.android.chrome UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+01-01 12:20:58.738 14561 14561 I cr_VideoPersist: Exited picture in picture with reason: 0
+01-01 12:20:58.746   536   676 D ConnectivityService: NetReassign [234 : null → 102] [c 0] [a 3] [i 1]
+01-01 12:20:58.747   536   676 D ConnectivityService: NetReassign [no changes] [c 0] [a 0] [i 1]
+01-01 12:20:58.748   536   669 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=234, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10142 RequestorUid: 10142 RequestorPkg: com.android.chrome UnderlyingNetworks: Null] ]
+01-01 12:20:58.748   536   669 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=234, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10142 RequestorUid: 10142 RequestorPkg: com.android.chrome UnderlyingNetworks: Null] ]
+01-01 12:20:58.748   536   669 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=234, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10142 RequestorUid: 10142 RequestorPkg: com.android.chrome UnderlyingNetworks: Null] ]
+01-01 12:20:58.748   536   669 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=234, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10142 RequestorUid: 10142 RequestorPkg: com.android.chrome UnderlyingNetworks: Null] ]
+01-01 12:20:58.759   536  8888 W FillResponseEventLogger: Shouldn't be logging AutofillFillRequestReported again for same event
+01-01 12:20:58.759   536  8888 D AutofillSession: clearPendingIntentLocked
+01-01 12:20:58.759   536  8888 W AutofillInlineSuggestionsRequestSession: Never received an InlineSuggestionsRequest from the IME for 1073741838@519210091
+01-01 12:20:58.759   536  8888 W FillResponseEventLogger: Shouldn't be logging AutofillFillRequestReported again for same event
+01-01 12:20:58.759   536  8888 D AutofillSession: clearPendingIntentLocked
+01-01 12:20:58.759   536  8888 W AutofillInlineSuggestionsRequestSession: Never received an InlineSuggestionsRequest from the IME for 1073741828@852852445
+01-01 12:20:58.759   536  8888 W FillResponseEventLogger: Shouldn't be logging AutofillFillRequestReported again for same event
+01-01 12:20:58.759   536  8888 D AutofillSession: clearPendingIntentLocked
+01-01 12:20:58.759   536  8888 W AutofillInlineSuggestionsRequestSession: Never received an InlineSuggestionsRequest from the IME for 1@1685909982
+01-01 12:20:58.761 14561 14561 I cr_ChromeOriginVerifier: Verification skipped for https://tuquyduong.com due to command line flag.
+01-01 12:20:58.766 14561 14561 W TWAConnectionPool: No TWA candidates for https://tuquyduong.com/ have been registered.
+01-01 12:20:58.781 14561 14561 W cr_TWAClient: Failed to connect to TWA to execute command
+01-01 12:20:58.781 14561 14561 W cr_TWAClient: java.util.concurrent.ExecutionException: java.lang.IllegalArgumentException: No service exists for scope
+01-01 12:20:58.781 14561 14561 W cr_TWAClient: 	at M0.c(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:21)
+01-01 12:20:58.781 14561 14561 W cr_TWAClient: 	at M0.get(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:115)
+01-01 12:20:58.781 14561 14561 W cr_TWAClient: 	at Ky3.run(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:9)
+01-01 12:20:58.781 14561 14561 W cr_TWAClient: 	at android.os.MessageQueue.nativePollOnce(Native Method)
+01-01 12:20:58.781 14561 14561 W cr_TWAClient: 	at android.os.MessageQueue.next(MessageQueue.java:335)
+01-01 12:20:58.781 14561 14561 W cr_TWAClient: 	at android.os.Looper.loopOnce(Looper.java:162)
+01-01 12:20:58.781 14561 14561 W cr_TWAClient: 	at android.os.Looper.loop(Looper.java:294)
+01-01 12:20:58.781 14561 14561 W cr_TWAClient: 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+01-01 12:20:58.781 14561 14561 W cr_TWAClient: 	at java.lang.reflect.Method.invoke(Native Method)
+01-01 12:20:58.781 14561 14561 W cr_TWAClient: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+01-01 12:20:58.781 14561 14561 W cr_TWAClient: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+01-01 12:20:58.781 14561 14561 W cr_TWAClient: Caused by: java.lang.IllegalArgumentException: No service exists for scope
+01-01 12:20:58.781 14561 14561 W cr_TWAClient: 	at Iy3.a(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:67)
+01-01 12:20:58.781 14561 14561 W cr_TWAClient: 	at ud1.a(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:320)
+01-01 12:20:58.781 14561 14561 W cr_TWAClient: 	at Ny3.run(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:28)
+01-01 12:20:58.781 14561 14561 W cr_TWAClient: 	at N50.a(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:29)
+01-01 12:20:58.781 14561 14561 W cr_TWAClient: 	at N50.b(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:33)
+01-01 12:20:58.781 14561 14561 W cr_TWAClient: 	at N50.C(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:7)
+01-01 12:20:58.781 14561 14561 W cr_TWAClient: 	at pi.I(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:98)
+01-01 12:20:58.781 14561 14561 W cr_TWAClient: 	at org.chromium.chrome.browser.app.ChromeActivity.I(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:121)
+01-01 12:20:58.781 14561 14561 W cr_TWAClient: 	at Pq.I(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:27)
+01-01 12:20:58.781 14561 14561 W cr_TWAClient: 	at org.chromium.chrome.browser.customtabs.CustomTabActivity.I(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:45)
+01-01 12:20:58.781 14561 14561 W cr_TWAClient: 	at my.o0(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:1)
+01-01 12:20:58.781 14561 14561 W cr_TWAClient: 	at GH.run(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:38)
+01-01 12:20:58.781 14561 14561 W cr_TWAClient: 	at fE.run(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:52)
+01-01 12:20:58.781 14561 14561 W cr_TWAClient: 	... 8 more
+01-01 12:20:58.781   980   980 V InlineSuggestionRenderService: handleDestroySuggestionViews called for 0:519210091
+01-01 12:20:58.781   753   824 D EGL_emulation: app_time_stats: avg=2937.62ms min=2937.62ms max=2937.62ms count=1
+01-01 12:20:58.782   980   980 V InlineSuggestionRenderService: handleDestroySuggestionViews called for 0:852852445
+01-01 12:20:58.782   980   980 V InlineSuggestionRenderService: handleDestroySuggestionViews called for 0:1685909982
+01-01 12:20:58.787 14561 14561 I Choreographer: Skipped 34 frames!  The application may be doing too much work on its main thread.
+01-01 12:20:58.799 14561 14561 I cr_CompositorSurfaceMgr: surfaceCreated format: 0
+01-01 12:20:58.822 14561 14561 I ContentCaptureHelper: Setting logging level to OFF
+01-01 12:20:58.825 14561 14561 I cr_CompositorSurfaceMgr: SurfaceState : detach from parent : 0
+01-01 12:20:58.826 14561 14561 E cr_CompositorSurfaceMgr: surfaceDestroyed format : 0
+01-01 12:20:58.834 14561 14561 I AssistStructure: Flattened final assist data: 4028 bytes, containing 1 windows, 35 views
+01-01 12:20:58.852   536  1567 D AutofillSession: createPendingIntent for request 5
+01-01 12:20:58.856   536  1567 D CompatibilityChangeReporter: Compat change id reported: 214016041; UID 10142; state: ENABLED
+01-01 12:20:58.856   536  1567 I ImeTracker: com.android.chrome:90d6424e: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+01-01 12:20:58.856   536  1567 I ImeTracker: com.android.chrome:90d6424e: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 12:20:58.860  1446  1475 W ContentCaptureEvent: Text is not a SpannableString.
+01-01 12:20:58.860  1446  1475 W ContentCaptureEvent: Text is not a SpannableString.
+01-01 12:20:58.863  1387  1387 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+01-01 12:20:58.870  1387  1387 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+01-01 12:20:58.870  1387  1387 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.android.chrome fieldId=0 fieldName=null extras=null}, false)
+01-01 12:20:58.870  1387  1387 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+01-01 12:20:58.878  1387  1387 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+01-01 12:20:58.983   536   536 W NotificationHistory: Attempted to add notif for locked/gone/disabled user 0
+01-01 12:20:58.988  1446  2040 W AiAiEcho: LyftNotificationParser Ridesharing ETA not enabled
+01-01 12:20:58.989  1446  2040 W AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+01-01 12:20:59.046   753   824 D EGL_emulation: app_time_stats: avg=920.34ms min=6.18ms max=3454.98ms count=4
+01-01 12:20:59.303   753   753 W TouchableRegionManager: onHeadsUpPinnedModeChanged
+01-01 12:20:59.309   753   753 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+01-01 12:20:59.309   753   753 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+01-01 12:20:59.310   753   753 D CentralSurfaces: Received new disable state: enaihbcrso.qingr (unchanged)
+01-01 12:20:59.513 14561 14577 I OpenGLRenderer: Davey! duration=1273ms; Flags=0, FrameTimelineVsyncId=315123, IntendedVsync=925664091084, Vsync=926230757728, InputEventId=0, HandleInputStart=926252626353, AnimationStart=926252682426, PerformTraversalsStart=926252874021, DrawStart=926259479103, FrameDeadline=926164091064, FrameInterval=926245798965, FrameStartTime=16666666, SyncQueued=926259982221, SyncStart=926259998876, IssueDrawCommandsStart=926260145364, SwapBuffers=926763294585, FrameCompleted=926937575752, DequeueBufferDuration=824417, QueueBufferDuration=463009, GpuCompleted=926937575752, SwapBuffersCompleted=926910267876, DisplayPresentTime=0, CommandSubmissionCompleted=926763294585, 
+01-01 12:20:59.815   753   753 D DLObserver: add listener: com.android.systemui.dock.DockManagerExtensionsKt$retrieveIsDocked$1$callback$1@3749bee
+01-01 12:20:59.815   753   753 D DLObserver: add listener: com.android.systemui.dock.DockManagerExtensionsKt$retrieveIsDocked$1$callback$1@83d188f
+01-01 12:20:59.816   536  1789 D SystemServerTiming: getUserSwitchability-0
+01-01 12:20:59.816   536  1789 D SystemServerTiming: TM.isInCall
+01-01 12:20:59.816   536  1789 D SystemServerTiming: hasUserRestriction-DISALLOW_USER_SWITCH
+01-01 12:20:59.816   536  1789 D SystemServerTiming: getInt-ALLOW_USER_SWITCHING_WHEN_SYSTEM_USER_LOCKED
+01-01 12:20:59.816   536  1789 D SystemServerTiming: isUserUnlocked-USER_SYSTEM
+01-01 12:20:59.816   536  1567 D SystemServerTiming: getUserSwitchability-0
+01-01 12:20:59.816   536  1567 D SystemServerTiming: TM.isInCall
+01-01 12:20:59.816   536  1567 D SystemServerTiming: hasUserRestriction-DISALLOW_USER_SWITCH
+01-01 12:20:59.816   536  1567 D SystemServerTiming: getInt-ALLOW_USER_SWITCHING_WHEN_SYSTEM_USER_LOCKED
+01-01 12:20:59.816   536  1567 D SystemServerTiming: isUserUnlocked-USER_SYSTEM
+01-01 12:20:59.817   753   753 D BiometricsRepositoryImpl: currentUser authFlags changed, new value: AuthenticationFlags(userId=0, flag=0)
+01-01 12:20:59.818   753   753 D DLObserver: onDockEvent mDockState = 0
+01-01 12:20:59.819   753   753 D BiometricsRepositoryImpl: currentUser authFlags changed, new value: AuthenticationFlags(userId=0, flag=0)
+01-01 12:20:59.820   753   753 D DLObserver: onDockEvent mDockState = 0
+01-01 12:20:59.820   753   753 D DLObserver: add listener: com.android.systemui.dock.DockManagerExtensionsKt$retrieveIsDocked$1$callback$1@d19371c
+01-01 12:20:59.833   753   753 D DLObserver: add listener: com.android.systemui.dock.DockManagerExtensionsKt$retrieveIsDocked$1$callback$1@e2f2f25
+01-01 12:20:59.833   753   753 D DLObserver: add listener: com.android.systemui.dock.DockManagerExtensionsKt$retrieveIsDocked$1$callback$1@61288fa
+01-01 12:20:59.833   753   753 D DLObserver: add listener: com.android.systemui.dock.DockManagerExtensionsKt$retrieveIsDocked$1$callback$1@6fcaeab
+01-01 12:20:59.851   753   753 D BiometricsRepositoryImpl: currentUser authFlags changed, new value: AuthenticationFlags(userId=0, flag=0)
+01-01 12:20:59.851   753   753 D DLObserver: onDockEvent mDockState = 0
+01-01 12:20:59.895   753   823 E QuickAccessWalletKeyguardQuickAffordanceConfig: Wallet card retrieval error, message: "null"
+01-01 12:20:59.896   753   753 D BiometricsRepositoryImpl: currentUser authFlags changed, new value: AuthenticationFlags(userId=0, flag=0)
+01-01 12:20:59.896   753   753 D DLObserver: onDockEvent mDockState = 0
+01-01 12:20:59.896   753   753 D BiometricsRepositoryImpl: currentUser authFlags changed, new value: AuthenticationFlags(userId=0, flag=0)
+01-01 12:20:59.896   753   753 D DLObserver: onDockEvent mDockState = 0
+01-01 12:20:59.897   753   753 D BiometricsRepositoryImpl: currentUser authFlags changed, new value: AuthenticationFlags(userId=0, flag=0)
+01-01 12:20:59.897   753   753 D DLObserver: onDockEvent mDockState = 0
+01-01 12:20:59.898   753   823 D ControlsListingControllerImpl: Subscribing callback, service count: 0
+01-01 12:20:59.899   753   823 E QuickAccessWalletKeyguardQuickAffordanceConfig: Wallet card retrieval error, message: "null"
+01-01 12:20:59.899   753   823 E QuickAccessWalletKeyguardQuickAffordanceConfig: Wallet card retrieval error, message: "null"
+01-01 12:20:59.899   753   823 D ControlsListingControllerImpl: Subscribing callback, service count: 0
+01-01 12:20:59.903   753   823 D ControlsListingControllerImpl: Subscribing callback, service count: 0
+01-01 12:21:00.013  1446  1802 I AiAiEcho: Predicting[0]: 
+01-01 12:21:00.013  1446  1802 I AiAiEcho: EchoTargets: 
+01-01 12:21:00.013  1446  1802 I AiAiEcho: Filtered by AiAi flag check: 
+01-01 12:21:00.014  1446  1802 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+01-01 12:21:00.014  1446  1802 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+01-01 12:21:00.025   753   753 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+01-01 12:21:00.281 14561 14561 I Choreographer: Skipped 48 frames!  The application may be doing too much work on its main thread.
+01-01 12:21:00.490 14561 14669 D EGL_emulation: app_time_stats: avg=595.44ms min=27.36ms max=974.20ms count=3
+01-01 12:21:00.508   536  1789 E ActivityTaskManager: setVisibility=false while transition is not collecting or finishing ActivityRecord{4ad67ff u0 com.tuquyduong.app/.LauncherActivity t13} caller=com.android.server.wm.ActivityRecord.setVisibility:5287 com.android.server.wm.ActivityRecord.makeInvisible:6077 com.android.server.wm.EnsureActivitiesVisibleHelper.setActivityVisibilityState:226 com.android.server.wm.EnsureActivitiesVisibleHelper.process:144 com.android.server.wm.TaskFragment.updateActivityVisibilities:1157 com.android.server.wm.Task.lambda$ensureActivitiesVisible$20:4878 com.android.server.wm.Task.$r8$lambda$glAS06h6u0gde7lZWW7SuxTbP1w:0 com.android.server.wm.Task$$ExternalSyntheticLambda16.accept:0 
+01-01 12:21:00.515   536  1789 E ActivityTaskManager: setVisibility=false while transition is not collecting or finishing ActivityRecord{972b003 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6} caller=com.android.server.wm.ActivityRecord.setVisibility:5287 com.android.server.wm.ActivityRecord.makeInvisible:6077 com.android.server.wm.EnsureActivitiesVisibleHelper.setActivityVisibilityState:226 com.android.server.wm.EnsureActivitiesVisibleHelper.process:144 com.android.server.wm.TaskFragment.updateActivityVisibilities:1157 com.android.server.wm.Task.lambda$ensureActivitiesVisible$20:4878 com.android.server.wm.Task.$r8$lambda$glAS06h6u0gde7lZWW7SuxTbP1w:0 com.android.server.wm.Task$$ExternalSyntheticLambda16.accept:0 
+01-01 12:21:00.518   536   555 I ActivityManager: PendingStartActivityUids startActivity to updateOomAdj delay:2455ms, uid:10142
+01-01 12:21:00.521 14561 14561 D VRI[TranslucentCustomTabActivity]: changeCanvasOpacity: opaque=true
+01-01 12:21:00.618 14561 14575 I OpenGLRenderer: Davey! duration=1035ms; Flags=0, FrameTimelineVsyncId=315313, IntendedVsync=926930757700, Vsync=927730757668, InputEventId=0, HandleInputStart=927741108341, AnimationStart=927741109212, PerformTraversalsStart=927742000168, DrawStart=927744035686, FrameDeadline=926980757698, FrameInterval=927739402443, FrameStartTime=16666666, SyncQueued=927745803286, SyncStart=927746025827, IssueDrawCommandsStart=927746098735, SwapBuffers=927825550625, FrameCompleted=927966249627, DequeueBufferDuration=6049, QueueBufferDuration=130144, GpuCompleted=927966249627, SwapBuffersCompleted=927948252508, DisplayPresentTime=0, CommandSubmissionCompleted=927825550625, 
+01-01 12:21:00.635  1268  1867 D OneSearchSuggestProvider: Shut down the binder channel
+01-01 12:21:00.635  1446  2038 W ContentCaptureEvent: Text is not a SpannableString.
+01-01 12:21:00.635  1268  1507 I IPCThreadState: oneway function results for code 2 on binder at 0x7a4207d83f00 will be dropped but finished with status UNKNOWN_TRANSACTION
+01-01 12:21:00.651  1268  1289 I ImeTracker: com.google.android.apps.nexuslauncher:66d25a68: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+01-01 12:21:00.652  1268  1289 I ImeTracker: com.google.android.apps.nexuslauncher:66d25a68: onFailed at PHASE_CLIENT_VIEW_SERVED
+01-01 12:21:00.658 14513 14513 I TQD_CUA : xin cua: true
+01-01 12:21:00.660   536  1510 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+01-01 12:21:00.675 14561 14561 I cr_ChromeOriginVerifier: Verification skipped for https://tuquyduong.com due to command line flag.
+01-01 12:21:00.687 14561 14615 I cr_BindingManager: Visible binding enabled: maxSize=-1
+01-01 12:21:00.690 14561 14607 W cr_CrashFileManager: /data/user/0/com.android.chrome/cache/Crash Reports does not exist or is not a directory
+01-01 12:21:00.690 14561 14607 W cr_CrashFileManager: /data/user/0/com.android.chrome/cache/Crash Reports does not exist or is not a directory
+01-01 12:21:00.690 14561 14607 W cr_CrashFileManager: /data/user/0/com.android.chrome/cache/Crash Reports does not exist or is not a directory
+01-01 12:21:00.783 14513 14513 I TQD_CUA : cua mo
+01-01 12:21:00.798   155   155 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+01-01 12:21:00.840 14619 14700 I Gralloc4: mapper 4.x is not supported
+01-01 12:21:00.899 14619 14700 D goldfish_vulkan: ensureSyncDeviceFd: created sync device for current Vulkan process: 120
+01-01 12:21:01.138 14561 14608 I cr_ADCP : No customization source found
+01-01 12:21:01.153 14561 14608 E cr_PartnerBMReader: ATTENTION: not using partner bookmarks as none were provided
+01-01 12:21:01.225   753   824 D EGL_emulation: app_time_stats: avg=726.32ms min=282.64ms max=1443.53ms count=3
+01-01 12:21:02.713 14513 14725 D ProfileInstaller: Installing profile for com.tuquyduong.app
+01-01 12:21:03.374 14561 14607 D CompatibilityChangeReporter: Compat change id reported: 258825825; UID 10142; state: ENABLED
+01-01 12:21:03.727 14561 14561 D CompatibilityChangeReporter: Compat change id reported: 194532703; UID 10142; state: ENABLED
+01-01 12:21:03.727 14561 14561 D CompatibilityChangeReporter: Compat change id reported: 253665015; UID 10142; state: ENABLED
+01-01 12:21:03.728   536  1788 D CompatibilityChangeReporter: Compat change id reported: 253665015; UID 10142; state: ENABLED
+01-01 12:21:03.728   536  1788 D CompatibilityChangeReporter: Compat change id reported: 194532703; UID 10142; state: ENABLED
+01-01 12:21:03.739 14561 14607 I cr_omaha: OmahaBase::generateAndPostRequest(): Sending request to Omaha:
+01-01 12:21:03.739 14561 14607 I cr_omaha: <?xml version='1.0' encoding='UTF-8' standalone='yes' ?><request protocol="3.0" updater="Android" updaterversion="113.0.5672.136" updaterchannel="chrome" ismachine="1" requestid="{75d3bcd8-d171-4154-85bd-86ff1664b532}" sessionid="{6060e69f-c80f-4717-a7c9-59b7a63c7b08}" installsource="system_image" dedup="cr"><os platform="android" version="14" arch="arm" /><app brand="" client="ms-unknown" appid="{387E11AD-7109-45F6-83CF-CAA241ADC9DF}" version="113.0.5672.136" nextversion="" lang="vi-VN" installage="-1" ap="chrome;google;sdk_gphone64_x86_64"><event eventtype="2" eventresult="1" /></app></request>
+01-01 12:21:03.759 14561 14607 D TrafficStats: tagSocket(204) with statsTag=0xffffffff, statsUid=-1
+01-01 12:21:04.125   753   753 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+01-01 12:21:04.339 14561 14607 I cr_omaha: OmahaBase::generateAndPostRequest(): Received response from Omaha:
+01-01 12:21:04.339 14561 14607 I cr_omaha: <?xml version="1.0" encoding="UTF-8"?><response protocol="3.0" server="prod"><daystart elapsed_days="7305" elapsed_seconds="15664"/><app appid="{387E11AD-7109-45F6-83CF-CAA241ADC9DF}" status="ok"><event status="ok"/></app></response>
+01-01 12:21:04.339 14561 14607 I cr_omaha: Request to Server Successful. Timestamp for next request:1798809664339
+01-01 12:21:04.343 14561 14607 I cr_omaha: OmahaBase::generateAndPostRequest(): Sending request to Omaha:
+01-01 12:21:04.343 14561 14607 I cr_omaha: <?xml version='1.0' encoding='UTF-8' standalone='yes' ?><request protocol="3.0" updater="Android" updaterversion="113.0.5672.136" updaterchannel="chrome" ismachine="1" requestid="{9e608ff6-4fc4-4310-b293-2f9959e24cf6}" sessionid="{6060e69f-c80f-4717-a7c9-59b7a63c7b08}" installsource="system_image" dedup="cr"><os platform="android" version="14" arch="arm" /><app brand="" client="ms-unknown" appid="{387E11AD-7109-45F6-83CF-CAA241ADC9DF}" version="113.0.5672.136" nextversion="" lang="vi-VN" installage="0" ap="chrome;google;sdk_gphone64_x86_64"><updatecheck /><ping active="1" ad="7305" rd="7305" /></app></request>
+01-01 12:21:04.396 14561 14607 I cr_omaha: OmahaBase::generateAndPostRequest(): Received response from Omaha:
+01-01 12:21:04.396 14561 14607 I cr_omaha: <?xml version="1.0" encoding="UTF-8"?><response protocol="3.0" server="prod"><daystart elapsed_days="7305" elapsed_seconds="15664"/><app appid="{387E11AD-7109-45F6-83CF-CAA241ADC9DF}" cohort="1:hyx:" cohortname="Stable Chrome" status="ok"><updatecheck status="ok"><urls><url codebase="market://details?id=com.android.chrome/"/></urls><manifest version="156.0.8078.79"><actions><action event="update" run=""/><action event="postinstall"/></actions><packages><package fp="2.156.0.8078.79" name="" required="true"/></packages></manifest></updatecheck><ping status="ok"/></app></response>
+01-01 12:21:04.397 14561 14607 I cr_omaha: Request to Server Successful. Timestamp for next request:1798809664397
+01-01 12:21:04.398 14561 14607 I cr_omaha: Attempting to schedule next job for: Fri Jan 01 17:21:03 UTC 2027
+01-01 12:21:04.398 14561 14561 I cr_omaha: Scheduled using JobService
+01-01 12:21:04.399 14561 14561 E cr_BkgrdTaskJS: Tried finishing non-current BackgroundTask.
+01-01 12:21:05.005   753   753 W TouchableRegionManager: onHeadsUpPinnedModeChanged
+01-01 12:21:05.046   753   824 D EGL_emulation: app_time_stats: avg=1312.55ms min=98.72ms max=4900.88ms count=4
+01-01 12:21:05.141   753   824 D EGL_emulation: app_time_stats: avg=1299.75ms min=18.68ms max=3343.86ms count=3
+01-01 12:21:05.177   753   753 D CentralSurfaces: Received new disable state: enaihbcrso.qingr (unchanged)
+01-01 12:21:05.286   536   563 W ProcessStats: Tracking association SourceState{e787a28 com.google.android.gms/10127 BTop #5855} whose proc state 2 is better than process ProcessState{f78a85c com.google.android.gms.persistent/10127 pkg=com.google.android.gms} proc state 4 (1746 skipped)
+01-01 12:21:05.329   753   753 D DLObserver: remove listener: com.android.systemui.dock.DockManagerExtensionsKt$retrieveIsDocked$1$callback$1@83d188f
+01-01 12:21:05.329   753   753 D DLObserver: remove listener: com.android.systemui.dock.DockManagerExtensionsKt$retrieveIsDocked$1$callback$1@3749bee
+01-01 12:21:05.329   753   753 D DLObserver: remove listener: com.android.systemui.dock.DockManagerExtensionsKt$retrieveIsDocked$1$callback$1@d19371c
+01-01 12:21:05.330   753   753 D DLObserver: remove listener: com.android.systemui.dock.DockManagerExtensionsKt$retrieveIsDocked$1$callback$1@e2f2f25
+01-01 12:21:05.333   753   753 D DLObserver: remove listener: com.android.systemui.dock.DockManagerExtensionsKt$retrieveIsDocked$1$callback$1@61288fa
+01-01 12:21:05.333   753   753 D DLObserver: remove listener: com.android.systemui.dock.DockManagerExtensionsKt$retrieveIsDocked$1$callback$1@6fcaeab
+01-01 12:21:05.341   753   823 D ControlsListingControllerImpl: Unsubscribing callback
+01-01 12:21:05.341   753   823 D ControlsListingControllerImpl: Unsubscribing callback
+01-01 12:21:05.341   753   823 D ControlsListingControllerImpl: Unsubscribing callback
+01-01 12:21:05.705   177 14408 I keystore2: system/security/keystore2/src/watchdog.rs:319 - Watchdog thread idle -> terminating. Have a great day.
+01-01 12:21:05.726   536   616 D ActivityManager: freezing 13883 com.android.externalstorage
+01-01 12:21:05.755   536   616 D ActivityManager: freezing 13791 com.google.android.documentsui
+01-01 12:21:05.775   536   616 D ActivityManager: freezing 4020 com.google.android.apps.photos
+01-01 12:21:06.690  1160  3517 I NearbyDiscovery: FastPair: isDestroyable: Scanner is alive. [CONTEXT service_id=265 ]
+01-01 12:21:06.691  1160  3517 I NearbyDiscovery: DiscoveryService: Skip stopSelf(), fast pair controller is not destroyable. [CONTEXT service_id=265 ]
+01-01 12:21:09.415   536  1788 D CompatibilityChangeReporter: Compat change id reported: 271850009; UID 10142; state: ENABLED
+01-01 12:21:09.505 14561 14609 V MediaStore: Examining volume emulated;0 with name external_primary and state mounted
+01-01 12:21:09.505 14561 14609 V MediaStore: Examining volume emulated;0 with name external_primary and state mounted
+01-01 12:21:09.505 14561 14609 V MediaStore: Examining volume emulated;0 with name external_primary and state mounted
+01-01 12:21:09.509 14561 14609 V MediaStore: Examining volume emulated;0 with name external_primary and state mounted
+01-01 12:21:09.534 14561 14609 V MediaStore: Examining volume emulated;0 with name external_primary and state mounted
+01-01 12:21:09.598 14561 14609 V MediaStore: Examining volume emulated;0 with name external_primary and state mounted
+01-01 12:21:09.598 14561 14609 V MediaStore: Examining volume emulated;0 with name external_primary and state mounted
+01-01 12:21:09.598 14561 14609 V MediaStore: Examining volume emulated;0 with name external_primary and state mounted
+01-01 12:21:09.599 14561 14609 V MediaStore: Examining volume emulated;0 with name external_primary and state mounted
+01-01 12:21:09.621 14561 14608 V MediaStore: Examining volume emulated;0 with name external_primary and state mounted
+01-01 12:21:09.621 14561 14561 W chromium: [WARNING:controller_impl.cc(1188)] Background download complete, client: 6, completion type: 0, file size:265059
+01-01 12:21:09.635 14561 14561 W chromium: [WARNING:controller_impl.cc(1188)] Background download complete, client: 6, completion type: 0, file size:5398
+01-01 12:21:09.652   536   565 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10142; state: ENABLED
+01-01 12:21:09.662 14649 14649 D Zygote  : Forked child process 14734
+01-01 12:21:09.668 14734 14734 I ocessService0:1: Using CollectorTypeCC GC.
+01-01 12:21:09.668 14734 14734 W ocessService0:1: Unexpected CPU variant for x86: x86_64.
+01-01 12:21:09.668 14734 14734 W ocessService0:1: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+01-01 12:21:09.681 14734 14734 E ocessService0:1: Not starting debugger since process cannot load the jdwp agent.
+01-01 12:21:09.692   536   565 I ActivityManager: Start proc 14734:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:1/u0ai1 for  {com.android.chrome/org.chromium.content.app.SandboxedProcessService0:1}
+01-01 12:21:09.702 14649 14649 D Zygote  : Forked child process 14746
+01-01 12:21:09.708   536   565 I ActivityManager: Start proc 14746:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:2/u0ai2 for  {com.android.chrome/org.chromium.content.app.SandboxedProcessService0:2}
+01-01 12:21:09.712 14746 14746 I ocessService0:2: Using CollectorTypeCC GC.
+01-01 12:21:09.712 14746 14746 W ocessService0:2: Unexpected CPU variant for x86: x86_64.
+01-01 12:21:09.712 14746 14746 W ocessService0:2: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+01-01 12:21:09.718 14746 14746 E ocessService0:2: Not starting debugger since process cannot load the jdwp agent.
+01-01 12:21:09.727   536  1788 D CompatibilityChangeReporter: Compat change id reported: 168419799; UID 10142; state: DISABLED
+01-01 12:21:09.727   536  1788 D CompatibilityChangeReporter: Compat change id reported: 273564678; UID 10142; state: DISABLED
+01-01 12:21:09.732   536  1788 D CompatibilityChangeReporter: Compat change id reported: 261072174; UID 10142; state: ENABLED
+01-01 12:21:09.739 14734 14734 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 90001; state: ENABLED
+01-01 12:21:09.739 14734 14734 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 90001; state: ENABLED
+01-01 12:21:09.752 14734 14734 I LoadedApk: No resource references to update in package com.google.android.trichromelibrary
+01-01 12:21:09.754 14734 14734 I cr_SplitCompatApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=true processName=com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:1 isIsolated=true
+01-01 12:21:09.755 14734 14734 W SystemServiceRegistry: No service published for: uimode
+01-01 12:21:09.756   536  1788 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 90001. pid: 14734
+01-01 12:21:09.756 14734 14734 W SystemServiceRegistry: No service published for: virtualdevice
+01-01 12:21:09.757 14734 14734 I cr_ChildProcessService: Creating new ChildProcessService pid=14734
+01-01 12:21:09.761 14734 14761 I cr_LibraryLoader: Successfully loaded native library
+01-01 12:21:09.761 14734 14761 I cr_CachingUmaRecorder: Flushed 10 samples from 10 histograms.
+01-01 12:21:09.771 14734 14761 I chromium: [INFO:child_process_service.cc(69)] ChildProcessService: Exiting child process.
+01-01 12:21:09.772 14661 14690 I tflite  : Initialized TensorFlow Lite runtime.
+01-01 12:21:09.762 14734 14734 W ThreadPoolForeg: type=1400 audit(0.0:75): avc:  denied  { setattr } for  name="model-info.pb" dev="dm-40" ino=352714 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c142,c256,c512,c768 tclass=file permissive=0
+01-01 12:21:09.775   536  1788 I ActivityManager: Killing 14734:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:1/u0a142i-8999 (adj 0): isolated not needed
+01-01 12:21:09.776   536   566 I libprocessgroup: Successfully killed process cgroup uid 90001 pid 14734 in 0ms
+01-01 12:21:09.782 14649 14649 I Zygote  : Process 14734 exited cleanly (0)
+01-01 12:21:09.787   536   553 D DisplayManagerService: Drop pending events for gone uid 90001
+01-01 12:21:09.800 14561 14561 W chromium: [WARNING:compositor_view.cc(341)] Child process died (type=6) pid=14734)
+01-01 12:21:09.766 14734 14734 W ThreadPoolForeg: type=1400 audit(0.0:76): avc:  denied  { setattr } for  name="model.tflite" dev="dm-40" ino=352720 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c142,c256,c512,c768 tclass=file permissive=0
+01-01 12:21:09.803 14561 14609 V MediaStore: Examining volume emulated;0 with name external_primary and state mounted
+01-01 12:21:09.803 14561 14609 V MediaStore: Examining volume emulated;0 with name external_primary and state mounted
+01-01 12:21:09.804 14561 14609 V MediaStore: Examining volume emulated;0 with name external_primary and state mounted
+01-01 12:21:09.804 14561 14609 V MediaStore: Examining volume emulated;0 with name external_primary and state mounted
+01-01 12:21:09.806 14561 14608 V MediaStore: Examining volume emulated;0 with name external_primary and state mounted
+01-01 12:21:09.806 14561 14608 V MediaStore: Examining volume emulated;0 with name external_primary and state mounted
+01-01 12:21:09.806 14561 14561 W chromium: [WARNING:controller_impl.cc(1188)] Background download complete, client: 6, completion type: 0, file size:5225
+01-01 12:21:09.815 14746 14746 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 90002; state: ENABLED
+01-01 12:21:09.815 14746 14746 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 90002; state: ENABLED
+01-01 12:21:09.819 14561 14608 V MediaStore: Examining volume emulated;0 with name external_primary and state mounted
+01-01 12:21:09.820   536   565 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10142; state: ENABLED
+01-01 12:21:09.826 14561 14608 V MediaStore: Examining volume emulated;0 with name external_primary and state mounted
+01-01 12:21:09.829 14561 14608 V MediaStore: Examining volume emulated;0 with name external_primary and state mounted
+01-01 12:21:09.830 14561 14561 W chromium: [WARNING:controller_impl.cc(1188)] Background download complete, client: 6, completion type: 0, file size:5112
+01-01 12:21:09.839 14649 14649 D Zygote  : Forked child process 14769
+01-01 12:21:09.839 14746 14746 I LoadedApk: No resource references to update in package com.google.android.trichromelibrary
+01-01 12:21:09.840   536   565 I ActivityManager: Start proc 14769:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:3/u0ai3 for  {com.android.chrome/org.chromium.content.app.SandboxedProcessService0:3}
+01-01 12:21:09.841 14746 14746 I cr_SplitCompatApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=true processName=com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:2 isIsolated=true
+01-01 12:21:09.842 14769 14769 I ocessService0:3: Using CollectorTypeCC GC.
+01-01 12:21:09.842 14769 14769 W ocessService0:3: Unexpected CPU variant for x86: x86_64.
+01-01 12:21:09.842 14769 14769 W ocessService0:3: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+01-01 12:21:09.845 14561 14607 V MediaStore: Examining volume emulated;0 with name external_primary and state mounted
+01-01 12:21:09.847 14746 14746 W SystemServiceRegistry: No service published for: uimode
+01-01 12:21:09.847   536  1567 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 90002. pid: 14746
+01-01 12:21:09.848 14769 14769 E ocessService0:3: Not starting debugger since process cannot load the jdwp agent.
+01-01 12:21:09.849 14746 14746 W SystemServiceRegistry: No service published for: virtualdevice
+01-01 12:21:09.849 14746 14746 I cr_ChildProcessService: Creating new ChildProcessService pid=14746
+01-01 12:21:09.856 14649 14649 D Zygote  : Forked child process 14783
+01-01 12:21:09.857   536   565 I ActivityManager: Start proc 14783:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:4/u0ai4 for  {com.android.chrome/org.chromium.content.app.SandboxedProcessService0:4}
+01-01 12:21:09.859 14783 14783 I ocessService0:4: Using CollectorTypeCC GC.
+01-01 12:21:09.860 14746 14780 I cr_LibraryLoader: Successfully loaded native library
+01-01 12:21:09.860 14783 14783 W ocessService0:4: Unexpected CPU variant for x86: x86_64.
+01-01 12:21:09.860 14783 14783 W ocessService0:4: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+01-01 12:21:09.860 14746 14780 I cr_CachingUmaRecorder: Flushed 10 samples from 10 histograms.
+01-01 12:21:09.862 14783 14783 E ocessService0:4: Not starting debugger since process cannot load the jdwp agent.
+01-01 12:21:09.866 14746 14746 W ThreadPoolForeg: type=1400 audit(0.0:77): avc:  denied  { setattr } for  name="model-info.pb" dev="dm-40" ino=352719 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c142,c256,c512,c768 tclass=file permissive=0
+01-01 12:21:09.891 14746 14780 I chromium: [INFO:child_process_service.cc(69)] ChildProcessService: Exiting child process.
+01-01 12:21:09.891   536  1567 I ActivityManager: Killing 14746:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:2/u0a142i-8998 (adj 0): isolated not needed
+01-01 12:21:09.898 14769 14769 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 90003; state: ENABLED
+01-01 12:21:09.898 14769 14769 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 90003; state: ENABLED
+01-01 12:21:09.878 14746 14746 W ThreadPoolForeg: type=1400 audit(0.0:78): avc:  denied  { setattr } for  name="model.tflite" dev="dm-40" ino=352725 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c142,c256,c512,c768 tclass=file permissive=0
+01-01 12:21:09.900 14783 14783 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 90004; state: ENABLED
+01-01 12:21:09.900 14783 14783 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 90004; state: ENABLED
+01-01 12:21:09.905 14783 14783 I LoadedApk: No resource references to update in package com.google.android.trichromelibrary
+01-01 12:21:09.905 14769 14769 I LoadedApk: No resource references to update in package com.google.android.trichromelibrary
+01-01 12:21:09.905 14783 14783 I cr_SplitCompatApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=true processName=com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:4 isIsolated=true
+01-01 12:21:09.905 14769 14769 I cr_SplitCompatApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=true processName=com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:3 isIsolated=true
+01-01 12:21:09.906 14769 14769 W SystemServiceRegistry: No service published for: uimode
+01-01 12:21:09.906 14783 14783 W SystemServiceRegistry: No service published for: uimode
+01-01 12:21:09.907   536  1567 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 90004. pid: 14783
+01-01 12:21:09.907   536   703 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 90003. pid: 14769
+01-01 12:21:09.907 14783 14783 W SystemServiceRegistry: No service published for: virtualdevice
+01-01 12:21:09.908 14783 14783 I cr_ChildProcessService: Creating new ChildProcessService pid=14783
+01-01 12:21:09.913   536   566 I libprocessgroup: Successfully killed process cgroup uid 90002 pid 14746 in 21ms
+01-01 12:21:09.917 14561 14561 W chromium: [WARNING:compositor_view.cc(341)] Child process died (type=6) pid=14746)
+01-01 12:21:09.917 14649 14649 I Zygote  : Process 14746 exited due to signal 9 (Killed)
+01-01 12:21:09.918 14769 14769 W SystemServiceRegistry: No service published for: virtualdevice
+01-01 12:21:09.918   536   553 D DisplayManagerService: Drop pending events for gone uid 90002
+01-01 12:21:09.918 14769 14769 I cr_ChildProcessService: Creating new ChildProcessService pid=14769
+01-01 12:21:09.922 14783 14805 I cr_LibraryLoader: Successfully loaded native library
+01-01 12:21:09.922 14769 14806 I cr_LibraryLoader: Successfully loaded native library
+01-01 12:21:09.923 14769 14806 I cr_CachingUmaRecorder: Flushed 10 samples from 10 histograms.
+01-01 12:21:09.923 14783 14805 I cr_CachingUmaRecorder: Flushed 10 samples from 10 histograms.
+01-01 12:21:09.944 14561 14608 V MediaStore: Examining volume emulated;0 with name external_primary and state mounted
+01-01 12:21:09.944 14561 14608 V MediaStore: Examining volume emulated;0 with name external_primary and state mounted
+01-01 12:21:09.944 14561 14608 V MediaStore: Examining volume emulated;0 with name external_primary and state mounted
+01-01 12:21:09.944 14561 14608 V MediaStore: Examining volume emulated;0 with name external_primary and state mounted
+01-01 12:21:09.926 14783 14783 W ThreadPoolForeg: type=1400 audit(0.0:79): avc:  denied  { setattr } for  name="model-info.pb" dev="dm-40" ino=352704 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c142,c256,c512,c768 tclass=file permissive=0
+01-01 12:21:09.948 14561 14608 V MediaStore: Examining volume emulated;0 with name external_primary and state mounted
+01-01 12:21:09.950 14561 14561 W chromium: [WARNING:controller_impl.cc(1188)] Background download complete, client: 6, completion type: 0, file size:45147
+01-01 12:21:09.955 14783 14805 I chromium: [INFO:child_process_service.cc(69)] ChildProcessService: Exiting child process.
+01-01 12:21:09.959   536  1789 I ActivityManager: Killing 14783:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:4/u0a142i-8996 (adj 0): isolated not needed
+01-01 12:21:09.961 14769 14806 I chromium: [INFO:child_process_service.cc(69)] ChildProcessService: Exiting child process.
+01-01 12:21:09.962   536  1789 I ActivityManager: Killing 14769:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:3/u0a142i-8997 (adj 0): isolated not needed
+01-01 12:21:09.985   536   566 I libprocessgroup: Successfully killed process cgroup uid 90004 pid 14783 in 0ms
+01-01 12:21:09.990   536   565 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10142; state: ENABLED
+01-01 12:21:10.001   536   553 D DisplayManagerService: Drop pending events for gone uid 90004
+01-01 12:21:10.003   536   566 I libprocessgroup: Successfully killed process cgroup uid 90003 pid 14769 in 0ms
+01-01 12:21:10.004 14561 14561 W chromium: [WARNING:compositor_view.cc(341)] Child process died (type=6) pid=14783)
+01-01 12:21:10.010 14649 14649 D Zygote  : Forked child process 14819
+01-01 12:21:10.010 14649 14649 I Zygote  : Process 14783 exited cleanly (0)
+01-01 12:21:10.013 14819 14819 I ocessService0:5: Using CollectorTypeCC GC.
+01-01 12:21:10.013 14819 14819 W ocessService0:5: Unexpected CPU variant for x86: x86_64.
+01-01 12:21:10.013 14819 14819 W ocessService0:5: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+01-01 12:21:10.013   536   565 I ActivityManager: Start proc 14819:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:5/u0ai5 for  {com.android.chrome/org.chromium.content.app.SandboxedProcessService0:5}
+01-01 12:21:10.019 14819 14819 E ocessService0:5: Not starting debugger since process cannot load the jdwp agent.
+01-01 12:21:10.038   536   553 D DisplayManagerService: Drop pending events for gone uid 90003
+01-01 12:21:10.043 14561 14561 W chromium: [WARNING:compositor_view.cc(341)] Child process died (type=6) pid=14769)
+01-01 12:21:10.047 14561 14609 V MediaStore: Examining volume emulated;0 with name external_primary and state mounted
+01-01 12:21:10.047 14561 14609 V MediaStore: Examining volume emulated;0 with name external_primary and state mounted
+01-01 12:21:10.047 14561 14609 V MediaStore: Examining volume emulated;0 with name external_primary and state mounted
+01-01 12:21:10.051 14561 14609 V MediaStore: Examining volume emulated;0 with name external_primary and state mounted
+01-01 12:21:10.051 14561 14609 V MediaStore: Examining volume emulated;0 with name external_primary and state mounted
+01-01 12:21:10.053 14649 14649 I Zygote  : Process 14769 exited cleanly (0)
+01-01 12:21:10.064 14819 14819 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 90005; state: ENABLED
+01-01 12:21:10.064 14819 14819 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 90005; state: ENABLED
+01-01 12:21:10.082 14819 14819 I LoadedApk: No resource references to update in package com.google.android.trichromelibrary
+01-01 12:21:10.087 14819 14819 I cr_SplitCompatApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=true processName=com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:5 isIsolated=true
+01-01 12:21:10.087 14561 14561 W chromium: [WARNING:controller_impl.cc(1188)] Background download complete, client: 6, completion type: 0, file size:5154
+01-01 12:21:10.097   536   565 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10142; state: ENABLED
+01-01 12:21:10.119 14819 14819 W SystemServiceRegistry: No service published for: uimode
+01-01 12:21:10.120   536  1789 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 90005. pid: 14819
+01-01 12:21:10.125 14649 14649 D Zygote  : Forked child process 14834
+01-01 12:21:10.125 14819 14819 W SystemServiceRegistry: No service published for: virtualdevice
+01-01 12:21:10.125 14819 14819 I cr_ChildProcessService: Creating new ChildProcessService pid=14819
+01-01 12:21:10.128 14834 14834 I ocessService0:6: Using CollectorTypeCC GC.
+01-01 12:21:10.129 14834 14834 W ocessService0:6: Unexpected CPU variant for x86: x86_64.
+01-01 12:21:10.129 14834 14834 W ocessService0:6: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+01-01 12:21:10.134 14834 14834 E ocessService0:6: Not starting debugger since process cannot load the jdwp agent.
+01-01 12:21:10.149 14819 14835 I cr_LibraryLoader: Successfully loaded native library
+01-01 12:21:10.153   536   565 W ActivityManager: Slow operation: 56ms so far, now at startProcess: returned from zygote!
+01-01 12:21:10.153   536   565 W ActivityManager: Slow operation: 56ms so far, now at startProcess: done updating battery stats
+01-01 12:21:10.153   536   565 W ActivityManager: Slow operation: 56ms so far, now at startProcess: building log message
+01-01 12:21:10.153   536   565 I ActivityManager: Start proc 14834:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:6/u0ai6 for  {com.android.chrome/org.chromium.content.app.SandboxedProcessService0:6}
+01-01 12:21:10.153   536   565 W ActivityManager: Slow operation: 56ms so far, now at startProcess: starting to update pids map
+01-01 12:21:10.153   536   565 W ActivityManager: Slow operation: 56ms so far, now at startProcess: done updating pids map
+01-01 12:21:10.153 14819 14835 I cr_CachingUmaRecorder: Flushed 10 samples from 10 histograms.
+01-01 12:21:10.182 14834 14834 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 90006; state: ENABLED
+01-01 12:21:10.182 14834 14834 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 90006; state: ENABLED
+01-01 12:21:10.199 14834 14834 I LoadedApk: No resource references to update in package com.google.android.trichromelibrary
+01-01 12:21:10.200 14834 14834 I cr_SplitCompatApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=true processName=com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:6 isIsolated=true
+01-01 12:21:10.206 14834 14834 W SystemServiceRegistry: No service published for: uimode
+01-01 12:21:10.207   536  1789 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 90006. pid: 14834
+01-01 12:21:10.207 14834 14834 W SystemServiceRegistry: No service published for: virtualdevice
+01-01 12:21:10.208 14834 14834 I cr_ChildProcessService: Creating new ChildProcessService pid=14834
+01-01 12:21:10.226 14834 14855 I cr_LibraryLoader: Successfully loaded native library
+01-01 12:21:10.226 14834 14855 I cr_CachingUmaRecorder: Flushed 10 samples from 10 histograms.
+01-01 12:21:10.228 14819 14835 I chromium: [INFO:child_process_service.cc(69)] ChildProcessService: Exiting child process.
+01-01 12:21:10.240   536  1789 E IPCThreadState: Binder transaction failure: 470355/29189/-3
+01-01 12:21:10.240   536  1789 W ActivityManager: Exception when unbinding service com.android.chrome/org.chromium.content.app.SandboxedProcessService0:5
+01-01 12:21:10.240   536  1789 W ActivityManager: android.os.DeadObjectException
+01-01 12:21:10.240   536  1789 W ActivityManager: 	at android.os.BinderProxy.transactNative(Native Method)
+01-01 12:21:10.240   536  1789 W ActivityManager: 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+01-01 12:21:10.240   536  1789 W ActivityManager: 	at android.app.IApplicationThread$Stub$Proxy.scheduleUnbindService(IApplicationThread.java:1419)
+01-01 12:21:10.240   536  1789 W ActivityManager: 	at com.android.server.am.ActiveServices.removeConnectionLocked(ActiveServices.java:5896)
+01-01 12:21:10.240   536  1789 W ActivityManager: 	at com.android.server.am.ActiveServices.unbindServiceLocked(ActiveServices.java:3970)
+01-01 12:21:10.240   536  1789 W ActivityManager: 	at com.android.server.am.ActivityManagerService.unbindService(ActivityManagerService.java:13426)
+01-01 12:21:10.240   536  1789 W ActivityManager: 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2907)
+01-01 12:21:10.240   536  1789 W ActivityManager: 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2720)
+01-01 12:21:10.240   536  1789 W ActivityManager: 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+01-01 12:21:10.240   536  1789 W ActivityManager: 	at android.os.Binder.execTransact(Binder.java:1275)
+01-01 12:21:10.240   536  1789 I ActivityManager: Killing 14819:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:5/u0a142i-8995 (adj 905): isolated not needed
+01-01 12:21:10.243   536   566 I libprocessgroup: Successfully killed process cgroup uid 90005 pid 14819 in 0ms
+01-01 12:21:10.247 14649 14649 I Zygote  : Process 14819 exited cleanly (0)
+01-01 12:21:10.249 14561 14561 W chromium: [WARNING:compositor_view.cc(341)] Child process died (type=6) pid=14819)
+01-01 12:21:10.254   536   553 D DisplayManagerService: Drop pending events for gone uid 90005
+01-01 12:21:10.281 14834 14855 I chromium: [INFO:child_process_service.cc(69)] ChildProcessService: Exiting child process.
+01-01 12:21:10.288   536  1788 I ActivityManager: Process com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:6 (pid 14834) has died: vis BTOP
+01-01 12:21:10.288   536  1788 W ActivityManager: Scheduling restart of crashed service com.android.chrome/org.chromium.content.app.SandboxedProcessService0:6 in 1000ms for connection
+01-01 12:21:10.290 14561 14561 W chromium: [WARNING:compositor_view.cc(341)] Child process died (type=6) pid=14834)
+01-01 12:21:10.290 14649 14649 I Zygote  : Process 14834 exited cleanly (0)
+01-01 12:21:10.290   536   566 I libprocessgroup: Successfully killed process cgroup uid 90006 pid 14834 in 0ms
+01-01 12:21:10.291   536   553 D DisplayManagerService: Drop pending events for gone uid 90006
+01-01 12:21:11.546   536   564 I ActivityManager: Waited long enough for: ServiceRecord{4ae85a3 u0 com.google.android.gms/.statementservice.OperationService}
+01-01 12:21:14.130   753   753 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+01-01 12:21:17.162   536   703 W ProcessStats: Tracking association SourceState{a62f476 com.android.chrome/10142 BTop #5911} whose proc state 2 is better than process ProcessState{f78a85c com.google.android.gms.persistent/10127 pkg=com.google.android.gms} proc state 4 (218 skipped)
+01-01 12:21:18.433   753   753 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+01-01 12:21:21.855   536   616 D ActivityManager: freezing 853 com.google.android.permissioncontroller
+01-01 12:21:22.615   536  1788 W BatteryExternalStatsWorker: error reading Bluetooth stats: 11
+01-01 12:21:22.683 14865 14865 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 12:21:22.683 14865 14865 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 12:21:22.709   155   155 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+01-01 12:21:22.709 14865 14866 I Gralloc4: mapper 4.x is not supported
+01-01 12:21:23.482   536   616 D ActivityManager: freezing 3062 com.google.android.gms.unstable
+01-01 12:21:24.128   753   753 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+01-01 12:21:24.591   536  1788 D CompatibilityChangeReporter: Compat change id reported: 184838306; UID 10142; state: DISABLED
+01-01 12:21:24.591   536  1788 D CompatibilityChangeReporter: Compat change id reported: 185004937; UID 10142; state: DISABLED
+01-01 12:21:24.591   536  1788 D CompatibilityChangeReporter: Compat change id reported: 168419799; UID 10192; state: DISABLED
+01-01 12:21:24.591   536  1788 D CompatibilityChangeReporter: Compat change id reported: 273564678; UID 10192; state: DISABLED
+01-01 12:21:24.591   536  1788 D CompatibilityChangeReporter: Compat change id reported: 184838306; UID 10192; state: DISABLED
+01-01 12:21:24.591   536  1788 D CompatibilityChangeReporter: Compat change id reported: 185004937; UID 10192; state: DISABLED
