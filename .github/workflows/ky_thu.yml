@@ -1,0 +1,30 @@
+# Thử công cụ ký (ky/ky_goi.ps1) trên máy Windows bằng khoá GIẢ. Không bí mật, quyền chỉ đọc, không ra gói phát hành.
+name: Thu ky goi
+on:
+  push:
+    branches: ['viec/AND-KY-*']
+permissions:
+  contents: read
+jobs:
+  thu:
+    runs-on: windows-2022
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Ma kiem cua bo cong cu Java
+        shell: powershell
+        run: |
+          $u = [regex]::Match([IO.File]::ReadAllText("ky\ky_goi.ps1"), "JDK_URL\s+= '([^']+)'").Groups[1].Value
+          (New-Object Net.WebClient).DownloadFile($u, "$env:RUNNER_TEMP\j.zip"); (Get-FileHash "$env:RUNNER_TEMP\j.zip").Hash.ToLower()
+          (New-Object Net.WebClient).DownloadString("$u.sha256.txt")
+      - name: Bai thu
+        shell: powershell
+        run: |
+          [Console]::OutputEncoding = [Text.Encoding]::UTF8
+          $env:JAVA_HOME = $env:JAVA_HOME_17_X64
+          # PowerShell 5.1 đọc tệp không BOM theo bảng mã cũ: nạp bài thử bằng UTF-8
+          $c = [IO.File]::ReadAllText("$pwd\ky\thu_ky.ps1").Replace('$PSScriptRoot', "$pwd\ky")
+          [IO.File]::WriteAllText("$env:RUNNER_TEMP\thu_ky.ps1", $c, (New-Object Text.UTF8Encoding $true))
+          & "$env:RUNNER_TEMP\thu_ky.ps1"; exit $LASTEXITCODE
