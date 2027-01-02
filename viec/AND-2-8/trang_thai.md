@@ -1,6 +1,7 @@
 # AND-2-8 — trạng thái
 **ĐẠT 30.12.2026 trên máy ảo** ở `153c6bb` (runs/52742524817), đủ Bước 0 đến 8. Đó là với App web trước KH-AND-4.
 **ĐẠT 02.01.2027 trên máy ảo với App web mới `7fe1d8d9` (H9)** ở `07a6a37` (runs/53154156996), đủ Bước 0 đến 8, mã App y nguyên `153c6bb`. Chưa thử điện thoại thật.
+**Bước 6 ĐẠT 02.01.2027 tối với App web `e04f7a88` (H10, ẩn phần thể trạng)**, chỉ Bước 6, xem mục cuối.
 ## Ảnh hưởng
 ĐỔI: số bản 1.0.1 (2) thành 1.1.0 (3). `CauNoiWeb.java`: cách xin cửa (H8). PHẢI GIỮ NGUYÊN: mã gói, phần còn lại của mã App Bước 7, hợp đồng tin với web, chữ khách thấy, quyền, main, gói 1.0.1.
 Bài thử dùng chung có đổi: `thu/hen_toi_da.py` (đọc được sổ hẹn của Android 8; đời khác cho số như cũ), ba hàm nghe lời báo chuyển từ `buoc_7.sh` sang `nhac.sh`, `buoc_7.sh` gỡ App trước khi cài lại bản 1.0.1 ở cảnh trình duyệt quá cũ. Bước 0 đến 7 không bớt ca nào.
@@ -60,4 +61,8 @@ Phát hiện (ngoài phạm vi, chưa làm): App đang mở mà Android không g
 
 ### Chạy lại Bước 6 với web `e04f7a88` (H10), 02.01.2027 tối
 ĐỔI: `thu/web_that.txt`, `thu/web_ham.js`, `thu/buoc_6.sh` (thêm 12 ca, không bớt ca nào), hồ sơ. PHẢI GIỮ NGUYÊN: mã App, số bản, gói chờ ký ở `07a6a37`, hợp đồng, main.
-Thử trước bằng trình duyệt trên máy chat (máy chủ giả, giả dấu "đang trong App"): web `7fe1d8d9` còn chữ ở cả ba màn và mở được trắc nghiệm, web `e04f7a88` hết ở mọi chỗ, kết quả đã lưu còn nguyên ở cả hai. Kết quả điện thoại ảo: CHƯA CÓ, đang chạy ở hai nhánh dò `viec/AND-2-8-do8` (web mới) và `viec/AND-2-8-do9` (web trước, phải đỏ).
+Thử trước bằng trình duyệt trên máy chat (máy chủ giả, giả dấu "đang trong App"): web `7fe1d8d9` còn chữ ở cả ba màn và mở được trắc nghiệm, web `e04f7a88` hết ở mọi chỗ, kết quả đã lưu còn nguyên ở cả hai. 
+**Bước 6 ĐẠT** trên điện thoại ảo Android 15, hai trình duyệt: nhánh dò `1fe2be6` (run 53284353522), web `e04f7a88`, 98 đạt · 0 hỏng cả hai. Web trước `7fe1d8d9`, `ba81651` (run 53284357854): 90 đạt · 8 hỏng cả hai, đỏ đúng tám ca thể trạng. Dòng "TỔNG: CÓ BÀI HỎNG" của lượt `1fe2be6` là do luật của lượt `[chi 6]`, không phải có ca đỏ.
+Đã xem ảnh. Android 15 Chrome 124: ba màn `b6_an_*` đúng. Chromium: Tài khoản, Kế hoạch đúng; `b6_an_trangchu` chụp ra màn Kế hoạch (trang đã ở Trang chủ khoảng 7 giây theo nhật ký máy chủ giả, màn còn hình cũ; nghi máy ảo vẽ chậm như các lượt trước, chưa chứng minh). Trang chủ trên Chromium xem ở `b6_hop_quyen`: không còn ô trắc nghiệm.
+Lượt này KHÔNG chạy lại Bước 0 đến 5, 7, 8. Lần đủ gần nhất vẫn là `07a6a37` trên web `7fe1d8d9`.
+Phát hiện: `da_ve` không phân biệt được hình màn cũ với màn mới, nên ảnh chụp ngay sau khi chuyển màn có thể là màn trước. Lần sửa bài thử kế tiếp nên chờ thấy chữ riêng của màn mới trên ảnh rồi mới chụp. Ca chữ không dựa vào ảnh nên không bị ảnh hưởng.
