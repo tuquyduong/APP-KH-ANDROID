@@ -57,3 +57,7 @@ Soát độc lập lượt 2: ĐẠT phần sửa (0 nặng, 0 vừa, 7 nhẹ), 
 Soát độc lập lượt 1: CHƯA ĐẠT, 0 nặng, 1 vừa, 8 nhẹ, đều ở bài thử và hồ sơ; đã sửa, lượt 2 soát lại ĐẠT.
 Chưa kiểm: điện thoại Android thật.
 Phát hiện (ngoài phạm vi, chưa làm): App đang mở mà Android không gọi được Chrome thì App đứng mãi ở màn chờ, trên máy ảo, tắt cả Chrome lẫn App rồi mở lại thì hết; chưa thử chỉ đóng và mở App. Chưa thấy giờ chờ tối đa nào trong nhật ký. Mới gặp một lần, khi bài thử tắt Chrome dồn dập.
+
+### Chạy lại Bước 6 với web `e04f7a88` (H10), 02.01.2027 tối
+ĐỔI: `thu/web_that.txt`, `thu/web_ham.js`, `thu/buoc_6.sh` (thêm 12 ca, không bớt ca nào), hồ sơ. PHẢI GIỮ NGUYÊN: mã App, số bản, gói chờ ký ở `07a6a37`, hợp đồng, main.
+Thử trước bằng trình duyệt trên máy chat (máy chủ giả, giả dấu "đang trong App"): web `7fe1d8d9` còn chữ ở cả ba màn và mở được trắc nghiệm, web `e04f7a88` hết ở mọi chỗ, kết quả đã lưu còn nguyên ở cả hai. Kết quả điện thoại ảo: CHƯA CÓ, đang chạy ở hai nhánh dò `viec/AND-2-8-do8` (web mới) và `viec/AND-2-8-do9` (web trước, phải đỏ).

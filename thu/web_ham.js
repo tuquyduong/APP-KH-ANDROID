@@ -41,6 +41,12 @@ const xoaTk = async () => {
   await cho(300);
   return bamChu('Xoá tài khoản vĩnh viễn');
 };
+/** Khách đã làm trắc nghiệm trước khi phần này bị ẩn: kết quả nằm trên máy, không được mất, không được hiện. */
+const KQ_THE_TRANG = JSON.stringify({ gioiTinh: 'nu', ngay: '2026-12-20T09:00:00', diem: { bh: 40, kh: 75, dh: 30, ah: 25, dt: 20, tn: 20, hu: 20, ku: 25, db: 10 }, khiHau: 'deu', phuHop: 'tren80' });
+const gieoTheTrang = () => { localStorage.setItem('kh_tracnghiem', KQ_THE_TRANG); return 'ok'; };
+const conTheTrang = () => localStorage.getItem('kh_tracnghiem') === KQ_THE_TRANG;
+/** Chữ về thể trạng khách đọc được trên màn đang mở. '' là không còn. */
+const theTrang = () => [...new Set((document.body.innerText.match(/trắc nghiệm|thể trạng|thể chất|khảo sát/gi) || []).map((x) => x.toLowerCase()))].join(',');
 // ----- Bước 7 -----
 /** Thứ khách mất là thấy ngay: phiên đăng nhập và các việc đã lưu. */
 const viecLuu = () => { const k = JSON.parse(localStorage.getItem('kh_kehoach') || '{}'); return [localStorage.getItem('kh_token'), ...(k.viec || []).map((v) => `${v.id} ${v.tieu} ${v.ngay} ${v.gio}`), ...(k.thuoc || []).map((t) => t.ten)].join('|'); };

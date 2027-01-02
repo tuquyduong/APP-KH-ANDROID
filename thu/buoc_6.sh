@@ -11,6 +11,9 @@ adb uninstall $GOI; adb install -r -g app-thu.apk; chrome_gia "--remote-allow-or
 kiem "App mới + web cũ: vẫn mở được" mo_moi
 kiem "App mới + web cũ: đăng nhập được" vao; web 'gieo(60)'; sleep 12
 kiem "App mới + web cũ: máy không có nhắc nào, không vỡ (đối chứng)" may_sach
+# Phần thể trạng ẩn trong App từ web KH-AND-6 (chủ quán 02.01.2027). Web cũ còn hiện: phép dò chữ phải thấy, không thì các ca "không còn" bên dưới là xanh oan
+co_the() { la 'location.pathname + " " + (theTrang() !== "")' "\"$1 true\""; }; khong_the() { la '[location.pathname, document.body.innerText.length > 200, theTrang()]' "[\"$1\",true,\"\"]"; }
+for m in trangchu taikhoan kehoach; do sang /$m; kiem "web cũ: /$m còn phần thể trạng (đối chứng)" cho_toi 40 co_the /$m; done
 
 doi_web moi; adb shell pm clear $GOI; adb shell pm grant $GOI android.permission.POST_NOTIFICATIONS; chrome_gia "--remote-allow-origins=*"
 kiem "web mới mở được trong App" mo_moi
@@ -28,6 +31,13 @@ sang /kehoach; kiem "chưa có giờ chính xác: Kế hoạch mời cho phép" 
 kiem "mở lại App từ biểu tượng" mo_moi; sang /kehoach; ve_nha; adb shell am force-stop $GOI; mo_app; sleep 3   # khách vào Cài đặt buộc dừng App: trang phải ẩn rồi mới hiện lại
 kiem "phần riêng bị tắt: Kế hoạch hiện Bật lại" cho_toi 60 la 'dai()' '"matNoi"'; kiem "nút Bật lại vẽ thật trên màn" cho_toi 60 thay_nut 'Bật lại'; chup b6_mat_noi
 kiem "khách chạm Bật lại" cham_chu 'Bật lại'; kiem "chạm xong là nối lại, nhắc còn trong máy" cho_toi 60 la 'dai() + dau()' '"dungGio1"'; kiem "sổ nhắc còn việc của khách" so_co 'Viec that 2'; kiem "nối lại xong: màn vẽ lại, còn mời Cho phép" cho_toi 60 thay_nut 'Cho phép'; chup b6_noi_lai
+
+# Phần thể trạng đã ẩn: khách chưa làm, rồi khách đã có kết quả từ trước. Gõ thẳng cũng không vào được, kết quả vẫn nằm trên máy
+for m in trangchu taikhoan kehoach; do sang /$m; cho_toi 60 da_ve; kiem "/$m không còn phần thể trạng" cho_toi 40 khong_the /$m; chup b6_an_$m; done
+web 'gieoTheTrang()'
+for m in trangchu taikhoan; do sang /$m; kiem "khách đã có kết quả: /$m cũng không nhắc" cho_toi 40 khong_the /$m; done
+for m in tracnghiem tracnghiem/lam tracnghiem/ketqua; do sang /$m; kiem "mở thẳng /$m: về Trang chủ" cho_toi 40 khong_the /trangchu; done
+kiem "kết quả khách đã lưu còn nguyên" la 'conTheTrang()' true
 
 sang /taikhoan; kiem "bấm Đăng xuất" la 'bamChu("Đăng xuất")' '"ok"'
 kiem "đăng xuất: máy sạch cả nhắc lẫn chuông" cho_toi 40 may_sach; kiem "đăng xuất: không còn lệnh xoá dở" cho_toi 20 la 'dau()' '"1"'; echo "  trang App đang mở trong trình duyệt: $(curl -s http://127.0.0.1:9222/json | jq -c '[.[] | select(.type=="page") | .url]')"   # "Bật lại" có khi để lại trang cũ nằm nền: trang đó không được ghi lại dấu (lượt 995eabd)
