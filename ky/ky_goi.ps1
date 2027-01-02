@@ -20,7 +20,9 @@
   [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
   Add-Type -AssemblyName System.IO.Compression.FileSystem
 
-  function Bao($chu, $mau = 'White') { Write-Host $chu -ForegroundColor $mau }
+  # Phông chữ của cửa sổ PowerShell không vẽ được chữ Việt có dấu (ra ô vuông, đã chụp trên máy thử) nên hiện không dấu
+  function KhongDau($chu) { ($chu.Normalize('FormD') -replace '\p{Mn}', '').Replace([char]0x111, 'd').Replace([char]0x110, 'D') }
+  function Bao($chu, $mau = 'White') { Write-Host (KhongDau $chu) -ForegroundColor $mau }
   # Chạy lệnh Java, trả cả chữ lẫn mã thoát. Java hay ghi lời nhắc ra luồng lỗi, đó không phải hỏng
   function Java($lenh, $doi) {
     $ErrorActionPreference = 'Continue'
@@ -79,7 +81,7 @@
     for ($l = 1; $l -le $SO_LAN_MK -and -not $duoc; $l++) {
       if ($thu) { $env:TQD_MK = $env:KY_MK }
       else {
-        $kin = Read-Host '     Dán mật khẩu (bấm chuột phải để dán) rồi bấm Enter' -AsSecureString
+        $kin = Read-Host (KhongDau '     Dán mật khẩu (bấm chuột phải để dán) rồi bấm Enter') -AsSecureString
         $env:TQD_MK = (New-Object Net.NetworkCredential('', $kin)).Password.Trim()
       }
       if ($env:TQD_MK) {

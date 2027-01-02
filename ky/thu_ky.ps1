@@ -36,10 +36,11 @@ $script:noiJdk = "$goc\Chủ Quán\Local"; New-Item -ItemType Directory $script:
 Write-Host '== Ký đúng, tên người dùng có dấu và khoảng trắng'
 $n = "$goc\Chủ Quán"; New-Item -ItemType Directory "$n\Tai xuong" -Force | Out-Null; TaoZip "$n\Tai xuong" 'a.jks'
 $k = Chay $n $vtA $MK; Write-Host $k.chu
-Kiem 'báo XONG' ($k.chu -cmatch 'XONG\. Gói đã ký')
+Kiem 'báo XONG' ($k.chu -cmatch 'XONG\. Goi da ky')
 Kiem 'có tệp đã ký' (Test-Path -LiteralPath $k.ra)
 Kiem 'khoá tạm đã xoá' $k.sach
 Kiem 'mật khẩu không còn trong phiên' ($k.chu -match 'MK_CON=\[\]')
+Kiem 'chữ hiện ra không có dấu' ($k.chu -cnotmatch '[^\x00-\x7E]')
 Kiem 'mật khẩu không hiện ra màn' (-not $k.chu.Contains($MK))
 if (Test-Path -LiteralPath $k.ra) {
   Copy-Item -LiteralPath $k.ra "$goc\ra.aab"
@@ -54,15 +55,15 @@ Kiem 'tên có dấu: không để bộ công cụ vào thư mục có dấu' (-
 $script:noiJdk = "$goc\noi khong dau"; New-Item -ItemType Directory $script:noiJdk -Force | Out-Null
 Write-Host '== Tên người dùng không dấu (có khoảng trắng), đã có tệp cũ, khoá kiểu JKS cũ'
 $n2 = "$goc\hai"; New-Item -ItemType Directory "$n2\Tai xuong" -Force | Out-Null; TaoZip "$n2\Tai xuong" 'j.jks' 'Khoa_App_Android_TuQuyDuong (1).zip'; Set-Content "$n2\Tai xuong\TuQuyDuong-1.1.0-da-ky.aab" 'cu'
-$k = Chay $n2 $vtJ $MK; Kiem 'khoá JKS, tên zip có (1): ký được, đè tệp cũ' (($k.chu -cmatch 'XONG\. Gói đã ký') -and (Get-Item $k.ra).Length -gt 1MB)
+$k = Chay $n2 $vtJ $MK; Kiem 'khoá JKS, tên zip có (1): ký được, đè tệp cũ' (($k.chu -cmatch 'XONG\. Goi da ky') -and (Get-Item $k.ra).Length -gt 1MB)
 
 function KhongRa($ten, $k, $cau) { Kiem "$ten`: báo đúng lý do" ($k.chu -match $cau); Kiem "$ten`: KHÔNG ra tệp" (-not (Test-Path -LiteralPath $k.ra)); Kiem "$ten`: khoá tạm đã xoá" $k.sach }
 Write-Host '== Các trường hợp phải dừng'
-$s = "$goc\saimk"; New-Item -ItemType Directory "$s\Tai xuong" -Force | Out-Null; TaoZip "$s\Tai xuong" 'a.jks'; KhongRa 'sai mật khẩu' (Chay $s $vtA 'sai-mat-khau') 'Mật khẩu chưa đúng. Bạn mở lại'
-$s = "$goc\saikhoa"; New-Item -ItemType Directory "$s\Tai xuong" -Force | Out-Null; TaoZip "$s\Tai xuong" 'b.keystore'; KhongRa 'khoá khác' (Chay $s $vtA $MK) 'không phải khoá của App'
+$s = "$goc\saimk"; New-Item -ItemType Directory "$s\Tai xuong" -Force | Out-Null; TaoZip "$s\Tai xuong" 'a.jks'; KhongRa 'sai mật khẩu' (Chay $s $vtA 'sai-mat-khau') 'Mat khau chua dung. Ban mo lai'
+$s = "$goc\saikhoa"; New-Item -ItemType Directory "$s\Tai xuong" -Force | Out-Null; TaoZip "$s\Tai xuong" 'b.keystore'; KhongRa 'khoá khác' (Chay $s $vtA $MK) 'khong phai khoa cua App'
 [IO.File]::WriteAllBytes("$goc\sua.aab", ([IO.File]::ReadAllBytes("$goc\goc.aab") + [byte]0)); $url = 'file:///C:/thu_ky/sua.aab'
-$s = "$goc\suagoi"; New-Item -ItemType Directory "$s\Tai xuong" -Force | Out-Null; TaoZip "$s\Tai xuong" 'a.jks'; KhongRa 'gói bị sửa' (Chay $s $vtA $MK "$PSScriptRoot\ky_goi.ps1" $url) 'Gói App tải về không đúng'
-$s = "$goc\thieu"; KhongRa 'thiếu tệp khoá' (Chay $s $vtA $MK) 'Không thấy tệp Khoa_App'
+$s = "$goc\suagoi"; New-Item -ItemType Directory "$s\Tai xuong" -Force | Out-Null; TaoZip "$s\Tai xuong" 'a.jks'; KhongRa 'gói bị sửa' (Chay $s $vtA $MK "$PSScriptRoot\ky_goi.ps1" $url) 'Goi App tai ve khong dung'
+$s = "$goc\thieu"; KhongRa 'thiếu tệp khoá' (Chay $s $vtA $MK) 'Khong thay tep Khoa_App'
 
 Write-Host '== Đột biến: gỡ từng phép kiểm thì phải ra tệp sai (bài trên bắt được)'
 function DotBien($ten, $cu, $moi) { $c = [IO.File]::ReadAllText("$PSScriptRoot\ky_goi.ps1"); if (($c.Split(@($cu), 'None').Count) -ne 2) { Kiem "đột biến $ten neo đúng một chỗ" $false; return }; [IO.File]::WriteAllText("$goc\db_$ten.ps1", $c.Replace($cu, $moi)); "$goc\db_$ten.ps1" }
