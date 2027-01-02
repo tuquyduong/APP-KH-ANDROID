@@ -28,3 +28,27 @@ jobs:
           $c = [IO.File]::ReadAllText("$pwd\ky\thu_ky.ps1").Replace('$PSScriptRoot', "$pwd\ky")
           [IO.File]::WriteAllText("$env:RUNNER_TEMP\thu_ky.ps1", $c, (New-Object Text.UTF8Encoding $true))
           & "$env:RUNNER_TEMP\thu_ky.ps1"; exit $LASTEXITCODE
+      - name: Lam y nhu chu quan (dan dong lenh that, go mat khau vao o kin, khoa GIA thi phai bi tu choi)
+        if: always()
+        shell: powershell
+        run: |
+          $tx = (New-Object -ComObject Shell.Application).NameSpace('shell:Downloads').Self.Path; New-Item -ItemType Directory -Force $tx, kq, C:\k\z | Out-Null
+          & "$env:JAVA_HOME_17_X64\bin\keytool.exe" -genkeypair -keystore C:\k\z\k.jks -alias tuquyduong -storepass matkhau123 -keyalg RSA -validity 999 -dname CN=Thu
+          Compress-Archive C:\k\z\* "$tx\Khoa_App_Android_TuQuyDuong.zip"
+          Remove-Item Env:\KY_* -ErrorAction SilentlyContinue
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          function Chup($t) { $b = [Windows.Forms.Screen]::PrimaryScreen.Bounds; $i = New-Object Drawing.Bitmap $b.Width, $b.Height; [Drawing.Graphics]::FromImage($i).CopyFromScreen(0, 0, 0, 0, $i.Size); $i.Save("$pwd\kq\$t.png") }
+          $d = "irm https://raw.githubusercontent.com/$env:GITHUB_REPOSITORY/$env:GITHUB_SHA/ky/ky_goi.ps1 | iex"
+          $p = Start-Process powershell -ArgumentList '-NoProfile', '-NoExit' -PassThru; Start-Sleep 5
+          $w = New-Object -ComObject WScript.Shell
+          $null = $w.AppActivate($p.Id); [Windows.Forms.SendKeys]::SendWait($d.Replace('+', '{+}') + '{ENTER}')
+          Start-Sleep 60; $null = $w.AppActivate($p.Id); Chup 1_cho_mat_khau
+          [Windows.Forms.SendKeys]::SendWait('saibet{ENTER}'); Start-Sleep 6
+          [Windows.Forms.SendKeys]::SendWait('matkhau123{ENTER}'); Start-Sleep 20; $null = $w.AppActivate($p.Id); Chup 2_ket_qua
+          "co tep da ky: $(Test-Path "$tx\TuQuyDuong-1.1.0-da-ky.aab")"; "khoa tam con lai: $(@(Get-ChildItem $env:TEMP -Filter tqd_ky_*).Count)"
+          Stop-Process $p.Id
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: man-hinh
+          path: kq

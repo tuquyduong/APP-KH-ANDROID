@@ -22,7 +22,7 @@ function Chay($nha, $vt, $mk, $tep = "$PSScriptRoot\ky_goi.ps1", $goiUrl = '') {
   New-Item -ItemType Directory -Force "$nha\Tai xuong", "$nha\Temp" | Out-Null
   $env:KY_THU = '1'; $env:KY_VANTAY = $vt; $env:KY_MK = $mk; $env:KY_TAIXUONG = "$nha\Tai xuong"; $env:KY_GOI_URL = $goiUrl
   $luuT = $env:TEMP; $luuL = $env:LOCALAPPDATA; $env:TEMP = "$nha\Temp"; $env:LOCALAPPDATA = $script:noiJdk; $env:TEP = $tep
-  $r = powershell -NoProfile -Command 'Invoke-Expression ([IO.File]::ReadAllText($env:TEP)); "MK_CON=[$env:TQD_MK]"' 2>&1 | Out-String
+  $r = powershell -NoProfile -Command 'Invoke-Expression ([IO.File]::ReadAllText($env:TEP)); (''MK_CON=['' + $env:TQD_MK + '']'')' 2>&1 | Out-String
   $env:TEMP = $luuT; $env:LOCALAPPDATA = $luuL; Remove-Item Env:\KY_*
   @{ chu = $r; ra = "$nha\Tai xuong\TuQuyDuong-1.1.0-da-ky.aab"; sach = -not (Get-ChildItem "$nha\Temp" -Filter 'tqd_ky_*' -ErrorAction SilentlyContinue) }
 }

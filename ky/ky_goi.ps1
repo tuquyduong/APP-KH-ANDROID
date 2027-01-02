@@ -9,7 +9,7 @@
   $GOI_SHA   = '3a234d86fab7974a5bf191fb5d4ff285acb69d9e2f5ba8370836bec535bda07a'
   $TEN_RA    = 'TuQuyDuong-1.1.0-da-ky.aab'
   $JDK_URL   = 'https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.5%2B11/OpenJDK21U-jdk_x64_windows_hotspot_21.0.5_11.zip'
-  $JDK_SHA   = 'CHUA_DO'
+  $JDK_SHA   = '6f09d4a3598542313cca1540106d537c7092a54e415d569f7b928160a90d3128'
   $SO_LAN_MK = 3
 
   $thu = [bool]$env:KY_THU
