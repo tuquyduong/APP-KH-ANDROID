@@ -36,7 +36,7 @@ $script:noiJdk = "$goc\Chủ Quán\Local"; New-Item -ItemType Directory $script:
 Write-Host '== Ký đúng, tên người dùng có dấu và khoảng trắng'
 $n = "$goc\Chủ Quán"; New-Item -ItemType Directory "$n\Tai xuong" -Force | Out-Null; TaoZip "$n\Tai xuong" 'a.jks'
 $k = Chay $n $vtA $MK; Write-Host $k.chu
-Kiem 'báo XONG' ($k.chu -match 'XONG')
+Kiem 'báo XONG' ($k.chu -cmatch 'XONG\. Gói đã ký')
 Kiem 'có tệp đã ký' (Test-Path -LiteralPath $k.ra)
 Kiem 'khoá tạm đã xoá' $k.sach
 Kiem 'mật khẩu không còn trong phiên' ($k.chu -match 'MK_CON=\[\]')
@@ -50,9 +50,11 @@ if (Test-Path -LiteralPath $k.ra) {
   (New-Object Net.WebClient).DownloadFile($u, "$goc\goc.aab")
   Kiem 'nội dung App y nguyên sau khi ký' ((NoiDung "$goc\goc.aab") -eq (NoiDung "$goc\ra.aab"))
 }
-Write-Host '== Ký lần hai (đã có công cụ, đã có tệp cũ), khoá kiểu JKS cũ'
+Kiem 'tên có dấu: không để bộ công cụ vào thư mục có dấu' (-not (Test-Path -LiteralPath "$script:noiJdk\TQD_ky_goi"))
+$script:noiJdk = "$goc\noi khong dau"; New-Item -ItemType Directory $script:noiJdk -Force | Out-Null
+Write-Host '== Tên người dùng không dấu (có khoảng trắng), đã có tệp cũ, khoá kiểu JKS cũ'
 $n2 = "$goc\hai"; New-Item -ItemType Directory "$n2\Tai xuong" -Force | Out-Null; TaoZip "$n2\Tai xuong" 'j.jks' 'Khoa_App_Android_TuQuyDuong (1).zip'; Set-Content "$n2\Tai xuong\TuQuyDuong-1.1.0-da-ky.aab" 'cu'
-$k = Chay $n2 $vtJ $MK; Kiem 'khoá JKS, tên zip có (1): ký được, đè tệp cũ' (($k.chu -match 'XONG') -and (Get-Item $k.ra).Length -gt 1MB)
+$k = Chay $n2 $vtJ $MK; Kiem 'khoá JKS, tên zip có (1): ký được, đè tệp cũ' (($k.chu -cmatch 'XONG\. Gói đã ký') -and (Get-Item $k.ra).Length -gt 1MB)
 
 function KhongRa($ten, $k, $cau) { Kiem "$ten`: báo đúng lý do" ($k.chu -match $cau); Kiem "$ten`: KHÔNG ra tệp" (-not (Test-Path -LiteralPath $k.ra)); Kiem "$ten`: khoá tạm đã xoá" $k.sach }
 Write-Host '== Các trường hợp phải dừng'
@@ -68,6 +70,8 @@ $f = DotBien 'vantay' 'if (-not $x.chu.Contains($VAN_TAY))' 'if ($false)'
 $s = "$goc\db1"; New-Item -ItemType Directory "$s\Tai xuong" -Force | Out-Null; TaoZip "$s\Tai xuong" 'b.keystore'; $k = Chay $s $vtA $MK $f; Kiem 'bỏ kiểm vân tay: khoá khác lọt' (Test-Path -LiteralPath $k.ra)
 $f = DotBien 'goi' 'if ((Get-FileHash -LiteralPath $toi -Algorithm SHA256).Hash -ne $sha)' 'if ($false)'
 $s = "$goc\db2"; New-Item -ItemType Directory "$s\Tai xuong" -Force | Out-Null; TaoZip "$s\Tai xuong" 'a.jks'; $k = Chay $s $vtA $MK $f $url; Kiem 'bỏ kiểm gói: gói bị sửa lọt' (Test-Path -LiteralPath $k.ra)
+$f = DotBien 'thumuc' '$env:PUBLIC' '$env:LOCALAPPDATA'
+$luu = $script:noiJdk; $script:noiJdk = "$goc\Chủ Quán\Local"; $s = "$goc\db4"; New-Item -ItemType Directory "$s\Tai xuong" -Force | Out-Null; TaoZip "$s\Tai xuong" 'a.jks'; $k = Chay $s $vtA $MK $f; $script:noiJdk = $luu; Kiem 'để Java ở thư mục có dấu: ký hỏng' (-not (Test-Path -LiteralPath $k.ra))
 $f = DotBien 'don' 'if (Test-Path -LiteralPath $tam) { Remove-Item -LiteralPath $tam -Recurse -Force }' ''
 $s = "$goc\db3"; New-Item -ItemType Directory "$s\Tai xuong" -Force | Out-Null; TaoZip "$s\Tai xuong" 'a.jks'; $k = Chay $s $vtA 'sai' $f; Kiem 'bỏ dọn: khoá tạm nằm lại' (-not $k.sach)
 Write-Host "KY: $dat dat, $hong hong"; exit ([int]($hong -gt 0))

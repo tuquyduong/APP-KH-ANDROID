@@ -36,7 +36,8 @@
 
   $taiXuong = if ($thu) { $env:KY_TAIXUONG } else { (New-Object -ComObject Shell.Application).NameSpace('shell:Downloads').Self.Path }
   $manHinh = if ($thu) { $taiXuong } else { [Environment]::GetFolderPath('Desktop') }
-  $kho = Join-Path $env:LOCALAPPDATA 'TQD_ky_goi'     # bộ công cụ Java, giữ lại cho lần sau
+  # Bộ công cụ Java, giữ lại cho lần sau. Java không chạy được từ thư mục có dấu (tên người dùng "Chủ Quán") nên khi đó để ở thư mục chung; khoá thì không bao giờ để đó
+  $kho = Join-Path $(if ($env:LOCALAPPDATA -match '[^\x20-\x7E]') { $env:PUBLIC } else { $env:LOCALAPPDATA }) 'TQD_ky_goi'
   $tam = Join-Path $env:TEMP ('tqd_ky_' + [guid]::NewGuid().ToString('N'))
   $ra = Join-Path $taiXuong $TEN_RA
   $dangDung = Get-Location
